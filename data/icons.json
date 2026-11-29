@@ -879,6 +879,72 @@
         "tradition:oomoto"
       ],
       "note": "Oomoto / Shinto torii gate"
+    },
+    "faith-moon-sun": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:tenrikyo"
+      ],
+      "added": "2026-11",
+      "note": "Tenrikyō: moon and sun, for Tsukihi (月日)"
+    },
+    "faith-lamp": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:manichaean"
+      ],
+      "added": "2026-11",
+      "note": "Manichaean: an oil lamp, the Light"
+    },
+    "faith-jain-hand": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:jain"
+      ],
+      "added": "2026-11",
+      "note": "Jain: the raised hand with the wheel"
+    },
+    "faith-sacred-mirror": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:shinto"
+      ],
+      "added": "2026-11",
+      "note": "Shintō: the sacred mirror on its stand"
+    },
+    "faith-gungeul": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:cheondogyo"
+      ],
+      "added": "2026-11",
+      "note": "Cheondogyo: 弓 in a circle, the gunggung/gungeul talisman"
+    },
+    "faith-mountain-tree": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:korean"
+      ],
+      "added": "2026-11",
+      "note": "Korean myth: Mount Taebaek with the sacred altar tree (Dangun)"
     }
   },
   "bindings": {
@@ -917,7 +983,13 @@
       "kabbalah": "game-hexagram-eye",
       "bahai": "faith-nine-pointed-star",
       "caodai": "faith-divine-eye",
-      "oomoto": "faith-torii-gate"
+      "oomoto": "faith-torii-gate",
+      "tenrikyo": "faith-moon-sun",
+      "manichaean": "faith-lamp",
+      "jain": "faith-jain-hand",
+      "shinto": "faith-sacred-mirror",
+      "cheondogyo": "faith-gungeul",
+      "korean": "faith-mountain-tree"
     },
     "event_type": {
       "announcement": "game-megaphone"

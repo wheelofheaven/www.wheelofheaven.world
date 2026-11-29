@@ -81,6 +81,12 @@ TRADITION_TOPIC = {
     "anatolian": "levant-and-anatolia",
     "kabbalah": "jewish-mysticism",
     "greek": "greece",
+    "manichaean": "gnosticism-and-hermeticism",
+    "tenrikyo": "new-religions",
+    "cheondogyo": "new-religions",
+    "jain": "india-and-persia",
+    "shinto": "folklore",
+    "korean": "folklore",
 }
 FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n?(.*)\Z", re.S)
 LINK_PATTERNS = [

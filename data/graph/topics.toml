@@ -238,7 +238,7 @@ description = "The Raëlian canon from 1973 onward — the Messages and the move
 broader = ["elohim-hypothesis"]
 page = "raelism"
 match = ["raëlism", "raelism", "claude vorilhon", "the book which tells the truth", "the true face of god", "intelligent design: message", "message from the designers", "raelian corpus", "raëlian corpus", "raëlian canon", "raelian canon", "raëlian movement", "raëlian message", "raëlian messages", "raelian messages", "raëlian symbol", "raelian symbol", "raëlian doctrine"]
-exclude = ["/wiki/abraham/", "/wiki/ezekiel/", "/wiki/kabbalah/", "/wiki/noah/", "/wiki/noahs-ark/", "/wiki/sodom-and-gomorrah/", "/wiki/tree-of-the-knowledge-of-good-and-evil/", "/news/synthetic-cell-eats-and-divides/", "/wiki/military-cover-up-of-exobiology/", "/wiki/crop-circles/"]
+exclude = ["/wiki/abraham/", "/wiki/ezekiel/", "/wiki/kabbalah/", "/wiki/noah/", "/wiki/noahs-ark/", "/wiki/sodom-and-gomorrah/", "/wiki/tree-of-the-knowledge-of-good-and-evil/", "/news/synthetic-cell-eats-and-divides/", "/wiki/military-cover-up-of-exobiology/", "/wiki/crop-circles/", "/library/quran-woh/"]
 include = ["/library/lets-welcome-the-extraterrestrials/", "/library/extraterrestrials-took-me-to-their-planet/", "/wiki/four-levels/", "/wiki/living-earth/", "/wiki/fractal-cosmology/", "/wiki/great-return/"]
 
 [hebrew-bible]
@@ -352,7 +352,7 @@ description = "The modern writers who read ancient texts as contact reports — 
 broader = ["elohim-hypothesis"]
 page = "ancient-astronaut-hypothesis"
 match = ["ancient astronaut hypothesis", "ancient astronaut theory", "ancient aliens", "jean sendy", "sendy", "erich von däniken", "von däniken", "daniken", "zecharia sitchin", "sitchin", "mauro biglino", "biglino", "paul wallis", "wallis", "graham hancock", "hancock", "john anthony west"]
-exclude = ["/wiki/adamites/", "/wiki/genesis/", "/wiki/star-of-david/", "/datasets/content-graph/", "/articles/six-mornings-six-years/"]
+exclude = ["/wiki/adamites/", "/wiki/genesis/", "/wiki/star-of-david/", "/datasets/content-graph/", "/articles/six-mornings-six-years/", "/library/papyrus-of-ani/"]
 
 # ---- Figures ---------------------------------------------------------------------
 
