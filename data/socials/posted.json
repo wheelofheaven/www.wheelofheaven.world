@@ -371,6 +371,18 @@
         }
       }
     },
+    "news/library-genesis-in-four-lenses": {
+      "title": "Genesis 1–11 in Four Lenses",
+      "permalink": "https://www.wheelofheaven.world/news/library-genesis-in-four-lenses/",
+      "first_eligible_at": "2026-11-29T20:16:15Z",
+      "channels": {
+        "telegram": {
+          "post_id": "@wheelofheaven/64",
+          "url": "https://t.me/wheelofheaven/64",
+          "posted_at": "2026-11-29T20:16:15Z"
+        }
+      }
+    },
     "news/library-hebrew-bible-nine-languages": {
       "title": "Library: Hebrew Bible Now Reads in Nine Languages",
       "permalink": "https://www.wheelofheaven.world/news/library-hebrew-bible-nine-languages/",
