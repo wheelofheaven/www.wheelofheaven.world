@@ -395,6 +395,18 @@
         }
       }
     },
+    "news/library-six-new-traditions": {
+      "title": "Six New Traditions in the Library",
+      "permalink": "https://www.wheelofheaven.world/news/library-six-new-traditions/",
+      "first_eligible_at": "2026-11-30T06:30:17Z",
+      "channels": {
+        "telegram": {
+          "post_id": "@wheelofheaven/65",
+          "url": "https://t.me/wheelofheaven/65",
+          "posted_at": "2026-11-30T06:30:17Z"
+        }
+      }
+    },
     "news/pursue-release-01-uap-files": {
       "title": "PURSUE Release 01: U.S. Opens UAP Files to the Public",
       "permalink": "https://www.wheelofheaven.world/news/pursue-release-01-uap-files/",
