@@ -945,6 +945,17 @@
       ],
       "added": "2026-11",
       "note": "Korean myth: Mount Taebaek with the sacred altar tree (Dangun)"
+    },
+    "faith-dharma-wheel": {
+      "family": "stroked",
+      "source": "woh-bespoke",
+      "viewBox": "0 0 24 24",
+      "iconify": null,
+      "usage": [
+        "tradition:buddhist"
+      ],
+      "added": "2026-12",
+      "note": "Buddhist: the eight-spoked dharma wheel (dhammacakka)"
     }
   },
   "bindings": {
@@ -989,7 +1000,8 @@
       "jain": "faith-jain-hand",
       "shinto": "faith-sacred-mirror",
       "cheondogyo": "faith-gungeul",
-      "korean": "faith-mountain-tree"
+      "korean": "faith-mountain-tree",
+      "buddhist": "faith-dharma-wheel"
     },
     "event_type": {
       "announcement": "game-megaphone"
