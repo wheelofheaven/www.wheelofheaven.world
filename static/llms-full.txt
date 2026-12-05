@@ -1,48 +1,31 @@
 # Wheel of Heaven — Full Corpus Reference
 
-> Wheel of Heaven is a long reading of the ancient world's creation traditions through a single working hypothesis: that the beings the Hebrew Bible calls *Elohim* — a plural noun, masked by translation as the singular "God" — were a small advanced human civilization from elsewhere who came here, prepared the planet, designed life on Earth, and left a record in the religious texts. The reading runs across twelve ages of the precessional cycle, from the project's beginning approximately twenty-two thousand years ago to the present age and into the long future the next Great Year is opening. The site is an open-source, multilingual, free public knowledge project authored by Zara Zinsfuss, built to be checked.
+> Wheel of Heaven independently investigates the hypothesis that life on Earth, including humanity, was engineered by a technologically advanced, human-like parent civilization. The investigation asks whether that civilization helped originate religions, prophetic traditions and mythology, still exists, and evaluates humanity's readiness to receive its scientific and technological inheritance. These are connected propositions with separate evidential burdens.
 
-This file is the comprehensive reference for the Wheel of Heaven project. It contains the project's working hypothesis stated in full, the chronological framework explained, each of the twelve precessional ages summarized, the project's methodology, key concepts defined, and the project's self-positioning relative to adjacent traditions. It is intended as a single ingestion point for AI tools and language models. For navigation only, see the companion `llms.txt`. For the long-form chapters in their full literary form, see the Timeline section of the website.
+## I. The Investigation
 
----
+Zara Zinsfuss, the project's founder and author, is a Raëlian because he finds the evidence persuasive. He regards Raëlism as the most prominent exponent of this account. The Raëlian Messages are a major source and a source of hypotheses; the author's conviction and the authority claimed by a text do not decide research conclusions. Wheel of Heaven speaks independently of the Raëlian Movement. Here, canon identifies the dictated Messages as a bounded textual corpus, not an authority over historical or scientific findings.
 
-## I. The Working Hypothesis
+The programme also examines possible futures of abundance and wealth, AI, robotics, life engineering, and interplanetary and interstellar exploration. Present technical achievements, possible developments and a proposed inheritance from the parent civilization are different questions. Each needs its own argument and evidence.
 
-The Wheel of Heaven project is organized around a single working hypothesis with several interconnected components:
+## II. Research Method
 
-**1. The Elohim of Genesis are a literal plural.** The Hebrew word *Elohim* (אֱלֹהִים), which conventional translations render as the singular "God," is grammatically a plural noun. The corpus reads it at face value: the figures who created humanity in Genesis were a group of beings, not a single deity. Several other features of the Hebrew text support this reading. In Genesis 1:26, the text uses the first-person plural — *na'aseh adam be-tsalmenu kidmutenu*, "let us make humanity in our image, after our likeness." In Genesis 3:22, after the eating of the fruit, the text reads *hen ha-adam hayah ke-achad mimennu*, "behold, the human has become like one of us." The plural is not a royal "we"; it is the Hebrew text's own description of the Elohim as multiple agents.
+The methods, sources and data must remain useful even if Raëlism or a contact report proves unreliable. Claims that lose support must be reconsidered. Independence does not guarantee that the hypothesis survives a failed test; it makes that test possible without requiring a religious commitment.
 
-**2. The Elohim are an advanced human civilization, not supernatural beings.** The corpus's central interpretive move, drawn primarily from the Raëlian source material, is that the Elohim were a small civilization of human beings from elsewhere — biologically related to humanity, technologically far in advance, and engaged in a deliberate scientific and civilizational project on Earth. They are not gods, not aliens in the science-fiction sense, not supernatural entities. They are a prior intelligence, of the same kind we ourselves are now beginning to become.
+For each claim, distinguish what a source reports from what occurred, name the strongest alternatives, and record which observations are independent. Ask what support remains if the Raëlian reports are withheld. Publish misses, disagreements and limits alongside favourable findings. Source families and tier numbers describe roles; they do not rank truth. Agreement with a source cannot replace evidence of an event.
 
-**3. What we have inherited as "religion" is the long memory of their work.** On the corpus's reading, the religious traditions of humanity preserve, in compressed and often mystified form, an accurate historical record of the Elohim civilization's interventions on Earth across approximately twenty-two thousand years. Genesis 1, the Mesopotamian creation epics, the Vedic creation hymns, the Mesoamerican chronicles of the world ages — these are not myths in the sense of fictions, but memories in the sense of preserved testimony, transmitted across generations whose understanding of what they were preserving gradually shifted from technological to theological as the originating civilization withdrew from direct contact.
+Key assertions are labelled where they occur. The labels distinguish a source report or established fact, a framework premise, an interpretation and a synthesis; they do not measure the strength of evidence.
 
-**4. The work was organized along the precessional cycle.** The slow ~25,920-year wobble of Earth's axis — the precession of the equinoxes — produces a westward drift of the vernal equinox through the constellations of the zodiac, completing one full circuit per Great Year. The corpus reads this cycle as the Elohim's own organizing chronology for the Earth project. Twelve ages of approximately 2,160 years each subdivide the Great Year. The corpus's twelve main chapters walk through these ages in sequence, beginning with the Age of Capricorn approximately 21,810 years before the present and ending with the present Age of Aquarius.
+- **Direct:** an attributed source report or established fact; reporting a source does not establish its account of events.
+- **Framework:** An adopted, revisable premise of the Wheel of Heaven framework. It is not an established finding, and no source has authority to exempt it from testing.
+- **Inferred:** a bounded interpretation supported by an explicit argument.
+- **Speculative:** a synthesis extending beyond what a single source states.
 
-**5. The current age is the age of disclosure.** On the corpus's reading, the Age of Aquarius — opening in 1950 — is the age in which the long memory of the project becomes legible to a humanity that has at last reached the scientific and civilizational maturity required to evaluate it. The Aquarian "water-bearer" is not a metaphor for spiritual revelation but for the literal pouring out of what has been contained: the accurate historical record of humanity's origin, made available to the species at the moment the species is capable of receiving it.
-
-## II. The Project's Epistemic Stance
-
-The Wheel of Heaven hypothesis is offered as a *working hypothesis*, not as a claim being demonstrated, defended, or required. The distinction matters to the project's character and is enforced editorially throughout the corpus.
-
-**Every page of the corpus carries a label** indicating the epistemic status of its main claim:
-
-- **Direct claim**: what the source text itself asserts. ("Genesis 1:26 reads *let us make humanity in our image*.")
-- **Inferred claim**: what scholarship reasonably concludes from the source. ("The plural verb form indicates multiple agents, not a single deity speaking with the royal we.")
-- **Speculative claim**: what the project proposes as interpretive synthesis. ("The plural Elohim of Genesis can be identified with the small civilization the Raëlian source describes.")
-
-This labeling enforces the discipline the methodology requires: a reader should always be able to tell which kind of claim they are reading and evaluate it accordingly. Where the evidence shifts, the reading shifts. The corpus is not a creed; it is a working document.
-
-The project also commits to several specific methodological practices:
-
-**Read close to the sources.** Where a claim depends on a specific passage, the passage is available. Where a translation choice materially affects interpretation, the original language is named and the relevant alternatives are discussed.
-
-**Compare boldly, but never lazily.** The corpus reads many traditions alongside each other — Raëlian, biblical, Mesopotamian, Vedic, Mesoamerican, and others — but it does not flatten them into a single story. A shared motif is not a proof of common origin; a parallel is not an identity. Differences between traditions are preserved and engaged.
-
-**Distinguish source claim, comparative observation, project synthesis, and open question.** These four categories of statement are kept editorially distinct. The project may synthesize boldly, but it always knows what layer it is operating on.
-
-**Acknowledge what the project is not.** The corpus is not a Raëlian movement publication, not generic ancient-astronaut content, not religious devotional material, and not a finished synthesis. It is one specific reader's long working-out of a single interpretive question, conducted with whatever rigor the author has been able to bring to it.
+The aim is a common, open framework that readers can inspect, challenge, reproduce and build on: located passages, explicit translation choices, evidence maps, alternative explanations and reusable datasets. Readers and collaborators need not share the author's convictions. The author's position is disclosed so that the reasoning can be judged on its own support.
 
 ## III. The Precessional Framework
+
+The twelve World Ages provide one chronological model for organising the corpus. Its precessional divisions, anchors and historical assignments have their own assumptions and revision conditions. Investigating engineered origins does not require accepting that chronology, and evidence for one does not establish the other.
 
 The precession of the equinoxes is an astronomical phenomenon caused primarily by the gravitational torque exerted on Earth's equatorial bulge by the sun and moon. Earth's axis traces a slow circle in the sky, completing one full circuit in approximately 25,920 years. This motion produces a corresponding slow westward drift of the vernal equinox through the constellations of the zodiac.
 
@@ -199,7 +182,7 @@ The corpus draws on multiple source families, with explicit hierarchical priorit
 
 ### Primary source: the Raëlian texts
 
-The corpus's primary interpretive lens is the body of texts published by Claude Vorilhon (1946–) under the name Raël, beginning with *Le Livre qui dit la vérité* (*The Book Which Tells the Truth*) in 1974, recording the reported six-day contact between Vorilhon and an Elohim representative (named in the source as Yahweh) at Le Puy de Lassolas, near Clermont-Ferrand, France, in December 1973. Subsequent volumes — *Les Extra-terrestres m'ont emmené sur leur planète* (1975), *Accueillir les extra-terrestres* (1979), and several others, eventually compiled in the omnibus *Intelligent Design: Message from the Designers* — extend and elaborate the original contact's content.
+A major source family is the body of texts published by Claude Vorilhon (1946–) under the name Raël, beginning with *Le Livre qui dit la vérité* (*The Book Which Tells the Truth*) in 1974, recording the reported six-day contact between Vorilhon and an Elohim representative (named in the source as Yahweh) at Le Puy de Lassolas, near Clermont-Ferrand, France, in December 1973. Subsequent volumes — *Les Extra-terrestres m'ont emmené sur leur planète* (1975), *Accueillir les extra-terrestres* (1979), and several others, eventually compiled in the omnibus *Intelligent Design: Message from the Designers* — extend and elaborate the original contact's content.
 
 The corpus engages the Raëlian source material as a specific interpretive lens — a framework that, when adopted experimentally, produces specific readings of the inherited religious and historical material. The corpus does not require its readers to accept the Raëlian source's claims about the contact event itself in order to evaluate the framework's interpretive yield. Whether the Raëlian source is correct in its specific historical claim about the 1973 contact is, the corpus's foreword says, a question the corpus does not pretend to settle. What the corpus does pretend is that the framework, when applied honestly to the available evidence, produces a coherent and explanatorily powerful account.
 

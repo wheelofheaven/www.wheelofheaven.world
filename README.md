@@ -2,7 +2,11 @@
 
 # Wheel of Heaven | Website
 
-This repository contains the source code for the Wheel of Heaven website, a multilingual reading of the ancient world's creation traditions through the working hypothesis that the beings called Elohim were a small advanced human civilization that came here, designed life on Earth, and left a record in the religious texts. The site is built using Zola, a fast Rust-based static site generator.
+Wheel of Heaven independently investigates the hypothesis that life on Earth, including humanity, was engineered by a technologically advanced, human-like parent civilization. The investigation asks whether that civilization helped originate religions, prophetic traditions and mythology, still exists, and evaluates humanity's readiness to receive its scientific and technological inheritance. These are connected propositions with separate evidential burdens.
+
+The methods, sources and data must remain useful even if Raëlism or a contact report proves unreliable. Claims that lose support must be reconsidered. Independence does not guarantee that the hypothesis survives a failed test; it makes that test possible without requiring a religious commitment.
+
+The site uses Zola. See the [research charter](https://github.com/wheelofheaven/core/blob/main/docs/foundations/independent-inquiry.md) for the governing stance.
 
 ## Project Structure
 
