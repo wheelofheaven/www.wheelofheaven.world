@@ -15,7 +15,7 @@ Framework: An adopted, revisable premise of the Wheel of Heaven framework. It is
 ## Content sections
 
 - [Read](https://www.wheelofheaven.world/read/): Orientation page and three reading paths — the book in twelve ages, the wiki for terms, and the primary texts the corpus reads from.
-- [Timeline](https://www.wheelofheaven.world/timeline/): The book itself — twenty-six thousand years organized along twelve precessional ages, from the project's first arrival in Capricorn to the present-day Aquarius. This is the core long-form content.
+- [Timeline](https://www.wheelofheaven.world/timeline/): The book itself — twenty-six thousand years organized along twelve precessional ages, from the expedition's arrival in Capricorn, as the working chronology narrates it, to the present-day Aquarius. This is the core long-form content.
 - [Wiki](https://www.wheelofheaven.world/wiki/): Reference entries on terms, figures, concepts, and places. Use for definitional queries.
 - [Library](https://www.wheelofheaven.world/library/): Primary source texts the corpus reads from — Raëlian, biblical, Mesopotamian, and others — with commentary and context.
 - [Articles](https://www.wheelofheaven.world/articles/): Long-form essays and explainers on specific topics that don't fit the timeline structure.
@@ -26,7 +26,7 @@ Framework: An adopted, revisable premise of the Wheel of Heaven framework. It is
 
 The corpus organizes its long-form content around the twelve precessional ages. Each age is approximately 2,160 years, named for the constellation against which the vernal equinox rises during that period. The dates below are the corpus's working chronology:
 
-- [Age of Capricorn](https://www.wheelofheaven.world/timeline/age-of-capricorn/): –21,810 to –19,650. The project's beginning. The expedition arrives at Earth and conducts the initial survey.
+- [Age of Capricorn](https://www.wheelofheaven.world/timeline/age-of-capricorn/): –21,810 to –19,650. The beginning of the narrated work. The expedition arrives at Earth and conducts the initial survey.
 - [Age of Sagittarius](https://www.wheelofheaven.world/timeline/age-of-sagittarius/): –19,650 to –17,490. Atmospheric and oceanographic engineering. The continents are raised.
 - [Age of Scorpio](https://www.wheelofheaven.world/timeline/age-of-scorpio/): –17,490 to –15,330. The first synthesis of life. The primary biosphere is established.
 - [Age of Libra](https://www.wheelofheaven.world/timeline/age-of-libra/): –15,330 to –13,170. Astronomical work. Calibration of solar, lunar, and precessional motions.
