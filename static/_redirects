@@ -1,29 +1,26 @@
 # Wheel of Heaven Redirects
 # Handles legacy URL structure migration
 #
-# Rule ordering note: Cloudflare Pages appears to process this file
-# with a practical cap somewhere around 270 rules. Rules near the end
-# of the file (e.g. the /medium/, /categories/ catch-alls) silently
-# 404 in production despite being well under the documented 2,100
-# static / 100 dynamic limits. Keep recently-added high-priority
-# fixes near the TOP of the file so they're processed before the
-# cutoff. Long term, the legacy /intro/* block (~100 rules) should
-# probably be condensed.
+# ORDER: ALL STATIC RULES FIRST, THEN ALL DYNAMIC RULES (a source with
+# * or :placeholder). Cloudflare Pages allows 100 dynamic rules, and in
+# practice it counts every rule after the first dynamic one as dynamic:
+# with a splat at rule 2, rules past ~101 silently stopped working
+# (34 rules, among them /ref/* and /auth.md, found 2026-12-10). This was
+# also the "~270-rule cap" noted in earlier versions of this file.
+# Put a new rule in the right half; never put a dynamic rule above the
+# DYNAMIC RULES marker. First match wins within each half, and no static
+# rule here is shadowed by a dynamic one with a different target.
 
 # Browsers and crawlers also request the conventional root icon directly.
 # Genesis four-lens reader moved under its library book (2026-11-27)
 /genesis                             /library/genesis-woh/lenses/          301
-/genesis/*                           /library/genesis-woh/lenses/:splat    301
 
 /favicon.ico                        /brand/favicon.ico                   301
 
 # 2026-11-08 — annotated-title source ids merged into clean canonical records.
 /sources/joseph-smith-rough-stone-rolling-the-standard-scholarly-biography-the-treasure-s/ /sources/bushman-rough-stone-rolling/ 301
-/:lang/sources/joseph-smith-rough-stone-rolling-the-standard-scholarly-biography-the-treasure-s/ /:lang/sources/bushman-rough-stone-rolling/ 301
 /sources/the-foundations-of-buddhism-the-world-systems-cosmology-thousandfold-and-million/ /sources/gethin-foundations-of-buddhism/ 301
-/:lang/sources/the-foundations-of-buddhism-the-world-systems-cosmology-thousandfold-and-million/ /:lang/sources/gethin-foundations-of-buddhism/ 301
 /sources/the-joseph-smith-papers-revelations-and-translations-manuscript-revelation-books/ /sources/joseph-smith-papers-manuscript-revelation-books/ 301
-/:lang/sources/the-joseph-smith-papers-revelations-and-translations-manuscript-revelation-books/ /:lang/sources/joseph-smith-papers-manuscript-revelation-books/ 301
 
 # The first pagination page is the Newsroom root; redirect at the HTTP layer.
 /news/page/1/                       /news/                               301
@@ -76,11 +73,9 @@
 # via :splat. zh-Hant lacks an age-of-cancer translation, so keep that
 # exception FIRST so it lands on the locale timeline index, not a 404.
 /zh-Hant/wiki/timeline/age-of-cancer/  /zh-Hant/timeline/                 301
-/wiki/timeline/*                     /timeline/:splat                     301
-/:lang/wiki/timeline/*               /:lang/timeline/:splat               301
 
 # =============================================================================
-# CRITICAL MIGRATIONS — kept at TOP so the ~270-rule cap can never clip them.
+# CRITICAL MIGRATIONS — see the ORDER note at the top.
 # (Previously stranded at the bottom of the file and 404'ing in production.)
 # =============================================================================
 
@@ -88,35 +83,24 @@
 # The /resources/ markdown stubs were retired in favor of structured-data
 # records served from data-bibliography under /sources/.
 /resources/                          /sources/                            301
-/resources/*                         /sources/:splat                      301
 /de/resources/                       /de/sources/                         301
-/de/resources/*                      /de/sources/:splat                   301
 /es/resources/                       /es/sources/                         301
-/es/resources/*                      /es/sources/:splat                   301
 /fr/resources/                       /fr/sources/                         301
-/fr/resources/*                      /fr/sources/:splat                   301
 /ja/resources/                       /ja/sources/                         301
-/ja/resources/*                      /ja/sources/:splat                   301
 /ko/resources/                       /ko/sources/                         301
-/ko/resources/*                      /ko/sources/:splat                   301
 /ru/resources/                       /ru/sources/                         301
-/ru/resources/*                      /ru/sources/:splat                   301
 /zh/resources/                       /zh/sources/                         301
-/zh/resources/*                      /zh/sources/:splat                   301
 /zh-Hant/resources/                  /zh-Hant/sources/                    301
-/zh-Hant/resources/*                 /zh-Hant/sources/:splat              301
 
 # Old /categories/ and /medium/ taxonomies (merged into wiki)
 /categories/                         /wiki/                               301
-/categories/*                        /wiki/                               301
 /medium/                             /wiki/                               301
-/medium/*                            /wiki/                               301
 
 # =============================================================================
 # ENGLISH - Main intro section
 # =============================================================================
-# Condensed 2026-07: was 33 flat rules, now 19 via splats, to stay under
-# Cloudflare Pages's ~270-rule cap. Order matters — Cloudflare applies the
+# Condensed 2026-07: was 33 flat rules, now 19 via splats.
+# Order matters — Cloudflare applies the
 # FIRST matching rule, so specific static targets come first, then splats,
 # then the /intro/* → /read/ catch-all LAST.
 
@@ -132,19 +116,12 @@
 /intro/the-great-awakening/          /wiki/world-age/                     301
 /intro/community/                    /about/                              301
 
-# Age pages: /intro/age-of-<zodiac>/ → /timeline/age-of-<zodiac>/
-/intro/age-of-*                      /timeline/age-of-:splat              301
-
 # Timeline + take-aways/see-more/faq roll-ups (before the /read/ catch-all)
-/intro/timeline/*                    /timeline/                           301
 /intro/timeline/                     /timeline/                           301
-/intro/take-aways/*                  /wiki/                               301
-/intro/see-more/*                    /wiki/                               301
 /intro/faq/                          /wiki/                               301
 /intro/knowledge-base/               /wiki/                               301
 
 # Everything else under /intro/ → /read/
-/intro/*                             /read/                               301
 /intro/                              /read/                               301
 
 # =============================================================================
@@ -152,14 +129,12 @@
 # =============================================================================
 
 /explainers/                         /articles/                           301
-/explainers/*                        /articles/:splat                     301
 
 # =============================================================================
 # WIKI - Old /encyclopedia/ nested path
 # =============================================================================
 
 /wiki/encyclopedia/                  /wiki/                               301
-/wiki/encyclopedia/*                 /wiki/                               301
 
 # =============================================================================
 # WIKI - Renamed/removed entries (2026-07, from Search Console 404s).
@@ -169,15 +144,10 @@
 # take precedence over static assets here).
 # =============================================================================
 /wiki/tree-of-knowledge/             /wiki/tree-of-the-knowledge-of-good-and-evil/       301
-/:lang/wiki/tree-of-knowledge/       /:lang/wiki/tree-of-the-knowledge-of-good-and-evil/ 301
 /wiki/elohimian-home-planet/         /wiki/elohim-home-planet/            301
-/:lang/wiki/elohimian-home-planet/   /:lang/wiki/elohim-home-planet/      301
 /wiki/shinto/                        /wiki/comparative-mythology/         301
-/:lang/wiki/shinto/                  /:lang/wiki/comparative-mythology/   301
 /wiki/zechariah/                     /wiki/list-of-prophets-and-religions/       301
-/:lang/wiki/zechariah/               /:lang/wiki/list-of-prophets-and-religions/ 301
 /wiki/tldr/                          /wiki/                               301
-/:lang/wiki/tldr/                    /:lang/wiki/                         301
 
 # =============================================================================
 # LANGUAGE PREFIXED - all 9 locales via :lang placeholder
@@ -186,22 +156,6 @@
 # zh/ko/zh-Hant, 13 each). Cloudflare Pages fills :lang in the target. The
 # timeline rule precedes the /intro/* catch-all so it actually applies
 # (previously the flat blocks listed it AFTER the catch-all, making it dead).
-
-/:lang/intro/timeline/*              /:lang/timeline/                     301
-/:lang/intro/timeline/               /:lang/timeline/                     301
-/:lang/intro/*                       /:lang/read/                         301
-/:lang/intro/                        /:lang/read/                         301
-/:lang/wiki/encyclopedia/*           /:lang/wiki/                         301
-/:lang/wiki/encyclopedia/            /:lang/wiki/                         301
-/:lang/categories/*                  /:lang/wiki/                         301
-/:lang/categories/                   /:lang/wiki/                         301
-/:lang/medium/*                      /:lang/wiki/                         301
-/:lang/medium/                       /:lang/wiki/                         301
-/:lang/explainers/*                  /:lang/articles/:splat               301
-/:lang/explainers/                   /:lang/articles/                     301
-# NOTE: no /:lang/contact/ → /contact/ rule. Localized contact pages exist
-# (content/<lang>/contact.md) and are in the sitemap; redirecting them to the
-# English /contact/ made them unreachable ("Page with redirect" in GSC).
 
 # =============================================================================
 # ESSENTIALS RETIREMENT - 2026-05
@@ -217,9 +171,83 @@
 /essentials/world-ages/                     /wiki/world-age/                     301
 /essentials/genesis-lab-log/                /timeline/in-the-beginning/          301
 /essentials/revelation-vs-myth/             /timeline/preamble/                  301
-/essentials/*                               /read/                              301
 /essentials/                                /read/                              301
 /essentials                                 /read/                              301
+
+# Agent discovery: some scanners probe /auth.md at the root rather than under
+# /.well-known/. Rewrite (200, not a redirect) so there is still one source of
+# truth. See https://docs.wheelofheaven.world/ai-ingestion/agent-discovery/
+/auth.md                             /.well-known/auth.md                 200
+
+# ======================= DYNAMIC RULES =======================
+
+# (cont.) Browsers and crawlers also request the conventional root icon directly.
+/genesis/*                           /library/genesis-woh/lenses/:splat    301
+
+# (cont.) 2026-11-08 — annotated-title source ids merged into clean canonical records.
+/:lang/sources/joseph-smith-rough-stone-rolling-the-standard-scholarly-biography-the-treasure-s/ /:lang/sources/bushman-rough-stone-rolling/ 301
+/:lang/sources/the-foundations-of-buddhism-the-world-systems-cosmology-thousandfold-and-million/ /:lang/sources/gethin-foundations-of-buddhism/ 301
+/:lang/sources/the-joseph-smith-papers-revelations-and-translations-manuscript-revelation-books/ /:lang/sources/joseph-smith-papers-manuscript-revelation-books/ 301
+
+# (cont.) /wiki/timeline/<...>/ → /timeline/<...>/  (wiki/timeline nested section
+/wiki/timeline/*                     /timeline/:splat                     301
+/:lang/wiki/timeline/*               /:lang/timeline/:splat               301
+
+# (cont.) /resources/ → /sources/ (bibliography backbone migration, 2026-05).
+/resources/*                         /sources/:splat                      301
+/de/resources/*                      /de/sources/:splat                   301
+/es/resources/*                      /es/sources/:splat                   301
+/fr/resources/*                      /fr/sources/:splat                   301
+/ja/resources/*                      /ja/sources/:splat                   301
+/ko/resources/*                      /ko/sources/:splat                   301
+/ru/resources/*                      /ru/sources/:splat                   301
+/zh/resources/*                      /zh/sources/:splat                   301
+/zh-Hant/resources/*                 /zh-Hant/sources/:splat              301
+
+# (cont.) Old /categories/ and /medium/ taxonomies (merged into wiki)
+/categories/*                        /wiki/                               301
+/medium/*                            /wiki/                               301
+
+# Age pages: /intro/age-of-<zodiac>/ → /timeline/age-of-<zodiac>/
+/intro/age-of-*                      /timeline/age-of-:splat              301
+
+# (cont.) Timeline + take-aways/see-more/faq roll-ups (before the /read/ catch-all)
+/intro/timeline/*                    /timeline/                           301
+/intro/take-aways/*                  /wiki/                               301
+/intro/see-more/*                    /wiki/                               301
+
+# (cont.) Everything else under /intro/ → /read/
+/intro/*                             /read/                               301
+
+/explainers/*                        /articles/:splat                     301
+
+/wiki/encyclopedia/*                 /wiki/                               301
+
+# (cont.) =============================================================================
+/:lang/wiki/tree-of-knowledge/       /:lang/wiki/tree-of-the-knowledge-of-good-and-evil/ 301
+/:lang/wiki/elohimian-home-planet/   /:lang/wiki/elohim-home-planet/      301
+/:lang/wiki/shinto/                  /:lang/wiki/comparative-mythology/   301
+/:lang/wiki/zechariah/               /:lang/wiki/list-of-prophets-and-religions/ 301
+/:lang/wiki/tldr/                    /:lang/wiki/                         301
+
+# NOTE: no /:lang/contact/ → /contact/ rule. Localized contact pages exist
+# (content/<lang>/contact.md) and are in the sitemap; redirecting them to the
+# English /contact/ made them unreachable ("Page with redirect" in GSC).
+/:lang/intro/timeline/*              /:lang/timeline/                     301
+/:lang/intro/timeline/               /:lang/timeline/                     301
+/:lang/intro/*                       /:lang/read/                         301
+/:lang/intro/                        /:lang/read/                         301
+/:lang/wiki/encyclopedia/*           /:lang/wiki/                         301
+/:lang/wiki/encyclopedia/            /:lang/wiki/                         301
+/:lang/categories/*                  /:lang/wiki/                         301
+/:lang/categories/                   /:lang/wiki/                         301
+/:lang/medium/*                      /:lang/wiki/                         301
+/:lang/medium/                       /:lang/wiki/                         301
+/:lang/explainers/*                  /:lang/articles/:splat               301
+/:lang/explainers/                   /:lang/articles/                     301
+
+# (cont.) English flat structure (specific first, then catch-all + bare-slash)
+/essentials/*                               /read/                              301
 
 # Localized essentials (retired) — :lang placeholder covers all 9 locales.
 # Consolidated 2026-07 from ~100 explicit per-language rules. Specific
@@ -236,17 +264,6 @@
 /:lang/essentials/*                                         /:lang/read/                 301
 /:lang/essentials/                                          /:lang/read/                 301
 /:lang/essentials                                           /:lang/read/                 301
-
-# =============================================================================
-# NOTE: /resources/→/sources/, /categories/, and /medium/ migrations moved
-# to the CRITICAL MIGRATIONS block near the TOP of this file (2026-07) so the
-# Cloudflare Pages ~270-rule cap can never clip them again.
-# =============================================================================
-
-# Agent discovery: some scanners probe /auth.md at the root rather than under
-# /.well-known/. Rewrite (200, not a redirect) so there is still one source of
-# truth. See https://docs.wheelofheaven.world/ai-ingestion/agent-discovery/
-/auth.md                             /.well-known/auth.md                 200
 
 # Passage addresses: every /ref/{address} (e.g. /ref/GEN-WOH-1:26) is served by
 # the one /ref/ page, which reads the address from the path (ref-page.js).
