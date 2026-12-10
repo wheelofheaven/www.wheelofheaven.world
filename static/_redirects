@@ -247,3 +247,7 @@
 # /.well-known/. Rewrite (200, not a redirect) so there is still one source of
 # truth. See https://docs.wheelofheaven.world/ai-ingestion/agent-discovery/
 /auth.md                             /.well-known/auth.md                 200
+
+# Passage addresses: every /ref/{address} (e.g. /ref/GEN-WOH-1:26) is served by
+# the one /ref/ page, which reads the address from the path (ref-page.js).
+/ref/*                               /ref/                                200
