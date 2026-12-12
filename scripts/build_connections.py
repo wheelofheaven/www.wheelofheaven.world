@@ -269,7 +269,8 @@ def build(core: Path | None) -> dict:
                 members = [p["ref"] for p in rec.get("passages", []) if p.get("ref") in lib.units]
                 for ref in members:
                     add(ref, {"k": "parallel", "id": rec["id"], "type": rec.get("type"),
-                              "status": rec.get("status"), "title": rec.get("title"),
+                              "status": rec.get("status"), "reviewed": rec.get("reviewed"),
+                              "title": rec.get("title"),
                               "summary": rec.get("summary"), "differences": rec.get("differences"),
                               "refs": [r for r in members if r != ref]})
 

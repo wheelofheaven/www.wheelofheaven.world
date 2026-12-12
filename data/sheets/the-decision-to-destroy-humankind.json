@@ -1,0 +1,167 @@
+{
+ "passages": [
+  {
+   "ref": "ATRA-WOH-II:vii.5",
+   "book": "atrahasis-woh",
+   "anchor": "c2pII-vii-5",
+   "titles": {
+    "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
+    "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
+    "es": "Atra-ḫasis (La epopeya babilónica del diluvio)",
+    "fr": "Atra-ḫasîs (L'épopée babylonienne du déluge)",
+    "ja": "アトラ・ハシース",
+    "ko": "아트라하시스",
+    "ru": "Атрахасис",
+    "zh": "阿特拉哈西斯",
+    "zh-Hant": "阿特拉哈西斯",
+    "akk": "Atra-ḫasīs"
+   },
+   "suffix": "II:vii.5",
+   "originalLang": "akk",
+   "original": "",
+   "translit": "a-bu-ba-am lu-uš-ku-un a-na na-ap-ḫar ni-ši",
+   "translations": {
+    "en": "“Let me bring a flood upon the whole of humankind.”"
+   }
+  },
+  {
+   "ref": "FLS-WOH-C:23",
+   "book": "flood-story-woh",
+   "anchor": "c1p23",
+   "titles": {
+    "en": "The Flood Story",
+    "de": "Die Flutgeschichte",
+    "es": "La Historia del Diluvio",
+    "fr": "Le Récit du Déluge",
+    "ja": "大洪水の物語",
+    "ko": "대홍수 이야기",
+    "ru": "Сказание о потопе",
+    "zh": "洪水故事",
+    "zh-Hant": "洪水故事",
+    "sux": "(no Sumerian title preserved; ETCSL incipit-based heading)"
+   },
+   "suffix": "C:23",
+   "originalLang": "sux",
+   "original": "",
+   "translit": "numun nam-lu2-ulu3 ḫa-lam-e-/de3\\ [nam-bi ba-tar]",
+   "translations": {
+    "en": "'To destroy the seed of humankind — [such has been its destiny decreed].'"
+   }
+  },
+  {
+   "ref": "GEN-WOH-6:13",
+   "book": "genesis-woh",
+   "anchor": "c6p13",
+   "titles": {
+    "en": "Genesis",
+    "de": "Genesis",
+    "es": "Génesis",
+    "fr": "Genèse",
+    "ja": "創世記",
+    "ko": "창세기",
+    "ru": "Бытие",
+    "zh": "创世记",
+    "zh-Hant": "創世記",
+    "he": "בְּרֵאשִׁית"
+   },
+   "suffix": "6:13",
+   "originalLang": "he",
+   "original": "וַיֹּ֨אמֶר אֱלֹהִ֜ים לְנֹ֗חַ קֵ֤ץ כָּל־בָּשָׂר֙ בָּ֣א לְפָנַ֔י כִּֽי־מָלְאָ֥ה הָאָ֛רֶץ חָמָ֖ס מִפְּנֵיהֶ֑ם וְהִנְנִ֥י מַשְׁחִיתָ֖ם אֶת־הָאָֽרֶץ׃",
+   "translit": "wayyōʾmer ʾĕlōhīm lənōaḥ qēṣ kol-bāśār bāʾ ləpānay kī-māləʾāh hāʾāreṣ ḥāmās mippənēhem wəhinnī mašḥītām ʾet-hāʾāreṣ",
+   "translations": {
+    "en": "The Elohim said to Noah, \"The end of all flesh has come before me, for the land is filled with violence because of them. Behold, I am about to destroy them with the land.",
+    "de": "Die Elohim sprachen zu Noah: \"Das Ende alles Fleisches ist vor mich gekommen, denn das Land ist erfüllt von Gewalt um ihretwillen. Siehe, ich bin im Begriff, sie mitsamt dem Land zu verderben.",
+    "es": "Los Elohim dijeron a Noé: «El fin de toda carne ha llegado delante de mí, pues la tierra está llena de violencia a causa de ellos. He aquí, voy a destruirlos junto con la tierra.",
+    "fr": "Les Elohim dirent à Noé : « La fin de toute chair est venue devant moi, car la terre est remplie de violence à cause d'eux. Voici, je vais les détruire avec la terre.",
+    "ja": "エロヒムはノアに言われた、「すべての肉の終わりが、わたしの前に来た。彼らのゆえに、地は暴虐に満ちているからである。見よ、わたしは彼らを地と共に滅ぼそうとしている。",
+    "ko": "엘로힘이 노아에게 말씀하셨다, \"모든 육신의 끝이 내 앞에 왔으니, 그들로 인하여 땅이 폭력으로 가득 찼기 때문이다. 보라, 내가 그들을 땅과 함께 멸하려 한다.",
+    "ru": "И сказали Элохим Ною: «Конец всякой плоти пришёл пред меня, ибо наполнилась земля насилием из-за них. И вот, я истреблю их вместе с землёю.",
+    "zh": "耶洛因对挪亚说：「一切血肉之躯的结局已经摆在我面前，因为大地因他们而充满暴行。看哪，我要把他们连同大地一起毁灭。",
+    "zh-Hant": "耶洛因對挪亞說：「一切肉體的結局已經來到我面前，因為大地因他們而充滿了暴行。看哪，我要將他們與大地一同毀滅。"
+   }
+  },
+  {
+   "ref": "GEN-WOH-6:17",
+   "book": "genesis-woh",
+   "anchor": "c6p17",
+   "titles": {
+    "en": "Genesis",
+    "de": "Genesis",
+    "es": "Génesis",
+    "fr": "Genèse",
+    "ja": "創世記",
+    "ko": "창세기",
+    "ru": "Бытие",
+    "zh": "创世记",
+    "zh-Hant": "創世記",
+    "he": "בְּרֵאשִׁית"
+   },
+   "suffix": "6:17",
+   "originalLang": "he",
+   "original": "וַאֲנִ֗י הִנְנִי֩ מֵבִ֨יא אֶת־הַמַּבּ֥וּל מַ֙יִם֙ עַל־הָאָ֔רֶץ לְשַׁחֵ֣ת כָּל־בָּשָׂ֗ר אֲשֶׁר־בּוֹ֙ ר֣וּחַ חַיִּ֔ים מִתַּ֖חַת הַשָּׁמָ֑יִם כֹּ֥ל אֲשֶׁר־בָּאָ֖רֶץ יִגְוָֽע׃",
+   "translit": "waʾănī hinnī mēbīʾ ʾet-hammabbūl mayim ʿal-hāʾāreṣ ləšaḥēt kol-bāśār ʾăšer-bō rūaḥ ḥayyīm mittaḥat haššāmāyim kōl ʾăšer-bāʾāreṣ yigwāʿ",
+   "translations": {
+    "en": "As for me — behold, I am about to bring the deluge of waters upon the land, to destroy all flesh in which is the breath of life from under the skies. Everything that is on the land shall perish.",
+    "de": "Ich aber — siehe, ich bin im Begriff, die Flut der Wasser über das Land zu bringen, um alles Fleisch, in dem der Odem des Lebens ist, unter den Himmeln zu verderben. Alles, was auf dem Land ist, soll umkommen.",
+    "es": "En cuanto a mí—he aquí, voy a traer el diluvio de aguas sobre la tierra, para destruir toda carne en la que está el aliento de vida bajo los cielos. Todo lo que está sobre la tierra perecerá.",
+    "fr": "Pour moi — voici, je vais amener le déluge des eaux sur la terre, pour détruire toute chair en laquelle est un souffle de vie sous les cieux. Tout ce qui est sur la terre périra.",
+    "ja": "わたしについては——見よ、わたしは大洪水の水を地に下し、天の下にあって命の息を有するすべての肉を滅ぼそうとしている。地にあるすべてのものは滅びるであろう。",
+    "ko": "나로 말하면 — 보라, 내가 땅 위에 물의 홍수를 가져와, 하늘 아래에서 생명의 숨이 있는 모든 육신을 멸하려 한다. 땅에 있는 모든 것이 죽을 것이다.",
+    "ru": "Я же — вот, я наведу потоп вод на землю, чтобы истребить всякую плоть, в которой есть дыхание жизни, под небесами. Всё, что на земле, погибнет.",
+    "zh": "至于我——看哪，我要使洪水之水临到大地上，从诸天之下毁灭一切血肉之躯中有生命气息的；凡在大地上的都要灭亡。",
+    "zh-Hant": "至於我—看哪，我要使洪水的諸水降在大地上，毀滅諸天之下凡有生命氣息的一切肉體。凡在大地上的都要滅亡。"
+   }
+  },
+  {
+   "ref": "SBFL-WOH-1:2",
+   "book": "shatapatha-flood-woh",
+   "anchor": "c1p2",
+   "titles": {
+    "en": "Śatapatha Brāhmaṇa: Manu and the Flood",
+    "de": "Śatapatha-Brāhmaṇa: Manu und die Flut",
+    "es": "Śatapatha Brāhmaṇa: Manu y el diluvio",
+    "fr": "Śatapatha Brāhmaṇa : Manu et le Déluge",
+    "sa": "शतपथब्राह्मणम् १.८.१"
+   },
+   "suffix": "1:2",
+   "originalLang": "sa",
+   "original": "स॒ हास्मै वा॒चमुवाद । बिभृहि॒ मा पारयिष्या॒मि त्वे॒ति क॒स्मान्मा पारयिष्यसी॒त्यौघ॒ इमाः स॒र्वाः प्रजा॒ निर्वोढा त॒-तस्त्वा पारयितास्मी॒ति क॒थं ते भृ॒तिरि॒ति ॥२॥",
+   "translit": "sa hāsmai vācamuvāda | bibhṛhi mā pārayiṣyāmi tveti kasmānmā pārayiṣyasītyaugha imāḥ sarvāḥ prajā nirvoḍhā ta-tastvā pārayitāsmīti kathaṃ te bhṛtiriti ||2||",
+   "translations": {
+    "en": "It spoke a word to him: 'Rear me; I will save you.' 'From what will you save me?' 'A flood will carry off all these creatures; from that I will save you.' 'How [is] your rearing [to be done]?'"
+   }
+  },
+  {
+   "ref": "TBWTT-2:58",
+   "book": "the-book-which-tells-the-truth",
+   "anchor": "c2p58",
+   "titles": {
+    "fr": "Le Livre qui dit la vérité",
+    "en": "The Book Which Tells the Truth",
+    "de": "Das Buch, das die Wahrheit sagt",
+    "es": "El libro que dice la verdad",
+    "ru": "Книга, которая говорит правду",
+    "ja": "真実を告げる書",
+    "zh": "讲述真相之书",
+    "ko": "진실을 말하는 책",
+    "zh-Hant": "訴說真相之書",
+    "he": "הספר המגלה את האמת"
+   },
+   "suffix": "2:58",
+   "originalLang": "fr",
+   "original": "Ils décidèrent donc, de leur lointaine planète, de détruire toute vie sur la Terre en envoyant des missiles nucléaires. Mais les exilés, prévenus de la chose, avaient demandé à Noé de construire une fusée qui devait tourner autour de la Terre durant le cataclysme, contenant un couple de chaque espèce à sauvegarder. Ceci est une image. En réalité, et vos connaissances scientifiques vous permettront bientôt de le comprendre, il suffit d’avoir une cellule vivante de chaque espèce, mâle et femelle, pour reconstituer ensuite l’être tout entier. Un peu comme la première cellule vivante d’un être dans le ventre de sa mère, possède déjà toutes les informations pour faire un jour un homme, jusqu’à la couleur de ses yeux ou de ses cheveux. Ce fut un travail colossal mais qui fut achevé à temps. Lorsque l’explosion eut lieu, la vie était préservée à quelques milliers de kilomètres au-dessus de la Terre. Le continent fut immergé par un immense raz-de-marée qui détruisit toute vie à sa surface.",
+   "translit": "",
+   "translations": {
+    "en": "So they decided, from their distant planet, to destroy all life on Earth by sending nuclear missiles. But the exiles, forewarned of the matter, had asked Noah to build a rocket that was to orbit the Earth during the cataclysm, containing a couple of each species to be safeguarded. This is an image. In reality—and your scientific knowledge will soon allow you to understand it—it is enough to have a living cell of each species, male and female, to then reconstitute the whole being. Somewhat as the first living cell of a being in its mother’s womb already possesses all the information to make a man one day, down to the color of his eyes or his hair. It was a colossal task, but one that was completed in time. When the explosion took place, life was preserved a few thousand kilometers above the Earth. The continent was submerged by an immense tidal wave that destroyed all life on its surface.",
+    "de": "Sie beschlossen also, von ihrem fernen Planeten aus, alles Leben auf der Erde zu zerstören, indem sie nukleare Raketen sandten. Aber die Verbannten, die von der Sache vorgewarnt waren, hatten Noah gebeten, eine Rakete zu bauen, die während des Kataklysmus die Erde umkreisen sollte und ein Paar jeder zu bewahrenden Art enthielt. Das ist ein Bild. In Wirklichkeit – und Ihre wissenschaftlichen Kenntnisse werden es Ihnen bald erlauben, das zu verstehen – genügt es, eine lebende Zelle jeder Art zu haben, männlich und weiblich, um danach das ganze Wesen wiederherzustellen. Etwa so, wie die erste lebende Zelle eines Wesens im Leib seiner Mutter bereits alle Informationen besitzt, um eines Tages einen Menschen zu machen, bis hin zur Farbe seiner Augen oder seiner Haare. Es war eine kolossale Arbeit, die jedoch rechtzeitig vollendet wurde. Als die Explosion stattfand, war das Leben einige tausend Kilometer über der Erde bewahrt. Der Kontinent wurde von einer riesigen Flutwelle überschwemmt, die alles Leben an seiner Oberfläche vernichtete.",
+    "es": "Decidieron, pues, desde su lejano planeta, destruir toda vida en la Tierra enviando misiles nucleares. Pero los exiliados, prevenidos del asunto, habían pedido a Noé que construyera un cohete que debía girar alrededor de la Tierra durante el cataclismo, conteniendo una pareja de cada especie que había que salvaguardar. Esto es una imagen. En realidad —y sus conocimientos científicos pronto les permitirán comprenderlo—, basta con tener una célula viva de cada especie, macho y hembra, para reconstituir luego al ser entero. Un poco como la primera célula viva de un ser en el vientre de su madre posee ya toda la información para hacer un día un hombre, hasta el color de sus ojos o de sus cabellos. Fue un trabajo colosal, pero que se terminó a tiempo. Cuando se produjo la explosión, la vida estaba preservada a algunos miles de kilómetros por encima de la Tierra. El continente quedó sumergido por un inmenso maremoto que destruyó toda vida en su superficie.",
+    "ru": "Итак, со своей далёкой планеты они решили уничтожить всякую жизнь на Земле, послав ядерные ракеты. Но изгнанники, предупреждённые об этом, попросили Ноя построить ракету, которая во время катаклизма должна была вращаться вокруг Земли, содержа по паре каждого вида, который надлежало сохранить. Это образ. В действительности — и ваши научные знания вскоре позволят вам это понять — достаточно иметь живую клетку каждого вида, мужскую и женскую, чтобы затем воссоздать всё существо целиком. Несколько так, как первая живая клетка существа во чреве его матери уже обладает всей информацией, чтобы однажды сделать человека, вплоть до цвета его глаз или волос. Это был колоссальный труд, но он был завершён вовремя. Когда произошёл взрыв, жизнь была сохранена в нескольких тысячах километров над Землёй. Континент был затоплен огромной приливной волной, уничтожившей всю жизнь на его поверхности.",
+    "ja": "そこで彼らは、その遠い惑星から、核ミサイルを送って地球上のすべての生命を滅ぼすことを決めました。しかし、そのことを前もって知らされていた追放者たちは、大変動のあいだ地球を回り、保存すべき各種の一対を収めた一機のロケットを造るようノアに頼んでいました。これは比喩です。実際には――そしてあなたがたの科学的知識はやがてそれを理解させてくれるでしょうが――各種の生きた細胞を、雄と雌、持ってさえいれば、あとで存在まるごとを再構成するに足りるのです。母の胎内の存在の最初の生きた細胞が、目や髪の色に至るまで、いつか人間を作るためのすべての情報をすでに備えているのに、いくらか似ています。それは途方もない作業でしたが、間に合って成し遂げられました。爆発が起きたとき、生命は地球の数千キロメートル上空に保たれていました。大陸は、その表面のすべての生命を滅ぼす巨大な津波によって水没しました。",
+    "ko": "그리하여 그들은 자기네 먼 행성에서, 핵미사일을 보내 지구 위의 모든 생명을 없애기로 결정했습니다. 그러나 그 일을 미리 알게 된 추방자들은, 큰 변동이 일어나는 동안 지구 둘레를 돌, 보존해야 할 각 종의 한 쌍을 담은 로켓을 만들라고 노아에게 청해 두었습니다. 이것은 비유입니다. 실제로는—그리고 당신들의 과학 지식이 곧 그것을 이해하게 해 줄 것입니다—각 종의 살아 있는 세포를, 수컷과 암컷, 가지기만 하면 나중에 존재 전체를 다시 이룰 수 있습니다. 어머니 배 속 존재의 첫 살아 있는 세포가 눈이나 머리카락 빛깔에 이르기까지 언젠가 사람을 만들 모든 정보를 이미 지닌 것과 얼마간 비슷합니다. 그것은 어마어마한 작업이었으나 제때에 이루어졌습니다. 폭발이 일어났을 때, 생명은 지구 위 수천 킬로미터에 보존되어 있었습니다. 대륙은 그 표면의 모든 생명을 없앤 거대한 해일에 잠겼습니다.",
+    "zh": "于是他们从其遥远的行星上决定，发射核导弹，摧毁地球上的一切生命。但事先得知此事的流放者们，曾请挪亚建造一枚火箭，这火箭须在大灾变期间绕地球运行，其中载有每个需要保全物种的一对。这是一个比喻。实际上——你们的科学知识不久将使您能理解这一点——只需拥有每个物种的一个活细胞，雌的和雄的，便足以随后重建整个存在。有点像母腹中一个存在的第一个活细胞，已经拥有了将来造出一个人所需的全部信息，乃至其眼睛或头发的颜色。这是一项浩大的工程，但及时完成了。爆炸发生时，生命被保全在地球上空数千公里处。大陆被一场巨大的海啸淹没，地表的一切生命都被摧毁。",
+    "zh-Hant": "於是他們從其遙遠的行星上決定，發射核導彈，摧毀地球上的一切生命。但事先得知此事的流放者們，曾請挪亞建造一枚火箭，這火箭須在大災變期間繞地球運行，其中載有每個需要保全物種的一對。這是一個比喻。實際上——你們的科學知識不久將使您能理解這一點——只需擁有每個物種的一個活細胞，雌的和雄的，便足以隨後重建整個存在。有點像母腹中一個存在的第一個活細胞，已經擁有了將來造出一個人所需的全部信息，乃至其眼睛或頭髮的顏色。這是一項浩大的工程，但及時完成了。爆炸發生時，生命被保全在地球上空數千公里處。大陸被一場巨大的海嘯淹沒，地表的一切生命都被摧毀。",
+    "he": "על כן החליטו, מכוכב הלכת הרחוק שלהם, להשמיד את כל החיים על כדור הארץ בכך שישגרו טילים גרעיניים. אך הגולים, שהוזהרו על הדבר, ביקשו מנוח לבנות רקטה שתקיף את כדור הארץ במהלך הקטקליזם, ובתוכה זוג מכל מין שיש לשמר. זהו דימוי. למעשה — וידיעותיכם המדעיות יאפשרו לכם עד מהרה להבין זאת — די בתא חי אחד מכל מין, זכר ונקבה, כדי לשחזר אחר כך את היצור כולו. במידת-מה כשם שהתא החי הראשון של יצור ברחם אמו כבר מכיל את כל המידע לעשות יום אחד אדם, עד לצבע עיניו או שערו. זו הייתה מלאכה כבירה, אך היא הושלמה בעוד מועד. כאשר אירע הפיצוץ, נשמרו החיים כמה אלפי קילומטרים מעל כדור הארץ. היבשת הוצפה בגל ענק שהשמיד את כל החיים על פניה."
+   }
+  }
+ ]
+}

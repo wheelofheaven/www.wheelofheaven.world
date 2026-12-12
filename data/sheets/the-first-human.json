@@ -1,0 +1,207 @@
+{
+ "passages": [
+  {
+   "ref": "ATRA-WOH-I:210",
+   "book": "atrahasis-woh",
+   "anchor": "c1p210",
+   "titles": {
+    "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
+    "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
+    "es": "Atra-ḫasis (La epopeya babilónica del diluvio)",
+    "fr": "Atra-ḫasîs (L'épopée babylonienne du déluge)",
+    "ja": "アトラ・ハシース",
+    "ko": "아트라하시스",
+    "ru": "Атрахасис",
+    "zh": "阿特拉哈西斯",
+    "zh-Hant": "阿特拉哈西斯",
+    "akk": "Atra-ḫasīs"
+   },
+   "suffix": "I:210",
+   "originalLang": "akk",
+   "original": "",
+   "translit": "i-lu iš-te-en li-iṭ-ṭa-bi-iḫ",
+   "translations": {
+    "en": "Let one god be slaughtered,"
+   }
+  },
+  {
+   "ref": "ATRA-WOH-I:212",
+   "book": "atrahasis-woh",
+   "anchor": "c1p212",
+   "titles": {
+    "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
+    "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
+    "es": "Atra-ḫasis (La epopeya babilónica del diluvio)",
+    "fr": "Atra-ḫasîs (L'épopée babylonienne du déluge)",
+    "ja": "アトラ・ハシース",
+    "ko": "아트라하시스",
+    "ru": "Атрахасис",
+    "zh": "阿特拉哈西斯",
+    "zh-Hant": "阿特拉哈西斯",
+    "akk": "Atra-ḫasīs"
+   },
+   "suffix": "I:212",
+   "originalLang": "akk",
+   "original": "",
+   "translit": "i-na ši-ir i-li ù da-mi",
+   "translations": {
+    "en": "With the flesh of the god and (his) blood"
+   }
+  },
+  {
+   "ref": "ATRA-WOH-I:225",
+   "book": "atrahasis-woh",
+   "anchor": "c1p225",
+   "titles": {
+    "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
+    "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
+    "es": "Atra-ḫasis (La epopeya babilónica del diluvio)",
+    "fr": "Atra-ḫasîs (L'épopée babylonienne du déluge)",
+    "ja": "アトラ・ハシース",
+    "ko": "아트라하시스",
+    "ru": "Атрахасис",
+    "zh": "阿特拉哈西斯",
+    "zh-Hant": "阿特拉哈西斯",
+    "akk": "Atra-ḫasīs"
+   },
+   "suffix": "I:225",
+   "originalLang": "akk",
+   "original": "",
+   "translit": "(d)nin-tu ú-ba-al-li-il ṭi-iṭ-ṭa",
+   "translations": {
+    "en": "Nintu mixed the clay."
+   }
+  },
+  {
+   "ref": "ENUM-WOH-VI:33",
+   "book": "enuma-elish-woh",
+   "anchor": "c6p33",
+   "titles": {
+    "en": "Enūma eliš (The Babylonian Epic of Creation)",
+    "de": "Enūma eliš (Das babylonische Weltschöpfungsepos)",
+    "es": "Enūma eliš (La epopeya babilónica de la creación)",
+    "fr": "Enūma eliš (L'épopée babylonienne de la création)",
+    "akk": "Enūma eliš"
+   },
+   "suffix": "VI:33",
+   "originalLang": "akk",
+   "original": "",
+   "translit": "ina da-me-šu ib-[x] a-me-lu-tu",
+   "translations": {
+    "en": "From his blood he […] humankind;"
+   }
+  },
+  {
+   "ref": "GEN-WOH-2:7",
+   "book": "genesis-woh",
+   "anchor": "c2p7",
+   "titles": {
+    "en": "Genesis",
+    "de": "Genesis",
+    "es": "Génesis",
+    "fr": "Genèse",
+    "ja": "創世記",
+    "ko": "창세기",
+    "ru": "Бытие",
+    "zh": "创世记",
+    "zh-Hant": "創世記",
+    "he": "בְּרֵאשִׁית"
+   },
+   "suffix": "2:7",
+   "originalLang": "he",
+   "original": "וַיִּיצֶר֩ יְהוָ֨ה אֱלֹהִ֜ים אֶת־הָֽאָדָ֗ם עָפָר֙ מִן־הָ֣אֲדָמָ֔ה וַיִּפַּ֥ח בְּאַפָּ֖יו נִשְׁמַ֣ת חַיִּ֑ים וַֽיְהִ֥י הָֽאָדָ֖ם לְנֶ֥פֶשׁ חַיָּֽה׃",
+   "translit": "wayyīṣer YHWH ʾĕlōhīm ʾet-hāʾādām ʿāpār min-hāʾădāmāh wayyippaḥ bəʾappāyw nišmat ḥayyīm wayhī hāʾādām lənepeš ḥayyāh",
+   "translations": {
+    "en": "YHWH-Elohim formed the human, dust from the ground, and breathed into his nostrils the breath of life; and the human became a living being.",
+    "de": "YHWH Elohim bildeten den Menschen, Staub vom Ackerboden, und bliesen in seine Nasenlöcher den Odem des Lebens; und der Mensch wurde ein lebendes Wesen.",
+    "es": "YHWH Elohim modeló al ser humano, polvo del suelo, y sopló en sus narices el aliento de vida; y el ser humano se convirtió en ser viviente.",
+    "fr": "YHWH Elohim modela l'être humain, poussière du sol, et insuffla dans ses narines un souffle de vie ; et l'être humain devint un être vivant.",
+    "ja": "YHWH エロヒムは大地の塵で人を形成し、その鼻に命の息を吹き入れた。すると人は生ける者となった。",
+    "ko": "YHWH 엘로힘이 땅의 흙으로 사람을 형성하시고, 그의 콧구멍에 생명의 숨을 불어넣으셨다; 그리하여 사람은 살아있는 존재가 되었다.",
+    "ru": "YHWH Элохим вылепили человека из праха земли и вдохнули в ноздри его дыхание жизни; и стал человек живым существом.",
+    "zh": "YHWH 耶洛因用大地的尘土形塑人，将生命的气息吹入他的鼻孔；人就成了有生命的存在。",
+    "zh-Hant": "YHWH 耶洛因用大地的塵土形塑人，將生命的氣息吹入他的鼻孔；人就成了活的生靈。"
+   }
+  },
+  {
+   "ref": "QUR-WOH-15:26",
+   "book": "quran-woh",
+   "anchor": "c15p26",
+   "titles": {
+    "en": "Qur'an (early-manuscript selection)",
+    "de": "Koran (Auswahl aus frühen Handschriften)",
+    "es": "Corán (selección de manuscritos tempranos)",
+    "fr": "Coran (sélection des manuscrits anciens)",
+    "ja": "クルアーン（古写本抜粋）",
+    "ko": "꾸란 (초기 사본 선별)",
+    "ru": "Коран (выборка из ранних рукописей)",
+    "zh": "古兰经（早期手稿节选）",
+    "zh-Hant": "古蘭經（早期手稿節選）",
+    "arb": "القرآن"
+   },
+   "suffix": "15:26",
+   "originalLang": "arb",
+   "original": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ مِن صَلْصَـٰلࣲ مِّنْ حَمَإࣲ مَّسْنُونࣲ",
+   "translit": "wa-la-qad ḫalaqnā l-insāna min ṣalṣālin min ḥamaʾin masnūnin (26)",
+   "translations": {
+    "en": "And indeed We created the human being from ringing clay, from black mud altered."
+   }
+  },
+  {
+   "ref": "QUR-WOH-15:29",
+   "book": "quran-woh",
+   "anchor": "c15p29",
+   "titles": {
+    "en": "Qur'an (early-manuscript selection)",
+    "de": "Koran (Auswahl aus frühen Handschriften)",
+    "es": "Corán (selección de manuscritos tempranos)",
+    "fr": "Coran (sélection des manuscrits anciens)",
+    "ja": "クルアーン（古写本抜粋）",
+    "ko": "꾸란 (초기 사본 선별)",
+    "ru": "Коран (выборка из ранних рукописей)",
+    "zh": "古兰经（早期手稿节选）",
+    "zh-Hant": "古蘭經（早期手稿節選）",
+    "arb": "القرآن"
+   },
+   "suffix": "15:29",
+   "originalLang": "arb",
+   "original": "فَإِذَا سَوَّيْتُهُۥ وَنَفَخْتُ فِيهِ مِن رُّوحِى فَقَعُوا۟ لَهُۥ سَـٰجِدِينَ",
+   "translit": "fa-iḏā sawwaytuhū wa-nafaḫtu fīhi min rūḥī fa-qaʿū lahū sājidīna (29)",
+   "translations": {
+    "en": "So when I have fashioned him and breathed into him of My spirit, fall down before him in prostration.\""
+   }
+  },
+  {
+   "ref": "TBWTT-2:25",
+   "book": "the-book-which-tells-the-truth",
+   "anchor": "c2p25",
+   "titles": {
+    "fr": "Le Livre qui dit la vérité",
+    "en": "The Book Which Tells the Truth",
+    "de": "Das Buch, das die Wahrheit sagt",
+    "es": "El libro que dice la verdad",
+    "ru": "Книга, которая говорит правду",
+    "ja": "真実を告げる書",
+    "zh": "讲述真相之书",
+    "ko": "진실을 말하는 책",
+    "zh-Hant": "訴說真相之書",
+    "he": "הספר המגלה את האמת"
+   },
+   "suffix": "2:25",
+   "originalLang": "fr",
+   "original": "C’est alors que les plus habiles d’entre nous voulurent créer un homme comme nous artificiellement. Chaque équipe se mit au travail, nous pûmes comparer bientôt nos créations. Mais les occupants de la planète d’où nous venions se scandalisèrent du fait que nous faisions des «enfants d’éprouvette» qui, d’autre part, risquaient de venir semer la panique chez eux. Ils craignaient que ces hommes soient un danger pour eux si leurs capacités ou leurs pouvoirs s’avéraient supérieurs à ceux de leurs créateurs. Nous dûmes nous engager à les laisser vivre primitivement, sans rien leur révéler de scientifique et en mystifiant nos agissements. Le nombre d’équipes de créateurs est facile à trouver; chaque race humaine correspond à une équipe de créateurs.",
+   "translit": "",
+   "translations": {
+    "en": "It was then that the most skilled among us wanted to create a man like ourselves, artificially. Each team set to work, and we were soon able to compare our creations. But the inhabitants of the planet we came from were scandalized that we were making “test-tube children” who, moreover, risked coming to spread panic among them. They feared that these men would be a danger to them if their abilities or powers turned out to be superior to those of their creators. We had to commit to letting them live primitively, revealing nothing scientific to them and mystifying our actions. The number of teams of creators is easy to find: each human race corresponds to a team of creators.",
+    "de": "Da wollten die Geschicktesten unter uns künstlich einen Menschen wie uns erschaffen. Jedes Team machte sich an die Arbeit, und wir konnten bald unsere Schöpfungen vergleichen. Aber die Bewohner des Planeten, von dem wir kamen, nahmen Anstoß daran, dass wir „Reagenzglaskinder“ machten, die zudem Gefahr liefen, bei ihnen Panik zu verbreiten. Sie fürchteten, dass diese Menschen eine Gefahr für sie wären, wenn sich ihre Fähigkeiten oder ihre Kräfte als denen ihrer Schöpfer überlegen erwiesen. Wir mussten uns verpflichten, sie primitiv leben zu lassen, ihnen nichts Wissenschaftliches zu enthüllen und unser Tun zu verschleiern. Die Zahl der Schöpferteams ist leicht zu ermitteln: jede Menschenrasse entspricht einem Schöpferteam.",
+    "es": "Fue entonces cuando los más hábiles de entre nosotros quisieron crear artificialmente un hombre como nosotros. Cada equipo se puso a trabajar y pronto pudimos comparar nuestras creaciones. Pero los ocupantes del planeta del que veníamos se escandalizaron de que hiciéramos «niños de probeta» que, además, corrían el riesgo de venir a sembrar el pánico entre ellos. Temían que esos hombres fueran un peligro para ellos si sus capacidades o sus poderes resultaban superiores a los de sus creadores. Tuvimos que comprometernos a dejarlos vivir primitivamente, sin revelarles nada científico y mistificando nuestros actos. El número de equipos de creadores es fácil de hallar: cada raza humana corresponde a un equipo de creadores.",
+    "ru": "Вот тогда самые искусные из нас захотели искусственно создать человека, подобного нам. Каждая группа принялась за работу, и вскоре мы смогли сравнить наши творения. Но обитатели планеты, с которой мы прибыли, возмутились тем, что мы делаем «детей из пробирки», которые, к тому же, могли бы прийти и посеять у них панику. Они боялись, что эти люди станут для них опасностью, если их способности или силы окажутся выше, чем у их создателей. Нам пришлось обязаться оставить их жить примитивно, не открывая им ничего научного и мистифицируя наши действия. Число групп создателей легко найти: каждая человеческая раса соответствует одной группе создателей.",
+    "ja": "そのとき、私たちのうち最も巧みな者たちが、私たちのような人間を人工的に創造しようとしました。各班が作業にかかり、私たちはまもなく自分たちの創造物を比べ合うことができました。しかし、私たちが来た惑星の住民は、私たちが「試験管の子ら」をつくっていること、しかもそれが彼らのもとへ来てパニックを広めかねないことに憤慨しました。彼らは、その人間たちの能力や力が創造者のそれより優れていると判明した場合、彼らが自分たちにとって危険になることを恐れました。私たちは、彼らを原始的に生かしておき、科学的なことは何も明かさず、自分たちの行いを神秘化することを約束せねばなりませんでした。創造者の班の数は容易にわかります。それぞれの人種が一つの創造者の班に対応しているのです。",
+    "ko": "그때 우리 가운데 가장 솜씨 있는 자들이 우리와 같은 사람을 인공적으로 창조하려 했습니다. 각 반이 일에 매달렸고, 우리는 곧 우리의 창조물을 견줄 수 있었습니다. 그러나 우리가 온 행성의 거주자들은 우리가 「시험관 아이들」을 만든다는 것에, 더욱이 그것이 자기네에게 와서 공황을 퍼뜨릴 수도 있다는 것에 분개했습니다. 그들은 그 사람들의 능력이나 힘이 그 창조자들의 것보다 우월하다고 드러날 경우, 그들이 자기네에게 위험이 되리라 두려워했습니다. 우리는 그들을 원시적으로 살게 두고, 과학적인 것은 아무것도 드러내지 않으며, 우리의 행위를 신비화하기로 약속해야 했습니다. 창조자 반의 수는 찾기 쉽습니다. 각 인종이 하나의 창조자 반에 대응합니다.",
+    "zh": "正是那时，我们中最巧妙的人想要人工地创造一个像我们一样的人。每个小组都动手工作，我们不久便能比较各自的创造。但我们所来自的那颗行星的居民对此感到愤慨：我们竟在制造「试管婴儿」，而这些婴儿另一方面还可能去他们那里散布恐慌。他们担心，万一这些人的能力或力量被证明优于其创造者，他们就会对他们构成危险。我们不得不承诺让他们原始地生活，不向他们透露任何科学的东西，并把我们的所作所为神秘化。创造者小组的数目很容易找到：每一个人种对应一个创造者小组。",
+    "zh-Hant": "正是那時，我們中最巧妙的人想要人工地創造一個像我們一樣的人。每個小組都動手工作，我們不久便能比較各自的創造。但我們所來自的那顆行星的居民對此感到憤慨：我們竟在製造「試管嬰兒」，而這些嬰兒另一方面還可能去他們那裏散佈恐慌。他們擔心，萬一這些人的能力或力量被證明優於其創造者，他們就會對他們構成危險。我們不得不承諾讓他們原始地生活，不向他們透露任何科學的東西，並把我們的所作所爲神祕化。創造者小組的數目很容易找到：每一個人種對應一個創造者小組。",
+    "he": "אז ביקשו המוכשרים שבינינו לברוא אדם כמונו באופן מלאכותי. כל צוות ניגש למלאכה, ועד מהרה יכולנו להשוות את יצירותינו. אך תושבי כוכב הלכת שממנו באנו הזדעזעו מכך שאנו יוצרים “ילדי מבחנה”, אשר עלולים גם, מצדם, לזרוע בהלה בקרבם. הם חששו שבני האדם הללו יהיו סכנה בעבורם אם יתברר שכישוריהם או כוחותיהם עולים על אלה של בוראיהם. נאלצנו להתחייב להניח להם לחיות בפרימיטיביות, מבלי לגלות להם דבר מדעי ותוך הסוואת מעשינו. מספר צוותי הבוראים קל למצוא: כל גזע אנושי מתאים לצוות בוראים אחד."
+   }
+  }
+ ]
+}
