@@ -72,6 +72,17 @@
       "thumb": "https://assets.wheelofheaven.world/images/wiki/prophetic-lineage_thumb.webp",
       "thumbAvif": "https://assets.wheelofheaven.world/images/wiki/prophetic-lineage_thumb.avif",
       "alt": "AI-generated editorial group portrait of the prophetic lineage, with figures from multiple eras arranged around a luminous axis."
+    },
+    "yahweh-through-rael": {
+      "name": "Yahweh through Raël",
+      "displayName": "Yahweh, through Raël",
+      "shortName": "Yahweh through Raël",
+      "wiki": "/wiki/yahweh/",
+      "composite": [
+        "rael",
+        "yahweh"
+      ],
+      "alt": "Raël's portrait in front of Yahweh's: Yahweh speaking through Raël"
     }
   },
   "speakerAliases": {
@@ -82,6 +93,7 @@
     "Yahweh": "yahweh",
     "Elohim": "elohim",
     "Lucifer": "lucifer",
-    "Satan": "satan"
+    "Satan": "satan",
+    "Yahweh through Rael": "yahweh-through-rael"
   }
 }
