@@ -13,6 +13,16 @@ Writes data/canon_citations/{book-slug}.json:
     {refId: {lang: [[raw_citation_text, href, title], ...]}}
 which library-book.html loads to wrap each citation in a quiet link.
 Run after data/library changes; commit the output (CF Pages runs zola only).
+
+Books whose units carry `cites` (citation marks as metadata, founder
+ruling 2026-12-12: TBWTT, ETTMTTP) no longer print the marks in their
+text. For them each language gets the marks to insert:
+    {refId: {lang: {"marks": [{label, href, title, after}, ...],
+                    "part_marks": [{label, href, title, after, part}, ...]}}}
+`label` is the mark as printed in that language; `after` a piece of the
+text that occurs once and ends where the mark stands (null: at the end).
+`marks` place it in the unit's whole text; `part_marks` (units with parts,
+shown part by part) in the text of the part it belongs to.
 """
 import json, re, pathlib
 
@@ -134,6 +144,84 @@ def localize(href, lang):
         return f"/{lang}{href}"
     return href
 
+# English book names of `cites[].ref` -> woh slug
+REF_BOOKS = {"Genesis": "genesis-woh", "Exodus": "exodus-woh", "Leviticus": "leviticus-woh",
+    "Numbers": "numbers-woh", "Deuteronomy": "deuteronomy-woh", "Joshua": "joshua-woh",
+    "Judges": "judges-woh", "1 Samuel": "1-samuel-woh", "2 Samuel": "2-samuel-woh",
+    "1 Kings": "1-kings-woh", "2 Kings": "2-kings-woh", "Job": "job-woh", "Psalms": "psalms-woh",
+    "Proverbs": "proverbs-woh", "Ecclesiastes": "ecclesiastes-woh", "Isaiah": "isaiah-woh",
+    "Jeremiah": "jeremiah-woh", "Ezekiel": "ezekiel-woh", "Daniel": "daniel-woh", "Amos": "amos-woh",
+    "Jonah": "jonah-woh", "Micah": "micah-woh", "Zephaniah": "zephaniah-woh",
+    "Zechariah": "zechariah-woh", "Tobit": "tobit-woh", "Wisdom of Solomon": "wisdom-of-solomon-woh",
+    "Matthew": "matthew-woh", "Mark": "mark-woh", "Luke": "luke-woh", "Acts": "acts-woh",
+    "Quran": "quran-woh"}
+
+
+def ref_target(ref):
+    """Link for the first verse of a structured reference, if translated."""
+    slug = REF_BOOKS.get(ref["book"])
+    if not slug:
+        return None
+    ch, v = ref["chapter"], int(ref["verses"][0].split("-")[0])
+    if (ch, v) not in verses(slug):
+        return None
+    name = "Psalm" if ref["book"] == "Psalms" else ref["book"]
+    return (f"/library/{slug}/#c{ch}p{v}", f"{name} {ch}:{v} — Wheel of Heaven translation")
+
+
+def unique_before(text, at, start=0):
+    """The shortest piece of text ending at `at` that occurs once."""
+    for n in range(6, at - start + 1):
+        piece = text[at - n:at]
+        if text.count(piece) == 1:
+            return piece
+    piece = text[start:at]
+    return piece if piece and text.count(piece) == 1 else None
+
+
+def place(text, at, label):
+    """`after` for a mark at `at` in `text`: null at the end."""
+    if not text[at:].strip():
+        return None
+    after = unique_before(text, at)
+    if after is None:
+        raise SystemExit(f"{label}: no unique anchor for a citation")
+    return after
+
+
+def marks_for(p, lang):
+    """The marks of one unit in one language, placed for the template."""
+    text = p["text"] if lang == "fr" else (p.get("i18n") or {}).get(lang) or ""
+    if not text:
+        return {}
+    parts = []
+    for pt in p.get("parts") or []:
+        t = pt["text"] if lang == "fr" else (pt.get("i18n") or {}).get(lang) or ""
+        i = text.find(t, parts[-1][1] if parts else 0) if t else -1
+        if i < 0:
+            parts = []
+            break
+        parts.append((i, i + len(t), t))
+    marks, part_marks = [], []
+    for c in p["cites"]:
+        at = c.get("at", {}).get(lang, len(text))
+        tg = ref_target(c["ref"][0])
+        base = {"label": c["label"][lang], "href": localize(tg[0], lang) if tg else None,
+                "title": tg[1] if tg else None}
+        where = f"{p['refId']} {lang}"
+        marks.append({**base, "after": place(text, at, where)})
+        if parts:
+            # the part holding the mark; a mark between parts ends the earlier one
+            k = next((k for k, (s, e, _) in enumerate(parts) if at <= e or not text[e:at].strip()),
+                     len(parts) - 1)
+            s, e, t = parts[k]
+            part_marks.append({**base, "after": place(t, min(max(at - s, 0), len(t)), where), "part": k})
+    out = {"marks": marks}
+    if part_marks:
+        out["part_marks"] = part_marks
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     stats = {}
@@ -143,6 +231,13 @@ def main():
         for ch in meta["chapterFiles"]:
             d = json.loads((LIB / book / ch["file"]).read_text())
             for p in d.get("paragraphs", []):
+                if p.get("cites"):
+                    entry = {lang: m for lang in LANGS if (m := marks_for(p, lang))}
+                    cites += len(p["cites"])
+                    linked += sum(1 for m in entry.get("fr", {}).get("marks", []) if m["href"])
+                    if entry:
+                        out[p["refId"]] = entry
+                    continue
                 fr = p.get("text") or ""
                 fr_cites = [m.group(1) for m in CITE.finditer(fr)]
                 if not fr_cites:

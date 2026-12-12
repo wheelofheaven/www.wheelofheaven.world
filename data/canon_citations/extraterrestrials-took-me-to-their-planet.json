@@ -1,132 +1,602 @@
 {
   "ETTMTTP-2:72": {
-    "fr": [
-      [
-        "(Ezéchiel, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    "fr": {
+      "marks": [
+        {
+          "label": "Ezéchiel, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "en": [
-      [
-        "(Ezekiel, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "en": {
+      "marks": [
+        {
+          "label": "Ezekiel, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "de": [
-      [
-        "(Hesekiel, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "de": {
+      "marks": [
+        {
+          "label": "Hesekiel, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "es": [
-      [
-        "(Ezequiel, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "es": {
+      "marks": [
+        {
+          "label": "Ezequiel, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ru": [
-      [
-        "(Иезекииль, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "ru": {
+      "marks": [
+        {
+          "label": "Иезекииль, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ja": [
-      [
-        "（エゼキエル書、XXVII、3、7-8、10）",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "ja": {
+      "marks": [
+        {
+          "label": "エゼキエル書、XXXVII、3、7-8、10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ko": [
-      [
-        "(에스겔, XXVII, 3, 7-8, 10)",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "ko": {
+      "marks": [
+        {
+          "label": "에스겔, XXXVII, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "zh": [
-      [
-        "（以西結書，XXVII，3，7-8，10）",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "zh": {
+      "marks": [
+        {
+          "label": "以西结书，XXXVII，3，7-8，10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "zh-Hant": [
-      [
-        "（以西結書，XXVII，3，7-8，10）",
-        "/library/ezekiel-woh/#c37p3",
-        "Ezekiel 37:3 — Wheel of Heaven translation"
+    },
+    "zh-Hant": {
+      "marks": [
+        {
+          "label": "以西結書，XXXVII，3，7-8，10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ]
+    },
+    "he": {
+      "marks": [
+        {
+          "label": "יחזקאל, ל״ז, 3, 7-8, 10",
+          "href": "/library/ezekiel-woh/#c37p3",
+          "title": "Ezekiel 37:3 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    }
+  },
+  "ETTMTTP-2:108": {
+    "fr": {
+      "marks": [
+        {
+          "label": "Le Coran, sourate 21, versets 1 à 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "Le Coran, sourate 21, versets 1 à 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "en": {
+      "marks": [
+        {
+          "label": "The Koran, sura 21, verses 1 to 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "The Koran, sura 21, verses 1 to 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "de": {
+      "marks": [
+        {
+          "label": "Der Koran, Sure 21, Verse 1 bis 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "Der Koran, Sure 21, Verse 1 bis 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "es": {
+      "marks": [
+        {
+          "label": "El Corán, sura 21, versículos 1 a 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "El Corán, sura 21, versículos 1 a 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "ru": {
+      "marks": [
+        {
+          "label": "Коран, сура 21, стихи с 1 по 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "Коран, сура 21, стихи с 1 по 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "ja": {
+      "marks": [
+        {
+          "label": "コーラン、第21章、第1節から第5節",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "コーラン、第21章、第1節から第5節",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "ko": {
+      "marks": [
+        {
+          "label": "코란, 제21장, 제1절에서 제5절",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "코란, 제21장, 제1절에서 제5절",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "zh": {
+      "marks": [
+        {
+          "label": "《古兰经》，第21章，第1至5节",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "《古兰经》，第21章，第1至5节",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "zh-Hant": {
+      "marks": [
+        {
+          "label": "《古蘭經》，第21章，第1至5節",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "《古蘭經》，第21章，第1至5節",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    },
+    "he": {
+      "marks": [
+        {
+          "label": "הקוראן, סורה 21, פסוקים 1 עד 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ],
+      "part_marks": [
+        {
+          "label": "הקוראן, סורה 21, פסוקים 1 עד 5",
+          "href": "/library/quran-woh/#c21p1",
+          "title": "Quran 21:1 — Wheel of Heaven translation",
+          "after": null,
+          "part": 2
+        }
+      ]
+    }
   },
   "ETTMTTP-2:111": {
-    "fr": [
-      [
-        "(Matthieu, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    "fr": {
+      "marks": [
+        {
+          "label": "Matthieu, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "en": [
-      [
-        "(Matthew, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "en": {
+      "marks": [
+        {
+          "label": "Matthew, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "de": [
-      [
-        "(Matthäus, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "de": {
+      "marks": [
+        {
+          "label": "Matthäus, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "es": [
-      [
-        "(Mateo, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "es": {
+      "marks": [
+        {
+          "label": "Mateo, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ru": [
-      [
-        "(Матфей, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "ru": {
+      "marks": [
+        {
+          "label": "Матфей, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ja": [
-      [
-        "（マタイ、XXVII、42-43）",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "ja": {
+      "marks": [
+        {
+          "label": "マタイ、XXVII、42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "ko": [
-      [
-        "(마태, XXVII, 42-43)",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "ko": {
+      "marks": [
+        {
+          "label": "마태, XXVII, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "zh": [
-      [
-        "（馬太，XXVII，42-43）",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "zh": {
+      "marks": [
+        {
+          "label": "马太，XXVII，42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ],
-    "zh-Hant": [
-      [
-        "（馬太，XXVII，42-43）",
-        "/library/matthew-woh/#c27p42",
-        "Matthew 27:42 — Wheel of Heaven translation"
+    },
+    "zh-Hant": {
+      "marks": [
+        {
+          "label": "馬太，XXVII，42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
       ]
-    ]
+    },
+    "he": {
+      "marks": [
+        {
+          "label": "מתי, כ״ז, 42-43",
+          "href": "/library/matthew-woh/#c27p42",
+          "title": "Matthew 27:42 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    }
+  },
+  "ETTMTTP-3:232": {
+    "fr": {
+      "marks": [
+        {
+          "label": "Le Coran, sourate 54, verset 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "en": {
+      "marks": [
+        {
+          "label": "The Koran, sura 54, verse 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "de": {
+      "marks": [
+        {
+          "label": "Der Koran, Sure 54, Vers 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "es": {
+      "marks": [
+        {
+          "label": "El Corán, sura 54, versículo 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ru": {
+      "marks": [
+        {
+          "label": "Коран, сура 54, стих 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ja": {
+      "marks": [
+        {
+          "label": "コーラン、第54章第1節",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ko": {
+      "marks": [
+        {
+          "label": "코란, 제54장 제1절",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "zh": {
+      "marks": [
+        {
+          "label": "古兰经，第54章第1节",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "zh-Hant": {
+      "marks": [
+        {
+          "label": "古蘭經，第54章第1節",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "he": {
+      "marks": [
+        {
+          "label": "הקוראן, סורה 54, פסוק 1",
+          "href": "/library/quran-woh/#c54p1",
+          "title": "Quran 54:1 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    }
+  },
+  "ETTMTTP-3:239": {
+    "fr": {
+      "marks": [
+        {
+          "label": "Le Coran, sourate 56, versets 15 à 23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "en": {
+      "marks": [
+        {
+          "label": "The Koran, sura 56, verses 15 to 23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "de": {
+      "marks": [
+        {
+          "label": "Der Koran, Sure 56, Verse 15 bis 23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "es": {
+      "marks": [
+        {
+          "label": "El Corán, sura 56, versículos 15 a 23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ru": {
+      "marks": [
+        {
+          "label": "Коран, сура 56, стихи 15‑23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ja": {
+      "marks": [
+        {
+          "label": "コーラン、第56章第15〜23節",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "ko": {
+      "marks": [
+        {
+          "label": "코란, 제56장 제15‑23절",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "zh": {
+      "marks": [
+        {
+          "label": "古兰经，第56章第15‑23节",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "zh-Hant": {
+      "marks": [
+        {
+          "label": "古蘭經，第56章第15‑23節",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    },
+    "he": {
+      "marks": [
+        {
+          "label": "הקוראן, סורה 56, פסוקים 15 עד 23",
+          "href": "/library/quran-woh/#c56p15",
+          "title": "Quran 56:15 — Wheel of Heaven translation",
+          "after": null
+        }
+      ]
+    }
   }
 }

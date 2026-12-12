@@ -128,6 +128,10 @@ class Library:
                     anchor = unit_anchor(ch.get("n"), u)
                     self.units[canonical] = (slug, anchor, u)
                     self.by_anchor.setdefault((slug, anchor), canonical)
+                    # a merged quotation (`through`) answers for the
+                    # addresses it absorbed (#c5p6 in the unit 5–6)
+                    for k in (range(u["n"] + 1, u["through"] + 1) if u.get("through") else ()):
+                        self.by_anchor.setdefault((slug, f"c{ch.get('n')}p{k}"), canonical)
 
     def resolve_cite(self, base: str, chapter: str, verse: str) -> str | None:
         """A 'Genesis 6:2' style citation: the WoH translation if it has the
@@ -223,8 +227,12 @@ def build(core: Path | None) -> dict:
             continue
         for stored, by_lang in load(f).items():
             src = unit_address(code, stored, None, False)
-            for href_entry in by_lang.get("en", []):
-                href = href_entry[1]
+            en = by_lang.get("en", [])
+            # marks kept as metadata come as {marks: [{href, ...}]}; older
+            # books as [[raw, href, title], ...]
+            hrefs = [m["href"] for m in en.get("marks", []) if m.get("href")] if isinstance(en, dict) \
+                else [e[1] for e in en]
+            for href in hrefs:
                 hm = re.match(r"^/library/([^/#]+)/#(c\d+p\w+)$", href)
                 if not hm:
                     continue
