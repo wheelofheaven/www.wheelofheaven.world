@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-11-20T18:29:47+00:00",
-    "count": 1326
+    "generated_at": "2026-12-13T08:23:27+00:00",
+    "count": 1399
   },
   "paths": {
     "AGENTS": [
@@ -200,7 +200,16 @@
       "zh-Hant"
     ],
     "articles/the-jubilee-and-the-machine": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "articles/the-man-who-bet-the-bible-on-the-moon": [
       "de",
@@ -447,6 +456,9 @@
       "en"
     ],
     "datasets/theomachy-crossrefs": [
+      "en"
+    ],
+    "datasets/woh-parallel-corpus": [
       "en"
     ],
     "datasets/world-ages": [
@@ -779,6 +791,12 @@
     "library/adapa-woh": [
       "en"
     ],
+    "library/agganna-sutta": [
+      "en"
+    ],
+    "library/agganna-sutta-woh": [
+      "en"
+    ],
     "library/alma": [
       "de",
       "en",
@@ -857,6 +875,9 @@
     "library/book-of-moses": [
       "en"
     ],
+    "library/book-of-the-heavenly-cow-woh": [
+      "en"
+    ],
     "library/chaldean-account-of-genesis": [
       "de",
       "en",
@@ -926,6 +947,9 @@
     "library/doctrine-and-covenants-selections": [
       "en"
     ],
+    "library/donggyeong-daejeon-woh": [
+      "en"
+    ],
     "library/ecclesiastes": [
       "de",
       "en",
@@ -970,6 +994,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "library/enuma-elish-woh": [
+      "en"
     ],
     "library/ephesians": [
       "de",
@@ -1123,6 +1150,159 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "library/genesis-woh/lenses": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/1": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/10": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/11": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/12": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/13": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/14": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/15": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/16": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/17": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/18": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/19": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/2": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/20": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/21": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/22": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/23": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/24": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/25": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/26": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/27": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/28": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/29": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/3": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/30": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/31": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/32": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/33": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/34": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/35": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/36": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/37": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/38": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/39": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/4": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/40": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/41": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/42": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/43": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/44": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/45": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/46": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/47": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/48": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/49": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/5": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/50": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/6": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/7": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/8": [
+      "en"
+    ],
+    "library/genesis-woh/lenses/9": [
+      "en"
     ],
     "library/gilgamesh-woh": [
       "en"
@@ -1349,6 +1529,12 @@
     "library/judges-woh": [
       "en"
     ],
+    "library/kalpa-sutra-woh": [
+      "en"
+    ],
+    "library/kojiki-woh": [
+      "en"
+    ],
     "library/lamentations": [
       "de",
       "en",
@@ -1401,6 +1587,9 @@
       "zh-Hant"
     ],
     "library/luke-woh": [
+      "en"
+    ],
+    "library/manichaean-hymnscroll-woh": [
       "en"
     ],
     "library/mark": [
@@ -1535,6 +1724,9 @@
       "zh",
       "zh-Hant"
     ],
+    "library/ofudesaki-woh": [
+      "en"
+    ],
     "library/omni": [
       "de",
       "en",
@@ -1658,6 +1850,9 @@
       "zh",
       "zh-Hant"
     ],
+    "library/rig-veda-selections-woh": [
+      "en"
+    ],
     "library/romans": [
       "de",
       "en",
@@ -1682,6 +1877,12 @@
       "zh",
       "zh-Hant"
     ],
+    "library/samguk-yusa-woh": [
+      "en"
+    ],
+    "library/shatapatha-flood-woh": [
+      "en"
+    ],
     "library/shiur-qomah-woh": [
       "en"
     ],
@@ -1701,6 +1902,9 @@
       "en"
     ],
     "library/sumerian-king-list-woh": [
+      "en"
+    ],
+    "library/tablet-of-the-universe-woh": [
       "en"
     ],
     "library/thanh-ngon-hiep-tuyen-woh": [
@@ -1763,6 +1967,9 @@
     "library/zephaniah-woh": [
       "en"
     ],
+    "library/zohar-woh": [
+      "en"
+    ],
     "listen": [
       "de",
       "en",
@@ -1814,6 +2021,9 @@
     "news/library-first-audio-plays": [
       "en"
     ],
+    "news/library-genesis-in-four-lenses": [
+      "en"
+    ],
     "news/library-hebrew-bible-nine-languages": [
       "de",
       "en",
@@ -1825,6 +2035,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "news/library-six-new-traditions": [
+      "en"
     ],
     "news/pursue-release-01-uap-files": [
       "de",
@@ -1922,6 +2135,18 @@
       "zh",
       "zh-Hant"
     ],
+    "news/pursue-release-09-washington-1952-and-the-atlantic-objects": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "news/synthetic-cell-eats-and-divides": [
       "de",
       "en",
@@ -1984,6 +2209,18 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "ref": [
+      "en"
+    ],
+    "sheets": [
+      "en"
+    ],
+    "sheets/the-decision-to-destroy-humankind": [
+      "en"
+    ],
+    "sheets/the-first-human": [
+      "en"
     ],
     "sources": [
       "de",
