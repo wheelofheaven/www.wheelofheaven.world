@@ -25,6 +25,35 @@ KAGGLE_ID = "zarazinsfuss/wheel-of-heaven-knowledge-graph"
 HF_URL = "https://huggingface.co/datasets/wheelofheaven/knowledge-graph"
 
 
+NODE_FIELDS = [
+    ("id", "Node id: the page path, or topic:/claim:/source: plus a slug"),
+    ("kind", "wiki, article, timeline, news, book, dataset, topic, claim or source"),
+    ("label", "Display name"),
+    ("url", "Path on wheelofheaven.world, or an external URL for claims"),
+    ("meta", "Category, topic group or source details"),
+    ("desc", "Short description of the node"),
+    ("claim", "Epistemic label: direct, framework, inferred or speculative"),
+    ("group", "Topic nodes only: theme, tradition, figure, method, science or future"),
+]
+LINK_FIELDS = [
+    ("source", "Id of the node the link starts from"),
+    ("target", "Id of the node the link points to"),
+    ("type", "about, broader, defines, links, see_also, cites, binds, depends_on, quotes or precedes"),
+]
+# File and column descriptions count towards Kaggle's usability rating.
+KAGGLE_RESOURCES = [
+    {"path": "nodes.jsonl",
+     "description": "One node per line: a page, topic, core claim or cited source of Wheel of Heaven.",
+     "schema": {"fields": [{"name": n, "description": d, "type": "string"} for n, d in NODE_FIELDS]}},
+    {"path": "links.jsonl", "description": "One directed link per line between two nodes.",
+     "schema": {"fields": [{"name": n, "description": d, "type": "string"} for n, d in LINK_FIELDS]}},
+    {"path": "graph.json",
+     "description": "The whole graph as published on the site: nodes plus links as [source, target, type] triples, with counts."},
+    {"path": "topics.json",
+     "description": "Topic index behind the site topic pages: each topic with its kind, description, broader and narrower topics and filed pages; by_page maps pages to topics."},
+]
+
+
 def tally(counter: collections.Counter) -> str:
     return ", ".join(f"{n} {k}" for k, n in counter.most_common())
 
@@ -126,6 +155,11 @@ configs:
         "subtitle": "Pages, topics, claims and sources of Wheel of Heaven as a graph",
         "description": card(len(nodes), len(links), kinds, types, mirror_kg),
         "licenses": [{"name": "CC0-1.0"}],
+        # Kaggle accepts only tags from its own vocabulary; these two are valid
+        # ("networks", "graph" and free-text terms are rejected).
+        "keywords": ["history", "text"],
+        "expectedUpdateFrequency": "monthly",
+        "resources": KAGGLE_RESOURCES,
     }
     (OUT / "kaggle" / "dataset-metadata.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
