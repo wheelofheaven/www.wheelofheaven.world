@@ -449,8 +449,15 @@ def build(core_dir: Path | None) -> dict:
             src = pid("library", f.stem)
             cited = collections.Counter()
             for refs in json.loads(f.read_text(encoding="utf-8")).values():
-                for _, href, _ in refs.get("en", []):
-                    m = re.match(r"/library/([a-z0-9-]+)/", href)
+                en = refs.get("en", [])
+                # Two shapes: [label, href, title] triples (LWTE) and, since the
+                # 2026-12 Messages proofread, {"marks": [{label, href, ...}]}.
+                if isinstance(en, dict):
+                    hrefs = [mk.get("href", "") for mk in en.get("marks", [])]
+                else:
+                    hrefs = [r[1] for r in en]
+                for href in hrefs:
+                    m = re.match(r"/library/([a-z0-9-]+)/", href or "")
                     if m:
                         cited[m.group(1)] += 1
             for slug in cited:

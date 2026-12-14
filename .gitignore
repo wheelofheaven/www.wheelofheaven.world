@@ -21,3 +21,6 @@ __pycache__/
 # Claude Code (local-only state)
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
+
+# Dataset mirror packages (scripts/package_graph_dataset.py)
+/dist/
