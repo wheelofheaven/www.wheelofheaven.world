@@ -1,82 +1,4 @@
 {
-  "LWTE-1:4": {
-    "fr": {
-      "marks": [
-        {
-          "label": "Exode, XXXIII, 20",
-          "href": "/library/exodus-woh/#c33p20",
-          "title": "Exodus 33:20 — Wheel of Heaven translation",
-          "after": "ivre »"
-        }
-      ]
-    },
-    "en": {
-      "marks": [
-        {
-          "label": "Exodus 33:20",
-          "href": "/library/exodus-woh/#c33p20",
-          "title": "Exodus 33:20 — Wheel of Heaven translation",
-          "after": "live’,"
-        }
-      ]
-    }
-  },
-  "LWTE-1:20": {
-    "fr": {
-      "marks": [
-        {
-          "label": "Matthieu, VI, 24 & 19",
-          "href": "/library/matthew-woh/#c6p24",
-          "title": "Matthew 6:24 — Wheel of Heaven translation",
-          "after": "erre »"
-        }
-      ]
-    },
-    "en": {
-      "marks": [
-        {
-          "label": "Matthew 6:24, 19",
-          "href": "/library/matthew-woh/#c6p24",
-          "title": "Matthew 6:24 — Wheel of Heaven translation",
-          "after": "ammon."
-        }
-      ]
-    }
-  },
-  "LWTE-1:69": {
-    "fr": {
-      "marks": [
-        {
-          "label": "Genèse, IX, 4 et 5.",
-          "href": "/fr/library/genesis-woh/#c9p4",
-          "title": "Genesis 9:4 — Wheel of Heaven translation",
-          "after": "rère.»"
-        },
-        {
-          "label": "Lévitique, XVII, 11.",
-          "href": "/library/leviticus-woh/#c17p11",
-          "title": "Leviticus 17:11 — Wheel of Heaven translation",
-          "after": "sang.»"
-        }
-      ]
-    },
-    "en": {
-      "marks": [
-        {
-          "label": "Genesis 9:4–5",
-          "href": "/library/genesis-woh/#c9p4",
-          "title": "Genesis 9:4 — Wheel of Heaven translation",
-          "after": "f man."
-        },
-        {
-          "label": "Leviticus 17:11",
-          "href": "/library/leviticus-woh/#c17p11",
-          "title": "Leviticus 17:11 — Wheel of Heaven translation",
-          "after": "ood.21"
-        }
-      ]
-    }
-  },
   "LWTE-2:12": {
     "fr": {
       "marks": [
@@ -931,28 +853,6 @@
           "href": "/library/matthew-woh/#c27p20",
           "title": "Matthew 27:20 — Wheel of Heaven translation",
           "after": null
-        }
-      ]
-    }
-  },
-  "LWTE-4:90": {
-    "fr": {
-      "marks": [
-        {
-          "label": "I, Thess., V, 1à 3",
-          "href": "/library/1-thessalonians-woh/#c5p1",
-          "title": "1 Thessalonians 5:1 — Wheel of Heaven translation",
-          "after": " Tarse"
-        }
-      ]
-    },
-    "en": {
-      "marks": [
-        {
-          "label": "1 Thessalonians 5:1–3",
-          "href": "/library/1-thessalonians-woh/#c5p1",
-          "title": "1 Thessalonians 5:1 — Wheel of Heaven translation",
-          "after": "nians."
         }
       ]
     }

@@ -100,6 +100,7 @@ class Library:
         self.by_anchor = {}      # (slug, anchor) -> canonical
         self.by_code = {}        # code -> slug
         self.chapter_units = defaultdict(set)  # (slug, chapter_token) -> {n tokens}
+        self.aliases = {}        # absorbed address of a merged quotation -> its unit
         for b in cat["books"]:
             slug, code = b["slug"], b.get("code")
             if not code:
@@ -132,6 +133,8 @@ class Library:
                     # addresses it absorbed (#c5p6 in the unit 5–6)
                     for k in (range(u["n"] + 1, u["through"] + 1) if u.get("through") else ()):
                         self.by_anchor.setdefault((slug, f"c{ch.get('n')}p{k}"), canonical)
+                        if ":" in canonical:
+                            self.aliases.setdefault(f"{canonical.rsplit(':', 1)[0]}:{k}", canonical)
 
     def resolve_cite(self, base: str, chapter: str, verse: str) -> str | None:
         """A 'Genesis 6:2' style citation: the WoH translation if it has the
@@ -259,6 +262,7 @@ def build(core: Path | None) -> dict:
                 targets.add(t)
         for m in code_re.finditer(note):
             t = f"{m.group(1)}-{m.group(2)}:{m.group(3)}"
+            t = lib.aliases.get(t, t)  # LWTE-2:187 -> the unit 2:185-189
             if t in lib.units:
                 targets.add(t)
         for t in targets:
