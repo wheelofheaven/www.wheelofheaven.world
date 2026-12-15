@@ -154,6 +154,7 @@ REF_BOOKS = {"Genesis": "genesis-woh", "Exodus": "exodus-woh", "Leviticus": "lev
     "Jonah": "jonah-woh", "Micah": "micah-woh", "Zephaniah": "zephaniah-woh",
     "Zechariah": "zechariah-woh", "Tobit": "tobit-woh", "Wisdom of Solomon": "wisdom-of-solomon-woh",
     "Matthew": "matthew-woh", "Mark": "mark-woh", "Luke": "luke-woh", "Acts": "acts-woh",
+    "Revelation": "revelation-woh", "1 Thessalonians": "1-thessalonians-woh",
     "Quran": "quran-woh"}
 
 
