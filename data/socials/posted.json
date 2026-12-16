@@ -275,6 +275,18 @@
         }
       }
     },
+    "articles/the-reporter-at-the-razors-edge": {
+      "title": "The Reporter at the Razor's Edge",
+      "permalink": "https://www.wheelofheaven.world/articles/the-reporter-at-the-razors-edge/",
+      "first_eligible_at": "2026-12-16T07:00:21Z",
+      "channels": {
+        "telegram": {
+          "post_id": "@wheelofheaven/67",
+          "url": "https://t.me/wheelofheaven/67",
+          "posted_at": "2026-12-16T07:00:21Z"
+        }
+      }
+    },
     "articles/the-scrolls-that-woke-in-year-one": {
       "title": "The Scrolls That Woke in Year One",
       "permalink": "https://www.wheelofheaven.world/articles/the-scrolls-that-woke-in-year-one/",
