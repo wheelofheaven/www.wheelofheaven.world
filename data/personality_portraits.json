@@ -83,6 +83,18 @@
         "yahweh"
       ],
       "alt": "Raël's portrait in front of Yahweh's: Yahweh speaking through Raël"
+    },
+    "robot": {
+      "name": "Robot",
+      "displayName": "Robot / attendant",
+      "shortName": "Robot",
+      "role": "biological attendant on the Elohim's planet",
+      "wiki": "/wiki/elohim-home-planet/",
+      "image": "https://assets.wheelofheaven.world/images/wiki/robot-attendant.webp",
+      "imageAvif": "https://assets.wheelofheaven.world/images/wiki/robot-attendant.avif",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/robot-attendant_thumb.webp",
+      "thumbAvif": "https://assets.wheelofheaven.world/images/wiki/robot-attendant_thumb.avif",
+      "alt": "AI-generated editorial portrait of one of the biological robots on the Elohim's planet: a tall, dark-haired, beardless man with a small blue stone on the forehead."
     }
   },
   "speakerAliases": {
@@ -94,6 +106,7 @@
     "Elohim": "elohim",
     "Lucifer": "lucifer",
     "Satan": "satan",
-    "Yahweh through Rael": "yahweh-through-rael"
+    "Yahweh through Rael": "yahweh-through-rael",
+    "Robot": "robot"
   }
 }
