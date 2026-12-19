@@ -8,7 +8,7 @@
     {
       "key": "wiki",
       "label": "Wiki",
-      "count": 26
+      "count": 21
     },
     {
       "key": "cinematic",
@@ -16,7 +16,7 @@
       "count": 131
     }
   ],
-  "total": 226,
+  "total": 221,
   "images": [
     {
       "category": "timeline",
@@ -1193,6 +1193,23 @@
     },
     {
       "category": "wiki",
+      "name": "abraham-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/abraham-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/abraham-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/abraham-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/abraham-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/abraham-portrait-v1_thumb.webp",
+      "alt": "Abraham in a woven headcloth with a distant tent camp.",
+      "caption": "Interpretive portrait generated with AI.",
+      "used_on": [
+        {
+          "title": "Abraham",
+          "url": "/wiki/abraham/"
+        }
+      ]
+    },
+    {
+      "category": "wiki",
       "name": "cyberparadism-atrium-garden",
       "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-atrium-garden.avif",
       "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-atrium-garden.webp",
@@ -1200,75 +1217,7 @@
       "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-atrium-garden_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-atrium-garden_thumb.webp",
       "alt": "A vast sunlit interior atrium with tiered hanging gardens, a central tree and reflecting water, people at leisure — the Cyberparadism interior.",
-      "caption": "Inside a Cyberparadist structure: a biophilic atrium where the building is a habitat for gardens and people alike.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "cyberparadism-aurora-night",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-aurora-night.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-aurora-night.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-aurora-night.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-aurora-night_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-aurora-night_thumb.webp",
-      "alt": "A serene Cyberparadist sanctuary at night, warm interior light and soft bioluminescent gardens mirrored in a still lake beneath a teal-and-gold aurora — the originary paradise at rest.",
-      "caption": "Cyberparadism after dark: bioluminescent gardens and aurora over a sanctuary at rest.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "cyberparadism-cloud-platform",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-cloud-platform.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-cloud-platform.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-cloud-platform.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-cloud-platform_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-cloud-platform_thumb.webp",
-      "alt": "A bone-white anti-gravity leisure platform with hanging gardens floating above a sea of clouds at golden hour — Cyberparadism sky architecture.",
-      "caption": "Cyberparadist sky-civilization: a serene anti-gravity leisure platform above the clouds.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "cyberparadism-coastal-terraces",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-coastal-terraces.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-coastal-terraces.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-coastal-terraces.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-coastal-terraces_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-coastal-terraces_thumb.webp",
-      "alt": "Tiered cliffside leisure terraces and hexagonal biodomes above a turquoise sea, with a subsea ring below — Cyberparadism coastal architecture.",
-      "caption": "A coastal Cyberparadist resort: organic terraces and biodomes woven into a living cliff and reef.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "cyberparadism-desert-oasis",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-desert-oasis.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-desert-oasis.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-desert-oasis.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-desert-oasis_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-desert-oasis_thumb.webp",
-      "alt": "A monolithic bone-white domed arcology rising from a greening desert around a reclaimed oasis under a solar-gold sky — Cyberparadism land reclamation.",
-      "caption": "A desert arcology reclaiming an oasis: Cyberparadism greening arid land rather than paving it.",
+      "caption": "Inside a Cyberparadist structure: a biophilic atrium where the building is habitat for gardens and people alike.",
       "used_on": [
         {
           "title": "Cyberparadism",
@@ -1284,8 +1233,8 @@
       "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-eden-valley.webp",
       "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-eden-valley_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-eden-valley_thumb.webp",
-      "alt": "A monolithic bone-white domed leisure sanctuary in a lush untouched valley, small figures at leisure — a technological Eden in the Cyberparadism aesthetic.",
-      "caption": "Cyberparadism as originary paradise: a resort-scale sanctuary grown into an undisturbed valley, technology and nature in harmony.",
+      "alt": "A bone-white domed leisure sanctuary in a lush untouched valley, small figures at leisure — a technological Eden in the Cyberparadism aesthetic.",
+      "caption": "Cyberparadism as originary paradise: a sanctuary grown into an undisturbed valley, technology and nature in one piece.",
       "used_on": [
         {
           "title": "Cyberparadism",
@@ -1302,7 +1251,7 @@
       "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-forest-pods_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-forest-pods_thumb.webp",
       "alt": "Spherical and domed dwelling pods among ancient forest canopy linked by curving walkways — a Cyberparadism forest settlement in harmony with the trees.",
-      "caption": "A forest-embedded Cyberparadist settlement: architecture built around the trees, not through them.",
+      "caption": "A forest-embedded settlement: architecture built around the trees rather than through them.",
       "used_on": [
         {
           "title": "Cyberparadism",
@@ -1329,40 +1278,6 @@
     },
     {
       "category": "wiki",
-      "name": "cyberparadism-terraform-frontier",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-terraform-frontier.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-terraform-frontier.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-terraform-frontier.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-terraform-frontier_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-terraform-frontier_thumb.webp",
-      "alt": "Hexagonal terraforming biodomes full of gardens on a greening planetary surface under two moons — Cyberparadism cosmic frontier.",
-      "caption": "Cyberparadism extended to a new world: terraforming biodomes seeding a garden paradise on the frontier.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "cyberparadism-wetland-transit",
-      "full": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-wetland-transit.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-wetland-transit.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-wetland-transit.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-wetland-transit_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/cyberparadism-wetland-transit_thumb.webp",
-      "alt": "A sleek silent elevated transit line gliding on slender supports over a wildlife-rich wetland delta full of wading birds — Cyberparadism automated mobility.",
-      "caption": "Silent, automated transit threading a thriving wetland — mobility that leaves the ecosystem intact.",
-      "used_on": [
-        {
-          "title": "Cyberparadism",
-          "url": "/wiki/cyberparadism/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
       "name": "eden-garden-v1",
       "full": "https://assets.wheelofheaven.world/images/wiki/eden-garden-v1.avif",
       "full_webp": "https://assets.wheelofheaven.world/images/wiki/eden-garden-v1.webp",
@@ -1380,29 +1295,29 @@
     },
     {
       "category": "wiki",
+      "name": "elijah-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/elijah-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/elijah-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/elijah-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/elijah-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/elijah-portrait-v1_thumb.webp",
+      "alt": "Elijah in a dark mantle looking across clouded hills.",
+      "caption": "Interpretive portrait generated with AI.",
+      "used_on": [
+        {
+          "title": "Elijah",
+          "url": "/wiki/elijah/"
+        }
+      ]
+    },
+    {
+      "category": "wiki",
       "name": "elohim-collective-v2",
       "full": "https://assets.wheelofheaven.world/images/wiki/elohim-collective-v2.avif",
       "full_webp": "https://assets.wheelofheaven.world/images/wiki/elohim-collective-v2.webp",
       "full_src": "https://assets.wheelofheaven.world/images/wiki/elohim-collective-v2.webp",
       "thumb": "https://assets.wheelofheaven.world/images/wiki/elohim-collective-v2_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/elohim-collective-v2_thumb.webp",
-      "alt": "AI-generated editorial group portrait of the Elohim as long-haired human-like creators in a green-lit council setting.",
-      "caption": "Interpretive portrait for the Elohim wiki entry and library personality metadata.",
-      "used_on": [
-        {
-          "title": "Elohim",
-          "url": "/wiki/elohim/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "elohim-collective",
-      "full": "https://assets.wheelofheaven.world/images/wiki/elohim-collective.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/elohim-collective.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/elohim-collective.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/elohim-collective_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/elohim-collective_thumb.webp",
       "alt": "AI-generated editorial group portrait of the Elohim as long-haired human-like creators in a green-lit council setting.",
       "caption": "Interpretive portrait for the Elohim wiki entry and library personality metadata.",
       "used_on": [
@@ -1431,6 +1346,40 @@
     },
     {
       "category": "wiki",
+      "name": "ezekiel-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/ezekiel-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/ezekiel-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/ezekiel-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/ezekiel-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/ezekiel-portrait-v1_thumb.webp",
+      "alt": "Ezekiel beside a reed-lined canal with mudbrick buildings in the distance.",
+      "caption": "Interpretive portrait generated with AI.",
+      "used_on": [
+        {
+          "title": "Ezekiel",
+          "url": "/wiki/ezekiel/"
+        }
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "jesus-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/jesus-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/jesus-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/jesus-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/jesus-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/jesus-portrait-v1_thumb.webp",
+      "alt": "Jesus in a woven tunic among Galilean olive trees.",
+      "caption": "Interpretive portrait generated with AI.",
+      "used_on": [
+        {
+          "title": "Jesus",
+          "url": "/wiki/jesus/"
+        }
+      ]
+    },
+    {
+      "category": "wiki",
       "name": "lucifer-light-bringer-v3",
       "full": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer-v3.avif",
       "full_webp": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer-v3.webp",
@@ -1448,18 +1397,35 @@
     },
     {
       "category": "wiki",
-      "name": "lucifer-light-bringer",
-      "full": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/lucifer-light-bringer_thumb.webp",
-      "alt": "AI-generated editorial portrait of Lucifer as the Light-Bringer, an Eloha faction leader with long hair and a green-gold luminosity.",
-      "caption": "Interpretive portrait for the Lucifer wiki entry and library personality metadata.",
+      "name": "moses-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/moses-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/moses-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/moses-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/moses-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/moses-portrait-v1_thumb.webp",
+      "alt": "Moses in an ochre mantle against rocky Sinai ridges.",
+      "caption": "Interpretive portrait generated with AI.",
       "used_on": [
         {
-          "title": "Lucifer",
-          "url": "/wiki/lucifer/"
+          "title": "Moses",
+          "url": "/wiki/moses/"
+        }
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "noah-portrait-v1",
+      "full": "https://assets.wheelofheaven.world/images/wiki/noah-portrait-v1.avif",
+      "full_webp": "https://assets.wheelofheaven.world/images/wiki/noah-portrait-v1.webp",
+      "full_src": "https://assets.wheelofheaven.world/images/wiki/noah-portrait-v1.webp",
+      "thumb": "https://assets.wheelofheaven.world/images/wiki/noah-portrait-v1_thumb.avif",
+      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/noah-portrait-v1_thumb.webp",
+      "alt": "Noah in a heavy wool tunic with storm clouds over water.",
+      "caption": "Interpretive portrait generated with AI.",
+      "used_on": [
+        {
+          "title": "Noah",
+          "url": "/wiki/noah/"
         }
       ]
     },
@@ -1537,46 +1503,12 @@
     },
     {
       "category": "wiki",
-      "name": "rael-claude-vorilhon",
-      "full": "https://assets.wheelofheaven.world/images/wiki/rael-claude-vorilhon.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/rael-claude-vorilhon.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/rael-claude-vorilhon.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/rael-claude-vorilhon_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/rael-claude-vorilhon_thumb.webp",
-      "alt": "AI-generated editorial portrait of Rael as a 1970s Claude Vorilhon-style contactee with long hair and lightly tinted glasses.",
-      "caption": "Interpretive portrait for the Rael wiki entry and library speaker metadata.",
-      "used_on": [
-        {
-          "title": "Raël",
-          "url": "/wiki/rael/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
       "name": "satan-adversary-v2",
       "full": "https://assets.wheelofheaven.world/images/wiki/satan-adversary-v2.avif",
       "full_webp": "https://assets.wheelofheaven.world/images/wiki/satan-adversary-v2.webp",
       "full_src": "https://assets.wheelofheaven.world/images/wiki/satan-adversary-v2.webp",
       "thumb": "https://assets.wheelofheaven.world/images/wiki/satan-adversary-v2_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/satan-adversary-v2_thumb.webp",
-      "alt": "AI-generated editorial portrait of Satan as the Adversary, an Eloha opposition figure with long dark hair and austere green-lit features.",
-      "caption": "Interpretive portrait for the Satan wiki entry and library personality metadata.",
-      "used_on": [
-        {
-          "title": "Satan",
-          "url": "/wiki/satan/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "satan-adversary",
-      "full": "https://assets.wheelofheaven.world/images/wiki/satan-adversary.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/satan-adversary.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/satan-adversary.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/satan-adversary_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/satan-adversary_thumb.webp",
       "alt": "AI-generated editorial portrait of Satan as the Adversary, an Eloha opposition figure with long dark hair and austere green-lit features.",
       "caption": "Interpretive portrait for the Satan wiki entry and library personality metadata.",
       "used_on": [
@@ -1611,23 +1543,6 @@
       "full_src": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha-v2.webp",
       "thumb": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha-v2_thumb.avif",
       "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha-v2_thumb.webp",
-      "alt": "AI-generated editorial portrait of Yahweh as an elder Eloha with almond-shaped eyes, long pale hair, and a calm green-lit presence.",
-      "caption": "Interpretive portrait for the Yahweh wiki entry and library speaker metadata.",
-      "used_on": [
-        {
-          "title": "Yahweh",
-          "url": "/wiki/yahweh/"
-        }
-      ]
-    },
-    {
-      "category": "wiki",
-      "name": "yahweh-eloha",
-      "full": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha.avif",
-      "full_webp": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha.webp",
-      "full_src": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha.webp",
-      "thumb": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha_thumb.avif",
-      "thumb_webp": "https://assets.wheelofheaven.world/images/wiki/yahweh-eloha_thumb.webp",
       "alt": "AI-generated editorial portrait of Yahweh as an elder Eloha with almond-shaped eyes, long pale hair, and a calm green-lit presence.",
       "caption": "Interpretive portrait for the Yahweh wiki entry and library speaker metadata.",
       "used_on": [

@@ -309,6 +309,7 @@ navbarAvailableLanguages = "Available languages"
 navbarToggleMobile = "Toggle mobile navigation"
 navbarSearchPlaceholder = "Search..."
 navbarSearchSite = "Search site"
+filterClear = "Clear search"
 navbarOpenReadMenu = "Open Read menu"
 navbarReadSection = "Read section"
 navbarSearch = "Search"
@@ -598,12 +599,12 @@ articleFeaturedKicker = "Featured Explainer"
 filterRandom = "Random"
 pagesLabel = "pages"
 # Wiki section index (/wiki/)
-wikiCountSuffix = "articles"
+wikiCountSuffix = "entries"
 wikiCategoryRailTitle = "Browse by topic"
 wikiCategoryRailLede = "Twenty-one threads run through the encyclopedia — tap one to follow it."
 wikiFeaturedTitle = "Featured"
 wikiFeaturedLede = "Anchor entries to start with — the project’s most prominent concepts."
-wikiSearchPlaceholder = "Search articles..."
+wikiSearchPlaceholder = "Search entries..."
 wikiFilterAllTopics = "All Topics"
 wikiFilterGroupAlpha = "Group A–Z"
 wikiFilterGroupBy = "Group articles by"
@@ -612,7 +613,7 @@ wikiFilterGroupDate = "Group by date"
 wikiCardAlsoLabel = "Also:"
 wikiCardMore = "more"
 wikiCardUpdated = "Updated"
-wikiNoResultsTitle = "No articles found"
+wikiNoResultsTitle = "No entries found"
 wikiNoResultsMessage = "Try adjusting your search terms or topic filter."
 wikiCategoriesHeading = "Categories"
 wikiFooterAboutTitle = "About This Encyclopedia"
@@ -819,7 +820,12 @@ readDiscoverTraditions = "Explore traditions"
 footerMoreLinks = "More links"
 
 footerSummary = "Ancient texts, the Elohim hypothesis, and the twelve ages of the Great Year. Read the sources and follow the argument."
+# Title and description matter here: Zola writes /<lang>/index.html twice, once
+# as the language's own root and once as the section content/<lang>/_index.md,
+# in no fixed order. Without these the page could come out with neither.
 [languages.de]
+title = "Wheel of Heaven"
+description = "Eine lange Lesart der Schöpfungsüberlieferungen der Antike durch eine einzige Arbeitshypothese: dass die als Elohim bezeichneten Wesen eine kleine, fortgeschrittene Zivilisation waren, die das Leben auf der Erde gestaltete. Geordnet entlang des Präzessionszyklus, in zwölf Zeitaltern."
 generate_feeds = true
 build_search_index = false
 
@@ -1045,6 +1051,7 @@ navbarAvailableLanguages = "Verfügbare Sprachen"
 navbarToggleMobile = "Mobile Navigation umschalten"
 navbarSearchPlaceholder = "Suchen..."
 navbarSearchSite = "Website durchsuchen"
+filterClear = "Suche zurücksetzen"
 navbarOpenReadMenu = "Lese-Menü öffnen"
 navbarReadSection = "Lese-Bereich"
 navbarSearch = "Suchen"
@@ -1557,6 +1564,8 @@ footerMoreLinks = "Weitere Links"
 
 footerSummary = "Alte Texte, die Elohim-Hypothese und die zwölf Zeitalter des Großen Jahres. Lesen Sie die Quellen und folgen Sie der Argumentation."
 [languages.fr]
+title = "Wheel of Heaven"
+description = "Une longue lecture des traditions de création du monde antique à travers une seule hypothèse de travail : que les êtres appelés Élohim étaient une petite civilisation avancée qui a conçu la vie sur Terre. Organisée selon le cycle de la précession, en douze âges."
 generate_feeds = true
 build_search_index = false
 
@@ -1782,6 +1791,7 @@ navbarAvailableLanguages = "Langues disponibles"
 navbarToggleMobile = "Basculer la navigation mobile"
 navbarSearchPlaceholder = "Rechercher..."
 navbarSearchSite = "Rechercher sur le site"
+filterClear = "Effacer la recherche"
 navbarOpenReadMenu = "Ouvrir le menu Lire"
 navbarReadSection = "Section Lire"
 navbarSearch = "Rechercher"
@@ -2295,6 +2305,8 @@ footerMoreLinks = "Autres liens"
 
 footerSummary = "Textes anciens, hypothèse des Élohim et douze âges de la Grande Année. Lisez les sources et suivez le raisonnement."
 [languages.es]
+title = "Wheel of Heaven"
+description = "Una lectura extensa de las tradiciones de creación del mundo antiguo a través de una única hipótesis de trabajo: que los seres llamados Elohim eran una pequeña civilización avanzada que diseñó la vida en la Tierra. Organizada según el ciclo de la precesión, en doce eras."
 generate_feeds = true
 build_search_index = false
 
@@ -2520,6 +2532,7 @@ navbarAvailableLanguages = "Idiomas disponibles"
 navbarToggleMobile = "Alternar navegación móvil"
 navbarSearchPlaceholder = "Buscar..."
 navbarSearchSite = "Buscar en el sitio"
+filterClear = "Borrar la búsqueda"
 navbarOpenReadMenu = "Abrir menú Leer"
 navbarReadSection = "Sección Leer"
 navbarSearch = "Buscar"
@@ -3032,6 +3045,8 @@ footerMoreLinks = "Más enlaces"
 
 footerSummary = "Textos antiguos, la hipótesis de los Elohim y las doce eras del Gran Año. Lea las fuentes y siga el razonamiento."
 [languages.ru]
+title = "Wheel of Heaven"
+description = "Подробное прочтение преданий о сотворении мира древних культур через единственную рабочую гипотезу: что существа, называемые Элохим, были небольшой развитой цивилизацией, которая спроектировала жизнь на Земле. Организовано по прецессионному циклу, в двенадцати эпохах."
 generate_feeds = true
 build_search_index = false
 
@@ -3134,6 +3149,7 @@ navbarAvailableLanguages = "Доступные языки"
 navbarToggleMobile = "Переключить мобильную навигацию"
 navbarSearchPlaceholder = "Поиск..."
 navbarSearchSite = "Поиск по сайту"
+filterClear = "Очистить поиск"
 navbarOpenReadMenu = "Открыть меню «Читать»"
 navbarReadSection = "Раздел «Читать»"
 navbarSearch = "Поиск"
@@ -3770,6 +3786,8 @@ footerMoreLinks = "Другие ссылки"
 
 footerSummary = "Древние тексты, гипотеза Элохим и двенадцать эпох Великого года. Читайте источники и следите за ходом рассуждений."
 [languages.ja]
+title = "Wheel of Heaven"
+description = "古代世界の創造伝承を、ただひとつの作業仮説を通して読み解く長大な読解。すなわち、エロヒムと呼ばれる存在は、地球上の生命を設計した小さな先進的な文明であった、という仮説です。歳差周期に沿って、十二の時代に編成されています。"
 generate_feeds = true
 build_search_index = false
 
@@ -3872,6 +3890,7 @@ navbarAvailableLanguages = "利用可能な言語"
 navbarToggleMobile = "モバイルナビゲーション切替"
 navbarSearchPlaceholder = "検索..."
 navbarSearchSite = "サイト内検索"
+filterClear = "検索をクリア"
 navbarOpenReadMenu = "「読む」メニューを開く"
 navbarReadSection = "読むセクション"
 navbarSearch = "検索"
@@ -4507,6 +4526,8 @@ footerMoreLinks = "その他のリンク"
 
 footerSummary = "古代の文献、エロヒム仮説、大年の十二の時代。原典を読み、議論の筋道をたどってください。"
 [languages.zh]
+title = "Wheel of Heaven"
+description = "通过一个单一的工作假设，对古代世界创世传统进行的长篇阅读：被称为 Elohim 的存在是一支设计了地球上生命的小型先进文明。按照岁差周期组织，分为十二个时代。"
 generate_feeds = true
 build_search_index = false
 
@@ -4609,6 +4630,7 @@ navbarAvailableLanguages = "可用语言"
 navbarToggleMobile = "切换移动导航"
 navbarSearchPlaceholder = "搜索..."
 navbarSearchSite = "站内搜索"
+filterClear = "清除搜索"
 navbarOpenReadMenu = "打开“阅读”菜单"
 navbarReadSection = "阅读区"
 navbarSearch = "搜索"
@@ -5245,6 +5267,8 @@ footerMoreLinks = "更多链接"
 
 footerSummary = "古代文献、埃洛希姆假说与大年的十二个时代。阅读原典，了解论证的脉络。"
 [languages.zh-Hant]
+title = "Wheel of Heaven"
+description = "透過一個單一的工作假設，對古代世界創世傳統進行的長篇閱讀：被稱為 Elohim 的存在是一支設計了地球上生命的小型先進文明。依照歲差週期組織，分為十二個時代。"
 generate_feeds = true
 build_search_index = false
 
@@ -5326,6 +5350,7 @@ navbarAvailableLanguages = "可用語言"
 navbarToggleMobile = "切換行動導覽"
 navbarSearchPlaceholder = "搜尋..."
 navbarSearchSite = "站內搜尋"
+filterClear = "清除搜尋"
 navbarOpenReadMenu = "開啟「閱讀」選單"
 navbarReadSection = "閱讀區"
 navbarSearch = "搜尋"
@@ -5961,6 +5986,8 @@ footerMoreLinks = "更多連結"
 
 footerSummary = "古代文獻、埃洛希姆假說與大年的十二個時代。閱讀原典，了解論證的脈絡。"
 [languages.ko]
+title = "Wheel of Heaven"
+description = "고대 세계의 창조 전승을 하나의 작업 가설을 통해 길게 읽어내는 작업입니다. 그 가설이란, 엘로힘이라 불리는 존재가 지구상의 생명을 설계한 작은 선진 문명이었다는 것입니다. 세차 주기에 따라 열두 시대로 정리되어 있습니다."
 generate_feeds = true
 build_search_index = false
 
@@ -6042,6 +6069,7 @@ navbarAvailableLanguages = "사용 가능한 언어"
 navbarToggleMobile = "모바일 내비게이션 전환"
 navbarSearchPlaceholder = "검색..."
 navbarSearchSite = "사이트 검색"
+filterClear = "검색 지우기"
 navbarOpenReadMenu = "읽기 메뉴 열기"
 navbarReadSection = "읽기 섹션"
 navbarSearch = "검색"
@@ -6675,6 +6703,8 @@ footerMoreLinks = "더 많은 링크"
 
 footerSummary = "고대 문헌, 엘로힘 가설, 대년의 열두 시대. 원전을 읽고 논거를 따라가 보세요."
 [languages.he]
+title = "Wheel of Heaven"
+description = "קריאה ארוכה של מסורות הבריאה של העולם העתיק דרך השערת עבודה אחת: שהיצורים הנקראים אלוהים היו ציוויליזציה קטנה ומתקדמת שעיצבה את החיים על פני כדור הארץ. מסודר לפי מחזור הנקיפה, בשנים‑עשר עידנים."
 generate_feeds = true
 build_search_index = false
 
@@ -6900,6 +6930,7 @@ navbarAvailableLanguages = "שפות זמינות"
 navbarToggleMobile = "פתיחת תפריט נייד"
 navbarSearchPlaceholder = "חיפוש..."
 navbarSearchSite = "חיפוש באתר"
+filterClear = "ניקוי החיפוש"
 navbarOpenReadMenu = "פתיחת תפריט הקריאה"
 navbarReadSection = "מדור הקריאה"
 navbarSearch = "חיפוש"

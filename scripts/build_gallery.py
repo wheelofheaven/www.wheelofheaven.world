@@ -15,6 +15,7 @@ Usage:  python scripts/build_gallery.py   (from the www repo root)
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,6 +59,7 @@ EXCLUDE_NAMES = {
     "bird-of-paradise",
     "saurian-experiments",
     "zara_san",
+    "zara_zinsfuss_2026",
 }
 
 # Whole categories to keep out of the gallery.
@@ -136,7 +138,10 @@ def main() -> int:
         d = ASSETS / cat
         if not d.is_dir():
             continue
-        fulls = sorted(p for p in d.glob("*.avif") if not p.stem.endswith("_thumb"))
+        # Only what the assets repository serves: an old version kept as a local
+        # file is not on the CDN and would be a broken tile.
+        served = set(subprocess.run(["git", "ls-tree", "--name-only", "origin/main", "."], cwd=d, capture_output=True, text=True, check=True).stdout.split("\n"))
+        fulls = sorted(p for p in d.glob("*.avif") if p.name in served and not p.stem.endswith("_thumb"))
         for p in fulls:
             name = p.stem
             if name in EXCLUDE_NAMES:
