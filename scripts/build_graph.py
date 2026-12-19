@@ -524,7 +524,8 @@ def build(core_dir: Path | None) -> dict:
     seen = set()
     out_links = []
     dangling = collections.Counter()
-    for a, b, ty in links:
+    # Some come out of sets: sort, so an unchanged corpus gives an unchanged file and layout.
+    for a, b, ty in sorted(links):
         if a == b:
             continue
         if a not in nodes or b not in nodes:
