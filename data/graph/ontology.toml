@@ -5,7 +5,7 @@
 [[kinds]]
 key = "topic"
 name = "Topics"
-desc = "A theme, tradition, figure, method or field that runs across the corpus — the hubs. Ringed."
+desc = "A theme, tradition, figure, method or field that runs across the corpus — the hubs."
 
 [[kinds]]
 key = "wiki"

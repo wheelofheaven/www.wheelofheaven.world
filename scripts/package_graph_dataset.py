@@ -72,7 +72,7 @@ Every page, topic, core claim and cited source on [Wheel of Heaven](https://www.
 
 | File | What it holds |
 |---|---|
-| `graph.json` | The whole graph as published on the site: `nodes` (id, kind, label, url, meta, desc) and `links` (`[source, target, type]`). |
+| `graph.json` | The whole graph as published on the site: `nodes` (id, kind, label, url, meta, desc, and aliases where a page has other names) and `links` (`[source, target, type]`). |
 | `nodes.jsonl` | One node per line (viewer-friendly). |
 | `links.jsonl` | One link per line: `source`, `target`, `type`. |
 | `topics.json` | The topic index behind the site's [topic pages](https://www.wheelofheaven.world/topics/): per topic its name, kind, description, broader and narrower topics, and every page filed under it by section; `by_page` maps each page to its topics. |

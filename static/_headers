@@ -46,6 +46,14 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Content-Disposition: inline; filename="wheel-of-heaven-graph.json"
 
+# What /graph/ draws from (positions, then descriptions). Requested with a ?h= content
+# hash, and the page checks that the pair belongs together.
+/graph/view.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/graph/detail.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Service worker - no cache (needs fresh checks)
 /sw.js
   Cache-Control: no-cache

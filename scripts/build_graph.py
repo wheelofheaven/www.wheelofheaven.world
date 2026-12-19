@@ -17,9 +17,11 @@ data/graph/topics.json and one generated stub per topic under content/topics/
           page → core claim (core_claim_ids), claim → claim (dependencies),
           timeline age → next age, source → citing page and source → topic.
 
-Each node: id, kind, label, url, meta, desc. Each link: [source, target, type].
-The renderer (themes/bifrost/static/js/knowledge-graph.js) lays it out in the
-browser, so this file stays small and the layout follows the data.
+Each node: id, kind, label, url, meta, desc, aliases. Each link: [source, target,
+type]. At the end it runs scripts/layout_graph.mjs (Node), which works out every
+position and writes static/graph/view.json and detail.json: what the renderer
+(themes/bifrost/static/js/knowledge-graph.js) draws, so the browser lays out
+nothing. All three files are committed, since the Cloudflare build runs Zola only.
 
 Run: `mise run graph` (or python3 scripts/build_graph.py [--core ../core]).
 The run prints a coverage report: topics nothing is filed under, and pages that
@@ -33,6 +35,8 @@ import collections
 import math
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -85,6 +89,7 @@ TRADITION_TOPIC = {
     "tenrikyo": "new-religions",
     "cheondogyo": "new-religions",
     "jain": "india-and-persia",
+    "buddhist": "india-and-persia",
     "shinto": "folklore",
     "korean": "folklore",
 }
@@ -373,6 +378,9 @@ def build(core_dir: Path | None) -> dict:
             }
             if extra.get("claim_type"):
                 node["claim"] = extra["claim_type"]
+            names = [a for a in extra.get("alternative_names", []) or [] if isinstance(a, str)]
+            if names:
+                node["aliases"] = names
             nodes[node_id] = node
             match_text = " ".join(
                 [title, desc, fm.get("description", ""), str(extra.get("category", "")), slug.replace("-", " ")]
@@ -568,6 +576,10 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+    node = shutil.which("node")
+    if not node:
+        sys.exit("node not found: view.json and detail.json would no longer match graph.json. Run via `mise run graph`.")
+    subprocess.run([node, str(ROOT / "scripts" / "layout_graph.mjs")], check=True)
     TOPICS_OUT.write_text(json.dumps(TOPIC_INDEX, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     write_topic_pages(TOPIC_INDEX)
     for lang in LANGS:
