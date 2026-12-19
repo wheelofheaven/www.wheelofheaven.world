@@ -1,6 +1,7 @@
 # How to read /graph/: the kinds of node and the relations between them.
 # Rendered as the key under the graph (templates/graph.html); the colour of each
-# kind is the --kg-<key> token in themes/bifrost/sass/pages/_graph.scss.
+# kind is the --kg-<key> token in themes/bifrost/sass/pages/_graph.scss,
+# and `section` the site section whose icon it wears (data/icons.json).
 
 [[kinds]]
 key = "topic"
@@ -9,26 +10,31 @@ desc = "A theme, tradition, figure, method or field that runs across the corpus 
 
 [[kinds]]
 key = "wiki"
+section = "wiki"
 name = "Encyclopedia"
 desc = "An encyclopedia entry: a term, a figure, a place or a concept."
 
 [[kinds]]
 key = "article"
+section = "articles"
 name = "Articles"
 desc = "A long-form Explainer built around one idea."
 
 [[kinds]]
 key = "timeline"
+section = "timeline"
 name = "Timeline"
 desc = "One of the twelve precessional ages, or the chronology around them."
 
 [[kinds]]
 key = "book"
+section = "library"
 name = "Library"
 desc = "A source text in the library, original or in the corpus's own translation."
 
 [[kinds]]
 key = "news"
+section = "news"
 name = "Newsroom"
 desc = "A dispatch: a current event read through the canon."
 
@@ -44,6 +50,7 @@ desc = "A durable claim record in the research core, ringed by its public label.
 
 [[kinds]]
 key = "source"
+section = "sources"
 name = "Sources"
 desc = "A book, paper or film a page cites. The small dots."
 
