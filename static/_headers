@@ -54,6 +54,18 @@
 /graph/detail.json
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+# Data behind the site search, one file per language (bifrost
+# templates/search-index.html). Zola can only write a page, so name the type here.
+/search-index/
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*/search-index/
+  Content-Type: application/json; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 # Service worker - no cache (needs fresh checks)
 /sw.js
   Cache-Control: no-cache
