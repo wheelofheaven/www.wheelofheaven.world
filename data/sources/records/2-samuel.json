@@ -16,5 +16,42 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "2 Samuel",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "2-samuel-woh",
+      "titles": {
+        "en": "2 Samuel",
+        "de": "2. Samuel",
+        "es": "2 Samuel",
+        "fr": "2 Samuel",
+        "ja": "サムエル記下",
+        "ko": "사무엘하",
+        "ru": "2-я книга Царств",
+        "zh": "撒母耳记下",
+        "zh-Hant": "撒母耳記下",
+        "he": "שְׁמוּאֵל ב"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "2-samuel",
+      "titles": {
+        "en": "2 Samuel",
+        "de": "2. Samuel",
+        "fr": "2 Samuel",
+        "es": "2 Samuel",
+        "ru": "2-я книга Царств",
+        "ja": "サムエル記下",
+        "zh": "撒母耳记下",
+        "zh-Hant": "撒母耳記下",
+        "ko": "사무엘하",
+        "he": "שְׁמוּאֵל ב"
+      },
+      "edition": ""
+    }
+  ]
 }

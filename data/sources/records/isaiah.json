@@ -77,5 +77,42 @@
     }
   ],
   "cite_count": 13,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Isaiah",
+  "note": "",
+  "letter": "I",
+  "library": [
+    {
+      "slug": "isaiah-woh",
+      "titles": {
+        "en": "Isaiah",
+        "de": "Jesaja",
+        "es": "Isaías",
+        "fr": "Ésaïe",
+        "ja": "イザヤ書",
+        "ko": "이사야",
+        "ru": "Исаия",
+        "zh": "以赛亚书",
+        "zh-Hant": "以賽亞書",
+        "he": "יְשַׁעְיָהוּ"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "isaiah",
+      "titles": {
+        "en": "Isaiah",
+        "de": "Jesaja",
+        "fr": "Ésaïe",
+        "es": "Isaías",
+        "ru": "Исаия",
+        "ja": "イザヤ書",
+        "zh": "以赛亚书",
+        "zh-Hant": "以賽亞書",
+        "ko": "이사야",
+        "he": "יְשַׁעְיָהוּ"
+      },
+      "edition": ""
+    }
+  ]
 }

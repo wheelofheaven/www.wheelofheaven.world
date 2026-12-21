@@ -27,6 +27,11 @@
     },
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "Are the Watchers and the Nephilim the Same?",
       "path": "/articles/watchers-and-the-nephilim/"
     },
@@ -76,6 +81,10 @@
       "path": "/wiki/tree-of-life/"
     }
   ],
-  "cite_count": 12,
-  "licensing_status": "licensed"
+  "cite_count": 13,
+  "licensing_status": "licensed",
+  "name": "Genesis 1–11: A Continental Commentary",
+  "note": "",
+  "letter": "G",
+  "library": []
 }

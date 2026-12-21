@@ -21,5 +21,28 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "public_domain"
+  "licensing_status": "public_domain",
+  "name": "Hermetica",
+  "note": "",
+  "letter": "H",
+  "library": [
+    {
+      "slug": "corpus-hermeticum",
+      "titles": {
+        "en": "Corpus Hermeticum",
+        "grc": "Ἑρμοῦ τοῦ Τρισμεγίστου",
+        "la": "Corpus Hermeticum",
+        "de": "Corpus Hermeticum",
+        "fr": "Corpus Hermeticum",
+        "es": "Corpus Hermeticum",
+        "ru": "Герметический корпус",
+        "ja": "ヘルメス文書",
+        "zh": "赫尔墨斯文集",
+        "zh-Hant": "赫密士文集",
+        "ko": "헤르메스 문헌",
+        "he": "הקורפוס ההרמטי"
+      },
+      "edition": ""
+    }
+  ]
 }

@@ -17,5 +17,26 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Joel",
+  "note": "",
+  "letter": "J",
+  "library": [
+    {
+      "slug": "joel",
+      "titles": {
+        "en": "Joel",
+        "de": "Joel",
+        "fr": "Joël",
+        "es": "Joel",
+        "ru": "Иоиль",
+        "ja": "ヨエル書",
+        "zh": "约珥书",
+        "zh-Hant": "約珥書",
+        "ko": "요엘",
+        "he": "יוֹאֵל"
+      },
+      "edition": ""
+    }
+  ]
 }

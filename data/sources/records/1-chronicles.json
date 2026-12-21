@@ -16,5 +16,26 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "1 Chronicles",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "1-chronicles",
+      "titles": {
+        "en": "1 Chronicles",
+        "de": "1. Chronik",
+        "fr": "1 Chroniques",
+        "es": "1 Crónicas",
+        "ru": "1-я книга Паралипоменон",
+        "ja": "歴代誌上",
+        "zh": "历代志上",
+        "zh-Hant": "歷代志上",
+        "ko": "역대상",
+        "he": "דִּבְרֵי הַיָּמִים א"
+      },
+      "edition": ""
+    }
+  ]
 }

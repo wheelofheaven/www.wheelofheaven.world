@@ -25,6 +25,11 @@
     },
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "The Flood Was a Reset, Not a Punishment",
       "path": "/articles/the-flood-was-a-reset-not-a-punishment/"
     },
@@ -49,6 +54,10 @@
       "path": "/wiki/reference-corpus-of-the-raelian-canon/"
     }
   ],
-  "cite_count": 7,
-  "licensing_status": "public_domain"
+  "cite_count": 8,
+  "licensing_status": "public_domain",
+  "name": "Epic of Gilgamesh",
+  "note": "",
+  "letter": "E",
+  "library": []
 }

@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Review of Nuclear War: A Scenario, The Daily Telegraph",
+  "note": "The case that the book’s prose is pulp-thriller apocalyptic — the register critique",
+  "letter": "R",
+  "library": []
 }

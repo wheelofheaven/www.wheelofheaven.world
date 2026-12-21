@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Can We Stop a Nuclear Apocalypse?, The New York Times",
+  "note": "The review faulting Nuclear War: A Scenario for offering no program",
+  "letter": "C",
+  "library": []
 }

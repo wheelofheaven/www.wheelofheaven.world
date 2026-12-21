@@ -12,6 +12,11 @@
   "cited_by": [
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "The Rain Over Helicon",
       "path": "/articles/the-rain-over-helicon/"
     },
@@ -21,6 +26,10 @@
       "path": "/articles/the-world-behind-the-odyssey/"
     }
   ],
-  "cite_count": 2,
-  "licensing_status": "unverified"
+  "cite_count": 3,
+  "licensing_status": "unverified",
+  "name": "The Structural Study of Myth",
+  "note": "Journal of American Folklore 68 — the mytheme, the rival relational unit to Thompson’s content-based motif",
+  "letter": "S",
+  "library": []
 }

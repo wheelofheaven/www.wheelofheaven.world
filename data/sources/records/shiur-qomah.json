@@ -25,5 +25,26 @@
     }
   ],
   "cite_count": 2,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Shi’ur Qomah",
+  "note": "",
+  "letter": "S",
+  "library": [
+    {
+      "slug": "shiur-qomah-woh",
+      "titles": {
+        "en": "Shi'ur Qomah",
+        "de": "Schiur Komah",
+        "es": "Shi'ur Qomah",
+        "fr": "Shi'ur Qomah",
+        "ja": "シウル・コマー",
+        "ko": "쉬우르 코마",
+        "ru": "Шиур Кома",
+        "zh": "希乌尔·科玛",
+        "zh-Hant": "希烏爾·科瑪",
+        "he": "שִׁעוּר קוֹמָה"
+      },
+      "edition": "WoH, 2026"
+    }
+  ]
 }

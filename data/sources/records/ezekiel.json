@@ -47,6 +47,11 @@
     },
     {
       "section": "wiki",
+      "title": "Puy-de-Lassolas Encounter",
+      "path": "/wiki/puy-de-lassolas-encounter/"
+    },
+    {
+      "section": "wiki",
       "title": "Wheel of Heaven",
       "path": "/wiki/wheel-of-heaven/"
     },
@@ -56,6 +61,43 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 9,
-  "licensing_status": "unverified"
+  "cite_count": 10,
+  "licensing_status": "unverified",
+  "name": "Ezekiel",
+  "note": "",
+  "letter": "E",
+  "library": [
+    {
+      "slug": "ezekiel-woh",
+      "titles": {
+        "en": "Ezekiel",
+        "de": "Hesekiel",
+        "es": "Ezequiel",
+        "fr": "Ézéchiel",
+        "ja": "エゼキエル書",
+        "ko": "에스겔",
+        "ru": "Иезекииль",
+        "zh": "以西结书",
+        "zh-Hant": "以西結書",
+        "he": "יְחֶזְקֵאל"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "ezekiel",
+      "titles": {
+        "en": "Ezekiel",
+        "de": "Hesekiel",
+        "fr": "Ézéchiel",
+        "es": "Ezequiel",
+        "ru": "Иезекииль",
+        "ja": "エゼキエル書",
+        "zh": "以西结书",
+        "zh-Hant": "以西結書",
+        "ko": "에스겔",
+        "he": "יְחֶזְקֵאל"
+      },
+      "edition": ""
+    }
+  ]
 }

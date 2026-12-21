@@ -22,6 +22,11 @@
     },
     {
       "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    },
+    {
+      "section": "articles",
       "title": "The Translator's Wager",
       "path": "/articles/the-translators-wager/"
     },
@@ -41,6 +46,28 @@
       "path": "/wiki/genesis/"
     }
   ],
-  "cite_count": 6,
-  "licensing_status": "unverified"
+  "cite_count": 7,
+  "licensing_status": "unverified",
+  "name": "Atrahasis",
+  "note": "",
+  "letter": "A",
+  "library": [
+    {
+      "slug": "atrahasis-woh",
+      "titles": {
+        "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
+        "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
+        "es": "Atra-ḫasis (La epopeya babilónica del diluvio)",
+        "fr": "Atra-ḫasîs (L'épopée babylonienne du déluge)",
+        "ja": "アトラ・ハシース",
+        "ko": "아트라하시스",
+        "ru": "Атрахасис",
+        "zh": "阿特拉哈西斯",
+        "zh-Hant": "阿特拉哈西斯",
+        "akk": "Atra-ḫasīs",
+        "he": "אתרחסיס (עלילת המבול הבבלית)"
+      },
+      "edition": "WoH, 2026"
+    }
+  ]
 }

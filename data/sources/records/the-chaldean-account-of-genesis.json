@@ -21,5 +21,26 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "public_domain"
+  "licensing_status": "public_domain",
+  "name": "The Chaldean Account of Genesis",
+  "note": "",
+  "letter": "C",
+  "library": [
+    {
+      "slug": "chaldean-account-of-genesis",
+      "titles": {
+        "en": "The Chaldean Account of Genesis",
+        "de": "Der chaldäische Bericht der Genesis",
+        "fr": "Le récit chaldéen de la Genèse",
+        "es": "El relato caldeo del Génesis",
+        "ru": "Халдейское сказание о Бытии",
+        "ja": "カルデア人の創世記",
+        "zh": "迦勒底创世记",
+        "zh-Hant": "迦勒底創世記",
+        "ko": "칼데아인의 창세기",
+        "he": "סיפור הבריאה הכשדי"
+      },
+      "edition": ""
+    }
+  ]
 }

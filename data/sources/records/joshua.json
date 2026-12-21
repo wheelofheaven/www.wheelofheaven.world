@@ -27,5 +27,42 @@
     }
   ],
   "cite_count": 3,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Joshua",
+  "note": "",
+  "letter": "J",
+  "library": [
+    {
+      "slug": "joshua-woh",
+      "titles": {
+        "en": "Joshua",
+        "de": "Josua",
+        "es": "Josué",
+        "fr": "Josué",
+        "ja": "ヨシュア記",
+        "ko": "여호수아",
+        "ru": "Иисус Навин",
+        "zh": "约书亚记",
+        "zh-Hant": "約書亞記",
+        "he": "יְהוֹשֻׁעַ"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "joshua",
+      "titles": {
+        "en": "Joshua",
+        "de": "Josua",
+        "fr": "Josué",
+        "es": "Josué",
+        "ru": "Иисус Навин",
+        "ja": "ヨシュア記",
+        "zh": "约书亚记",
+        "zh-Hant": "約書亞記",
+        "ko": "여호수아",
+        "he": "יְהוֹשֻׁעַ"
+      },
+      "edition": ""
+    }
+  ]
 }

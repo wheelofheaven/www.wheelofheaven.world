@@ -16,11 +16,20 @@
   ],
   "cited_by": [
     {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
       "section": "wiki",
       "title": "Antediluvian",
       "path": "/wiki/antediluvian/"
     }
   ],
-  "cite_count": 1,
-  "licensing_status": "licensed"
+  "cite_count": 2,
+  "licensing_status": "licensed",
+  "name": "The Origins of the World’s Mythologies",
+  "note": "",
+  "letter": "O",
+  "library": []
 }

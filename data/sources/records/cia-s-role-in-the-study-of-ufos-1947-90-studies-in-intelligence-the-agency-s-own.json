@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "CIA’s Role in the Study of UFOs, 1947–90, Studies in Intelligence",
+  "note": "The agency’s own admission that U-2 and OXCART flights accounted for a large share of UFO reports, and that concealment fed the conspiracy",
+  "letter": "C",
+  "library": []
 }

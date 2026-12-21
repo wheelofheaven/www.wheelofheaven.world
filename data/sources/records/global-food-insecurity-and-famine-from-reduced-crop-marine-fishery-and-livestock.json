@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Global food insecurity and famine from reduced crop, marine fishery and livestock production due to climate disruption from nuclear war soot injection, Nature Food 3",
+  "note": "The ~5 billion famine-dead estimate Jacobsen’s Part V rests on",
+  "letter": "G",
+  "library": []
 }

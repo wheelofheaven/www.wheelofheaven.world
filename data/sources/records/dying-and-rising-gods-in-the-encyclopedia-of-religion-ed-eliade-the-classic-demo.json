@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Dying and Rising Gods",
+  "note": "In The Encyclopedia of Religion, ed. Eliade — the classic demonstration that a famous cross-cultural pattern can dissolve under scrutiny; the deflationary control on everything this article does",
+  "letter": "D",
+  "library": []
 }

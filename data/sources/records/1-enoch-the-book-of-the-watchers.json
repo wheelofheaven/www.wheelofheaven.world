@@ -12,6 +12,11 @@
   "cited_by": [
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "Unsealed in Year One",
       "path": "/articles/unsealed-in-year-one/"
     },
@@ -56,6 +61,10 @@
       "path": "/wiki/watchers/"
     }
   ],
-  "cite_count": 9,
-  "licensing_status": "unverified"
+  "cite_count": 10,
+  "licensing_status": "unverified",
+  "name": "1 Enoch (The Book of the Watchers)",
+  "note": "",
+  "letter": "#",
+  "library": []
 }

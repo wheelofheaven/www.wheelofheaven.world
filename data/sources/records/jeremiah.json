@@ -15,5 +15,42 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Jeremiah",
+  "note": "",
+  "letter": "J",
+  "library": [
+    {
+      "slug": "jeremiah-woh",
+      "titles": {
+        "en": "Jeremiah",
+        "de": "Jeremia",
+        "es": "Jeremías",
+        "fr": "Jérémie",
+        "ja": "エレミヤ書",
+        "ko": "예레미야",
+        "ru": "Иеремия",
+        "zh": "耶利米书",
+        "zh-Hant": "耶利米書",
+        "he": "יִרְמְיָהוּ"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "jeremiah",
+      "titles": {
+        "en": "Jeremiah",
+        "de": "Jeremia",
+        "fr": "Jérémie",
+        "es": "Jeremías",
+        "ru": "Иеремия",
+        "ja": "エレミヤ書",
+        "zh": "耶利米书",
+        "zh-Hant": "耶利米書",
+        "ko": "예레미야",
+        "he": "יִרְמְיָהוּ"
+      },
+      "edition": ""
+    }
+  ]
 }

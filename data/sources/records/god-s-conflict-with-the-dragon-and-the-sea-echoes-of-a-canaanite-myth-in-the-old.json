@@ -14,8 +14,17 @@
       "section": "articles",
       "title": "The Dragon Curve",
       "path": "/articles/the-dragon-curve/"
+    },
+    {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
     }
   ],
-  "cite_count": 1,
-  "licensing_status": "unverified"
+  "cite_count": 2,
+  "licensing_status": "unverified",
+  "name": "God’s Conflict with the Dragon and the Sea: Echoes of a Canaanite Myth in the Old Testament",
+  "note": "The demonstration that the biblical dragon material is Canaanite rather than Babylonian; the Isaiah 27:1 / KTU 1.5 parallel; the historicization and eschatologization of the combat myth",
+  "letter": "G",
+  "library": []
 }

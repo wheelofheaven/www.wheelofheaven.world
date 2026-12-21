@@ -11,11 +11,20 @@
   "topics": [],
   "cited_by": [
     {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
       "section": "wiki",
       "title": "Sumerian King List",
       "path": "/wiki/sumerian-king-list/"
     }
   ],
-  "cite_count": 1,
-  "licensing_status": "unverified"
+  "cite_count": 2,
+  "licensing_status": "unverified",
+  "name": "Berossos and Manetho, Introduced and Translated: Native Traditions in Ancient Mesopotamia and Egypt",
+  "note": "The Oannes fragments: the being from the sea who taught ‘letters and sciences and arts of every kind’",
+  "letter": "B",
+  "library": []
 }

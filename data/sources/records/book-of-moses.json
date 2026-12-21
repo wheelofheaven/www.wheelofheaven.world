@@ -14,5 +14,26 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Book of Moses",
+  "note": "",
+  "letter": "B",
+  "library": [
+    {
+      "slug": "book-of-moses",
+      "titles": {
+        "en": "The Book of Moses",
+        "de": "Das Buch Mose",
+        "fr": "Le Livre de Moïse",
+        "es": "El Libro de Moisés",
+        "ru": "Книга Моисея",
+        "ja": "モーセ書",
+        "zh": "摩西书",
+        "zh-Hant": "摩西書",
+        "ko": "모세서",
+        "he": "ספר משה"
+      },
+      "edition": ""
+    }
+  ]
 }

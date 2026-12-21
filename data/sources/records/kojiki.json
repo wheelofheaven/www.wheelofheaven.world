@@ -20,5 +20,26 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Kojiki (古事記)",
+  "note": "",
+  "letter": "K",
+  "library": [
+    {
+      "slug": "kojiki-woh",
+      "titles": {
+        "en": "Kojiki (Records of Ancient Matters)",
+        "ja": "古事記",
+        "de": "Kojiki (Aufzeichnungen alter Begebenheiten)",
+        "fr": "Kojiki (Chronique des faits anciens)",
+        "es": "Kojiki (Registro de cosas antiguas)",
+        "ru": "Кодзики (Записи о деяниях древности)",
+        "zh": "古事记",
+        "zh-Hant": "古事記",
+        "ko": "고사기",
+        "he": "קוג׳יקי (רשומות של דברים עתיקים)"
+      },
+      "edition": "WoH, 2026"
+    }
+  ]
 }

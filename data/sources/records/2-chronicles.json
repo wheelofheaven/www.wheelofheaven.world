@@ -16,5 +16,26 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "2 Chronicles",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "2-chronicles",
+      "titles": {
+        "en": "2 Chronicles",
+        "de": "2. Chronik",
+        "fr": "2 Chroniques",
+        "es": "2 Crónicas",
+        "ru": "2-я книга Паралипоменон",
+        "ja": "歴代誌下",
+        "zh": "历代志下",
+        "zh-Hant": "歷代志下",
+        "ko": "역대하",
+        "he": "דִּבְרֵי הַיָּמִים ב"
+      },
+      "edition": ""
+    }
+  ]
 }

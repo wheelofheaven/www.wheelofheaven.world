@@ -71,10 +71,19 @@
     },
     {
       "section": "wiki",
+      "title": "Puy-de-Lassolas Encounter",
+      "path": "/wiki/puy-de-lassolas-encounter/"
+    },
+    {
+      "section": "wiki",
       "title": "Tabernacle",
       "path": "/wiki/tabernacle/"
     }
   ],
-  "cite_count": 12,
-  "licensing_status": "unverified"
+  "cite_count": 13,
+  "licensing_status": "unverified",
+  "name": "Aliens Adored: Raël’s UFO Religion",
+  "note": "",
+  "letter": "A",
+  "library": []
 }

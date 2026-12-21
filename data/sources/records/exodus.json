@@ -67,5 +67,42 @@
     }
   ],
   "cite_count": 11,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Exodus",
+  "note": "",
+  "letter": "E",
+  "library": [
+    {
+      "slug": "exodus-woh",
+      "titles": {
+        "en": "Exodus",
+        "de": "Exodus",
+        "es": "Éxodo",
+        "fr": "Exode",
+        "ja": "出エジプト記",
+        "ko": "출애굽기",
+        "ru": "Исход",
+        "zh": "出埃及记",
+        "zh-Hant": "出埃及記",
+        "he": "שְׁמוֹת"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "exodus",
+      "titles": {
+        "he": "שְׁמוֹת",
+        "en": "Exodus",
+        "de": "2. Mose (Exodus)",
+        "es": "Éxodo",
+        "fr": "Exode",
+        "ru": "Исход",
+        "ja": "出エジプト記",
+        "zh": "出埃及记",
+        "ko": "출애굽기",
+        "zh-Hant": "出埃及記"
+      },
+      "edition": ""
+    }
+  ]
 }

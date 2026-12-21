@@ -11,6 +11,11 @@
   "topics": [],
   "cited_by": [
     {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    },
+    {
       "section": "timeline",
       "title": "Age of Aquarius",
       "path": "/timeline/age-of-aquarius/"
@@ -26,6 +31,44 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 3,
-  "licensing_status": "unverified"
+  "cite_count": 4,
+  "licensing_status": "unverified",
+  "name": "Revelation",
+  "note": "",
+  "letter": "R",
+  "library": [
+    {
+      "slug": "revelation-woh",
+      "titles": {
+        "en": "Revelation",
+        "de": "Offenbarung",
+        "es": "Apocalipsis",
+        "fr": "Apocalypse",
+        "ja": "ヨハネの黙示録",
+        "ko": "요한계시록",
+        "ru": "Откровение",
+        "zh": "启示录",
+        "zh-Hant": "啟示錄",
+        "grc": "ΑΠΟΚΑΛΥΨΙΣ ΙΩΑΝΝΟΥ",
+        "he": "התגלות"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "revelation",
+      "titles": {
+        "en": "Revelation",
+        "de": "Offenbarung",
+        "fr": "Apocalypse",
+        "es": "Apocalipsis",
+        "ru": "Откровение",
+        "ja": "ヨハネの黙示録",
+        "zh": "启示录",
+        "zh-Hant": "啟示錄",
+        "ko": "요한계시록",
+        "he": "התגלות"
+      },
+      "edition": ""
+    }
+  ]
 }

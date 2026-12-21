@@ -19,6 +19,11 @@
   "cited_by": [
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "The Infinite in Both Directions",
       "path": "/articles/the-infinite-in-both-directions/"
     },
@@ -153,6 +158,10 @@
       "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 27,
-  "licensing_status": "unknown"
+  "cite_count": 28,
+  "licensing_status": "unknown",
+  "name": "Hamlet’s Mill: An Essay Investigating the Origins of Human Knowledge and Its Transmission Through Myth",
+  "note": "",
+  "letter": "H",
+  "library": []
 }

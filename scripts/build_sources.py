@@ -38,6 +38,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import unicodedata
 import sys
 import tomllib
 from pathlib import Path
@@ -49,6 +50,7 @@ CITED_BY_OUTPUT_PATH = PROJECT_ROOT / "data" / "sources" / "cited-by.json"
 BY_ID_OUTPUT_PATH = PROJECT_ROOT / "data" / "sources" / "by-id.json"
 RECORDS_DIR = PROJECT_ROOT / "data" / "sources" / "records"
 LICENSING_PATH = PROJECT_ROOT / "data" / "sources" / "licensing.json"
+LIBRARY_CATALOG_PATH = PROJECT_ROOT / "data" / "library" / "catalog.json"
 CONTENT_ROOT = PROJECT_ROOT / "content"
 SOURCE_PAGES_DIR = CONTENT_ROOT / "sources" / "_generated"
 SOURCE_PAGE_LOCALES = ("en", "de", "es", "fr", "he", "ja", "ko", "ru", "zh", "zh-Hant")
@@ -107,6 +109,73 @@ def normalize_title_quotes(title: str) -> str:
     title = re.sub(r'(^|[\s(\[{—–-])"', "\\1“", title)
     title = title.replace('"', "”")
     return title
+
+
+def split_title(title: str) -> tuple[str, str]:
+    """(title, note). Inline references often carry a remark in their title,
+    "The Folktale (the working definition of the motif: ...)" or
+    "Bedtime Story — The New York Review of Books, ...". As a heading that ran
+    to eight lines, so the remark becomes a note of its own. Short additions
+    stay: they are usually part of the title."""
+    starts = [i for i in (title.find(" (", 5), title.find(" — ", 5)) if i > 0]
+    if not starts:
+        return title, ""
+    # "(the edition that proved ...)" is a remark, "(The Book of the Watchers,
+    # Book of Parables ...)" may be the title: a capital needs more length.
+    remark = title[min(starts) :].lstrip(" (—")[:1].islower()
+    if len(title) - min(starts) < (40 if remark else 70):
+        return title, ""
+    name, note = title[: min(starts)], title[min(starts) :].strip()
+    if note.startswith("—"):
+        note = note[1:].strip()
+    else:
+        depth = 0
+        for end, char in enumerate(note):
+            depth += (char == "(") - (char == ")")
+            if depth == 0:
+                break
+        if end == len(note) - 1 and depth == 0:
+            note = note[1:-1].strip()
+    if not note[1:2].isupper():  # arXiv
+        note = note[:1].upper() + note[1:]
+    return name.rstrip(" ,;:"), note
+
+
+LEADING_ARTICLE_RE = re.compile(
+    r"^(?:the|an?|les?|la|der|die|das|il|gli|el|los|las)\s+|^l['’]", re.IGNORECASE
+)
+
+
+def sort_title(title: str) -> str:
+    """The title as a library files it: no opening quote, no leading article,
+    no accents."""
+    plain = title.lstrip("‘’“”'\"«[( ").casefold()
+    plain = LEADING_ARTICLE_RE.sub("", plain) or plain
+    plain = unicodedata.normalize("NFKD", plain)
+    return "".join(c for c in plain if not unicodedata.combining(c)).lstrip("‘’ʿʾ'\"")
+
+
+def index_letter(title: str) -> str:
+    first = sort_title(title)[:1].upper()
+    return first if "A" <= first <= "Z" else "#"
+
+
+def library_books() -> dict[str, list[dict]]:
+    """Source id → the editions of that work in /library/."""
+    if not LIBRARY_CATALOG_PATH.is_file():
+        return {}
+    books: dict[str, list[dict]] = {}
+    for book in json.loads(LIBRARY_CATALOG_PATH.read_text(encoding="utf-8"))["books"]:
+        if book.get("status") not in ("complete", "partial"):
+            continue
+        slug = book["slug"]
+        meta_path = LIBRARY_CATALOG_PATH.parent / slug / "_meta.json"
+        titles = json.loads(meta_path.read_text(encoding="utf-8")).get("titles", {}) if meta_path.is_file() else {}
+        entry = {"slug": slug, "titles": titles or {"en": slug}, "edition": book.get("shortVersionTitle") or ""}
+        # The Wheel of Heaven translation first.
+        for key in {book.get("source_id"), slug, slug.removesuffix("-woh")} - {None}:
+            books.setdefault(key, []).insert(0 if slug.endswith("-woh") else len(books.get(key, [])), entry)
+    return books
 
 
 def toml_quote(value: str) -> str:
@@ -392,7 +461,8 @@ def write_records(sources: list[dict]) -> None:
 
 
 def write_output(seeds: dict[str, dict], cites_recorded: int) -> None:
-    sources = sorted(seeds.values(), key=lambda s: (s["title"].casefold(), s["id"]))
+    sources = sorted(seeds.values(), key=lambda s: (index_letter(s["title"]) != "#", sort_title(s["title"]), s["id"]))
+    books = library_books()
 
     # licensing_status: the curated sidecar (data/sources/licensing.json) is
     # the single authority — seed-carried values are overwritten, and sources
@@ -403,6 +473,10 @@ def write_output(seeds: dict[str, dict], cites_recorded: int) -> None:
             statuses = json.load(f).get("statuses") or {}
     for s in sources:
         s["licensing_status"] = statuses.get(s["id"], "unverified")
+        # Derived, so always written afresh: the seed is this file's last run.
+        s["name"], s["note"] = split_title(s["title"])
+        s["letter"] = index_letter(s["title"])
+        s["library"] = books.get(s["id"], [])
 
     media_counts: dict[str, int] = {}
     for s in sources:
@@ -454,12 +528,12 @@ def render_source_page_stub(source: dict, locale: str) -> str:
     """Render a tiny page stub that points Zola at the source detail template."""
     lines = [
         "+++",
-        f'title = {toml_quote(source["title"])}',
+        f'title = {toml_quote(source["name"])}',
         f"path = {toml_quote(source_page_path(source['id'], locale))}",
         'template = "source-page.html"',
     ]
-    if source.get("description"):
-        lines.append(f'description = {toml_quote(source["description"])}')
+    if source.get("description") or source["note"]:
+        lines.append(f'description = {toml_quote(source.get("description") or source["note"])}')
     lines.extend(
         [
             "",

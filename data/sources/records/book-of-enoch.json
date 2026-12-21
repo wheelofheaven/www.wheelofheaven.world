@@ -76,5 +76,46 @@
     }
   ],
   "cite_count": 12,
-  "licensing_status": "public_domain"
+  "licensing_status": "public_domain",
+  "name": "Book of Enoch",
+  "note": "",
+  "letter": "B",
+  "library": [
+    {
+      "slug": "book-of-enoch-woh",
+      "titles": {
+        "en": "1 Enoch (Ethiopic Enoch)",
+        "de": "1 Henoch (Äthiopischer Henoch)",
+        "es": "1 Enoc",
+        "fr": "1 Hénoch",
+        "ja": "エチオピア・エノク書",
+        "ko": "에티오피아 에녹서",
+        "ru": "Книга Еноха (Эфиопский Енох)",
+        "zh": "以诺一书",
+        "zh-Hant": "以諾一書",
+        "gez": "መጽሐፈ ሄኖክ",
+        "arc": "ספר חנוך",
+        "grc": "ΕΝΩΧ",
+        "he": "חנוך א (חנוך האתיופי)"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "book-of-enoch",
+      "titles": {
+        "en": "Book of Enoch",
+        "he": "ספר חנוך",
+        "gez": "መጽሐፈ ሄኖክ",
+        "de": "Buch Henoch",
+        "fr": "Livre d’Hénoch",
+        "es": "Libro de Enoc",
+        "ru": "Книга Еноха",
+        "ja": "エノク書",
+        "zh": "以诺书",
+        "zh-Hant": "以諾書",
+        "ko": "에녹서"
+      },
+      "edition": ""
+    }
+  ]
 }

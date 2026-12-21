@@ -27,6 +27,11 @@
     },
     {
       "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "articles",
       "title": "The Rain Over Helicon",
       "path": "/articles/the-rain-over-helicon/"
     },
@@ -61,6 +66,45 @@
       "path": "/wiki/genesis/"
     }
   ],
-  "cite_count": 10,
-  "licensing_status": "unverified"
+  "cite_count": 11,
+  "licensing_status": "unverified",
+  "name": "Enuma Elish",
+  "note": "",
+  "letter": "E",
+  "library": [
+    {
+      "slug": "enuma-elish-woh",
+      "titles": {
+        "en": "Enūma eliš (The Babylonian Epic of Creation)",
+        "de": "Enūma eliš (Das babylonische Weltschöpfungsepos)",
+        "es": "Enūma eliš (La epopeya babilónica de la creación)",
+        "fr": "Enūma eliš (L'épopée babylonienne de la création)",
+        "akk": "Enūma eliš",
+        "ru": "Энума элиш (Вавилонский эпос о творении)",
+        "ja": "エヌマ・エリシュ（バビロニア創世叙事詩）",
+        "zh": "埃努玛·埃利什（巴比伦创世史诗）",
+        "zh-Hant": "埃努瑪·埃利什（巴比倫創世史詩）",
+        "ko": "에누마 엘리시 (바빌로니아 창조 서사시)",
+        "he": "אנומה אליש (עלילת הבריאה הבבלית)"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "enuma-elish",
+      "titles": {
+        "en": "Enuma Elish (The Seven Tablets of Creation)",
+        "akk": "𒂊𒉡𒈠 𒂊𒇺",
+        "de": "Enūma eliš (Die sieben Tafeln der Schöpfung)",
+        "fr": "Enūma eliš (Les sept tablettes de la création)",
+        "es": "Enūma eliš (Las siete tablillas de la creación)",
+        "ru": "Энума элиш (Семь таблиц творения)",
+        "ja": "エヌマ・エリシュ（創造の七つの粘土板）",
+        "zh": "埃努玛·埃利什（创世七泥板）",
+        "zh-Hant": "埃努瑪·埃利什（創世七泥板）",
+        "ko": "에누마 엘리시 (창조의 일곱 토판)",
+        "he": "אנומה אליש (שבעת לוחות הבריאה)"
+      },
+      "edition": ""
+    }
+  ]
 }

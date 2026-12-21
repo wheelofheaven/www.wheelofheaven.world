@@ -27,13 +27,28 @@
     },
     {
       "section": "articles",
+      "title": "The Flood Was a Reset, Not a Punishment",
+      "path": "/articles/the-flood-was-a-reset-not-a-punishment/"
+    },
+    {
+      "section": "articles",
       "title": "The Forty Chairs",
       "path": "/articles/the-forty-chairs/"
     },
     {
       "section": "articles",
+      "title": "The Jubilee and the Machine",
+      "path": "/articles/the-jubilee-and-the-machine/"
+    },
+    {
+      "section": "articles",
       "title": "The Religion of Religions",
       "path": "/articles/the-religion-of-religions/"
+    },
+    {
+      "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
     },
     {
       "section": "articles",
@@ -139,13 +154,29 @@
       "section": "wiki",
       "title": "Yahweh",
       "path": "/wiki/yahweh/"
-    },
-    {
-      "section": "articles",
-      "title": "The Jubilee and the Machine",
-      "path": "/articles/the-jubilee-and-the-machine/"
     }
   ],
-  "cite_count": 25,
-  "licensing_status": "licensed"
+  "cite_count": 27,
+  "licensing_status": "licensed",
+  "name": "Let’s Welcome The Extraterrestrials",
+  "note": "",
+  "letter": "L",
+  "library": [
+    {
+      "slug": "lets-welcome-the-extraterrestrials",
+      "titles": {
+        "fr": "Accueillir les extra-terrestres",
+        "en": "Let's Welcome the Extraterrestrials",
+        "de": "Empfangen wir die Außerirdischen",
+        "es": "Acojamos a los extraterrestres",
+        "ru": "Встретим инопланетян",
+        "ja": "地球外生命体を歓迎しよう",
+        "ko": "외계인들을 환영하자",
+        "zh": "让我们欢迎外星人",
+        "zh-Hant": "歡迎外星人",
+        "he": "בואו נקבל את פני החייזרים"
+      },
+      "edition": ""
+    }
+  ]
 }

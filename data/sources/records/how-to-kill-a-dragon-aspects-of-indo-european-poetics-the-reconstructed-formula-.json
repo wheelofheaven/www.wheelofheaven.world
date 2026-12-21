@@ -14,8 +14,17 @@
       "section": "articles",
       "title": "The Dragon Curve",
       "path": "/articles/the-dragon-curve/"
+    },
+    {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
     }
   ],
-  "cite_count": 1,
-  "licensing_status": "unverified"
+  "cite_count": 2,
+  "licensing_status": "unverified",
+  "name": "How to Kill a Dragon: Aspects of Indo-European Poetics",
+  "note": "The reconstructed formula *’hero SLAY serpent’ — the strongest case that some motif recurrence is genetic inheritance within a language family",
+  "letter": "H",
+  "library": []
 }

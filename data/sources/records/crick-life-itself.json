@@ -16,6 +16,11 @@
   ],
   "cited_by": [
     {
+      "section": "articles",
+      "title": "The Signature and the Designers",
+      "path": "/articles/the-signature-and-the-designers/"
+    },
+    {
       "section": "wiki",
       "title": "Cosmic Chain",
       "path": "/wiki/cosmic-chain/"
@@ -26,6 +31,10 @@
       "path": "/wiki/xenobiology/"
     }
   ],
-  "cite_count": 2,
-  "licensing_status": "licensed"
+  "cite_count": 3,
+  "licensing_status": "licensed",
+  "name": "Life Itself: Its Origin and Nature",
+  "note": "",
+  "letter": "L",
+  "library": []
 }

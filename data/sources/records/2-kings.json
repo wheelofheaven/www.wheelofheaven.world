@@ -32,5 +32,42 @@
     }
   ],
   "cite_count": 3,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "2 Kings",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "2-kings-woh",
+      "titles": {
+        "en": "2 Kings",
+        "de": "2. Könige",
+        "es": "2 Reyes",
+        "fr": "2 Rois",
+        "ja": "列王記下",
+        "ko": "열왕기하",
+        "ru": "4-я книга Царств",
+        "zh": "列王纪下",
+        "zh-Hant": "列王紀下",
+        "he": "מְלָכִים ב"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "2-kings",
+      "titles": {
+        "en": "2 Kings",
+        "de": "2. Könige",
+        "fr": "2 Rois",
+        "es": "2 Reyes",
+        "ru": "4-я книга Царств",
+        "ja": "列王記下",
+        "zh": "列王纪下",
+        "zh-Hant": "列王紀下",
+        "ko": "열왕기하",
+        "he": "מְלָכִים ב"
+      },
+      "edition": ""
+    }
+  ]
 }

@@ -22,5 +22,42 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Leviticus",
+  "note": "",
+  "letter": "L",
+  "library": [
+    {
+      "slug": "leviticus-woh",
+      "titles": {
+        "en": "Leviticus",
+        "de": "3. Mose",
+        "es": "Levítico",
+        "fr": "Lévitique",
+        "ja": "レビ記",
+        "ko": "레위기",
+        "ru": "Левит",
+        "zh": "利未记",
+        "zh-Hant": "利未記",
+        "he": "וַיִּקְרָא"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "leviticus",
+      "titles": {
+        "he": "וַיִּקְרָא",
+        "en": "Leviticus",
+        "de": "3. Mose (Levitikus)",
+        "es": "Levítico",
+        "fr": "Lévitique",
+        "ru": "Левит",
+        "ja": "レビ記",
+        "zh": "利未记",
+        "ko": "레위기",
+        "zh-Hant": "利未記"
+      },
+      "edition": ""
+    }
+  ]
 }

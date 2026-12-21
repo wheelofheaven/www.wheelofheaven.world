@@ -21,6 +21,11 @@
       "path": "/articles/anunnaki-and-the-elohim/"
     },
     {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
       "section": "wiki",
       "title": "Anunnaki",
       "path": "/wiki/anunnaki/"
@@ -36,6 +41,10 @@
       "path": "/wiki/great-flood/"
     }
   ],
-  "cite_count": 4,
-  "licensing_status": "unverified"
+  "cite_count": 5,
+  "licensing_status": "unverified",
+  "name": "Myths of Enki, the Crafty God",
+  "note": "",
+  "letter": "M",
+  "library": []
 }

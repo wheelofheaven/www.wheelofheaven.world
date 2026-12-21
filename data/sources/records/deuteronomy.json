@@ -67,5 +67,42 @@
     }
   ],
   "cite_count": 10,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Deuteronomy",
+  "note": "",
+  "letter": "D",
+  "library": [
+    {
+      "slug": "deuteronomy-woh",
+      "titles": {
+        "en": "Deuteronomy",
+        "de": "5. Mose",
+        "es": "Deuteronomio",
+        "fr": "Deutéronome",
+        "ja": "申命記",
+        "ko": "신명기",
+        "ru": "Второзаконие",
+        "zh": "申命记",
+        "zh-Hant": "申命記",
+        "he": "דְּבָרִים"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "deuteronomy",
+      "titles": {
+        "he": "דְּבָרִים",
+        "en": "Deuteronomy",
+        "de": "5. Mose (Deuteronomium)",
+        "es": "Deuteronomio",
+        "fr": "Deutéronome",
+        "ru": "Второзаконие",
+        "ja": "申命記",
+        "zh": "申命记",
+        "ko": "신명기",
+        "zh-Hant": "申命記"
+      },
+      "edition": ""
+    }
+  ]
 }

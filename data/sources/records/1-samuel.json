@@ -16,5 +16,42 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "1 Samuel",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "1-samuel-woh",
+      "titles": {
+        "en": "1 Samuel",
+        "de": "1. Samuel",
+        "es": "1 Samuel",
+        "fr": "1 Samuel",
+        "ja": "サムエル記上",
+        "ko": "사무엘상",
+        "ru": "1-я книга Царств",
+        "zh": "撒母耳记上",
+        "zh-Hant": "撒母耳記上",
+        "he": "שְׁמוּאֵל א"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "1-samuel",
+      "titles": {
+        "en": "1 Samuel",
+        "de": "1. Samuel",
+        "fr": "1 Samuel",
+        "es": "1 Samuel",
+        "ru": "1-я книга Царств",
+        "ja": "サムエル記上",
+        "zh": "撒母耳记上",
+        "zh-Hant": "撒母耳記上",
+        "ko": "사무엘상",
+        "he": "שְׁמוּאֵל א"
+      },
+      "edition": ""
+    }
+  ]
 }

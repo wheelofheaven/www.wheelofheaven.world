@@ -37,5 +37,42 @@
     }
   ],
   "cite_count": 5,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Numbers",
+  "note": "",
+  "letter": "N",
+  "library": [
+    {
+      "slug": "numbers-woh",
+      "titles": {
+        "en": "Numbers",
+        "de": "4. Mose",
+        "es": "Números",
+        "fr": "Nombres",
+        "ja": "民数記",
+        "ko": "민수기",
+        "ru": "Числа",
+        "zh": "民数记",
+        "zh-Hant": "民數記",
+        "he": "בְּמִדְבַּר"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "numbers",
+      "titles": {
+        "he": "בְּמִדְבַּר",
+        "en": "Numbers",
+        "de": "4. Mose (Numeri)",
+        "es": "Números",
+        "fr": "Nombres",
+        "ru": "Числа",
+        "ja": "民数記",
+        "zh": "民数记",
+        "ko": "민수기",
+        "zh-Hant": "民數記"
+      },
+      "edition": ""
+    }
+  ]
 }

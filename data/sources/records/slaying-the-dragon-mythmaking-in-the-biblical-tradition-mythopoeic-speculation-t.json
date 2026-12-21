@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Slaying the Dragon: Mythmaking in the Biblical Tradition",
+  "note": "Mythopoeic speculation; the Yahwist’s Eden built from Atrahasis; the Exodus as combat myth; Ezekiel’s eschatological inversion",
+  "letter": "S",
+  "library": []
 }

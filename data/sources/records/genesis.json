@@ -52,6 +52,11 @@
     },
     {
       "section": "articles",
+      "title": "The Reporter at the Razor's Edge",
+      "path": "/articles/the-reporter-at-the-razors-edge/"
+    },
+    {
+      "section": "articles",
       "title": "The Scrolls That Woke in Year One",
       "path": "/articles/the-scrolls-that-woke-in-year-one/"
     },
@@ -186,6 +191,43 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 35,
-  "licensing_status": "unverified"
+  "cite_count": 36,
+  "licensing_status": "unverified",
+  "name": "Genesis",
+  "note": "",
+  "letter": "G",
+  "library": [
+    {
+      "slug": "genesis-woh",
+      "titles": {
+        "en": "Genesis",
+        "de": "Genesis",
+        "es": "Génesis",
+        "fr": "Genèse",
+        "ja": "創世記",
+        "ko": "창세기",
+        "ru": "Бытие",
+        "zh": "创世记",
+        "zh-Hant": "創世記",
+        "he": "בְּרֵאשִׁית"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "genesis",
+      "titles": {
+        "he": "בְּרֵאשִׁית",
+        "en": "Genesis",
+        "de": "1. Mose (Genesis)",
+        "es": "Génesis",
+        "fr": "Genèse",
+        "ru": "Бытие",
+        "ja": "創世記",
+        "zh": "创世记",
+        "ko": "창세기",
+        "zh-Hant": "創世記"
+      },
+      "edition": "ASV, 1901"
+    }
+  ]
 }

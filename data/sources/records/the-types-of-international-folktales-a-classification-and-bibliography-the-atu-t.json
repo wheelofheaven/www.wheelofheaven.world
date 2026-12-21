@@ -9,7 +9,17 @@
   "description": "",
   "medium": "",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
-  "licensing_status": "unverified"
+  "cited_by": [
+    {
+      "section": "articles",
+      "title": "The Filing Cabinet of the Gods",
+      "path": "/articles/the-filing-cabinet-of-the-gods/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "The Types of International Folktales: A Classification and Bibliography",
+  "note": "The ATU tale-type index — the sibling instrument that catalogues whole plots where the Motif-Index catalogues elements",
+  "letter": "T",
+  "library": []
 }

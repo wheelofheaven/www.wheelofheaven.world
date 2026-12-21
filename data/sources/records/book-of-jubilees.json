@@ -17,5 +17,26 @@
     }
   ],
   "cite_count": 1,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Book of Jubilees",
+  "note": "",
+  "letter": "B",
+  "library": [
+    {
+      "slug": "book-of-jubilees",
+      "titles": {
+        "en": "The Book of Jubilees",
+        "he": "ספר היובלים",
+        "de": "Jubiläenbuch",
+        "fr": "Livre des Jubilés",
+        "es": "Libro de los Jubileos",
+        "ru": "Книга Юбилеев",
+        "ja": "ヨベル書",
+        "zh": "禧年书",
+        "zh-Hant": "禧年書",
+        "ko": "희년서"
+      },
+      "edition": ""
+    }
+  ]
 }

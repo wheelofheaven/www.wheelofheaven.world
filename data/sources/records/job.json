@@ -38,5 +38,42 @@
     }
   ],
   "cite_count": 4,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Job",
+  "note": "",
+  "letter": "J",
+  "library": [
+    {
+      "slug": "job-woh",
+      "titles": {
+        "en": "Job",
+        "de": "Hiob",
+        "es": "Job",
+        "fr": "Job",
+        "ja": "ヨブ記",
+        "ko": "욥기",
+        "ru": "Иов",
+        "zh": "约伯记",
+        "zh-Hant": "約伯記",
+        "he": "אִיּוֹב"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "job",
+      "titles": {
+        "en": "Job",
+        "de": "Hiob",
+        "fr": "Job",
+        "es": "Job",
+        "ru": "Иов",
+        "ja": "ヨブ記",
+        "zh": "约伯记",
+        "zh-Hant": "約伯記",
+        "ko": "욥기",
+        "he": "אִיּוֹב"
+      },
+      "edition": ""
+    }
+  ]
 }

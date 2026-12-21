@@ -47,5 +47,44 @@
     }
   ],
   "cite_count": 7,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Daniel",
+  "note": "",
+  "letter": "D",
+  "library": [
+    {
+      "slug": "daniel-woh",
+      "titles": {
+        "en": "Daniel",
+        "de": "Daniel",
+        "es": "Daniel",
+        "fr": "Daniel",
+        "ja": "ダニエル書",
+        "ko": "다니엘서",
+        "ru": "Книга пророка Даниила",
+        "zh": "但以理书",
+        "zh-Hant": "但以理書",
+        "he": "ספר דניאל",
+        "arc": "ספר דניאל",
+        "grc": "ΔΑΝΙΗΛ"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "daniel",
+      "titles": {
+        "en": "Daniel",
+        "de": "Daniel",
+        "fr": "Daniel",
+        "es": "Daniel",
+        "ru": "Книга пророка Даниила",
+        "ja": "ダニエル書",
+        "zh": "但以理书",
+        "zh-Hant": "但以理書",
+        "ko": "다니엘서",
+        "he": "ספר דניאל"
+      },
+      "edition": ""
+    }
+  ]
 }

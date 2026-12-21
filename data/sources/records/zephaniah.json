@@ -22,5 +22,42 @@
     }
   ],
   "cite_count": 2,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Zephaniah",
+  "note": "",
+  "letter": "Z",
+  "library": [
+    {
+      "slug": "zephaniah-woh",
+      "titles": {
+        "en": "Zephaniah",
+        "de": "Zefanja",
+        "es": "Sofonías",
+        "fr": "Sophonie",
+        "ja": "ゼパニヤ書",
+        "ko": "스바냐",
+        "ru": "Софония",
+        "zh": "西番雅书",
+        "zh-Hant": "西番雅書",
+        "he": "צְפַנְיָה"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "zephaniah",
+      "titles": {
+        "en": "Zephaniah",
+        "de": "Zefanja",
+        "fr": "Sophonie",
+        "es": "Sofonías",
+        "ru": "Софония",
+        "ja": "ゼパニヤ書",
+        "zh": "西番雅书",
+        "zh-Hant": "西番雅書",
+        "ko": "스바냐",
+        "he": "צְפַנְיָה"
+      },
+      "edition": ""
+    }
+  ]
 }

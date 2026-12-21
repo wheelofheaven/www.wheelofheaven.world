@@ -16,5 +16,42 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "1 Kings",
+  "note": "",
+  "letter": "#",
+  "library": [
+    {
+      "slug": "1-kings-woh",
+      "titles": {
+        "en": "1 Kings",
+        "de": "1. Könige",
+        "es": "1 Reyes",
+        "fr": "1 Rois",
+        "ja": "列王記上",
+        "ko": "열왕기상",
+        "ru": "3-я книга Царств",
+        "zh": "列王纪上",
+        "zh-Hant": "列王紀上",
+        "he": "מְלָכִים א"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "1-kings",
+      "titles": {
+        "en": "1 Kings",
+        "de": "1. Könige",
+        "fr": "1 Rois",
+        "es": "1 Reyes",
+        "ru": "3-я книга Царств",
+        "ja": "列王記上",
+        "zh": "列王纪上",
+        "zh-Hant": "列王紀上",
+        "ko": "열왕기상",
+        "he": "מְלָכִים א"
+      },
+      "edition": ""
+    }
+  ]
 }

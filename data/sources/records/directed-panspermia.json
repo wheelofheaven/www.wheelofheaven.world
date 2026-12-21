@@ -1,0 +1,25 @@
+{
+  "id": "directed-panspermia",
+  "title": "Directed Panspermia",
+  "authored_by": [
+    "Francis H. C. Crick and Leslie E. Orgel"
+  ],
+  "publish_date": "1973",
+  "follow_url": "",
+  "description": "The proposal that life on Earth may have been deliberately seeded by an extraterrestrial civilization; a minority position in biology.",
+  "medium": "academic-paper",
+  "topics": [],
+  "cited_by": [
+    {
+      "section": "timeline",
+      "title": "Age of Scorpio",
+      "path": "/timeline/age-of-scorpio/"
+    }
+  ],
+  "cite_count": 1,
+  "licensing_status": "unverified",
+  "name": "Directed Panspermia",
+  "note": "",
+  "letter": "D",
+  "library": []
+}

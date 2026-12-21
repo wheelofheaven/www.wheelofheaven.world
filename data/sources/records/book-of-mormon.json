@@ -32,5 +32,250 @@
     }
   ],
   "cite_count": 3,
-  "licensing_status": "public_domain"
+  "licensing_status": "public_domain",
+  "name": "Book of Mormon",
+  "note": "",
+  "letter": "B",
+  "library": [
+    {
+      "slug": "1-nephi",
+      "titles": {
+        "en": "1 Nephi",
+        "de": "1 Nephi",
+        "fr": "1 Néphi",
+        "es": "1 Nefi",
+        "ru": "1 Нефий",
+        "ja": "ニーファイ第一書",
+        "zh": "尼腓一书",
+        "zh-Hant": "尼腓一書",
+        "ko": "니파이전서",
+        "he": "נפי א"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "2-nephi",
+      "titles": {
+        "en": "2 Nephi",
+        "de": "2 Nephi",
+        "fr": "2 Néphi",
+        "es": "2 Nefi",
+        "ru": "2 Нефий",
+        "ja": "ニーファイ第二書",
+        "zh": "尼腓二书",
+        "zh-Hant": "尼腓二書",
+        "ko": "니파이후서",
+        "he": "נפי ב"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "jacob",
+      "titles": {
+        "en": "Jacob",
+        "de": "Jakob",
+        "fr": "Jacob",
+        "es": "Jacob",
+        "ru": "Иаков",
+        "ja": "ヤコブ書",
+        "zh": "雅各书（摩尔门经）",
+        "zh-Hant": "雅各書（摩爾門經）",
+        "ko": "야곱서",
+        "he": "יעקב"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "enos",
+      "titles": {
+        "en": "Enos",
+        "de": "Enos",
+        "fr": "Énos",
+        "es": "Enós",
+        "ru": "Енос",
+        "ja": "エノス書",
+        "zh": "以挪士书",
+        "zh-Hant": "以挪士書",
+        "ko": "이노스서",
+        "he": "אנוש"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "jarom",
+      "titles": {
+        "en": "Jarom",
+        "de": "Jarom",
+        "fr": "Jarom",
+        "es": "Jarom",
+        "ru": "Иаром",
+        "ja": "ジェロム書",
+        "zh": "雅龙书",
+        "zh-Hant": "雅龍書",
+        "ko": "예이롬서",
+        "he": "ג׳רום"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "omni",
+      "titles": {
+        "en": "Omni",
+        "de": "Omni",
+        "fr": "Omni",
+        "es": "Omni",
+        "ru": "Омний",
+        "ja": "オムナイ書",
+        "zh": "奥姆乃书",
+        "zh-Hant": "奧姆乃書",
+        "ko": "옴나이서",
+        "he": "עמני"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "words-of-mormon",
+      "titles": {
+        "en": "Words Of Mormon",
+        "de": "Worte Mormons",
+        "fr": "Paroles de Mormon",
+        "es": "Palabras de Mormón",
+        "ru": "Слова Мормона",
+        "ja": "モルモンの言葉",
+        "zh": "摩尔门语",
+        "zh-Hant": "摩爾門語",
+        "ko": "몰몬의 말씀",
+        "he": "דברי מורמון"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "mosiah",
+      "titles": {
+        "en": "Mosiah",
+        "de": "Mosia",
+        "fr": "Mosiah",
+        "es": "Mosíah",
+        "ru": "Мосия",
+        "ja": "モーサヤ書",
+        "zh": "摩赛亚书",
+        "zh-Hant": "摩賽亞書",
+        "ko": "모사이야서",
+        "he": "מושיה"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "alma",
+      "titles": {
+        "en": "Alma",
+        "de": "Alma",
+        "fr": "Alma",
+        "es": "Alma",
+        "ru": "Алма",
+        "ja": "アルマ書",
+        "zh": "阿尔玛书",
+        "zh-Hant": "阿爾瑪書",
+        "ko": "앨마서",
+        "he": "עלמא"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "helaman",
+      "titles": {
+        "en": "Helaman",
+        "de": "Helaman",
+        "fr": "Hélaman",
+        "es": "Helamán",
+        "ru": "Геламан",
+        "ja": "ヒラマン書",
+        "zh": "希拉曼书",
+        "zh-Hant": "希拉曼書",
+        "ko": "힐라맨서",
+        "he": "הילמן"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "3-nephi",
+      "titles": {
+        "en": "3 Nephi",
+        "de": "3 Nephi",
+        "fr": "3 Néphi",
+        "es": "3 Nefi",
+        "ru": "3 Нефий",
+        "ja": "ニーファイ第三書",
+        "zh": "尼腓三书",
+        "zh-Hant": "尼腓三書",
+        "ko": "제3니파이",
+        "he": "נפי ג"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "4-nephi",
+      "titles": {
+        "en": "4 Nephi",
+        "de": "4 Nephi",
+        "fr": "4 Néphi",
+        "es": "4 Nefi",
+        "ru": "4 Нефий",
+        "ja": "ニーファイ第四書",
+        "zh": "尼腓四书",
+        "zh-Hant": "尼腓四書",
+        "ko": "제4니파이",
+        "he": "נפי ד"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "mormon-book",
+      "titles": {
+        "en": "Mormon Book",
+        "de": "Mormon",
+        "fr": "Mormon",
+        "es": "Mormón",
+        "ru": "Мормон",
+        "ja": "モルモン書（モルモンの書）",
+        "zh": "摩尔门书",
+        "zh-Hant": "摩爾門書",
+        "ko": "몰몬서",
+        "he": "ספרו של מורמון"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "ether",
+      "titles": {
+        "en": "Ether",
+        "de": "Ether",
+        "fr": "Éther",
+        "es": "Éter",
+        "ru": "Ефер",
+        "ja": "エテル書",
+        "zh": "以帖书",
+        "zh-Hant": "以帖書",
+        "ko": "이더서",
+        "he": "עתר"
+      },
+      "edition": ""
+    },
+    {
+      "slug": "moroni",
+      "titles": {
+        "en": "Moroni",
+        "de": "Moroni",
+        "fr": "Moroni",
+        "es": "Moroni",
+        "ru": "Мороний",
+        "ja": "モロナイ書",
+        "zh": "摩罗乃书",
+        "zh-Hant": "摩羅乃書",
+        "ko": "모로나이서",
+        "he": "מורוני"
+      },
+      "edition": ""
+    }
+  ]
 }

@@ -61,5 +61,42 @@
     }
   ],
   "cite_count": 9,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Psalms",
+  "note": "",
+  "letter": "P",
+  "library": [
+    {
+      "slug": "psalms-woh",
+      "titles": {
+        "en": "Psalms",
+        "de": "Psalmen",
+        "es": "Salmos",
+        "fr": "Psaumes",
+        "ja": "詩篇",
+        "ko": "시편",
+        "ru": "Псалтирь",
+        "zh": "诗篇",
+        "zh-Hant": "詩篇",
+        "he": "תְּהִלִּים"
+      },
+      "edition": "WoH, 2026"
+    },
+    {
+      "slug": "psalms",
+      "titles": {
+        "en": "Psalms",
+        "de": "Psalmen",
+        "fr": "Psaumes",
+        "es": "Salmos",
+        "ru": "Псалтирь",
+        "ja": "詩篇",
+        "zh": "诗篇",
+        "zh-Hant": "詩篇",
+        "ko": "시편",
+        "he": "תְּהִלִּים"
+      },
+      "edition": ""
+    }
+  ]
 }

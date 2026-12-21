@@ -16,5 +16,26 @@
   ],
   "cited_by": [],
   "cite_count": 0,
-  "licensing_status": "unverified"
+  "licensing_status": "unverified",
+  "name": "Zechariah",
+  "note": "",
+  "letter": "Z",
+  "library": [
+    {
+      "slug": "zechariah-woh",
+      "titles": {
+        "en": "Zechariah",
+        "de": "Sacharja",
+        "es": "Zacarías",
+        "fr": "Zacharie",
+        "ja": "ゼカリヤ書",
+        "ko": "스가랴",
+        "ru": "Захария",
+        "zh": "撒迦利亚书",
+        "zh-Hant": "撒迦利亞書",
+        "he": "זְכַרְיָה"
+      },
+      "edition": "WoH, 2026"
+    }
+  ]
 }
