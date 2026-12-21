@@ -640,7 +640,7 @@ pagesLabel = "pages"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "entries"
 wikiCategoryRailTitle = "Browse by topic"
-wikiCategoryRailLede = "Twenty-one threads run through the encyclopedia — tap one to follow it."
+wikiCategoryRailLede = "The threads that run through the encyclopedia. Choose one to follow it."
 wikiFeaturedTitle = "Featured"
 wikiFeaturedLede = "Anchor entries to start with — the project’s most prominent concepts."
 wikiSearchPlaceholder = "Search entries..."
@@ -895,6 +895,27 @@ faqSearch = "Search the questions"
 faqNoMatch = "No question matches. Try another word, or search the whole site."
 faqExpandAll = "Open all"
 faqCollapseAll = "Close all"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Wheel of Heaven editions"
+libraryCurationTitle = "Show only Wheel of Heaven editions"
+libraryPreferredEdition = "Wheel of Heaven edition"
+libraryOriginalLanguage = "Original language"
+wikiOlderEntries = "Older entries"
+quoteRead = "Read"
+quoteReadIn = "Read the full text in {title}"
+footnotesLabel = "Footnotes"
+audioCinematic = "Cinematic view"
+audioCinematicExit = "Leave cinematic view"
+audioExpand = "Show player details"
+audioSeek = "Playback position"
+audioChapters = "Chapters"
+audioLoading = "Loading…"
+authorAtAGlance = "At a glance"
+authorLocation = "Location"
+authorProfession = "Profession"
+authorLanguages = "Languages"
+authorOnCorpus = "On the corpus"
 # Title and description matter here: Zola writes /<lang>/index.html twice, once
 # as the language's own root and once as the section content/<lang>/_index.md,
 # in no fixed order. Without these the page could come out with neither.
@@ -1445,7 +1466,7 @@ chronologyPause = "Pause"
 chronologyReplay = "Replay"
 chronologyTodayLabel = "Today"
 chronologyYouAreHere = "You are here"
-chronologyHint = "Ziehe den Himmel, wähle ein Zeitalter oder starte die Wiedergabe, um das Große Jahr zu durchlaufen"
+chronologyHint = "Ziehen Sie den Himmel, wählen Sie ein Zeitalter oder starten Sie die Wiedergabe, um das Große Jahr zu durchlaufen"
 chronologyBeginningLabel = "The beginning"
 chronologyEquinoxLabel = "Sonne zur Frühlings-Tagundnachtgleiche"
 chronologyYearLabel = "Jahr"
@@ -1461,7 +1482,7 @@ pagesLabel = "Seiten"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "Einträge"
 wikiCategoryRailTitle = "Nach Thema durchsuchen"
-wikiCategoryRailLede = "Einundzwanzig Stränge ziehen sich durch die Enzyklopädie — tippe einen an, um ihm zu folgen."
+wikiCategoryRailLede = "Die Stränge, die sich durch die Enzyklopädie ziehen. Wählen Sie einen aus, um ihm zu folgen."
 wikiFeaturedTitle = "Hervorgehoben"
 wikiFeaturedLede = "Ankerpunkte zum Einstieg — die prominentesten Begriffe des Projekts."
 wikiSearchPlaceholder = "Einträge durchsuchen..."
@@ -1713,6 +1734,27 @@ faqSearch = "Fragen durchsuchen"
 faqNoMatch = "Keine passende Frage. Versuchen Sie ein anderes Wort oder durchsuchen Sie die ganze Website."
 faqExpandAll = "Alle öffnen"
 faqCollapseAll = "Alle schließen"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Ausgaben von Wheel of Heaven"
+libraryCurationTitle = "Nur Ausgaben von Wheel of Heaven anzeigen"
+libraryPreferredEdition = "Ausgabe von Wheel of Heaven"
+libraryOriginalLanguage = "Originalsprache"
+wikiOlderEntries = "Ältere Einträge"
+quoteRead = "Lesen"
+quoteReadIn = "Den ganzen Text lesen in {title}"
+footnotesLabel = "Fußnoten"
+audioCinematic = "Kinoansicht"
+audioCinematicExit = "Kinoansicht verlassen"
+audioExpand = "Wiedergabedetails anzeigen"
+audioSeek = "Wiedergabeposition"
+audioChapters = "Kapitel"
+audioLoading = "Wird geladen…"
+authorAtAGlance = "Auf einen Blick"
+authorLocation = "Ort"
+authorProfession = "Beruf"
+authorLanguages = "Sprachen"
+authorOnCorpus = "Zum Korpus"
 [languages.fr]
 title = "Wheel of Heaven"
 description = "Une longue lecture des traditions de création du monde antique à travers une seule hypothèse de travail : que les êtres appelés Élohim étaient une petite civilisation avancée qui a conçu la vie sur Terre. Organisée selon le cycle de la précession, en douze âges."
@@ -2277,7 +2319,7 @@ pagesLabel = "pages"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "entrées"
 wikiCategoryRailTitle = "Parcourir par sujet"
-wikiCategoryRailLede = "Vingt-et-un fils traversent l’encyclopédie — touchez-en un pour le suivre."
+wikiCategoryRailLede = "Les fils qui traversent l’encyclopédie. Choisissez-en un pour le suivre."
 wikiFeaturedTitle = "À la une"
 wikiFeaturedLede = "Points de repère pour commencer — les concepts les plus en vue du projet."
 wikiSearchPlaceholder = "Rechercher des entrées..."
@@ -2529,6 +2571,27 @@ faqSearch = "Rechercher dans les questions"
 faqNoMatch = "Aucune question ne correspond. Essayez un autre mot ou cherchez sur tout le site."
 faqExpandAll = "Tout ouvrir"
 faqCollapseAll = "Tout fermer"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Éditions Wheel of Heaven"
+libraryCurationTitle = "Afficher uniquement les éditions Wheel of Heaven"
+libraryPreferredEdition = "Édition Wheel of Heaven"
+libraryOriginalLanguage = "Langue d’origine"
+wikiOlderEntries = "Entrées plus anciennes"
+quoteRead = "Lire"
+quoteReadIn = "Lire le texte complet dans {title}"
+footnotesLabel = "Notes de bas de page"
+audioCinematic = "Vue cinéma"
+audioCinematicExit = "Quitter la vue cinéma"
+audioExpand = "Afficher les détails du lecteur"
+audioSeek = "Position de lecture"
+audioChapters = "Chapitres"
+audioLoading = "Chargement…"
+authorAtAGlance = "En bref"
+authorLocation = "Lieu"
+authorProfession = "Profession"
+authorLanguages = "Langues"
+authorOnCorpus = "À propos du corpus"
 [languages.es]
 title = "Wheel of Heaven"
 description = "Una lectura extensa de las tradiciones de creación del mundo antiguo a través de una única hipótesis de trabajo: que los seres llamados Elohim eran una pequeña civilización avanzada que diseñó la vida en la Tierra. Organizada según el ciclo de la precesión, en doce eras."
@@ -3092,7 +3155,7 @@ pagesLabel = "páginas"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "entradas"
 wikiCategoryRailTitle = "Explorar por tema"
-wikiCategoryRailLede = "Veintiún hilos recorren la enciclopedia — toca uno para seguirlo."
+wikiCategoryRailLede = "Los hilos que recorren la enciclopedia. Elija uno para seguirlo."
 wikiFeaturedTitle = "Destacados"
 wikiFeaturedLede = "Puntos de partida — los conceptos más destacados del proyecto."
 wikiSearchPlaceholder = "Buscar entradas..."
@@ -3344,6 +3407,27 @@ faqSearch = "Buscar en las preguntas"
 faqNoMatch = "Ninguna pregunta coincide. Pruebe con otra palabra o busque en todo el sitio."
 faqExpandAll = "Abrir todo"
 faqCollapseAll = "Cerrar todo"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Ediciones de Wheel of Heaven"
+libraryCurationTitle = "Mostrar solo las ediciones de Wheel of Heaven"
+libraryPreferredEdition = "Edición de Wheel of Heaven"
+libraryOriginalLanguage = "Lengua original"
+wikiOlderEntries = "Entradas anteriores"
+quoteRead = "Leer"
+quoteReadIn = "Leer el texto completo en {title}"
+footnotesLabel = "Notas al pie"
+audioCinematic = "Vista de cine"
+audioCinematicExit = "Salir de la vista de cine"
+audioExpand = "Mostrar los detalles del reproductor"
+audioSeek = "Posición de reproducción"
+audioChapters = "Capítulos"
+audioLoading = "Cargando…"
+authorAtAGlance = "En resumen"
+authorLocation = "Lugar"
+authorProfession = "Profesión"
+authorLanguages = "Idiomas"
+authorOnCorpus = "Sobre el corpus"
 [languages.ru]
 title = "Wheel of Heaven"
 description = "Подробное прочтение преданий о сотворении мира древних культур через единственную рабочую гипотезу: что существа, называемые Элохим, были небольшой развитой цивилизацией, которая спроектировала жизнь на Земле. Организовано по прецессионному циклу, в двенадцати эпохах."
@@ -3758,7 +3842,7 @@ pagesLabel = "страниц"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "записей"
 wikiCategoryRailTitle = "Просмотр по темам"
-wikiCategoryRailLede = "Двадцать одна нить проходит через энциклопедию — коснитесь одной, чтобы пойти по ней."
+wikiCategoryRailLede = "Нити, проходящие через энциклопедию. Выберите одну, чтобы пойти по ней."
 wikiFeaturedTitle = "Избранное"
 wikiFeaturedLede = "Опорные статьи для начала — самые заметные понятия проекта."
 wikiSearchPlaceholder = "Искать записи..."
@@ -4160,6 +4244,27 @@ faqSearch = "Поиск по вопросам"
 faqNoMatch = "Подходящих вопросов нет. Попробуйте другое слово или поиск по всему сайту."
 faqExpandAll = "Открыть все"
 faqCollapseAll = "Закрыть все"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Издания Wheel of Heaven"
+libraryCurationTitle = "Показать только издания Wheel of Heaven"
+libraryPreferredEdition = "Издание Wheel of Heaven"
+libraryOriginalLanguage = "Язык оригинала"
+wikiOlderEntries = "Более ранние статьи"
+quoteRead = "Читать"
+quoteReadIn = "Читать полный текст: {title}"
+footnotesLabel = "Сноски"
+audioCinematic = "Кинорежим"
+audioCinematicExit = "Выйти из кинорежима"
+audioExpand = "Показать подробности плеера"
+audioSeek = "Позиция воспроизведения"
+audioChapters = "Главы"
+audioLoading = "Загрузка…"
+authorAtAGlance = "Коротко"
+authorLocation = "Место"
+authorProfession = "Профессия"
+authorLanguages = "Языки"
+authorOnCorpus = "О корпусе"
 [languages.ja]
 title = "Wheel of Heaven"
 description = "古代世界の創造伝承を、ただひとつの作業仮説を通して読み解く長大な読解。すなわち、エロヒムと呼ばれる存在は、地球上の生命を設計した小さな先進的な文明であった、という仮説です。歳差周期に沿って、十二の時代に編成されています。"
@@ -4573,7 +4678,7 @@ pagesLabel = "ページ"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "件の項目"
 wikiCategoryRailTitle = "テーマ別に見る"
-wikiCategoryRailLede = "百科を貫く二十一の流れ — タップして辿る。"
+wikiCategoryRailLede = "百科を貫く流れ。ひとつ選んで辿ってください。"
 wikiFeaturedTitle = "注目記事"
 wikiFeaturedLede = "出発点としての要となる項目 — プロジェクトで最も重要な概念。"
 wikiSearchPlaceholder = "項目を検索..."
@@ -4975,6 +5080,27 @@ faqSearch = "質問を検索"
 faqNoMatch = "該当する質問がありません。別の言葉を試すか、サイト全体を検索してください。"
 faqExpandAll = "すべて開く"
 faqCollapseAll = "すべて閉じる"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Wheel of Heaven版"
+libraryCurationTitle = "Wheel of Heaven版だけを表示"
+libraryPreferredEdition = "Wheel of Heaven版"
+libraryOriginalLanguage = "原典の言語"
+wikiOlderEntries = "以前の項目"
+quoteRead = "読む"
+quoteReadIn = "{title}で全文を読む"
+footnotesLabel = "脚注"
+audioCinematic = "シネマ表示"
+audioCinematicExit = "シネマ表示を終了"
+audioExpand = "プレーヤーの詳細を表示"
+audioSeek = "再生位置"
+audioChapters = "章"
+audioLoading = "読み込み中…"
+authorAtAGlance = "概要"
+authorLocation = "所在地"
+authorProfession = "職業"
+authorLanguages = "言語"
+authorOnCorpus = "コーパスについて"
 [languages.zh]
 title = "Wheel of Heaven"
 description = "通过一个单一的工作假设，对古代世界创世传统进行的长篇阅读：被称为 Elohim 的存在是一支设计了地球上生命的小型先进文明。按照岁差周期组织，分为十二个时代。"
@@ -5389,7 +5515,7 @@ pagesLabel = "页"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "条目"
 wikiCategoryRailTitle = "按主题浏览"
-wikiCategoryRailLede = "贯穿百科的二十一条线索——点选其一即可循迹。"
+wikiCategoryRailLede = "贯穿百科的线索。点选其一即可循迹。"
 wikiFeaturedTitle = "精选"
 wikiFeaturedLede = "入门要点 — 项目中最重要的概念。"
 wikiSearchPlaceholder = "搜索条目..."
@@ -5791,6 +5917,27 @@ faqSearch = "搜索问题"
 faqNoMatch = "没有匹配的问题。请换一个词，或搜索整个网站。"
 faqExpandAll = "全部展开"
 faqCollapseAll = "全部收起"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Wheel of Heaven 版本"
+libraryCurationTitle = "只显示 Wheel of Heaven 版本"
+libraryPreferredEdition = "Wheel of Heaven 版本"
+libraryOriginalLanguage = "原文语言"
+wikiOlderEntries = "较早的条目"
+quoteRead = "阅读"
+quoteReadIn = "在 {title} 中阅读全文"
+footnotesLabel = "脚注"
+audioCinematic = "影院视图"
+audioCinematicExit = "退出影院视图"
+audioExpand = "显示播放器详情"
+audioSeek = "播放位置"
+audioChapters = "章节"
+audioLoading = "正在加载…"
+authorAtAGlance = "概览"
+authorLocation = "所在地"
+authorProfession = "职业"
+authorLanguages = "语言"
+authorOnCorpus = "关于文集"
 [languages.zh-Hant]
 title = "Wheel of Heaven"
 description = "透過一個單一的工作假設，對古代世界創世傳統進行的長篇閱讀：被稱為 Elohim 的存在是一支設計了地球上生命的小型先進文明。依照歲差週期組織，分為十二個時代。"
@@ -6176,7 +6323,7 @@ pagesLabel = "頁"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "條目"
 wikiCategoryRailTitle = "按主題瀏覽"
-wikiCategoryRailLede = "貫穿百科的二十一條線索——點選其一即可循跡。"
+wikiCategoryRailLede = "貫穿百科的線索。點選其一即可循跡。"
 wikiFeaturedTitle = "精選"
 wikiFeaturedLede = "入門要點 — 專案中最重要的概念。"
 wikiSearchPlaceholder = "搜尋條目..."
@@ -6585,6 +6732,27 @@ faqSearch = "搜尋問題"
 faqNoMatch = "沒有符合的問題。請換一個詞，或搜尋整個網站。"
 faqExpandAll = "全部展開"
 faqCollapseAll = "全部收合"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Wheel of Heaven 版本"
+libraryCurationTitle = "只顯示 Wheel of Heaven 版本"
+libraryPreferredEdition = "Wheel of Heaven 版本"
+libraryOriginalLanguage = "原文語言"
+wikiOlderEntries = "較早的條目"
+quoteRead = "閱讀"
+quoteReadIn = "在 {title} 中閱讀全文"
+footnotesLabel = "腳註"
+audioCinematic = "影院檢視"
+audioCinematicExit = "離開影院檢視"
+audioExpand = "顯示播放器詳情"
+audioSeek = "播放位置"
+audioChapters = "章節"
+audioLoading = "正在載入…"
+authorAtAGlance = "概覽"
+authorLocation = "所在地"
+authorProfession = "職業"
+authorLanguages = "語言"
+authorOnCorpus = "關於文集"
 [languages.ko]
 title = "Wheel of Heaven"
 description = "고대 세계의 창조 전승을 하나의 작업 가설을 통해 길게 읽어내는 작업입니다. 그 가설이란, 엘로힘이라 불리는 존재가 지구상의 생명을 설계한 작은 선진 문명이었다는 것입니다. 세차 주기에 따라 열두 시대로 정리되어 있습니다."
@@ -6970,7 +7138,7 @@ pagesLabel = "페이지"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "개의 항목"
 wikiCategoryRailTitle = "주제별 탐색"
-wikiCategoryRailLede = "백과를 가로지르는 스물한 갈래 — 하나를 눌러 따라가 보세요."
+wikiCategoryRailLede = "백과를 관통하는 흐름입니다. 하나를 골라 따라가 보세요."
 wikiFeaturedTitle = "주요 항목"
 wikiFeaturedLede = "시작점이 되는 핵심 항목 — 프로젝트의 가장 중요한 개념들."
 wikiSearchPlaceholder = "항목 검색..."
@@ -7377,6 +7545,27 @@ faqSearch = "질문 검색"
 faqNoMatch = "일치하는 질문이 없습니다. 다른 단어로 찾거나 사이트 전체를 검색해 보세요."
 faqExpandAll = "모두 펼치기"
 faqCollapseAll = "모두 접기"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "Wheel of Heaven 판본"
+libraryCurationTitle = "Wheel of Heaven 판본만 보기"
+libraryPreferredEdition = "Wheel of Heaven 판본"
+libraryOriginalLanguage = "원문 언어"
+wikiOlderEntries = "이전 항목"
+quoteRead = "읽기"
+quoteReadIn = "{title}에서 전문 읽기"
+footnotesLabel = "각주"
+audioCinematic = "시네마 보기"
+audioCinematicExit = "시네마 보기 닫기"
+audioExpand = "플레이어 상세 보기"
+audioSeek = "재생 위치"
+audioChapters = "장"
+audioLoading = "불러오는 중…"
+authorAtAGlance = "한눈에 보기"
+authorLocation = "지역"
+authorProfession = "직업"
+authorLanguages = "언어"
+authorOnCorpus = "코퍼스에 대하여"
 [languages.he]
 title = "Wheel of Heaven"
 description = "קריאה ארוכה של מסורות הבריאה של העולם העתיק דרך השערת עבודה אחת: שהיצורים הנקראים אלוהים היו ציוויליזציה קטנה ומתקדמת שעיצבה את החיים על פני כדור הארץ. מסודר לפי מחזור הנקיפה, בשנים‑עשר עידנים."
@@ -7940,7 +8129,7 @@ pagesLabel = "עמודים"
 # Wiki section index (/wiki/)
 wikiCountSuffix = "ערכים"
 wikiCategoryRailTitle = "עיון לפי נושא"
-wikiCategoryRailLede = "עשרים ואחד חוטים חוצים את האנציקלופדיה — הקישו על אחד כדי לעקוב אחריו."
+wikiCategoryRailLede = "החוטים העוברים לאורך האנציקלופדיה. בחרו אחד כדי לעקוב אחריו."
 wikiFeaturedTitle = "מומלצים"
 wikiFeaturedLede = "ערכי עוגן להתחיל איתם — המושגים הבולטים ביותר של הפרויקט."
 wikiSearchPlaceholder = "חיפוש ערכים..."
@@ -8189,3 +8378,84 @@ faqSearch = "חיפוש בשאלות"
 faqNoMatch = "לא נמצאה שאלה מתאימה. נסו מילה אחרת או חפשו בכל האתר."
 faqExpandAll = "פתיחת הכול"
 faqCollapseAll = "סגירת הכול"
+
+# Library index, quotes, audio player and author page
+libraryCurationLabel = "מהדורות Wheel of Heaven"
+libraryCurationTitle = "הצגת מהדורות Wheel of Heaven בלבד"
+libraryPreferredEdition = "מהדורת Wheel of Heaven"
+libraryOriginalLanguage = "שפת המקור"
+wikiOlderEntries = "ערכים קודמים"
+quoteRead = "לקריאה"
+quoteReadIn = "לקריאת הטקסט המלא: {title}"
+footnotesLabel = "הערות שוליים"
+audioCinematic = "תצוגת קולנוע"
+audioCinematicExit = "יציאה מתצוגת הקולנוע"
+audioExpand = "הצגת פרטי הנגן"
+audioSeek = "מיקום ההשמעה"
+audioChapters = "פרקים"
+audioLoading = "בטעינה…"
+authorAtAGlance = "במבט אחד"
+authorLocation = "מקום"
+authorProfession = "מקצוע"
+authorLanguages = "שפות"
+authorOnCorpus = "על הקורפוס"
+
+# Names of the wiki and article categories in the other languages. The key is
+# the `category` value in a page's front matter, which stays English on
+# translated pages because filters, icons and links match on it. A category
+# without a row here is printed as it stands (macros/category.html).
+[extra.category_names]
+"Methodology" = { "de" = "Methodik", "fr" = "Méthodologie", "es" = "Metodología", "ru" = "Методология", "ja" = "方法論", "zh" = "方法论", "zh-Hant" = "方法論", "ko" = "방법론", "he" = "מתודולוגיה" }
+"Symbolism & Motifs" = { "de" = "Symbolik und Motive", "fr" = "Symbolisme et motifs", "es" = "Simbolismo y motivos", "ru" = "Символика и мотивы", "ja" = "象徴とモチーフ", "zh" = "象征与母题", "zh-Hant" = "象徵與母題", "ko" = "상징과 모티프", "he" = "סמליות ומוטיבים" }
+"Cosmology & Framework" = { "de" = "Kosmologie und Rahmen", "fr" = "Cosmologie et cadre", "es" = "Cosmología y marco", "ru" = "Космология и концепция", "ja" = "宇宙論と枠組み", "zh" = "宇宙论与框架", "zh-Hant" = "宇宙論與框架", "ko" = "우주론과 틀", "he" = "קוסמולוגיה ומסגרת" }
+"Events & Narratives" = { "de" = "Ereignisse und Erzählungen", "fr" = "Événements et récits", "es" = "Acontecimientos y relatos", "ru" = "События и повествования", "ja" = "出来事と物語", "zh" = "事件与叙事", "zh-Hant" = "事件與敘事", "ko" = "사건과 이야기", "he" = "אירועים וסיפורים" }
+"Science & Technology" = { "de" = "Wissenschaft und Technik", "fr" = "Science et technologie", "es" = "Ciencia y tecnología", "ru" = "Наука и технологии", "ja" = "科学と技術", "zh" = "科学与技术", "zh-Hant" = "科學與技術", "ko" = "과학과 기술", "he" = "מדע וטכנולוגיה" }
+"Cosmic Chronology" = { "de" = "Kosmische Chronologie", "fr" = "Chronologie cosmique", "es" = "Cronología cósmica", "ru" = "Космическая хронология", "ja" = "宇宙の年代学", "zh" = "宇宙年代学", "zh-Hant" = "宇宙年代學", "ko" = "우주 연대기", "he" = "כרונולוגיה קוסמית" }
+"Theology & Traditions" = { "de" = "Theologie und Traditionen", "fr" = "Théologie et traditions", "es" = "Teología y tradiciones", "ru" = "Теология и традиции", "ja" = "神学と伝統", "zh" = "神学与传统", "zh-Hant" = "神學與傳統", "ko" = "신학과 전통", "he" = "תאולוגיה ומסורות" }
+"Texts & Sources" = { "de" = "Texte und Quellen", "fr" = "Textes et sources", "es" = "Textos y fuentes", "ru" = "Тексты и источники", "ja" = "文献と典拠", "zh" = "文本与来源", "zh-Hant" = "文本與來源", "ko" = "텍스트와 자료", "he" = "טקסטים ומקורות" }
+"Biblical Figures" = { "de" = "Biblische Gestalten", "fr" = "Figures bibliques", "es" = "Figuras bíblicas", "ru" = "Библейские персонажи", "ja" = "聖書の人物", "zh" = "圣经人物", "zh-Hant" = "聖經人物", "ko" = "성경 인물", "he" = "דמויות מקראיות" }
+"Places & Locations" = { "de" = "Orte", "fr" = "Lieux", "es" = "Lugares", "ru" = "Места", "ja" = "場所", "zh" = "地点", "zh-Hant" = "地點", "ko" = "장소", "he" = "מקומות" }
+"Raëlism" = { "de" = "Raëlismus", "fr" = "Raëlisme", "es" = "Raelismo", "ru" = "Раэлизм", "ja" = "ラエル運動", "zh" = "雷尔派", "zh-Hant" = "雷爾派", "ko" = "라엘리즘", "he" = "ראליזם" }
+"Peoples & Groups" = { "de" = "Völker und Gruppen", "fr" = "Peuples et groupes", "es" = "Pueblos y grupos", "ru" = "Народы и группы", "ja" = "民族と集団", "zh" = "民族与群体", "zh-Hant" = "民族與群體", "ko" = "민족과 집단", "he" = "עמים וקבוצות" }
+"Elohim" = { "de" = "Elohim", "fr" = "Élohim", "es" = "Elohim", "ru" = "Элохим", "ja" = "エロヒム", "zh" = "耶洛因", "zh-Hant" = "耶洛因", "ko" = "엘로힘", "he" = "אלוהים" }
+"Reference Lists" = { "de" = "Referenzlisten", "fr" = "Listes de référence", "es" = "Listas de referencia", "ru" = "Справочные списки", "ja" = "参照リスト", "zh" = "参考列表", "zh-Hant" = "參考列表", "ko" = "참고 목록", "he" = "רשימות עיון" }
+"Ufology" = { "de" = "Ufologie", "fr" = "Ufologie", "es" = "Ufología", "ru" = "Уфология", "ja" = "UFO学", "zh" = "UFO学", "zh-Hant" = "UFO學", "ko" = "UFO학", "he" = "אופולוגיה" }
+"Meta" = { "de" = "Meta", "fr" = "Méta", "es" = "Meta", "ru" = "О проекте", "ja" = "メタ", "zh" = "关于本项目", "zh-Hant" = "關於本專案", "ko" = "메타", "he" = "מטא" }
+"Cosmic Roles" = { "de" = "Kosmische Rollen", "fr" = "Rôles cosmiques", "es" = "Roles cósmicos", "ru" = "Космические роли", "ja" = "宇宙的な役割", "zh" = "宇宙角色", "zh-Hant" = "宇宙角色", "ko" = "우주적 역할", "he" = "תפקידים קוסמיים" }
+"Culture & Aesthetics" = { "de" = "Kultur und Ästhetik", "fr" = "Culture et esthétique", "es" = "Cultura y estética", "ru" = "Культура и эстетика", "ja" = "文化と美学", "zh" = "文化与美学", "zh-Hant" = "文化與美學", "ko" = "문화와 미학", "he" = "תרבות ואסתטיקה" }
+"Comparative" = { "de" = "Vergleich", "fr" = "Comparaison", "es" = "Comparación", "ru" = "Сравнение", "ja" = "比較", "zh" = "比较", "zh-Hant" = "比較", "ko" = "비교", "he" = "השוואה" }
+"Comparative Mythology" = { "de" = "Vergleichende Mythologie", "fr" = "Mythologie comparée", "es" = "Mitología comparada", "ru" = "Сравнительная мифология", "ja" = "比較神話学", "zh" = "比较神话学", "zh-Hant" = "比較神話學", "ko" = "비교신화학", "he" = "מיתולוגיה השוואתית" }
+"Cosmology" = { "de" = "Kosmologie", "fr" = "Cosmologie", "es" = "Cosmología", "ru" = "Космология", "ja" = "宇宙論", "zh" = "宇宙论", "zh-Hant" = "宇宙論", "ko" = "우주론", "he" = "קוסמולוגיה" }
+"Hermeneutics" = { "de" = "Hermeneutik", "fr" = "Herméneutique", "es" = "Hermenéutica", "ru" = "Герменевтика", "ja" = "解釈学", "zh" = "诠释学", "zh-Hant" = "詮釋學", "ko" = "해석학", "he" = "הרמנויטיקה" }
+"Macro-History" = { "de" = "Makrogeschichte", "fr" = "Macro-histoire", "es" = "Macrohistoria", "ru" = "Макроистория", "ja" = "マクロヒストリー", "zh" = "宏观史", "zh-Hant" = "宏觀史", "ko" = "거시사", "he" = "מאקרו־היסטוריה" }
+
+# Names of the original languages of library texts (macros/library.html,
+# lang_name). English names are in the macro.
+[extra.language_names]
+"he" = { "de" = "Althebräisch", "fr" = "hébreu ancien", "es" = "hebreo antiguo", "ru" = "древнееврейский", "ja" = "古代ヘブライ語", "zh" = "古希伯来语", "zh-Hant" = "古希伯來語", "ko" = "고대 히브리어", "he" = "עברית מקראית" }
+"grc" = { "de" = "Altgriechisch", "fr" = "grec ancien", "es" = "griego antiguo", "ru" = "древнегреческий", "ja" = "古代ギリシア語", "zh" = "古希腊语", "zh-Hant" = "古希臘語", "ko" = "고대 그리스어", "he" = "יוונית עתיקה" }
+"akk" = { "de" = "Akkadisch", "fr" = "akkadien", "es" = "acadio", "ru" = "аккадский", "ja" = "アッカド語", "zh" = "阿卡德语", "zh-Hant" = "阿卡德語", "ko" = "아카드어", "he" = "אכדית" }
+"sux" = { "de" = "Sumerisch", "fr" = "sumérien", "es" = "sumerio", "ru" = "шумерский", "ja" = "シュメール語", "zh" = "苏美尔语", "zh-Hant" = "蘇美爾語", "ko" = "수메르어", "he" = "שומרית" }
+"uga" = { "de" = "Ugaritisch", "fr" = "ougaritique", "es" = "ugarítico", "ru" = "угаритский", "ja" = "ウガリト語", "zh" = "乌加里特语", "zh-Hant" = "烏加里特語", "ko" = "우가리트어", "he" = "אוגריתית" }
+"hit" = { "de" = "Hethitisch", "fr" = "hittite", "es" = "hitita", "ru" = "хеттский", "ja" = "ヒッタイト語", "zh" = "赫梯语", "zh-Hant" = "赫梯語", "ko" = "히타이트어", "he" = "חתית" }
+"arc" = { "de" = "Aramäisch", "fr" = "araméen", "es" = "arameo", "ru" = "арамейский", "ja" = "アラム語", "zh" = "阿拉姆语", "zh-Hant" = "阿拉姆語", "ko" = "아람어", "he" = "ארמית" }
+"syc" = { "de" = "Syrisch", "fr" = "syriaque", "es" = "siríaco", "ru" = "сирийский (классический)", "ja" = "シリア語（古典）", "zh" = "古叙利亚语", "zh-Hant" = "古敘利亞語", "ko" = "고전 시리아어", "he" = "סורית" }
+"ar" = { "de" = "klassisches Arabisch", "fr" = "arabe classique", "es" = "árabe clásico", "ru" = "классический арабский", "ja" = "古典アラビア語", "zh" = "古典阿拉伯语", "zh-Hant" = "古典阿拉伯語", "ko" = "고전 아랍어", "he" = "ערבית קלאסית" }
+"arb" = { "de" = "klassisches Arabisch", "fr" = "arabe classique", "es" = "árabe clásico", "ru" = "классический арабский", "ja" = "古典アラビア語", "zh" = "古典阿拉伯语", "zh-Hant" = "古典阿拉伯語", "ko" = "고전 아랍어", "he" = "ערבית קלאסית" }
+"fa" = { "de" = "Persisch", "fr" = "persan", "es" = "persa", "ru" = "персидский", "ja" = "ペルシア語", "zh" = "波斯语", "zh-Hant" = "波斯語", "ko" = "페르시아어", "he" = "פרסית" }
+"pal" = { "de" = "Mittelpersisch", "fr" = "moyen perse", "es" = "persa medio", "ru" = "среднеперсидский", "ja" = "中期ペルシア語", "zh" = "中古波斯语", "zh-Hant" = "中古波斯語", "ko" = "중세 페르시아어", "he" = "פרסית תיכונה" }
+"ave" = { "de" = "Avestisch", "fr" = "avestique", "es" = "avéstico", "ru" = "авестийский", "ja" = "アヴェスター語", "zh" = "阿维斯陀语", "zh-Hant" = "阿維斯陀語", "ko" = "아베스타어", "he" = "אווסטית" }
+"gez" = { "de" = "Altäthiopisch", "fr" = "guèze", "es" = "ge’ez", "ru" = "геэз", "ja" = "ゲエズ語", "zh" = "吉兹语", "zh-Hant" = "吉茲語", "ko" = "그으즈어", "he" = "געז" }
+"cop" = { "de" = "Koptisch", "fr" = "copte", "es" = "copto", "ru" = "коптский", "ja" = "コプト語", "zh" = "科普特语", "zh-Hant" = "科普特語", "ko" = "콥트어", "he" = "קופטית" }
+"egy" = { "de" = "Altägyptisch", "fr" = "égyptien ancien", "es" = "egipcio antiguo", "ru" = "древнеегипетский", "ja" = "古代エジプト語", "zh" = "古埃及语", "zh-Hant" = "古埃及語", "ko" = "고대 이집트어", "he" = "מצרית עתיקה" }
+"sa" = { "de" = "Sanskrit", "fr" = "sanskrit", "es" = "sánscrito", "ru" = "санскрит", "ja" = "サンスクリット語", "zh" = "梵语", "zh-Hant" = "梵語", "ko" = "산스크리트어", "he" = "סנסקריט" }
+"pli" = { "de" = "Pali", "fr" = "pali", "es" = "pali", "ru" = "пали", "ja" = "パーリ語", "zh" = "巴利语", "zh-Hant" = "巴利語", "ko" = "팔리어", "he" = "פאלי" }
+"pka" = { "de" = "Ardhamagadhi", "fr" = "ardhamagadhi", "es" = "ardhamagadhi", "ru" = "ардхамагадхи", "ja" = "アルダマーガディー語", "zh" = "半摩揭陀语", "zh-Hant" = "半摩揭陀語", "ko" = "아르다마가디어", "he" = "ארדהמגדהי" }
+"chu" = { "de" = "Kirchenslawisch", "fr" = "slavon d’église", "es" = "eslavo eclesiástico", "ru" = "церковнославянский", "ja" = "教会スラヴ語", "zh" = "教会斯拉夫语", "zh-Hant" = "教會斯拉夫語", "ko" = "교회 슬라브어", "he" = "סלאבית כנסייתית" }
+"la" = { "de" = "Latein", "fr" = "latin", "es" = "latín", "ru" = "латинский", "ja" = "ラテン語", "zh" = "拉丁语", "zh-Hant" = "拉丁語", "ko" = "라틴어", "he" = "לטינית" }
+"lzh" = { "de" = "klassisches Chinesisch", "fr" = "chinois classique", "es" = "chino clásico", "ru" = "классический китайский", "ja" = "漢文", "zh" = "文言文", "zh-Hant" = "文言文", "ko" = "한문", "he" = "סינית קלאסית" }
+"vi" = { "de" = "Vietnamesisch", "fr" = "vietnamien", "es" = "vietnamita", "ru" = "вьетнамский", "ja" = "ベトナム語", "zh" = "越南语", "zh-Hant" = "越南語", "ko" = "베트남어", "he" = "וייטנאמית" }
+"fr" = { "de" = "Französisch", "fr" = "français", "es" = "francés", "ru" = "французский", "ja" = "フランス語", "zh" = "法语", "zh-Hant" = "法語", "ko" = "프랑스어", "he" = "צרפתית" }
+"en" = { "de" = "Englisch", "fr" = "anglais", "es" = "inglés", "ru" = "английский", "ja" = "英語", "zh" = "英语", "zh-Hant" = "英語", "ko" = "영어", "he" = "אנגלית" }
+"de" = { "de" = "Deutsch", "fr" = "allemand", "es" = "alemán", "ru" = "немецкий", "ja" = "ドイツ語", "zh" = "德语", "zh-Hant" = "德語", "ko" = "독일어", "he" = "גרמנית" }
+"ja" = { "de" = "Japanisch", "fr" = "japonais", "es" = "japonés", "ru" = "японский", "ja" = "日本語", "zh" = "日语", "zh-Hant" = "日語", "ko" = "일본어", "he" = "יפנית" }
