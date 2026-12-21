@@ -756,7 +756,7 @@ remove = "Remove"
 
 # Translation notice (shown only on non-English pages, but defined here for
 # fallback completeness)
-translationNotice = "This translation is in progress. Some pages are still only available in English while we catch up — thanks for your patience."
+translationNotice = "Some pages are still in English."
 translationNoticeReadEnglish = "Read in English"
 
 # Landing page — section nav (right-rail dot pagination)
@@ -1595,7 +1595,7 @@ close = "Schließen"
 remove = "Entfernen"
 
 # Translation notice
-translationNotice = "Diese Übersetzung ist in Arbeit. Einige Seiten sind vorerst nur auf Englisch verfügbar, während wir aufholen — vielen Dank für Ihre Geduld."
+translationNotice = "Einige Seiten sind noch auf Englisch."
 translationNoticeReadEnglish = "Auf Englisch lesen"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -2432,7 +2432,7 @@ close = "Fermer"
 remove = "Supprimer"
 
 # Translation notice
-translationNotice = "Cette traduction est en cours. Certaines pages ne sont encore disponibles qu'en anglais, le temps que nous rattrapions notre retard — merci de votre patience."
+translationNotice = "Certaines pages sont encore en anglais."
 translationNoticeReadEnglish = "Lire en anglais"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -3268,7 +3268,7 @@ close = "Cerrar"
 remove = "Eliminar"
 
 # Translation notice
-translationNotice = "Esta traducción está en curso. Algunas páginas solo están disponibles en inglés mientras nos ponemos al día — gracias por tu paciencia."
+translationNotice = "Algunas páginas siguen en inglés."
 translationNoticeReadEnglish = "Leer en inglés"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -4105,7 +4105,7 @@ navbarForumsLink = "/ru/forums/"
 navbarFAQLink = "/ru/faq/"
 
 # Translation notice
-translationNotice = "Перевод в процессе. Некоторые страницы пока доступны только на английском, пока мы наверстываем — спасибо за терпение."
+translationNotice = "Перевод ещё не полон."
 translationNoticeReadEnglish = "Читать по-английски"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -4941,7 +4941,7 @@ navbarForumsLink = "/ja/forums/"
 navbarFAQLink = "/ja/faq/"
 
 # Translation notice
-translationNotice = "翻訳作業を進めています。一部のページは英語のみとなっておりますが、順次対応してまいります。ご理解とお時間をいただき、ありがとうございます。"
+translationNotice = "一部のページはまだ英語です。"
 translationNoticeReadEnglish = "英語で読む"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -5778,7 +5778,7 @@ navbarForumsLink = "/zh/forums/"
 navbarFAQLink = "/zh/faq/"
 
 # Translation notice
-translationNotice = "本翻译仍在进行中。部分页面目前仅提供英文版本，我们正在陆续完善——感谢您的耐心。"
+translationNotice = "部分页面仍为英文。"
 translationNoticeReadEnglish = "阅读英文版"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -6586,7 +6586,7 @@ navbarForumsLink = "/zh-Hant/forums/"
 navbarFAQLink = "/zh-Hant/faq/"
 
 # Translation notice
-translationNotice = "本翻譯仍在進行中。部分頁面目前僅提供英文版本，我們正在陸續完善——感謝您的耐心。"
+translationNotice = "部分頁面仍為英文。"
 translationNoticeReadEnglish = "閱讀英文版"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -7401,7 +7401,7 @@ navbarForumsLink = "/ko/forums/"
 navbarFAQLink = "/ko/faq/"
 
 # Translation notice
-translationNotice = "번역이 진행 중입니다. 일부 페이지는 아직 영어로만 제공되며 점차 번역해 나가고 있습니다 — 양해해 주셔서 감사합니다."
+translationNotice = "일부 페이지는 아직 영어입니다."
 translationNoticeReadEnglish = "영어로 읽기"
 
 # Landing page (Tier 1: English seed values; Tier 2 will translate these)
@@ -8242,7 +8242,7 @@ close = "סגירה"
 remove = "הסרה"
 
 # Translation notice
-translationNotice = "התרגום הזה בעבודה. חלק מהדפים זמינים בינתיים רק באנגלית בזמן שאנחנו משלימים — תודה על הסבלנות."
+translationNotice = "חלק מהדפים עדיין באנגלית."
 translationNoticeReadEnglish = "קראו באנגלית"
 
 # Landing page
