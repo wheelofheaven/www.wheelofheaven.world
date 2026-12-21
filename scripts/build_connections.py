@@ -20,7 +20,7 @@ Writes static/data/connections/{book-slug}.json, one file per book that has
 any connection:
 
     {"version": 1,
-     "books": {slug: {"code": ..., "titles": {lang: title}}},   # books named below
+     "books": {slug: {"code": ..., "titles": {lang: title}, "langs": [lang]}},   # books named below
      "pages": {path: {"section": ..., "titles": {lang: title}}}, # pages named below
      "at":    {canonicalRefId: [slug, anchor]},                  # units named here
      "refs":  {canonicalRefId: [entry, ...]}}
@@ -95,7 +95,7 @@ class Library:
 
     def __init__(self) -> None:
         cat = load(LIB / "catalog.json")
-        self.books = {}          # slug -> {code, titles}
+        self.books = {}          # slug -> {code, titles, langs}
         self.units = {}          # canonical -> (slug, anchor, unit)
         self.by_anchor = {}      # (slug, anchor) -> canonical
         self.by_code = {}        # code -> slug
@@ -120,7 +120,11 @@ class Library:
                 continue
             if not chapters:
                 continue
-            self.books[slug] = {"code": code, "titles": meta.get("titles") or {"en": b.get("title", slug)}}
+            # `langs`: the languages that have a page of their own for the book;
+            # links from the others go to the English one.
+            langs = [d.parent.name for d in sorted(CONTENT.glob("*/library"))
+                     if len(d.parent.name) in (2, 7) and ((d / f"{slug}.md").exists() or (d / slug / "_index.md").exists())]
+            self.books[slug] = {"code": code, "titles": meta.get("titles") or {"en": b.get("title", slug)}, "langs": langs}
             self.by_code[code] = slug
             for ch in chapters:
                 units = ch.get("paragraphs") or [ln for sg in ch.get("segments", []) for ln in sg.get("lines", [])]
