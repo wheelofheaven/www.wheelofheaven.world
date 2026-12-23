@@ -245,7 +245,7 @@
     "id": "age-of-pisces",
     "name": "Age of Pisces",
     "zodiac": "pisces",
-    "dates": "210 BCE-1945 CE",
+    "dates": "210 BCE-1946 CE",
     "day": "Distribution",
     "href": "timeline/age-of-pisces/",
     "color": "mauve",
@@ -265,7 +265,7 @@
     "id": "age-of-aquarius",
     "name": "Age of Aquarius",
     "zodiac": "aquarius",
-    "dates": "1945-4110 CE",
+    "dates": "1946-4106 CE",
     "day": "Disclosure",
     "href": "timeline/age-of-aquarius/",
     "color": "blue",
@@ -275,7 +275,7 @@
     "y": 1206.4,
     "label_path": "M 939.1 1293.2 A 671.35 414.05 140.390 0 0 1173.4 1115.5",
     "stamp": {
-      "text": "1945 CE",
+      "text": "1946 CE",
       "x": 1529.2922,
       "y": -562.47229,
       "rotate": 76.079297
