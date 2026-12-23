@@ -3,7 +3,7 @@
 
 The reader's connections panel and the /ref/ passage page show, for one unit:
 
-  * cited    pages on this site that quote it ({% library %} shortcodes in
+  * cited    pages on this site that quote it (<library> components in
              wiki entries, articles, timeline chapters, dispatches);
   * canon    passages of the Raëlian canon books that cite it
              (data/canon_citations/, built by build_canon_citations.py);
@@ -45,8 +45,8 @@ CONTENT = ROOT / "content"
 CANON_CIT = ROOT / "data" / "canon_citations"
 OUT = ROOT / "static" / "data" / "connections"
 LANGS = ["de", "es", "fr", "ja", "ko", "ru", "zh", "zh-Hant", "he"]
-SHORTCODE_RE = re.compile(r"\{%-?\s*library\((?P<args>[^)]*)\)")
-ARG_RE = re.compile(r'(\w+)\s*=\s*("([^"]*)"|[\w.-]+)')
+SHORTCODE_RE = re.compile(r'\{%-?\s*<library(?P<args>\s(?:[^>"]|"[^"]*")*)>')
+ARG_RE = re.compile(r'(\w+)\s*=\s*("([^"]*)"|\{?[\w.-]+)')
 SECTION_KIND = {"wiki": "wiki", "articles": "article", "timeline": "timeline", "news": "dispatch",
                 "library": "library", "sheets": "sheet", "datasets": "dataset"}
 
@@ -192,11 +192,11 @@ def build(core: Path | None) -> dict:
             seen.add(key)
             refs[target].append(entry)
 
-    # 1. {% library %} shortcodes in site content.
+    # 1. <library> components in site content.
     for md in sorted(CONTENT.rglob("*.md")):
         rel = md.relative_to(CONTENT)
         text = md.read_text(encoding="utf-8")
-        if "library(" not in text:
+        if "<library " not in text:
             continue
         fm = frontmatter(md)
         if fm.get("draft"):
@@ -206,7 +206,7 @@ def build(core: Path | None) -> dict:
             continue
         hits = []
         for m in SHORTCODE_RE.finditer(text):
-            args = {k: (q if q else v) for k, v, q in ARG_RE.findall(m.group("args"))}
+            args = {k: (q if q else v.strip("{")) for k, v, q in ARG_RE.findall(m.group("args"))}
             book = args.get("book")
             if not book or "chapter" not in args or "verse" not in args:
                 continue

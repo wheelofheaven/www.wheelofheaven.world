@@ -105,7 +105,7 @@ def body(md: Path) -> str:
 
 
 LINK_RE = re.compile(r"\]\(/((?:" + "|".join(SECTIONS) + r")/[a-z0-9\-]+)/?\)")
-WIKI_SHORTCODE_RE = re.compile(r"\{%-?\s*wiki\(\s*slug\s*=\s*\"([a-z0-9\-]+)\"")
+WIKI_LINK_RE = re.compile(r"\{%-?\s*<wiki\s+slug\s*=\s*\"([a-z0-9\-]+)\"")
 
 
 def load_graph() -> tuple[dict[str, list[str]], set[tuple[str, str]]]:
@@ -148,7 +148,7 @@ def load_graph() -> tuple[dict[str, list[str]], set[tuple[str, str]]]:
             key = canonical(m.group(1))
             if key in nodes and key != nid:
                 edges.add(tuple(sorted((nid, key))))
-        for m in WIKI_SHORTCODE_RE.finditer(text):
+        for m in WIKI_LINK_RE.finditer(text):
             key = f"wiki/{m.group(1)}"
             if key in nodes and key != nid:
                 edges.add(tuple(sorted((nid, key))))

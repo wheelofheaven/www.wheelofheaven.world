@@ -19,8 +19,6 @@ Place in `templates/partials/schema/{type}.html`:
 
 ```tera
 <!-- Schema.org {Type} - Description -->
-{# base_url concatenations must be hoisted into {% set %}: Tera rejects a
-   grouped `(a ~ b) | filter`, so build the string first, then pipe it. #}
 {% set organization_id = config.extra.organization_id | default(value=config.base_url ~ '/#organization') %}
 <script type="application/ld+json">
 {
@@ -28,7 +26,7 @@ Place in `templates/partials/schema/{type}.html`:
   "@type": "TypeName",
   "@id": "{{ current_url | safe }}",
   "name": {{ page.title | json_encode | safe }},
-  "description": {{ page.description | default(value='') | json_encode | safe }},
+  "description": {{ (page.description or '') | json_encode | safe }},
   "url": "{{ current_url | safe }}",
   {% if page.date %}
   "datePublished": "{{ page.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00",
@@ -60,14 +58,11 @@ Place in `templates/partials/schema/{type}.html`:
    escaper re-mangling it. Write `"name": {{ page.title | json_encode | safe }}`
    with **no** hand-written quotes. (`current_url` is the one exception: it is
    already `| safe`, so `"@id": "{{ current_url | safe }}"` stays as-is.)
-4. **No grouped concatenation before a filter.** Tera rejects
-   `{{ (config.base_url ~ '/#website') | json_encode }}`. Hoist the
-   concatenation into a `{% set %}` first, then pipe the variable:
-   `{% set website_id = config.base_url ~ '/#website' %}` →
-   `{{ website_id | json_encode | safe }}`. (`~` *inside* a function/filter
-   argument — `default(value=config.base_url ~ '/x')`, `get_url(path='a/' ~ slug)`
-   — is fine; only top-level grouping parens fail to parse.)
-5. **Handle null values:** `| default(value='')`
+4. **Concatenation needs parentheses before a filter.** `|` binds tighter
+   than `~`: write `{{ (config.base_url ~ '/#website') | json_encode | safe }}`.
+5. **Handle null values with `or`:** `page.description or ''`. Zola passes a
+   missing title, description or date as null, and `default` replaces only
+   undefined values, not null.
 6. **Use ISO 8601 dates:** `date(format='%Y-%m-%dT%H:%M:%S')`
 7. **Reference organization:** Link to `#organization` ID
 8. **License is CC0-1.0:** every schema `license` field uses

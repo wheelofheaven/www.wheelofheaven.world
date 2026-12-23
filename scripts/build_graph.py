@@ -9,7 +9,7 @@ data/graph/topics.json and one generated stub per topic under content/topics/
           datasets/; every topic in data/graph/topics.toml; every core claim record
           (when the core repository sits beside www, see --core); every source in
           data/sources.json that a page cites.
-  links   body links between pages ({% wiki %}, {% library %}/{% libref %} and
+  links   body links between pages (<wiki>, <library>/<libref> and
           markdown links), see_also, page → topic (topic `match` terms against the
           page's title, alternative names, keywords, category, description and
           summary), topic → broader topic, library book → its tradition topic,
@@ -95,8 +95,8 @@ TRADITION_TOPIC = {
 }
 FRONT = re.compile(r"\A\+\+\+\n(.*?)\n\+\+\+\n?(.*)\Z", re.S)
 LINK_PATTERNS = [
-    (re.compile(r"\{%\s*wiki\(\s*slug\s*=\s*\"([^\"]+)\""), "wiki"),
-    (re.compile(r"\{%\s*(?:library|libref)\([^)]*?book\s*=\s*\"([^\"]+)\""), "library"),
+    (re.compile(r"\{%\s*<wiki\s+slug\s*=\s*\"([^\"]+)\""), "wiki"),
+    (re.compile(r"\{%\s*<(?:library|libref)\s[^>]*?book\s*=\s*\"([^\"]+)\""), "library"),
     (re.compile(r"\]\(/(wiki|articles|timeline|news|library|datasets)/([a-z0-9-]+)/?(?:#[^)]*)?\)"), None),
 ]
 

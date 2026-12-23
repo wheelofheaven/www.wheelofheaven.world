@@ -13,7 +13,7 @@ Categories (an orphan may carry several):
   - `alias-collision`    title or alias overlaps with another wiki entry's
                          title/alias — likely duplicate or already-aliased
   - `unaliased-mentions` title/alias appears as raw text in other English
-                         content; aliasing-shortcode opportunity
+                         content; aliasing-component opportunity
   - `generic-term`       title is a short common single word; raw-text
                          search produces noisy results — needs human review
   - `true-ghost`         no mentions found anywhere; candidate for retire/merge
@@ -217,7 +217,7 @@ def main():
     out.append("- **`pattern-b-redirect`** — has `redirect_to` in `[extra]` AND body >= 200 words: substantive standalone page misusing the `redirect_to` field. Should be refactored to use `see_also` for \"read more / next pages\" navigation.")
     out.append("- **`stub`** — body < 200 words AND no `redirect_to`; placeholder needing development")
     out.append("- **`alias-collision`** — title or alias overlaps with another wiki entry; likely duplicate or already-aliased")
-    out.append("- **`unaliased-mentions`** — title/alias appears as raw text in other English content; aliasing opportunity (add `{% wiki %}` shortcodes where mentioned)")
+    out.append("- **`unaliased-mentions`** — title/alias appears as raw text in other English content; aliasing opportunity (add `<wiki>` components where mentioned)")
     out.append("- **`generic-term`** — single common-English word title; raw-text search too noisy to be reliable, needs human review")
     out.append("- **`true-ghost`** — no mentions anywhere AND no `redirect_to`; candidate for retire / merge / fundamental re-scoping\n")
 
@@ -284,7 +284,7 @@ def main():
     unaliased = [r for r in results if "unaliased-mentions" in r["tags"]]
     if unaliased:
         out.append(f"## Unaliased mentions — linking opportunities ({len(unaliased)})\n")
-        out.append("These orphans have substantial bodies, no in-links, but their titles/aliases appear as raw text in other English content. Wrap those mentions in `{{% wiki(slug=\"...\") %}}` shortcodes (or markdown wiki-links) to give the entry incoming traffic.\n")
+        out.append("These orphans have substantial bodies, no in-links, but their titles/aliases appear as raw text in other English content. Wrap those mentions in `{{% <wiki slug=\"...\"> %}}` components (or markdown wiki-links) to give the entry incoming traffic.\n")
         out.append("Ranked by raw mention count (more mentions = more aliasing leverage).\n")
         out.append("| slug | title | mentions | files | top files |")
         out.append("|---|---|--:|--:|---|")

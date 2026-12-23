@@ -9,7 +9,7 @@ Wheel of Heaven is a multilingual knowledge base exploring the hypothesis that l
 
 ## Technology Stack
 
-- **Static Site Generator:** Zola v0.21.0 (Rust-based)
+- **Static Site Generator:** Zola v0.23.6 (Rust-based)
 - **Templating:** Tera templates
 - **Styling:** SCSS with 7-1 architecture pattern
 - **Build Tool:** mise (tasks defined in `mise.toml`)
@@ -42,10 +42,10 @@ mise run clean    # Remove /public directory
 │   ├── base.html            # Root template
 │   ├── *-section.html       # Section index templates
 │   ├── *-page.html          # Individual page templates
-│   ├── macros/              # Reusable template macros
+│   ├── macros/              # Template components (`ns.name`)
 │   ├── partials/            # Included partial templates
 │   │   └── schema/          # JSON-LD schema templates
-│   └── shortcodes/          # Markdown shortcodes
+│   └── shortcodes/          # Components for Markdown content
 ├── sass/                    # SCSS stylesheets (7-1 pattern)
 │   ├── abstracts/           # Variables, mixins, colors
 │   ├── base/                # Reset, typography
@@ -87,7 +87,7 @@ mise run clean    # Remove /public directory
 ### Templates
 - Use 4-space indentation
 - BEM class naming: `.block__element--modifier`
-- Import macros at top: `{% import "macros/breadcrumbs.html" as breadcrumbs %}`
+- Call components without importing: `{{ <breadcrumbs.wiki page lang={detected_lang} /> }}`
 - Always escape user content, use `| safe` only for trusted HTML
 
 ### Styling
@@ -130,15 +130,15 @@ The authoritative project documentation lives at
 [docs.wheelofheaven.world](https://docs.wheelofheaven.world) (sibling
 repo `docs.wheelofheaven.world/`). When you need to know whether a
 piece of UI is already a reusable Bifrost component, or how to use a
-shortcode / macro / mixin, **check the docs site before re-deriving
+component / mixin, **check the docs site before re-deriving
 anything**:
 
 | Looking for…                                | Go to                                                              |
 |---------------------------------------------|--------------------------------------------------------------------|
-| Bifrost components (SCSS, macros, shortcodes, tokens) | <https://docs.wheelofheaven.world/components/>             |
+| Bifrost components (SCSS, Tera components, tokens) | <https://docs.wheelofheaven.world/components/>             |
 | Glass-cloud visual language                 | <https://docs.wheelofheaven.world/components/visual-language/>     |
-| Content shortcodes (`wiki`, `library`, `cite`, …) | <https://docs.wheelofheaven.world/components/shortcodes/>     |
-| Tera macros (breadcrumbs, claim-badge, …)   | <https://docs.wheelofheaven.world/components/macros/>              |
+| Markdown components (`wiki`, `library`, `cite`, …) | <https://docs.wheelofheaven.world/components/shortcodes/>     |
+| Template components (breadcrumbs, claim-badge, …)   | <https://docs.wheelofheaven.world/components/macros/>              |
 | Design tokens (palette, spacing, type)      | <https://docs.wheelofheaven.world/components/tokens/>              |
 | Editorial standards & content types         | <https://docs.wheelofheaven.world/contributing/content/>           |
 | Pipelines, CI/deploy, theme architecture    | <https://docs.wheelofheaven.world/contributing/dev/>               |

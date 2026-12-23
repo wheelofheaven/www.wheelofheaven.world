@@ -342,7 +342,7 @@ wheelofheaven/
 
 | Component | Technology |
 |-----------|------------|
-| Static Site Generator | Zola 0.21.0 |
+| Static Site Generator | Zola 0.23.6 |
 | Templating | Tera |
 | Styling | SCSS (7-1 architecture) |
 | Task Runner | mise |

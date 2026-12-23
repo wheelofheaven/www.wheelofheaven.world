@@ -88,11 +88,11 @@ def fm_value(fm: str, key: str):
     return m.group(1) if m else None
 
 
-# Inline `{{ figure(src="...", alt="...", caption="...") }}` shortcodes carry
+# Inline `{{ <figure src="..." alt="..." caption="..." /> }}` components carry
 # their own alt/caption. When a render is embedded in the body rather than set
 # as the frontmatter hero image, pull its metadata from the matching call so
 # the gallery grid/lightbox aren't left with empty alt/caption.
-FIGURE_RE = re.compile(r"\{\{\s*figure\((?P<args>.*?)\)\s*\}\}", re.S)
+FIGURE_RE = re.compile(r"\{\{\s*<figure\s(?P<args>.*?)/>\s*\}\}", re.S)
 
 
 def _arg(args: str, key: str):
@@ -101,7 +101,7 @@ def _arg(args: str, key: str):
 
 
 def figure_alt_caption(text: str, name: str):
-    """alt/caption from the first figure shortcode whose src matches `name`."""
+    """alt/caption from the first figure component whose src matches `name`."""
     for m in FIGURE_RE.finditer(text):
         args = m.group("args")
         src = _arg(args, "src") or ""

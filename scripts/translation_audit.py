@@ -9,7 +9,7 @@ whose English source exists, set in [extra]:
   source_updated       date of the English page's last real change
   translation_stale    true when the English changed after the translation
   translation_sync     structural parity with the English, 0–100: the share of the
-                       shortcodes (wiki/libref/library/claim/cite/footnote/figure,
+                       components (wiki/libref/library/claim/cite/footnote/figure,
                        keyed by target) and headings shared by English and
                        translation, out of all that either has. Missing and
                        leftover structure both lower it. Measures structure, not prose.
@@ -39,10 +39,13 @@ FIELDS = ("translation_status", "translation_updated", "source_updated",
 BOOKKEEPING = re.compile(
     r"^[+-]\s*(core_versions|core_claim_ids|translation_status|translation_updated|"
     r"source_updated|translation_stale|translation_sync|editorial_pass|claim_type|same_as)\s*=")
-# Quoted arguments may contain ")" (figure captions do), so match them whole.
-ARGS = r'\(((?:[^)"]|"(?:[^"\\]|\\.)*")*)\)'
-SC = re.compile(r"\{%\s*(wiki|libref|library|claim)" + ARGS + r"\s*%\}"
-                r"|\{\{\s*(cite|footnote|figure)" + ARGS + r"\s*\}\}")
+# Quoted arguments may contain ">", so match them whole.
+ARGS = r'(\s(?:[^>"]|"(?:[^"\\]|\\.)*")*?)'
+SC = re.compile(r"\{%\s*<(wiki|libref|library|claim)" + ARGS + r"\s*>\s*%\}"
+                r"|\{\{\s*<(cite|footnote|figure)" + ARGS + r"\s*/>\s*\}\}")
+# A commit with this in its message changed markup, not text (the move to Tera 2
+# components touched every file): it must not make translations look outdated.
+SYNTAX_ONLY = "[syntax only]"
 KEY_ARGS = ("slug", "book", "chapter", "verse", "id", "src", "type")
 FM = re.compile(r"\A(\s*\+\+\+\s*\n)(.*?)(\n\+\+\+\s*\n)", re.S)
 
@@ -51,7 +54,7 @@ def last_real_change(repo: Path, paths: set[str]) -> dict[str, str]:
     """Newest non-bookkeeping commit date per path, in one streaming git log."""
     found: dict[str, str] = {}
     cmd = ["git", "-C", str(repo), "log", "--no-renames", "-p", "-U0",
-           "--format=@@COMMIT %as", "--", *SECTIONS, *(f"{l}/{s}" for l in LANGS for s in SECTIONS)]
+           "--invert-grep", "--fixed-strings", f"--grep={SYNTAX_ONLY}", "--format=@@COMMIT %as", "--", *SECTIONS, *(f"{l}/{s}" for l in LANGS for s in SECTIONS)]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, errors="replace")
     date = None
     cur = None

@@ -276,19 +276,19 @@ content/
 - Use markdown headings (## for h2, ### for h3)
 - Include internal links to related wiki entries
 - Add references for claims
-- Use shortcodes for special content
+- Use components for special content
 
-## Shortcode Usage
+## Component Usage
 
 ### Wiki cross-link
 
-In-corpus link to a wiki entry. The shortcode resolves the path
+In-corpus link to a wiki entry. The component resolves the path
 centrally — use it instead of writing markdown links manually so a
 future rename of `/wiki/` doesn't break references.
 
 ```markdown
-The {% wiki(slug="elohim") %}Elohim{% end %} created humanity in
-laboratories described in {% wiki(slug="genesis") %}Genesis{% end %}.
+The {% <wiki slug="elohim"> %}Elohim{% </wiki> %} created humanity in
+laboratories described in {% <wiki slug="genesis"> %}Genesis{% </wiki> %}.
 ```
 
 Renders an `<a class="wikilink">` with a subtle dotted underline so
@@ -296,24 +296,24 @@ canon-internal links are visually distinct from outbound ones.
 
 ### Library quote
 
-Paired-tag form. When `book/chapter/verse` are passed, the shortcode
+Paired-tag form. When `book/chapter/verse` are passed, the component
 auto-resolves the deep-link path (`/library/<book>/#c<chapter>p<verse>`)
 and looks up the book's English title from `data/library/<book>/_meta.json`
 for the "Read in" button.
 
 ```markdown
-{% library(book="genesis-woh", chapter=1, verse=1) %}
+{% <library book="genesis-woh" chapter={1} verse={1}> %}
 When the Elohim began to shape the skies and the land—
-{% end %}
+{% </library> %}
 ```
 
 Manual mode still works (legacy callers): pass `path=` and `title=`
 directly. Manual `path` always wins over the resolved one.
 
 ```markdown
-{% library(path="library/some-book", title="Some Book") %}
+{% <library path="library/some-book" title="Some Book"> %}
 Quoted text here.
-{% end %}
+{% </library> %}
 ```
 
 ### Library inline reference (`libref`)
@@ -323,7 +323,7 @@ reference without pulling out the verse text as a blockquote. Same
 auto-resolution rules and same language-awareness.
 
 ```markdown
-The transition signal is preserved in {% libref(book="zephaniah", chapter=1, verse=10) %}Zephaniah 1:10{% end %}.
+The transition signal is preserved in {% <libref book="zephaniah" chapter={1} verse={10}> %}Zephaniah 1:10{% </libref> %}.
 ```
 
 Renders an `<a class="libref">…</a>` (style-light, defers to the
@@ -334,23 +334,23 @@ the English path in every translation.
 ### Citations
 
 ```markdown
-{% cite(id="1", text="[1]", title="Reference Title") %}
+{{ <cite id="1" text="[1]" title="Reference Title" /> }}
 ```
 
 ### Definition Box
 
 ```markdown
-{% definition(term="Term", type="standard") %}
+{% <definition term="Term" type="standard"> %}
 Definition content here.
-{% end %}
+{% </definition> %}
 ```
 
 ### Info Box
 
 ```markdown
-{% info(title="Note") %}
+{% <info title="Note"> %}
 Important information here.
-{% end %}
+{% </info> %}
 ```
 
 ## Taxonomies

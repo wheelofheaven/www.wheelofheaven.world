@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Wrap first-mention of orphan wiki titles in {% wiki %} shortcodes.
+"""Wrap first-mention of orphan wiki titles in <wiki> components.
 
 For each (slug, title) pair, walks English `content/` (skipping the
 orphan's own file and translated lang subdirs), finds the first
 case-sensitive whole-word match of `title` in the file's body (NOT
 frontmatter), checks the match isn't inside an excluded region (code
-block, inline code, HTML tag, markdown URL, existing shortcode/Tera
-expression), and wraps as `{% wiki(slug="<slug>") %}Original Text{% end %}`.
+block, inline code, HTML tag, markdown URL, existing component/Tera
+expression), and wraps as `{% <wiki slug="<slug>"> %}Original Text{% </wiki> %}`.
 
 Title-match rules:
   - Case-sensitive on the keyword portion (so "the tradition" doesn't
@@ -106,7 +106,7 @@ def process_file(file_path, slug, pattern, apply_changes):
         return None
 
     matched_text = match.group(0)
-    new_text = '{{% wiki(slug="{}") %}}{}{{% end %}}'.format(slug, matched_text)
+    new_text = '{{% <wiki slug="{}"> %}}{}{{% </wiki> %}}'.format(slug, matched_text)
 
     start, end = match.start(), match.end()
     ctx_start = max(0, start - 40)

@@ -3,7 +3,7 @@
 min_version = "2025.8.3"
 
 [tools]
-zola = "0.21.0"
+zola = "0.23.6"
 python = "3.12"
 uv = "latest"
 node = "22"
@@ -62,7 +62,7 @@ description = "Production build with CSS purging"
 run = "mise run build && mise run purgecss"
 
 [tasks.serve]
-description = "Run dev server against the full site — all 10 locales, ~70s per rebuild"
+description = "Run dev server against the full site — all 10 locales, ~9s per rebuild"
 run = """
 port=${ZOLA_PORT:-1111}
 while lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; do port=$((port + 1)); done
@@ -78,17 +78,17 @@ raw = true
 # themes/ logs "Themes changed" and re-renders the whole site, so a one-line
 # SCSS tweak costs a full build. The nine translated locales are ~90% of the
 # pages and ~92% of the output bytes, so building without them is the lever.
-# Measured on this corpus on 2026-09-12: 67s full, 9s dev, 6s lean, 4s min
-# (before the template work of that day: 189s / 19s / 10s / 8s — the cost was
-# get_section() scans in related-content.html and per-page loads of the full
-# sources manifest; see scripts/build_related.py and build_sources.py).
+# Measured on this corpus on 2026-12-23 with Zola 0.23.6: 9s full, 2s dev,
+# 1.3s lean, 0.7s min (Zola 0.21.0 on the same day: 96s full). Keep
+# get_section() scans and per-page loads of the full sources manifest out of
+# page templates; see scripts/build_related.py and build_sources.py.
 
 [tasks.dev-config]
 description = "Regenerate config.dev.toml and config.lean.toml from config.toml"
 run = "python3 scripts/build_dev_config.py"
 
 [tasks.dev]
-description = "Dev server, English only (~9s per rebuild instead of ~67s)"
+description = "Dev server, English only (~2s per rebuild)"
 depends = ["dev-config"]
 run = """
 port=${ZOLA_PORT:-1111}
@@ -101,7 +101,7 @@ zola -c config.dev.toml serve --port $port --interface 0.0.0.0 --base-url http:/
 raw = true
 
 [tasks.dev-lean]
-description = "Dev server, English minus the generated /sources/ records (~6s per rebuild)"
+description = "Dev server, English minus the generated /sources/ records (~1s per rebuild)"
 depends = ["dev-config"]
 run = """
 port=${ZOLA_PORT:-1111}
@@ -114,7 +114,7 @@ zola -c config.lean.toml serve --port $port --interface 0.0.0.0 --base-url http:
 raw = true
 
 [tasks.dev-min]
-description = "Dev server, representative slice of the corpus (~4s per rebuild)"
+description = "Dev server, representative slice of the corpus (under 1s per rebuild)"
 depends = ["dev-config"]
 run = """
 port=${ZOLA_PORT:-1111}
@@ -142,7 +142,7 @@ depends = ["dev-config"]
 run = """
 out=${WOH_PREVIEW_DIR:-public-dev}
 if [ ! -f "$out/index.html" ]; then
-    echo "No preview in $out yet — building it once (~6s)…"
+    echo "No preview in $out yet — building it once…"
     zola -c config.lean.toml build -o "$out" --force
 fi
 port=${ZOLA_PORT:-1111}

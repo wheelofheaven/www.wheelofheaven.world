@@ -7,14 +7,14 @@ Scans English `content/wiki/*.md` and produces:
 
 Quality bar:
   - `claim_type` set in [extra] (introduced 2026-04-08)
-  - Six-source minimum: count [[extra.references]] entries + {% cite %} shortcodes
+  - Six-source minimum: count [[extra.references]] entries + <cite> components
 
 Date split for backfill priority:
   - Post-2026-04-01 entries missing fields are bugs (should already meet bar)
   - Pre-2026-04-01 entries are grandfathered backfill candidates
 
 Priority ranking: by in-degree (how many other content files link TO each entry
-via the {% wiki(slug=...) %} shortcode or markdown links to /wiki/<slug>/).
+via the <wiki slug="..."> component or markdown links to /wiki/<slug>/).
 Translated content (under /de/, /es/, etc.) is excluded from the in-degree
 count to avoid double-counting the same logical reference across languages.
 """
@@ -42,8 +42,8 @@ VALID_CLAIM_TYPES = {"direct", "framework", "inferred", "speculative"}
 LANG_PATTERN = re.compile(r"/(?:de|es|fr|ja|ko|ru|zh|zh-Hant|he)/")
 
 FRONTMATTER_RE = re.compile(r"^\+\+\+\s*\n(.*?)\n\+\+\+\s*\n?(.*)$", re.DOTALL)
-CITE_SHORTCODE_RE = re.compile(r"\{%\s*cite\s*\(", re.IGNORECASE)
-WIKI_SHORTCODE_RE = re.compile(r'\{%\s*wiki\s*\(\s*slug\s*=\s*"([^"]+)"', re.IGNORECASE)
+CITE_RE = re.compile(r"\{\{\s*<cite\s", re.IGNORECASE)
+WIKI_LINK_RE = re.compile(r'\{%\s*<wiki\s+slug\s*=\s*"([^"]+)"', re.IGNORECASE)
 WIKI_MARKDOWN_LINK_RE = re.compile(r'\]\(/wiki/([a-z0-9\-]+)/?\)', re.IGNORECASE)
 # Single-segment relative links (](../slug/)) are wiki-internal ONLY when the
 # linking file itself lives in wiki/ — URL-relative resolution from /wiki/x/
@@ -93,7 +93,7 @@ def count_sources(fm, body):
         refs = fm["extra"].get("references", [])
         if isinstance(refs, list):
             ref_count = len(refs)
-    cite_count = len(CITE_SHORTCODE_RE.findall(body))
+    cite_count = len(CITE_RE.findall(body))
     return ref_count + cite_count, ref_count, cite_count
 
 
@@ -112,7 +112,7 @@ def build_in_degree():
         m = FRONTMATTER_RE.match(text)
         body = m.group(2) if m else text
         seen = set()
-        for sc in WIKI_SHORTCODE_RE.finditer(body):
+        for sc in WIKI_LINK_RE.finditer(body):
             seen.add(sc.group(1))
         for ml in WIKI_MARKDOWN_LINK_RE.finditer(body):
             seen.add(ml.group(1))

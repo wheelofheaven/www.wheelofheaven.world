@@ -27,14 +27,14 @@ Use the commands defined in `mise.toml` if they differ from the list above.
 
 ## Required Context
 
-Before changing reusable UI, templates, shortcodes, macros, or design tokens,
+Before changing reusable UI, templates, components, or design tokens,
 check the docs site first:
 
 - Live docs: `https://docs.wheelofheaven.world`
 - Source docs: `../docs.wheelofheaven.world/content/`
 - Component docs: `../docs.wheelofheaven.world/content/components/`
 
-Do not re-derive a Bifrost component or shortcode pattern without checking the
+Do not re-derive a Bifrost component pattern without checking the
 documentation. When changing anything under `themes/bifrost/`, update the
 sibling docs repo as part of the same logical change.
 

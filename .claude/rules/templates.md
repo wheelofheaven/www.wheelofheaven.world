@@ -6,8 +6,8 @@
 - **Page templates:** `{section}-page.html` (e.g., `wiki-page.html`)
 - **Partials:** `partials/{name}.html` (lowercase, hyphens)
 - **Schema partials:** `partials/schema/{schema-type}.html`
-- **Macros:** `macros/{feature}.html`
-- **Shortcodes:** `shortcodes/{name}.html`
+- **Template components:** `macros/{feature}.html`, named `feature.part`
+- **Components for Markdown:** `shortcodes/{name}.html`, named `name`
 
 ## Base Template Structure
 
@@ -51,11 +51,9 @@ without the flag.
 
 ```tera
 {% extends "base.html" %}
-{% import "macros/breadcrumbs.html" as breadcrumbs %}
-
 {% block content %}
 <div class="section-name">
-    {{ breadcrumbs::section_name(section=section, lang=detected_lang) }}
+    {{ <breadcrumbs.section_name section lang={detected_lang} /> }}
 
     <header class="section-name__header">
         <h1 class="section-name__title">{{ section.title }}</h1>
@@ -81,21 +79,19 @@ without the flag.
 
 ```tera
 {% extends "base.html" %}
-{% import "macros/breadcrumbs.html" as breadcrumbs %}
-
 {% block content %}
 {% include "partials/schema/specific-schema.html" %}
 
 <div class="page-name">
-    {{ breadcrumbs::page_type(page=page, lang=detected_lang) }}
+    {{ <breadcrumbs.page_type page lang={detected_lang} /> }}
 
     <article class="page-name__article">
         <header class="page-name__header">
             <h1 class="page-name__title" id="page-title">{{ page.title }}</h1>
 
-            {% if page.extra.summary or page.description %}
+            {% if page.extra?.summary or page.description %}
             <div class="page-name__summary" data-ai-summary="true">
-                {{ page.extra.summary | default(value=page.description) | markdown | safe }}
+                {{ (page.extra?.summary or page.description) | markdown | safe }}
             </div>
             {% endif %}
         </header>
@@ -117,7 +113,7 @@ without the flag.
 ```tera
 {{ page.title }}                              {# Direct output #}
 {{ page.title | escape }}                     {# Escape HTML #}
-{{ page.title | default(value="Untitled") }}  {# Default value #}
+{{ page.title or "Untitled" }}                {# Fallback for null or empty #}
 {{ page.content | safe }}                     {# Trust HTML content #}
 {{ page.description | markdown | safe }}      {# Render markdown #}
 ```
@@ -154,27 +150,39 @@ without the flag.
 {# Loop metadata available: loop.index, loop.first, loop.last #}
 ```
 
-### Macros
+### Components
+
+Zola 0.23 (Tera 2) replaced macros and shortcodes with components. They are
+available everywhere, so nothing is imported.
 
 ```tera
-{# Import at top of file #}
-{% import "macros/breadcrumbs.html" as breadcrumbs %}
+{# Call: strings in quotes, everything else in braces; `page` = page={page} #}
+{{ <breadcrumbs.wiki page lang={detected_lang} /> }}
 
-{# Call with named parameters #}
-{{ breadcrumbs::wiki(page=page, lang=detected_lang) }}
+{# Definition: only the arguments are visible; @name reads from the page around it #}
+{% component breadcrumbs.wiki(page, lang="en", @config) %}…{% endcomponent breadcrumbs.wiki %}
 ```
 
-### Includes
+### Tera 2 pitfalls
 
-```tera
-{% include "partials/schema/organization.html" %}
-```
+- Missing `page.description`, `page.date`, `page.updated` are **null**, and
+  `default` does not replace null: write `page.description or ""`. Keep
+  `default` for flags and numbers, where `false` or `0` is a real value.
+- Optional fields need `?` all the way: `page.extra?.image?.src`.
+- `|` binds tighter than `~` and arithmetic: `(a ~ b) | slugify`.
+- `/` gives a decimal number; use `//` or `| int` for whole numbers.
+- Backslashes in strings are doubled, in backtick strings too: `"\\s+"`.
+- A component default fixes the argument's type; use `none` when it varies.
+- `get_page` / `get_section` need `lang=config.default_language`, because the
+  `/de/…` folders are English pages to Zola; `allow_missing=true` returns null.
+- Markdown runs over component output in content files: remove blank lines
+  from block components (see `shortcodes/library.html`).
 
 ## Common Filters
 
 | Filter | Usage |
 |--------|-------|
-| `default(value="x")` | Fallback value |
+| `default(value="x")` | Fallback for undefined values (not null) |
 | `escape` | HTML escape |
 | `safe` | Allow raw HTML |
 | `markdown` | Render markdown |
