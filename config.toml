@@ -801,7 +801,7 @@ landingArcToday = "today"
 # Landing page — §4 The Cosmic Clock
 landingS4Eyebrow = "The cosmic clock"
 landingS4Heading = "Twelve ages. Twenty-six thousand years. One arc."
-landingS4Body = "Earth's axis traces a circle in the sky every 25,920 years &mdash; the precession of the equinoxes. Twelve constellations divide it into ages of about 2,160 years; the corpus reads the creation traditions across them."
+landingS4Body = "Earth’s axis traces a circle in the sky over about 26,000 years. Wheel of Heaven divides an ideal cycle of 25,920 years into twelve ages and reads the creation traditions across them."
 landingDialAria = "The twelve precessional ages"
 landingDialToday = "today"
 landingDialOpposite = "~13,000 years ago"

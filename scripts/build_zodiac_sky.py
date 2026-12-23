@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 """Build the zodiac sky dataset for /timeline/chronology/.
 
-Derives a compact ecliptic-band star map from the d3-celestial data files
+Derives a compact all-sky star map from the d3-celestial data files
 (https://github.com/ofrohn/d3-celestial, BSD-3; star data ultimately from
 the Yale Bright Star Catalogue / HYG, public domain):
 
   - stars.6.json               all stars to magnitude 6 (equatorial J2000)
   - constellations.lines.json  constellation stick figures (equatorial J2000)
 
-Both are converted to ecliptic coordinates (J2000 obliquity) and filtered
-to the zodiac band, then written to static/data/zodiac-sky.json which the
-chronology page's canvas renderer fetches at runtime.
+Both are converted to ecliptic coordinates (J2000 obliquity). Keep the
+zodiac band separate so the charts can draw it alone. The orbiting camera
+combines both groups for a full sky.
 
 Output format:
   {
     "meta":  { ... provenance ... },
     "stars": [[lon, lat, mag, bv], ...],          # ecliptic degrees
+    "off_band": [[lon, lat, mag, bv], ...],       # remaining sky
     "zodiac": [
       { "id": "cap", "name": "Capricornus", "center": 303.9,
         "lines": [[[lon, lat], ...], ...] },
@@ -104,20 +105,21 @@ def main() -> None:
     lines_geo = load(LINES_FILE, args.cache)
 
     stars = []
+    off_band = []
     for feat in stars_geo["features"]:
         ra, dec = feat["geometry"]["coordinates"]
         mag = float(feat["properties"]["mag"])
         if mag > MAG_LIMIT:
             continue
         lon, lat = eq_to_ecliptic(ra, dec)
-        if abs(lat) > BAND_LAT:
-            continue
         try:
             bv = round(float(feat["properties"].get("bv") or 0.0), 2)
         except ValueError:
             bv = 0.0
-        stars.append([round(lon, 2), round(lat, 2), round(mag, 2), bv])
-    stars.sort(key=lambda s: s[2])  # brightest first so partial draws degrade well
+        group = stars if abs(lat) <= BAND_LAT else off_band
+        group.append([round(lon, 2), round(lat, 2), round(mag, 2), bv])
+    for group in (stars, off_band):
+        group.sort(key=lambda s: s[2])  # brightest first
 
     zodiac = []
     for cid, name in ZODIAC.items():
@@ -148,13 +150,14 @@ def main() -> None:
             "mag_limit": MAG_LIMIT,
         },
         "stars": stars,
+        "off_band": off_band,
         "zodiac": zodiac,
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(out, separators=(",", ":")) + "\n")
     size_kb = OUT_PATH.stat().st_size / 1024
-    print(f"wrote {OUT_PATH} ({size_kb:.0f} KB, {len(stars)} stars, "
+    print(f"wrote {OUT_PATH} ({size_kb:.0f} KB, {len(stars) + len(off_band)} stars, "
           f"{len(zodiac)} constellations)")
 
 
