@@ -4,7 +4,12 @@
   "title": "Library Catalog",
   "description": "Central catalog for auto-discovery of library books",
   "type": "object",
-  "required": ["version", "traditions", "collections", "books"],
+  "required": [
+    "version",
+    "traditions",
+    "collections",
+    "books"
+  ],
   "properties": {
     "version": {
       "type": "string",
@@ -47,16 +52,48 @@
     "statusCodes": {
       "type": "object",
       "description": "Book status definitions"
+    },
+    "groups": {
+      "type": "array",
+      "description": "Reader-facing groups of traditions, in display order",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "order"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
     }
   },
   "$defs": {
     "tradition": {
       "type": "object",
-      "required": ["id", "code", "name", "order"],
+      "required": [
+        "id",
+        "code",
+        "name",
+        "order"
+      ],
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$",
+          "pattern": "^[a-z][a-z0-9_-]*$",
           "description": "URL-safe identifier"
         },
         "code": {
@@ -67,12 +104,16 @@
         "name": {
           "type": "object",
           "description": "Localized names",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "description": {
           "type": "object",
           "description": "Localized descriptions",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "order": {
           "type": "integer",
@@ -82,12 +123,21 @@
         "icon": {
           "type": "string",
           "description": "Icon identifier"
+        },
+        "group": {
+          "type": "string",
+          "description": "Id of the group this tradition is shown under"
         }
       }
     },
     "collection": {
       "type": "object",
-      "required": ["id", "tradition", "code", "name", "order"],
+      "required": [
+        "id",
+        "code",
+        "name",
+        "order"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -103,11 +153,15 @@
         },
         "name": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "description": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "order": {
           "type": "integer",
@@ -115,14 +169,26 @@
         },
         "books": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Book slugs in this collection"
+        },
+        "allTraditions": {
+          "type": "boolean",
+          "description": "True for a collection that spans traditions and so names none"
         }
       }
     },
     "bookEntry": {
       "type": "object",
-      "required": ["slug", "code", "tradition", "collection", "status"],
+      "required": [
+        "slug",
+        "code",
+        "tradition",
+        "collection",
+        "status"
+      ],
       "properties": {
         "slug": {
           "type": "string",
@@ -148,7 +214,10 @@
           "type": "string"
         },
         "publicationYear": {
-          "type": ["integer", "null"]
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "originalTitle": {
           "type": "string"
@@ -159,11 +228,15 @@
         },
         "availableLangs": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "completeLangs": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "chapters": {
           "type": "integer",
@@ -175,19 +248,31 @@
         },
         "tags": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "topics": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "status": {
           "type": "string",
-          "enum": ["complete", "partial", "planned", "draft"]
+          "enum": [
+            "complete",
+            "partial",
+            "planned",
+            "draft"
+          ]
         },
         "format": {
           "type": "string",
-          "enum": ["single", "split"],
+          "enum": [
+            "single",
+            "split"
+          ],
           "default": "single",
           "description": "Whether book is single JSON or split by chapter"
         },

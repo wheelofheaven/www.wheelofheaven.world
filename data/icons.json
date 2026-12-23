@@ -247,9 +247,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/broken-tablet/",
-      "usage": [
-        "tradition:mesopotamian"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-candle": {
@@ -299,9 +297,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/column-vase/",
-      "usage": [
-        "tradition:apocrypha"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-cosmic-egg": {
@@ -352,7 +348,8 @@
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/eclipse/",
       "usage": [
-        "wiki_category:Cosmic Roles"
+        "wiki_category:Cosmic Roles",
+        "tradition:tenrikyo"
       ],
       "added": "2026-06"
     },
@@ -361,9 +358,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/egyptian-profile/",
-      "usage": [
-        "tradition:egyptian"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-film-reel": {
@@ -412,9 +407,7 @@
       "source": "custom",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:kabbalah"
-      ],
+      "usage": [],
       "added": "2026-05",
       "$note": "Was tradition:western_esoteric — superseded by game-tarot-the-magician. Repurposed for tradition:kabbalah in 2026-06 (hexagram = Magen David + esoteric-eye = Jewish mystical tradition; semantic fit for Hekhalot/Merkavah/Kabbalah)."
     },
@@ -445,7 +438,8 @@
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/lyre/",
       "usage": [
-        "wiki_category:Culture & Aesthetics"
+        "wiki_category:Culture & Aesthetics",
+        "tradition:greek"
       ],
       "added": "2026-06"
     },
@@ -464,9 +458,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/meditation/",
-      "usage": [
-        "tradition:vedic"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-olive": {
@@ -506,7 +498,8 @@
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/ouroboros/",
       "usage": [
-        "wiki_category:Symbolism & Motifs"
+        "wiki_category:Symbolism & Motifs",
+        "tradition:gnostic"
       ],
       "added": "2026-06"
     },
@@ -588,9 +581,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/stone-block/",
-      "usage": [
-        "tradition:islamic"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-stone-tablet": {
@@ -600,7 +591,8 @@
       "iconify": "https://icon-sets.iconify.design/game-icons/stone-tablet/",
       "usage": [
         "wiki_category:Biblical Figures",
-        "tradition:hebrew-bible"
+        "tradition:hebrew-bible",
+        "tradition:biblical"
       ],
       "added": "2026-06"
     },
@@ -609,9 +601,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/tarot-01-the-magician/",
-      "usage": [
-        "tradition:western_esoteric"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-treasure-map": {
@@ -639,9 +629,7 @@
       "source": "game-icons",
       "viewBox": "0 0 512 512",
       "iconify": "https://icon-sets.iconify.design/game-icons/trumpet/",
-      "usage": [
-        "tradition:mormon"
-      ],
+      "usage": [],
       "added": "2026-05"
     },
     "game-ufo": {
@@ -865,9 +853,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:caodai"
-      ],
+      "usage": [],
       "note": "Caodai Divine Eye (Thiên Nhãn) with rays"
     },
     "faith-torii-gate": {
@@ -885,9 +871,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:tenrikyo"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Tenrikyō: moon and sun, for Tsukihi (月日)"
     },
@@ -896,9 +880,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:manichaean"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Manichaean: an oil lamp, the Light"
     },
@@ -907,9 +889,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:jain"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Jain: the raised hand with the wheel"
     },
@@ -918,9 +898,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:shinto"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Shintō: the sacred mirror on its stand"
     },
@@ -929,9 +907,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:cheondogyo"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Cheondogyo: 弓 in a circle, the gunggung/gungeul talisman"
     },
@@ -940,9 +916,7 @@
       "source": "woh-bespoke",
       "viewBox": "0 0 24 24",
       "iconify": null,
-      "usage": [
-        "tradition:korean"
-      ],
+      "usage": [],
       "added": "2026-11",
       "note": "Korean myth: Mount Taebaek with the sacred altar tree (Dangun)"
     },
@@ -956,6 +930,168 @@
       ],
       "added": "2026-12",
       "note": "Buddhist: the eight-spoked dharma wheel (dhammacakka)"
+    },
+    "game-throne-king": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/throne-king/",
+      "usage": [
+        "tradition:kabbalah"
+      ],
+      "added": "2026-12"
+    },
+    "game-deer": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/deer/",
+      "usage": [
+        "tradition:anatolian"
+      ],
+      "added": "2026-12"
+    },
+    "game-eye-of-horus": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/eye-of-horus/",
+      "usage": [
+        "tradition:egyptian"
+      ],
+      "added": "2026-12"
+    },
+    "game-fire-bowl": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/fire-bowl/",
+      "usage": [
+        "tradition:persian"
+      ],
+      "added": "2026-12"
+    },
+    "game-ibis": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/ibis/",
+      "usage": [
+        "tradition:western_esoteric"
+      ],
+      "added": "2026-12"
+    },
+    "game-moon": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/moon/",
+      "usage": [
+        "tradition:manichaean"
+      ],
+      "added": "2026-12"
+    },
+    "game-elephant": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/elephant/",
+      "usage": [
+        "tradition:jain"
+      ],
+      "added": "2026-12"
+    },
+    "game-shinto-shrine": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/shinto-shrine/",
+      "usage": [
+        "tradition:shinto"
+      ],
+      "added": "2026-12"
+    },
+    "game-bear-head": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/bear-head/",
+      "usage": [
+        "tradition:korean"
+      ],
+      "added": "2026-12"
+    },
+    "game-metal-plate": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/metal-plate/",
+      "usage": [
+        "tradition:mormon"
+      ],
+      "added": "2026-12"
+    },
+    "game-ink-swirl": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/ink-swirl/",
+      "usage": [
+        "tradition:cheondogyo"
+      ],
+      "added": "2026-12"
+    },
+    "game-semi-closed-eye": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/semi-closed-eye/",
+      "usage": [
+        "tradition:caodai"
+      ],
+      "added": "2026-12"
+    },
+    "game-secret-book": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/secret-book/",
+      "usage": [
+        "tradition:apocrypha"
+      ],
+      "added": "2026-12"
+    },
+    "fa-om": {
+      "family": "filled",
+      "source": "font-awesome-free",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/fa6-solid/om/",
+      "usage": [
+        "tradition:vedic"
+      ],
+      "added": "2026-12"
+    },
+    "game-broken-tablet-cuneiform": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/broken-tablet/",
+      "usage": [
+        "tradition:mesopotamian"
+      ],
+      "added": "2026-12",
+      "note": "Adapted from broken-tablet: the curl is replaced by the cuneiform sign AN (god, heaven) in its early form, a star of wedges"
+    },
+    "game-stone-block-door": {
+      "family": "filled",
+      "source": "game-icons",
+      "viewBox": "0 0 512 512",
+      "iconify": "https://icon-sets.iconify.design/game-icons/stone-block/",
+      "usage": [
+        "tradition:islamic"
+      ],
+      "added": "2026-12",
+      "note": "Adapted from stone-block: a raised door, for the early Kaaba"
     }
   },
   "bindings": {
@@ -981,27 +1117,31 @@
       "christian": "game-circling-fish",
       "judaic": "game-scroll-unfurled",
       "biblical": "game-stone-tablet",
-      "apocrypha": "game-column-vase",
-      "mormon": "game-trumpet",
-      "islamic": "game-stone-block",
+      "apocrypha": "game-secret-book",
+      "mormon": "game-metal-plate",
+      "islamic": "game-stone-block-door",
       "ancient-astronaut": "game-ufo",
-      "mesopotamian": "game-broken-tablet",
+      "mesopotamian": "game-broken-tablet-cuneiform",
       "levantine": "game-olive",
-      "egyptian": "game-egyptian-profile",
-      "vedic": "game-meditation",
+      "egyptian": "game-eye-of-horus",
+      "vedic": "fa-om",
       "mesoamerican": "game-colombian-statue",
-      "western_esoteric": "game-tarot-the-magician",
-      "kabbalah": "game-hexagram-eye",
+      "western_esoteric": "game-ibis",
+      "kabbalah": "game-throne-king",
       "bahai": "faith-nine-pointed-star",
-      "caodai": "faith-divine-eye",
+      "caodai": "game-semi-closed-eye",
       "oomoto": "faith-torii-gate",
-      "tenrikyo": "faith-moon-sun",
-      "manichaean": "faith-lamp",
-      "jain": "faith-jain-hand",
-      "shinto": "faith-sacred-mirror",
-      "cheondogyo": "faith-gungeul",
-      "korean": "faith-mountain-tree",
-      "buddhist": "faith-dharma-wheel"
+      "tenrikyo": "game-eclipse",
+      "manichaean": "game-moon",
+      "jain": "game-elephant",
+      "shinto": "game-shinto-shrine",
+      "cheondogyo": "game-ink-swirl",
+      "korean": "game-bear-head",
+      "buddhist": "faith-dharma-wheel",
+      "gnostic": "game-ouroboros",
+      "greek": "game-lyre",
+      "anatolian": "game-deer",
+      "persian": "game-fire-bowl"
     },
     "event_type": {
       "announcement": "game-megaphone"

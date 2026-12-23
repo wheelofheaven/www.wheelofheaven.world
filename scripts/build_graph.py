@@ -68,6 +68,7 @@ TRADITION_TOPIC = {
     "raelian": "raelism",
     "hebrew-bible": "hebrew-bible",
     "christian": "christianity",
+    "gnostic": "gnosticism-and-hermeticism",
     "judaic": "second-temple-judaism",
     "apocrypha": "second-temple-judaism",
     "ancient-astronaut": "ancient-astronaut-literature",
