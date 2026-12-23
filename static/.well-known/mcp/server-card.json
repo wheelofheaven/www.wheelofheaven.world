@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "world.wheelofheaven.mcp/corpus",
-  "description": "Read-only Wheel of Heaven corpus: myth search, primary texts, datasets, typed graph. CC0.",
+  "description": "Read-only Wheel of Heaven corpus: myth search, primary texts, datasets, typed graph. Mostly CC0.",
   "repository": {
     "url": "https://github.com/wheelofheaven/mcp.wheelofheaven.world",
     "source": "github"

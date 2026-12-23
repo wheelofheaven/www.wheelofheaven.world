@@ -8,8 +8,11 @@ OAuth flow, and no paywall — on the reading site, the JSON API, or the MCP
 server.
 
 This is a deliberate design commitment, not an unfinished feature. The
-entire corpus is [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
-(public domain), and the project exists to be read, ingested, and cited.
+corpus is [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+(public domain), apart from library books that state their own licence
+(the Raëlian books, reproduced with permission; see each book's
+`ai.license` tag or the API's `license` field), and the project exists to
+be read, ingested, and cited.
 
 ## For agents
 
@@ -57,7 +60,7 @@ page by page — you will get a cleaner corpus with fewer requests.
 
 ## Attribution
 
-Not required (CC0 waives it). Appreciated when convenient — cite the
+Not required for CC0 content (CC0 waives it). Appreciated when convenient — cite the
 canonical page URL. See
 <https://docs.wheelofheaven.world/ai-ingestion/attribution/>.
 

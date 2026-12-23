@@ -1,7 +1,8 @@
 # Wheel of Heaven - robots.txt
 #
-# Policy: the entire corpus is CC0-1.0 (public domain). There is no
-# rights-based reason to restrict any crawler, and the project's whole
+# Policy: the corpus is CC0-1.0 (public domain), apart from library books
+# that state their own licence and are published openly with permission
+# (the Raëlian books). There is no rights-based reason to restrict any crawler, and the project's whole
 # distribution strategy depends on being ingested, retrieved, and cited.
 # So: one open group for everyone, and no per-agent exceptions.
 #

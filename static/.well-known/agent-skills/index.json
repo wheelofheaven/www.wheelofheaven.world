@@ -1,6 +1,6 @@
 {
   "name": "Wheel of Heaven",
-  "description": "Read-only skills over the Wheel of Heaven corpus — comparative mythology, digitized primary source texts, and the project's interpretive framework. Every skill is a tool on the public MCP server; every result is CC0 and citable by its canonical URL.",
+  "description": "Read-only skills over the Wheel of Heaven corpus — comparative mythology, digitized primary source texts, and the project's interpretive framework. Every skill is a tool on the public MCP server; every result is citable by its canonical URL and CC0, except library books that state their own licence.",
   "homepage": "https://www.wheelofheaven.world/",
   "documentation": "https://docs.wheelofheaven.world/reference/mcp/",
   "license": "CC0-1.0",
