@@ -1,4 +1,11 @@
-![wheel-of-heaven-banner](https://github.com/wheelofheaven/.github/blob/main/profile/static/wheel-of-heaven-banner.jpg)
+<p align="center">
+  <a href="https://www.wheelofheaven.world">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="Wheel of Heaven: read the library, the wiki and the twelve ages" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
 # Wheel of Heaven | Website
 
@@ -15,6 +22,10 @@ The Wheel of Heaven website is structured as follows:
 - `data/`: Stores JSON data files including the library catalog and book content.
 - `tools/`: Python CLI utilities for managing translations and catalog.
 - `config.toml`: The main configuration file for Zola with global settings and translations.
+
+<p align="center">
+  <a href="https://www.wheelofheaven.world/library/genesis/"><img src=".github/assets/book.png" alt="Genesis in the library reader, with its edition, original language and chapter list" width="820"></a>
+</p>
 
 ## Contributing
 
