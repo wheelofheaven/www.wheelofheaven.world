@@ -1,17 +1,16 @@
 # Wheel of Heaven
 
-> Wheel of Heaven is a long reading of the ancient world's creation traditions through a single working hypothesis: that the beings the Hebrew Bible calls *Elohim* — a plural noun, masked by translation as the singular "God" — were a small advanced human civilization from elsewhere who came here, prepared the planet, designed life on Earth, and left a record in the religious texts. The reading runs across twelve ages of the precessional cycle, from the project's beginning approximately twenty-two thousand years ago to the present age and into the long future the next Great Year is opening. The site is an open-source, multilingual, free public knowledge project authored by Zara Zinsfuss, built to be checked.
+> Wheel of Heaven independently investigates the hypothesis that life on Earth, including humanity, was engineered by a technologically advanced, human-like parent civilization. The investigation asks whether that civilization helped originate religions, prophetic traditions and mythology, still exists, and evaluates humanity's readiness to receive its scientific and technological inheritance. These are connected propositions with separate evidential burdens.
 
-The project is a working hypothesis, not a creed. The reading is offered to be tried, evaluated, and tested against alternatives. Every page on the site labels its main claim as **direct** (what a source asserts), **framework** (a foundational premise of the Wheel of Heaven canon), **inferred** (what scholarship reasonably concludes), or **speculative** (what the project proposes as interpretive synthesis). Where the evidence shifts, the reading shifts.
+Zara Zinsfuss, the project's founder and author, is a Raëlian because he finds the evidence persuasive. He regards Raëlism as the most prominent exponent of this account. The Raëlian Messages are a major source and a source of hypotheses; the author's conviction and the authority claimed by a text do not decide research conclusions. Wheel of Heaven speaks independently of the Raëlian Movement. Here, canon identifies the dictated Messages as a bounded textual corpus, not an authority over historical or scientific findings.
 
-The corpus takes the Raëlian source material — primarily *The Book Which Tells the Truth* (Claude Vorilhon / Raël, 1974) and the subsequent volumes — as its primary interpretive lens. Around that lens it assembles biblical, Mesopotamian, Vedic, Mesoamerican, and other comparative material, organized along the precession of the equinoxes (the slow ~25,920-year wobble of Earth's axis), divided into twelve precessional ages of approximately 2,160 years each. The project is influenced by the work of Jean Sendy on biblical reinterpretation and by Giorgio de Santillana and Hertha von Dechend's *Hamlet's Mill* (1969) on the precessional framework in ancient mythology.
+The methods, sources and data must remain useful even if Raëlism or a contact report proves unreliable. Claims that lose support must be reconsidered. Independence does not guarantee that the hypothesis survives a failed test; it makes that test possible without requiring a religious commitment.
 
-## What the project is not
+The programme also examines possible futures of abundance and wealth, AI, robotics, life engineering, and interplanetary and interstellar exploration. Present technical achievements, possible developments and a proposed inheritance from the parent civilization are different questions. Each needs its own argument and evidence.
 
-- **Not a Raëlian movement page.** The site is authored by a Raëlian but is not an institutional movement publication. The corpus extends substantially beyond standard Raëlian self-presentation and contains interpretive moves the movement has not formally endorsed.
-- **Not generic "ancient astronaut" content.** The project engages that adjacent literature critically but uses a specific source-disciplined framework, distinct from popular ancient-astronaut media.
-- **Not religious devotional content.** The corpus reads religious texts as historical testimony of an advanced civilization's documented work, not as objects of worship.
-- **Not a finished synthesis.** The site is in active development. Pages are revised. The reading is provisional.
+Key assertions are labelled where they occur. The labels distinguish a source report or established fact, a framework premise, an interpretation and a synthesis; they do not measure the strength of evidence.
+
+Framework: An adopted, revisable premise of the Wheel of Heaven framework. It is not an established finding, and no source has authority to exempt it from testing.
 
 ## Content sections
 
