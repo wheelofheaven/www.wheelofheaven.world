@@ -928,7 +928,7 @@ authorOnCorpus = "On the corpus"
 # in no fixed order. Without these the page could come out with neither.
 [languages.de]
 title = "Wheel of Heaven"
-description = "Eine lange Lesart der Schöpfungsüberlieferungen der Antike durch eine einzige Arbeitshypothese: dass die als Elohim bezeichneten Wesen eine kleine, fortgeschrittene Zivilisation waren, die das Leben auf der Erde gestaltete. Geordnet entlang des Präzessionszyklus, in zwölf Zeitaltern."
+description = "Unabhängige Forschung zu gestaltetem Leben, einer menschenähnlichen Ursprungszivilisation und unserer möglichen Zukunft, mit offenen Quellen und Methoden."
 generate_feeds = true
 build_search_index = false
 
@@ -1771,7 +1771,7 @@ authorLanguages = "Sprachen"
 authorOnCorpus = "Zum Korpus"
 [languages.fr]
 title = "Wheel of Heaven"
-description = "Une longue lecture des traditions de création du monde antique à travers une seule hypothèse de travail : que les êtres appelés Élohim étaient une petite civilisation avancée qui a conçu la vie sur Terre. Organisée selon le cycle de la précession, en douze âges."
+description = "Une recherche indépendante sur la vie conçue, une civilisation mère semblable à l'humanité et nos futurs possibles, avec des sources et méthodes ouvertes."
 generate_feeds = true
 build_search_index = false
 
@@ -2615,7 +2615,7 @@ authorLanguages = "Langues"
 authorOnCorpus = "À propos du corpus"
 [languages.es]
 title = "Wheel of Heaven"
-description = "Una lectura extensa de las tradiciones de creación del mundo antiguo a través de una única hipótesis de trabajo: que los seres llamados Elohim eran una pequeña civilización avanzada que diseñó la vida en la Tierra. Organizada según el ciclo de la precesión, en doce eras."
+description = "Investigación independiente sobre vida diseñada, una civilización progenitora de aspecto humano y nuestro posible futuro, con fuentes y métodos abiertos."
 generate_feeds = true
 build_search_index = false
 
@@ -3458,7 +3458,7 @@ authorLanguages = "Idiomas"
 authorOnCorpus = "Sobre el corpus"
 [languages.ru]
 title = "Wheel of Heaven"
-description = "Подробное прочтение преданий о сотворении мира древних культур через единственную рабочую гипотезу: что существа, называемые Элохим, были небольшой развитой цивилизацией, которая спроектировала жизнь на Земле. Организовано по прецессионному циклу, в двенадцати эпохах."
+description = "Независимое исследование гипотезы о создании жизни человекоподобной родительской цивилизацией и возможного будущего человечества. Открытые источники и методы."
 generate_feeds = true
 build_search_index = false
 
@@ -4302,7 +4302,7 @@ authorLanguages = "Языки"
 authorOnCorpus = "О корпусе"
 [languages.ja]
 title = "Wheel of Heaven"
-description = "古代世界の創造伝承を、ただひとつの作業仮説を通して読み解く長大な読解。すなわち、エロヒムと呼ばれる存在は、地球上の生命を設計した小さな先進的な文明であった、という仮説です。歳差周期に沿って、十二の時代に編成されています。"
+description = "地球の生命が人間に似た親文明によって設計されたという仮説と、人類の未来の可能性を独立して探究する。資料・根拠・方法を公開する研究。"
 generate_feeds = true
 build_search_index = false
 
@@ -5145,7 +5145,7 @@ authorLanguages = "言語"
 authorOnCorpus = "コーパスについて"
 [languages.zh]
 title = "Wheel of Heaven"
-description = "通过一个单一的工作假设，对古代世界创世传统进行的长篇阅读：被称为 Elohim 的存在是一支设计了地球上生命的小型先进文明。按照岁差周期组织，分为十二个时代。"
+description = "独立研究地球生命由类人母文明设计的假说及人类未来的可能性，公开原始资料、证据和方法，让读者检验、质疑并继续研究。"
 generate_feeds = true
 build_search_index = false
 
@@ -5989,7 +5989,7 @@ authorLanguages = "语言"
 authorOnCorpus = "关于文集"
 [languages.zh-Hant]
 title = "Wheel of Heaven"
-description = "透過一個單一的工作假設，對古代世界創世傳統進行的長篇閱讀：被稱為 Elohim 的存在是一支設計了地球上生命的小型先進文明。依照歲差週期組織，分為十二個時代。"
+description = "獨立研究地球生命由類人母文明設計的假說及人類未來的可能性，公開原始資料、證據和方法，讓讀者檢驗、質疑並繼續研究。"
 generate_feeds = true
 build_search_index = false
 
@@ -6811,7 +6811,7 @@ authorLanguages = "語言"
 authorOnCorpus = "關於文集"
 [languages.ko]
 title = "Wheel of Heaven"
-description = "고대 세계의 창조 전승을 하나의 작업 가설을 통해 길게 읽어내는 작업입니다. 그 가설이란, 엘로힘이라 불리는 존재가 지구상의 생명을 설계한 작은 선진 문명이었다는 것입니다. 세차 주기에 따라 열두 시대로 정리되어 있습니다."
+description = "지구 생명이 인간과 닮은 모문명에 의해 설계되었다는 가설과 인류의 미래 가능성을 독립적으로 연구합니다. 자료, 근거, 방법을 공개합니다."
 generate_feeds = true
 build_search_index = false
 
@@ -7631,7 +7631,7 @@ authorLanguages = "언어"
 authorOnCorpus = "코퍼스에 대하여"
 [languages.he]
 title = "Wheel of Heaven"
-description = "קריאה ארוכה של מסורות הבריאה של העולם העתיק דרך השערת עבודה אחת: שהיצורים הנקראים אלוהים היו ציוויליזציה קטנה ומתקדמת שעיצבה את החיים על פני כדור הארץ. מסודר לפי מחזור הנקיפה, בשנים‑עשר עידנים."
+description = "מחקר עצמאי בהשערה שהחיים תוכננו בידי תרבות־אם דמוית אדם ובאפשרויות העתיד של האנושות, עם מקורות, ראיות ושיטות פתוחים לבדיקה ולמחקר נוסף."
 generate_feeds = true
 build_search_index = false
 
