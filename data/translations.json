@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-27T03:49:07+00:00",
-    "count": 1417
+    "generated_at": "2026-12-27T11:57:30+00:00",
+    "count": 1426
   },
   "paths": {
     "AGENTS": [
@@ -12869,6 +12869,9 @@
       "zh",
       "zh-Hant"
     ],
+    "timeline/bibliography": [
+      "en"
+    ],
     "timeline/chronology": [
       "en"
     ],
@@ -13742,6 +13745,9 @@
       "zh",
       "zh-Hant"
     ],
+    "wiki/atrahasis": [
+      "en"
+    ],
     "wiki/babel": [
       "de",
       "en",
@@ -13753,6 +13759,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "wiki/berossus": [
+      "en"
     ],
     "wiki/bible": [
       "de",
@@ -13779,6 +13788,9 @@
       "zh-Hant"
     ],
     "wiki/book-of-enoch": [
+      "en"
+    ],
+    "wiki/book-of-jubilees": [
       "en"
     ],
     "wiki/buddha": [
@@ -14051,6 +14063,15 @@
       "zh",
       "zh-Hant"
     ],
+    "wiki/enoch": [
+      "en"
+    ],
+    "wiki/enuma-elish": [
+      "en"
+    ],
+    "wiki/epic-of-gilgamesh": [
+      "en"
+    ],
     "wiki/erich-von-daniken": [
       "en"
     ],
@@ -14216,6 +14237,9 @@
       "zh",
       "zh-Hant"
     ],
+    "wiki/heavenly-tablets": [
+      "en"
+    ],
     "wiki/hebrew": [
       "de",
       "en",
@@ -14347,6 +14371,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "wiki/kumarbi-cycle": [
+      "en"
     ],
     "wiki/leviathan": [
       "de",
