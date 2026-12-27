@@ -444,8 +444,9 @@ def build(core_dir: Path | None) -> dict:
         (n for n in nodes.values() if n["kind"] == "timeline" and n["id"].startswith("/timeline/age-of-")),
         key=lambda n: n["id"],
     )
-    order = ["leo", "cancer", "gemini", "taurus", "aries", "pisces", "aquarius",
-             "capricorn", "sagittarius", "scorpio", "libra", "virgo"]
+    # The Timeline runs from Capricorn (21,810 BCE) to Aquarius (from 1946).
+    order = ["capricorn", "sagittarius", "scorpio", "libra", "virgo", "leo",
+             "cancer", "gemini", "taurus", "aries", "pisces", "aquarius"]
     by_sign = {n["id"].split("age-of-")[1].strip("/"): n["id"] for n in ages}
     seq = [by_sign[s] for s in order if s in by_sign]
     for a, b in zip(seq, seq[1:]):
@@ -526,7 +527,9 @@ def build(core_dir: Path | None) -> dict:
     out_links = []
     dangling = collections.Counter()
     # Some come out of sets: sort, so an unchanged corpus gives an unchanged file and layout.
-    for a, b, ty in sorted(links):
+    # Two pages keep one link. The order of the ages goes first, or a body link
+    # between two neighbouring ages would take its place.
+    for a, b, ty in sorted(links, key=lambda l: (l[2] != "precedes", l)):
         if a == b:
             continue
         if a not in nodes or b not in nodes:
@@ -537,6 +540,7 @@ def build(core_dir: Path | None) -> dict:
             continue
         seen.add(key)
         out_links.append([a, b, ty])
+    out_links.sort()
     degree = collections.Counter()
     for a, b, _ in out_links:
         degree[a] += 1
