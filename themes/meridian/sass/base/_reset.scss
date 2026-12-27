@@ -1,0 +1,76 @@
+// Reset
+//
+// This file removes or normalizes browser inconsistencies.
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: sans-serif;
+}
+
+html {
+    font-size: 100%;
+    scroll-padding-top: calc(var(--mast-height) + 1.25rem);
+    // Clip horizontal overflow at the document level — the body-level
+    // `overflow-x: clip` below alone is not enough because the page
+    // scrolls on <html>, not <body>. Without this, any off-canvas
+    // element (a drawer parked past the right edge, a wide table) makes
+    // the page horizontally scrollable on iOS Safari and causes "page
+    // wider than device" auto-zoom-out.
+    overflow-x: clip;
+}
+
+// Pin the footer to the bottom of the viewport on short pages.
+// Without this, body stops at viewport height and any extra space below the
+// last in-flow element (the footer) reveals body's background color.
+body {
+    display: flex;
+    flex-direction: column;
+    // Clip stray horizontal overflow from wide children (long pre blocks,
+    // tables, embedded media, fixed-width SVGs) without breaking
+    // position: sticky the way `overflow-x: hidden` would.
+    overflow-x: clip;
+}
+
+body > .m-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-inline-size: 0;
+}
+
+.m-page > main {
+    flex: 1 0 auto;
+}
+
+body > footer {
+    flex-shrink: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+}

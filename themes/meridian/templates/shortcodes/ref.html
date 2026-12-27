@@ -1,0 +1,8 @@
+{% component ref(num="?", title="Reference") -%}
+{% set ref_num = num %}
+<sup class="wiki-ref">
+    <a href="#ref-{{ ref_num }}" class="wiki-ref__link" title="{{ title }}">
+        [{{ ref_num }}]
+    </a>
+</sup>
+{%- endcomponent ref %}

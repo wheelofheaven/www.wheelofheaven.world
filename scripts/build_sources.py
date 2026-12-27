@@ -547,16 +547,26 @@ def render_source_page_stub(source: dict, locale: str) -> str:
     return "\n".join(lines)
 
 
+def write_source_section(folder: Path) -> None:
+    """Group generated stubs in Zola without creating a public directory.
+
+    The bibliography has its own landing page and publishes one explicit
+    path per record. Its private container must never enter the site search.
+    """
+    (folder / "_index.md").write_text(
+        '+++\ntitle = "Source records"\nrender = false\n\n[extra]\nnoindex = true\n+++\n', encoding="utf-8"
+    )
+
+
 def write_source_pages(sources: list[dict]) -> None:
     current_ids = {source["id"] for source in sources}
     for locale in SOURCE_PAGE_LOCALES:
         locale_dir = CONTENT_ROOT / locale / "sources" / "_generated" if locale != "en" else SOURCE_PAGES_DIR
         locale_dir.mkdir(parents=True, exist_ok=True)
-        # Prune stale stubs so a record dropped from the seed doesn't linger
-        # as an orphan page. The dir holds only generated stubs (id.md), so
-        # removing any whose id is no longer current is safe.
+        write_source_section(locale_dir)
+        # The section marker belongs to the generator, as do the id.md stubs.
         for stale in locale_dir.glob("*.md"):
-            if stale.stem not in current_ids:
+            if stale.name != "_index.md" and stale.stem not in current_ids:
                 stale.unlink()
         for source in sources:
             page_path = locale_dir / f"{source['id']}.md"

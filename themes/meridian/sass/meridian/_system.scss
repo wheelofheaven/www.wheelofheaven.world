@@ -1,0 +1,249 @@
+// Meridian's colour and type system. Keep existing library, map and
+// observatory controls in sync by mapping their tokens to the same surfaces.
+@font-face {
+  font-family: "Noto Serif Hebrew";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/vendor/noto-serif-hebrew/hebrew.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F, U+25CC, U+200C-200F;
+}
+
+:root {
+  --paper: #faf9f5;
+  --ink: #212529;
+  --soft: #545c61;
+  --rule: #cccfc9;
+  --hover: #efeee8;
+  --panel: #fffefa;
+  --band: #f3f1e6;
+  --focus: #215b9d;
+  --signal: #264b71;
+  --bifrost-stops: #fde4cf, #f1c0e8, #cfbaf0, #a3c4f3, #90dbf4, #98f5e1, #b9fbc0;
+  --accent: var(--accent-rainbow);
+  --accent-vertical: linear-gradient(180deg, var(--bifrost-stops));
+  --gutter: min(7vw, clamp(1.25rem, 5.6vw, 6.25rem));
+  --gap: clamp(1.25rem, 2.8vw, 3.375rem);
+  --frame: min(84rem, 100% - 2 * var(--gutter));
+  --measure: 44rem;
+  --vspace: clamp(3.75rem, 7.1vw, 8rem);
+  --mast-height: min(5rem, 100px);
+  --type: var(--font-family-lead);
+  --meta: var(--font-family-tech);
+  --quote: var(--font-family-citation);
+  --biblical-hebrew: "Noto Serif Hebrew", "Taamey Frank CLM", "SBL Hebrew", "Times New Roman", "Arial Hebrew Scholar", serif;
+  --headline: clamp(2.65rem, 4.6vw, 4.7rem);
+  --subhead: clamp(1.875rem, 3.35vw, 3.8rem);
+  --display-track: -.042em;
+  --shadow: 0 10px 50px rgb(21 30 34 / 12%);
+  color-scheme: light;
+}
+:root[data-theme=dark] {
+  --paper: #1b1f22;
+  --ink: #f8f9fa;
+  --soft: #c3cace;
+  --rule: #474d50;
+  --hover: #292e32;
+  --panel: #252b2e;
+  --focus: #9cdfff;
+  --signal: #c3defb;
+  --band: #202629;
+  --shadow: 0 18px 60px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(he)) {
+  --display-track: -.017em;
+}
+:root:lang(ru) {
+  --display-track: -.022em;
+  --quote: "IBM Plex Serif", Georgia, serif;
+}
+:root, :root[data-theme] {
+  --color-text: var(--ink);
+  --color-text-muted: var(--soft);
+  --color-text-subtle: var(--soft);
+  --color-accent-primary: var(--ink);
+  --color-link: var(--ink);
+  --color-focus: var(--focus);
+  --color-background: var(--paper);
+  --color-background-secondary: var(--hover);
+  --color-background-tertiary: var(--band);
+  --color-card-bg: var(--panel);
+  --color-navbar-bg: var(--paper);
+  --color-menu-bg: var(--panel);
+  --color-footer-bg: var(--band);
+  --color-input-bg: var(--panel);
+  --color-hairline: var(--rule);
+  --color-hairline-subtle: color-mix(in srgb, var(--rule) 75%, transparent);
+  --color-border: var(--rule);
+  --color-border-strong: var(--soft);
+  --color-input-border: var(--soft);
+  --color-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  // Keep the footer's static base and its WebGL palette available in all modes.
+  --accent-rainbow: linear-gradient(90deg, var(--bifrost-stops));
+}
+// One shared image keeps a page of fine rules in step without animating
+// style properties on every link in a long book.
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root {
+    --accent: url("/images/meridian/bifrost.svg");
+    --accent-vertical: url("/images/meridian/bifrost.svg#vertical");
+    // The footer shader advances one cycle in 5rem × 1.8 / .21.
+    --bifrost-width: min(100vw, 42.86rem);
+  }
+}
+@media (max-width: 48rem) {
+  :root { --mast-height: min(4.25rem, 86px); }
+}
+html { height: auto; background-color: var(--paper); }
+body {
+  font-family: var(--font-family-body);
+  font-size: 1.2rem;
+  line-height: 1.46;
+  color: var(--ink);
+  min-height: 100svh;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.m-page > main {
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.m-page > main:focus { outline: none; }
+:where(a, button, select, summary) { touch-action: manipulation; }
+:where(button, input, select) { font: inherit; color: inherit; min-width: 0; }
+button, summary { cursor: pointer; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+:where([dir="rtl"]) .m-arrow { transform: scaleX(-1); }
+:root .m-frame { width: var(--frame); margin-inline: auto; }
+:root [lang="he"].hebrew, :root .text-hebrew, :root main :is(span, blockquote, em, bdi)[lang="he"] {
+  font-family: var(--biblical-hebrew);
+  letter-spacing: normal;
+}
+.m-arrow, .m-chevron { display: block; width: 1.16em; height: 1.16em; flex: none; }
+.m-arrow { transition: translate .2s ease; }
+a:hover .m-arrow { translate: 3px; }
+[dir=rtl] a:hover .m-arrow { translate: -3px; }
+.m-chevron { width: .86em; height: .86em; }
+details[open] > summary .m-chevron { transform: rotate(180deg); }
+.m-brand {
+  --brand-gap: .72rem;
+  --wordmark-size: 11.25rem;
+  display: flex;
+  align-items: center;
+  gap: var(--brand-gap);
+  direction: ltr;
+  width: fit-content;
+  flex: none;
+  background: none;
+}
+.m-brand img { display: block; width: 2.55rem; height: auto; }
+.m-brand img + img { width: var(--wordmark-size); }
+[data-theme=dark] .m-brand img { filter: invert(1); }
+.m-button {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 2.875rem;
+  gap: .62rem;
+  padding: .72rem 1.15rem;
+  border-radius: .48rem;
+  border: 1px solid transparent;
+  font: 400 1.08rem/1.18 var(--font-family-body);
+  color: var(--paper);
+  background: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.m-button:hover { color: var(--ink); border-color: var(--ink); background: var(--hover); }
+.m-label {
+  color: var(--soft);
+  font: 400 .76rem/1.5 var(--meta);
+  text-transform: uppercase;
+  letter-spacing: .085em;
+}
+.m-icon {
+  display: inline-flex;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+}
+.m-icon:hover { background-color: var(--hover); }
+.m-icon svg { width: 1.28rem; height: 1.28rem; }
+html:not(.js) :is([data-theme-switch], [data-search-toggle], [data-toggle-reading-list], .js-only) { display: none; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  .m-arrow { transition: none; }
+  a:hover .m-arrow { translate: none; }
+}
+.m-play {
+  position: absolute;
+  inset-inline-end: calc(var(--inset, 0px) + 1rem);
+  bottom: 1rem;
+  color: white;
+  background: #111820a8;
+  border: 1px solid #fff9;
+}
+.m-play:hover { background: #17202dc2; }
+.m-play[data-playing=true] svg:first-child, .m-play[data-playing=false] svg:last-child { display: none; }
+
+@media print { body > .m-page { display: contents; } }
+
+// Forced colors can remove the tonal fill, gradient or shadow that marks
+// a selection. Preserve the user's system palette and add a second cue.
+@media (forced-colors: active) {
+  // System contrast can be light with the site's dark theme selected
+  // (or the reverse). Images do not inherit the forced text color.
+  :root[data-theme] .m-brand img { filter: none; }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme] .m-brand img { filter: invert(1); }
+  }
+  :root[data-theme] .m-button {
+    color: LinkText;
+    background: Canvas;
+    border-color: currentColor;
+    transition: none;
+    &:hover { text-decoration: underline; }
+  }
+  :root[data-theme] mark.search-highlight {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    text-decoration: underline;
+  }
+  :root a[aria-current]:not([aria-current=false]),
+  :root .genesis-lens__input:checked + .genesis-lens__stop {
+    text-decoration: underline .13em;
+    text-underline-offset: .22em;
+  }
+  :root [aria-pressed=true]:not(:focus-visible),
+  :root [role=option][aria-selected=true]:not(:focus-visible) {
+    outline: 2px solid ButtonText;
+    outline-offset: -4px;
+  }
+  :root [aria-pressed=true]:focus-visible {
+    outline: 3px double Highlight;
+    outline-offset: -4px;
+  }
+  .search-modal .search-result:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

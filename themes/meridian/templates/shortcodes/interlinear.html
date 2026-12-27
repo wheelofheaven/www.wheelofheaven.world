@@ -1,0 +1,42 @@
+{#- interlinear — a short passage set word by word: the original script,
+    a transliteration, a gloss and a grammatical note under each word, so a
+    reader without the language can see what the argument points at.
+
+    Usage (one word per line: original | transliteration | gloss | note | *):
+
+        {% <interlinear script="he" dir="rtl" caption="Genesis 1:26, opening words"> %}
+        וַיֹּאמֶר | vayyomer | and said | verb, singular
+        אֱלֹהִים | Elohim | Elohim | noun, plural in form | *
+        {% </interlinear> %}
+
+    script   BCP 47 code of the original words, e.g. "he" (required). Not
+             named `lang`: Zola defines `lang` itself inside a component
+             and it would shadow the argument.
+    dir      "rtl" lays the words out right to left (default "ltr")
+    caption  optional line under the strip (inline markdown)
+
+    A trailing `*` column marks the words the surrounding prose is about;
+    they take the accent. -#}
+{% component interlinear(script, dir="ltr", caption="") %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+{%- set _dir = dir -%}
+{%- set _lines = body | trim | split(pat="\n") -%}
+<figure class="aid-words">
+    <ol class="aid-words__list" dir="{{ _dir }}">
+        {%- for line in _lines %}{% set c = line | split(pat="|") %}{% if c | length >= 3 %}
+        <li class="aid-words__word{% if c | length >= 5 %} aid-words__word--marked{% endif %}">
+            <span class="aid-words__orig" lang="{{ script }}">{{ c[0] | trim }}</span>
+            <span class="aid-words__translit" dir="ltr">{{ c[1] | trim }}</span>
+            <span class="aid-words__gloss" dir="auto">{{ c[2] | trim }}</span>
+            {%- if c | length >= 4 %}{% set _note = c[3] | trim %}{% if _note %}
+            <span class="aid-words__note" dir="auto">{{ _note }}</span>
+            {%- endif %}{% endif %}
+        </li>
+        {%- endif %}{% endfor %}
+    </ol>
+    {%- if caption %}
+    <figcaption class="aid-words__caption">{{ caption | markdown(inline=true) | safe }}</figcaption>
+    {%- endif %}
+</figure>
+{% endfilter %}
+{% endcomponent interlinear %}

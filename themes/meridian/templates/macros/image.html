@@ -1,0 +1,148 @@
+{#
+  Responsive Image Component
+
+  Generates <picture> elements with AVIF and WebP sources from the CDN.
+
+  Usage:
+
+    {{ <image.cdn path="wiki/human-genesis" alt="Human Genesis illustration" /> }}
+    {{ <image.cdn path="timeline/equinox_1945" alt="Equinox 1945" class="hero-image" lazy={true} /> }}
+    {{ <image.cdn path="library/le-message-book" alt="Le Message book cover" sizes="(max-width: 768px) 100vw, 50vw" /> }}
+
+  Parameters:
+    - path: Image path relative to CDN /images/ (without extension)
+    - alt: Alt text (required for accessibility)
+    - class: Optional CSS class(es)
+    - lazy: If true, uses loading="lazy" and shows thumbnail first (default: false)
+    - sizes: Responsive sizes attribute (default: "100vw")
+    - width: Optional width attribute
+    - height: Optional height attribute
+#}
+
+{# CDN base URL from config #}
+{% component image.cdn_base(@config) %}{{ config.extra.cdn_url or "https://assets.wheelofheaven.world" }}{% endcomponent image.cdn_base %}
+
+{#
+  Main CDN image component
+  Generates a <picture> element with AVIF and WebP sources
+#}
+{% component image.cdn(path, alt, class="", lazy=none, sizes="100vw", width="", height="", @config) %}
+{% set base = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set img_path = "/images/" ~ path %}
+<picture>
+  <source
+    type="image/avif"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.avif"
+    sizes="{{ sizes }}"
+  >
+  <source
+    type="image/webp"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp"
+    sizes="{{ sizes }}"
+  >
+  <img
+    src="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp"
+    alt="{{ alt }}"
+    {% if class %}class="{{ class }}"{% endif %}
+    {% if lazy %}loading="lazy" decoding="async"{% endif %}
+    {% if width %}width="{{ width }}"{% endif %}
+    {% if height %}height="{{ height }}"{% endif %}
+  >
+</picture>
+{% endcomponent image.cdn %}
+
+{#
+  CDN image with thumbnail placeholder for lazy loading
+  Shows low-res thumbnail initially, loads full image on scroll
+#}
+{% component image.cdn_lazy(path, alt, class="", sizes="100vw", width="", height="", @config) %}
+{% set base = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set img_path = "/images/" ~ path %}
+<picture>
+  <source
+    type="image/avif"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.avif 400w, {{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.avif 1200w"
+    sizes="{{ sizes }}"
+  >
+  <source
+    type="image/webp"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.webp 400w, {{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp 1200w"
+    sizes="{{ sizes }}"
+  >
+  <img
+    src="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.webp"
+    data-src="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp"
+    alt="{{ alt }}"
+    {% if class %}class="{{ class }}"{% endif %}
+    loading="lazy"
+    decoding="async"
+    {% if width %}width="{{ width }}"{% endif %}
+    {% if height %}height="{{ height }}"{% endif %}
+  >
+</picture>
+{% endcomponent image.cdn_lazy %}
+
+{#
+  Hero image component - optimized for above-the-fold hero sections
+  No lazy loading, preload hint suggested
+#}
+{% component image.hero(path, alt, class="", sizes="100vw", @config) %}
+{% set base = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set img_path = "/images/" ~ path %}
+<picture>
+  <source
+    type="image/avif"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.avif"
+    sizes="{{ sizes }}"
+  >
+  <source
+    type="image/webp"
+    srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp"
+    sizes="{{ sizes }}"
+  >
+  <img
+    src="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.webp"
+    alt="{{ alt }}"
+    {% if class %}class="{{ class }}"{% endif %}
+    fetchpriority="high"
+    decoding="async"
+  >
+</picture>
+{% endcomponent image.hero %}
+
+{#
+  Thumbnail only - for cards, grids, previews
+#}
+{% component image.thumb(path, alt, class="", width="", height="", @config) %}
+{% set base = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set img_path = "/images/" ~ path %}
+<picture>
+  <source type="image/avif" srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.avif">
+  <source type="image/webp" srcset="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.webp">
+  <img
+    src="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}_thumb.webp"
+    alt="{{ alt }}"
+    {% if class %}class="{{ class }}"{% endif %}
+    loading="lazy"
+    decoding="async"
+    {% if width %}width="{{ width }}"{% endif %}
+    {% if height %}height="{{ height }}"{% endif %}
+  >
+</picture>
+{% endcomponent image.thumb %}
+
+{#
+  Background image helper - returns URL for use in CSS/inline styles
+  Returns WebP URL (best browser support for backgrounds)
+#}
+{% component image.bg_url(path, @config) %}{{ config.extra.cdn_url or "https://assets.wheelofheaven.world" }}/images/{{ path }}.webp{% endcomponent image.bg_url %}
+
+{#
+  Preload link for critical images (use in <head>)
+  Call from seo.html or base.html for hero images
+#}
+{% component image.preload(path, @config) %}
+{% set base = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set img_path = "/images/" ~ path %}
+<link rel="preload" as="image" type="image/avif" href="{{ base | escape_xml | safe }}{{ img_path | escape_xml | safe }}.avif">
+{% endcomponent image.preload %}

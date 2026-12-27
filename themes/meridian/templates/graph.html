@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{#- /graph/ — the knowledge graph: every page, topic, core claim and cited source,
+    and the links between them. www scripts/build_graph.py builds
+    static/graph/graph.json and lays it out (scripts/layout_graph.mjs → view.json,
+    detail.json); static/js/knowledge-graph.js only draws. Below the graph: how to
+    read it, the data, and the topic index as plain lists for readers without
+    JavaScript. Front matter: template = "graph.html". -#}
+
+{% block content %}
+{%- set labels = load_data(path="data/meridian-graph.json") -%}
+{%- set copy = labels[detected_lang] -%}
+{%- set file = "data/graph/topics.json" -%}
+{%- if detected_lang != "en" %}{% set file = "data/graph/topics." ~ detected_lang ~ ".json" %}{% endif -%}
+{%- set vocabulary = load_data(path=file) -%}
+{%- set singular = ["topicKindTheme", "topicKindTradition", "topicKindFigure", "topicKindMethod", "topicKindScience", "topicKindFuture"] -%}
+{%- set plural = ["topicsKindThemes", "topicsKindTraditions", "topicsKindFigures", "topicsKindMethods", "topicsKindSciences", "topicsKindFuture"] -%}
+{%- set onto = load_data(path="data/graph/ontology.toml") -%}
+{%- set counts = load_data(path="static/graph/graph.json") | get(key="counts") -%}
+{%- set separator = "," -%}
+{%- if detected_lang == "de" %}{% set separator = "." %}
+{%- elif detected_lang == "es" %}{% set separator = "" %}
+{%- elif detected_lang in ["fr", "ru"] %}{% set separator = " " %}{% endif -%}
+{%- set view_url = get_url(path="graph/view.json", cachebust=true) -%}
+<link rel="preload" href="{{ view_url | safe }}" as="fetch" crossorigin>
+
+<div class="graph-page">
+    <header class="graph-page__header">
+        <p class="graph-page__eyebrow">{{ copy.nodes | replace(from="{n}", to=counts.nodes | num_format | replace(from=",", to=separator)) }} · {{ copy.edges | replace(from="{n}", to=counts.links | num_format | replace(from=",", to=separator)) }}</p>
+        <h1 class="graph-page__title">{{ page?.title }}</h1>
+        {% if page?.description %}<p class="graph-page__lede" data-ai-summary="true">{{ page?.description }}</p>{% endif %}
+        <p class="graph-page__links">
+            <a class="graph-page__pill" href="{{ get_url(path='map', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="navbarMap", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+            <a class="graph-page__pill" href="#graph-key">{{ copy.key }} <span aria-hidden="true">↓</span></a>
+        </p>
+    </header>
+
+    <figure class="kg" data-knowledge-graph data-view="{{ view_url | safe }}" data-detail="{{ get_url(path='graph/detail.json', cachebust=true) | safe }}">
+        <canvas class="kg__canvas" aria-hidden="true"></canvas>
+        <p class="kg__status" role="status" data-error="{{ copy.error }}" hidden></p>
+        <noscript><p class="kg__status">{{ copy.noScript }}</p></noscript>
+
+        {#- What is shown: at rest a strip of the kinds' icons; resting on it, or a tap, opens the list. -#}
+        <div class="kg__show">
+            <button type="button" class="kg__show-strip" aria-expanded="false" aria-controls="kg-show-panel">
+                <span class="kg__show-word">{{ copy.show }}</span>
+                {% for k in onto.kinds %}<span class="kg__icon" data-strip="{{ k.key }}" style="--dot: var(--kg-{{ k.key }})" aria-hidden="true">{% if k.key == "topic" %}{% include "partials/icons/lucide-tags.html" %}{% elif k.key == "claim" %}{% include "partials/icons/game-scales.html" %}{% elif k.key == "dataset" %}{% include "partials/icons/feather-archive.html" %}{% elif k.section %}{{ <section_icons.section slug={k.section} /> }}{% endif %}</span>{% endfor %}
+                <svg class="kg__show-more" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </button>
+            <div class="kg__show-panel" id="kg-show-panel" role="group" aria-label="{{ copy.showLabel }}" hidden>
+                {% for k in onto.kinds %}
+                <button type="button" class="kg__row" data-kind="{{ k.key }}" data-kind-name="{{ copy.kinds[k.key].name }}" data-one="{{ copy.kinds[k.key].one }}" aria-pressed="true" style="--dot: var(--kg-{{ k.key }})">
+                    <span class="kg__icon" aria-hidden="true">{% if k.key == "topic" %}{% include "partials/icons/lucide-tags.html" %}{% elif k.key == "claim" %}{% include "partials/icons/game-scales.html" %}{% elif k.key == "dataset" %}{% include "partials/icons/feather-archive.html" %}{% elif k.section %}{{ <section_icons.section slug={k.section} /> }}{% endif %}</span><span class="kg__row-name">{{ copy.kinds[k.key].name }}</span><span class="kg__row-count">{{ counts.kinds?[k.key] }}</span><span class="kg__switch" aria-hidden="true"></span>
+                </button>
+                {% endfor %}
+                <button type="button" class="kg__row kg__row--extra" data-every-source aria-pressed="false" style="--dot: var(--kg-source)">
+                    <span class="kg__row-name">{{ copy.every }}<small>{{ copy.extra }}</small></span><span class="kg__switch" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="kg__search">
+            <label class="visually-hidden" for="kg-search">{{ copy.find }}</label>
+            <svg class="kg__search-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <input class="kg__search-input" dir="auto" id="kg-search" type="text" inputmode="search" enterkeyhint="search" placeholder="{{ copy.find }}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="kg-results" aria-autocomplete="list">
+            <button type="button" class="kg__search-clear" aria-label="{{ copy.clear }}" hidden><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+            <ul class="kg__results" id="kg-results" role="listbox" aria-label="{{ copy.matches }}" hidden></ul>
+        </div>
+
+        <div class="kg__view">
+            <div class="kg__zoom" role="group" aria-label="{{ copy.zoom }}">
+                <button type="button" data-zoom="out" aria-label="{{ copy.out }}" title="{{ copy.out }}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+                <button type="button" data-zoom="in" aria-label="{{ copy.in }}" title="{{ copy.in }}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+                <button type="button" data-zoom="fit" aria-label="{{ copy.fit }}" title="{{ copy.fit }}"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2.5M8 12v2.5M1.5 8H4M12 8h2.5"/></svg></button>
+            </div>
+            <button type="button" class="kg__full" data-fullscreen aria-pressed="false" aria-label="{{ copy.js.full }}" title="{{ copy.js.full }}"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="kg__full-enter" d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/><path class="kg__full-leave" d="M2 6h4V2M14 6h-4V2M2 10h4v4M14 10h-4v4"/></svg><span>{{ copy.js.full }}</span></button>
+        </div>
+
+        <div class="kg__starts" hidden><span class="kg__starts-label">{{ copy.start }}</span></div>
+
+        <aside class="kg__card" aria-label="{{ copy.selected }}" aria-live="polite" hidden>
+            <header class="kg__card-head">
+                <span class="kg__card-disc" aria-hidden="true"></span>
+                <div>
+                    <p class="kg__card-title"></p>
+                    <p class="kg__card-kind"></p>
+                </div>
+                <button type="button" class="kg__card-close" aria-label="{{ copy.close }}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+            </header>
+            <div class="kg__card-body">
+                <p class="kg__card-desc" dir="auto"></p>
+                <a class="kg__card-open" href="#">{{ copy.js.page }}</a>
+                <div class="kg__card-groups"></div>
+            </div>
+        </aside>
+
+        <p class="kg__wheel-hint" aria-hidden="true">{{ copy.wheel }}</p>
+    </figure>
+
+    <div class="kg-tools">
+        <p class="kg-tools__hint"><span class="kg-tools__mouse">{{ copy.mouse }}</span><span class="kg-tools__touch">{{ copy.touch }}</span></p>
+        <details class="kg-tools__export">
+            <summary>{{ copy.export }}</summary>
+            <div class="kg-tools__menu">
+                <button type="button" data-kg-export="png"><span>{{ copy.image }}</span> <small dir="ltr">PNG</small></button>
+                <button type="button" data-kg-export="svg"><span>{{ copy.vector }}</span> <small dir="ltr">SVG</small></button>
+                <a href="{{ get_url(path='graph/graph.json') }}" download="wheel-of-heaven-graph.json"><span>{{ copy.data }}</span> <small dir="ltr">JSON</small></a>
+            </div>
+        </details>
+    </div>
+
+    <section class="graph-key" id="graph-key" aria-labelledby="graph-key-title">
+        <h2 class="graph-key__title" id="graph-key-title">{{ copy.key }}</h2>
+        <p class="graph-key__deck">{{ copy.guide }}</p>
+        <p class="graph-key__deck">{{ copy.provenance }} <code dir="ltr">data/graph/topics.toml</code></p>
+        <div class="graph-key__grid">
+            <div>
+                <h3 class="graph-key__sub">{{ copy.types }}</h3>
+                <ul class="graph-key__list">
+                    {% for k in onto.kinds %}
+                    <li><span class="kg__icon" style="--dot: var(--kg-{{ k.key }})" aria-hidden="true">{% if k.key == "topic" %}{% include "partials/icons/lucide-tags.html" %}{% elif k.key == "claim" %}{% include "partials/icons/game-scales.html" %}{% elif k.key == "dataset" %}{% include "partials/icons/feather-archive.html" %}{% elif k.section %}{{ <section_icons.section slug={k.section} /> }}{% endif %}</span><strong>{{ copy.kinds[k.key].name }}</strong> {{ copy.kinds[k.key].desc }} <span class="graph-key__shape">{{ counts.kinds?[k.key] }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3 class="graph-key__sub">{{ copy.relations }}</h3>
+                <ul class="graph-key__list graph-key__list--rel">
+                    {% for key in ["about", "broader", "defines", "links", "see_also", "cites", "binds", "depends_on", "quotes", "precedes"] %}
+                    {% set r = copy.links[key] %}
+                    <li data-relation="{{ key }}" data-back="{{ r.back }}"><strong>{{ r.name }}</strong> <span class="graph-key__shape">{{ r.shape }}</span> {{ r.desc }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="graph-data" aria-labelledby="graph-data-title">
+        <h2 class="graph-key__title" id="graph-data-title">{{ copy.dataTitle }}</h2>
+        <p class="graph-key__deck">{{ copy.file }}</p>
+        {%- set gjson = get_url(path='graph/graph.json') %}
+        <p><a class="graph-page__pill" href="{{ gjson }}" download="wheel-of-heaven-graph.json">{{ copy.download }}</a> <button type="button" class="graph-page__pill" aria-live="polite" data-copy-url="{{ gjson }}">{{ copy.copy }}</button> <button type="button" class="graph-page__pill" aria-live="polite" data-copy-url="https://mcp.wheelofheaven.world/mcp">{{ copy.mcp }}</button> <a class="graph-page__pill" href="https://huggingface.co/datasets/wheelofheaven/knowledge-graph" rel="noopener">Hugging Face ↗</a> <a class="graph-page__pill" href="https://www.kaggle.com/datasets/zarazinsfuss/wheel-of-heaven-knowledge-graph" rel="noopener">Kaggle ↗</a></p>
+    </section>
+
+    <section class="graph-index" aria-labelledby="graph-index-title">
+        <h2 class="graph-key__title" id="graph-index-title">{{ trans(key="navbarTopics", lang=detected_lang) }}</h2>
+        <p class="graph-key__deck">{{ copy.index }}</p>
+        <div class="graph-index__grid">
+            {% for kind in vocabulary.kinds %}
+            <div class="graph-index__group" data-topic-kind="{{ trans(key=singular | nth(n=loop.index0), lang=detected_lang) }}">
+                <h3 class="graph-key__sub">{{ trans(key=plural | nth(n=loop.index0), lang=detected_lang) }}</h3>
+                <ul class="graph-index__list">
+                    {% for slug, t in vocabulary.topics %}{% if t.kind == kind %}
+                    <li id="topic:{{ slug }}"><a href="{{ get_url(path='topics/' ~ slug, lang=detected_lang, trailing_slash=true) }}">{{ t.name }}</a><small>{{ t.description }}</small></li>
+                    {% endif %}{% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+{# Keep stable graph IDs separate from localized page paths. Published pages
+   carry their real slugs, including the ones that differ from the filename.
+   Embed titles and summaries only for this edition, never full search indexes. #}
+<script type="application/json" id="kg-local">
+{"ui":{{ copy.js | json_encode | replace(from="<", to="\\u003c") | safe }},"terms":{"":null
+{%- if detected_lang != "en" -%}
+    {%- for key, names in config.extra.category_names -%}
+,{{ key | json_encode | safe }}:{{ (names?[detected_lang] or key) | json_encode | replace(from="<", to="\\u003c") | safe }}
+    {%- endfor -%}
+    {%- set catalog = load_data(path="data/library/catalog.json") -%}
+    {%- for tradition in catalog.traditions -%}
+,{{ tradition.name.en | json_encode | safe }}:{{ (tradition.name?[detected_lang] or tradition.name.en) | json_encode | replace(from="<", to="\\u003c") | safe }}
+    {%- endfor -%}
+{%- endif -%}
+},"pages":{"":null
+{%- if detected_lang != "en" -%}
+    {%- set prefix = detected_lang ~ "/" -%}
+    {%- for section in ["wiki", "articles", "news", "timeline", "library", "datasets"] -%}
+        {%- if detected_lang in _routes[section] -%}
+        {%- set folder = get_section(path=prefix ~ section ~ "/_index.md", lang=config.default_language) -%}
+        {%- for item in folder.pages -%}
+            {%- set path = item.path | trim_start(pat="/" ~ prefix) | trim_end(pat="/") -%}
+            {%- if not item.draft and not item.extra?.noindex and detected_lang in (_routes?[path] or []) -%}
+,{{ ("/" ~ path ~ "/") | json_encode | safe }}:[{{ item.title | json_encode | replace(from="<", to="\\u003c") | safe }},{{ (item.description or "") | striptags | truncate(length=260) | json_encode | replace(from="<", to="\\u003c") | safe }}]
+            {%- endif -%}
+        {%- endfor -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endif -%}
+}}
+</script>
+<script src="{{ get_url(path='js/knowledge-graph.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

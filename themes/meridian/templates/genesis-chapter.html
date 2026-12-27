@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{# Genesis four-lens reader, one chapter (/library/genesis-woh/lenses/N/).
+
+   Stub pages come from scripts/build_genesis_pages.py; everything on the
+   page is rendered from data:
+     data/library/genesis-woh/chapter-N.json          lenses 1-2 (always)
+     data/library/genesis-woh/lenses/chapter-N.json   lenses 3-4 and the
+                                                      passage notes (optional,
+                                                      schemaVersion 2)
+
+   A lens file renders only when its status is "stable", or on the dev
+   server, where scripts/build_dev_config.py sets
+   config.extra.genesis_show_drafts. Production config.toml never sets it. #}
+
+{% block content %}
+{% set n = page?.extra?.chapter %}
+{% set chapter = load_data(path="data/library/genesis-woh/chapter-" ~ n ~ ".json") %}
+{% set verses = chapter.paragraphs %}
+{% set lensfile = load_data(path="data/library/genesis-woh/lenses/chapter-" ~ n ~ ".json", required=false) %}
+{% set show_drafts = config.extra.genesis_show_drafts or false %}
+{% set lens_status = "" %}
+{% if lensfile %}{% set lens_status = lensfile.lens?.status or "draft" %}{% endif %}
+{% set has_lenses = lensfile and (lens_status == "stable" or show_drafts) %}
+{% set is_draft = has_lenses and lens_status != "stable" %}
+{# Lens 3 (decoded) is written after the rest: count it, so a chapter
+   without any says so once, above its cards. #}
+{% set_global decoded_count = 0 %}
+{% if has_lenses %}{% for p in lensfile.passages %}{% set k = (p.decoded or []) | length %}{% set_global decoded_count = decoded_count + k %}{% endfor %}{% endif %}
+
+{% include "partials/schema/genesis-chapter.html" %}
+
+<script src="{{ get_url(path='js/dist/genesis.bundle.js', cachebust=true) | safe }}" defer></script>
+<div class="genesis genesis--chapter" data-chapter="{{ n }}">
+    <div class="genesis__container">
+        <header class="genesis__header">
+            <p class="genesis__eyebrow">
+                <a href="{{ get_url(path='library/genesis-woh/lenses/', lang=detected_lang, trailing_slash=true) }}">Genesis</a>
+                <span aria-hidden="true">·</span> {{ page?.extra?.group_name or "" }}
+            </p>
+            <h1 class="genesis__title" id="page-title">{{ page?.title }}<span id="genesis-number"></span></h1>
+            <p class="genesis__lede" data-ai-summary="true">{{ page?.extra?.chapter_title or "" }}</p>
+            {# Reader-facing: what this chapter offers. Versions and review
+               state are in the colophon at the foot of the page. #}
+            <p class="genesis__meta">
+                {{ verses | length }} verses
+                <span aria-hidden="true">·</span>
+                {% if has_lenses %}Four lenses{% else %}Hebrew and literal for now{% endif %}
+            </p>
+            {{ <genesis.chapter_nav page chapter={n} lang={detected_lang} show_drafts /> }}
+            <div class="genesis-stepper" hidden>
+                <button type="button" data-step="-1" aria-label="Previous verse">←</button>
+                <select aria-label="Go to verse" id="genesis-select">
+                    {% for verse in verses %}
+                    <option value="{{ verse.n }}">Verse {{ verse.n }}</option>
+                    {% endfor %}
+                </select>
+                <button type="button" data-step="1" aria-label="Next verse">→</button>
+                <button type="button" id="genesis-view">One verse</button>
+            </div>
+            {% if is_draft %}
+            <p class="genesis__draft" role="note">
+                <strong>Draft preview.</strong> Reading and Meaning for this chapter are
+                {% if lens_status == "reviewer-approved" or lens_status == "awaiting-human" %}reviewed, awaiting the founder's sign-off,
+                {% elif lens_status == "editor-review" %}in editorial review, not yet reviewed,
+                {% else %}a draft, not yet reviewed,{% endif %}
+                and show only on the local dev server.
+            </p>
+            {% endif %}
+        </header>
+
+        {# Select the correct header before the parser reaches the first
+           passage. Even with a slow connection we never paint the long
+           chapter above a deep-linked verse. If the deferred script fails,
+           return to the complete, server-rendered chapter and its anchors. #}
+        <script>
+        (() => {
+            const root = document.currentScript.closest('.genesis');
+            const stepper = root.querySelector('.genesis-stepper');
+            const select = root.querySelector('#genesis-select');
+            const heading = root.querySelector('#genesis-number');
+            stepper.hidden = false;
+            if (new URLSearchParams(location.search).get('view') === 'verse') {
+                root.classList.add('genesis--focus');
+                select.value = location.hash.slice(2);
+                if (!select.value || !location.hash.startsWith('#v')) select.selectedIndex = 0;
+                heading.textContent = ':' + select.value;
+                root.querySelector('#genesis-view').textContent = 'Full chapter';
+            }
+            document.addEventListener('DOMContentLoaded', () => {
+                if (root.classList.contains('genesis--js')) return;
+                root.classList.remove('genesis--focus');
+                stepper.hidden = true;
+                heading.textContent = '';
+            }, { once: true });
+        })();
+        </script>
+        <div class="genesis-work">
+        <div class="genesis-work__reading">
+        <div class="genesis-controls">
+            <div class="genesis-controls__lines">
+                <label class="genesis-compare"><input type="checkbox" id="genesis-compare" checked> Compare Hebrew</label>
+                <span class="genesis-controls__source">Hebrew</span>
+                <label><input type="checkbox" id="genesis-translit" checked> Transliteration</label>
+            </div>
+            {{ <genesis.lens_slider has_lenses chapter={n} /> }}
+        </div>
+        <div class="genesis-reader{% if has_lenses %} genesis-reader--lensed{% endif %}">
+            {% if has_lenses %}
+            {% if decoded_count == 0 %}
+            <p class="genesis-reader__pending" role="note">
+                <strong>Reading in preparation.</strong> The Reading lens gives the literal text of Genesis {{ n }} with the words the Messages decode put in place, so <em>Elohim</em> reads as “the Sky People”. It is being written; until then each verse says so here, and the Meaning lens retells it.
+            </p>
+            {% endif %}
+            {% for passage in lensfile.passages %}
+            {{ <genesis.passage passage verses chapter={n} lang={detected_lang} has_lenses={true} /> }}
+            {% endfor %}
+            {% else %}
+            {{ <genesis.passage passage={false} verses chapter={n} lang={detected_lang} has_lenses={false} /> }}
+            {% endif %}
+        </div>
+        </div>
+
+        <aside class="genesis-directory" aria-label="Chapter navigation">
+            <nav aria-labelledby="genesis-verse-heading">
+                <h2 id="genesis-verse-heading">In this chapter</h2>
+                <ol role="list">
+                    {% for verse in verses %}
+                    <li><a data-verse="{{ verse.n }}" aria-label="Genesis {{ n }}:{{ verse.n }}" href="#v{{ verse.n }}">{{ verse.n }}</a></li>
+                    {% endfor %}
+                </ol>
+            </nav>
+            <div class="genesis-directory__links">
+                <a id="genesis-full" href="{{ page.permalink }}" hidden>Read the full chapter {{ <meridian.arrow /> }}</a>
+                <a id="genesis-edition" href="{{ get_url(path='library/genesis-woh', trailing_slash=true) }}#chapter-{{ n }}">Genesis in the Library {{ <meridian.arrow /> }}</a>
+                <a href="{{ get_url(path='library/genesis-woh/lenses', trailing_slash=true) }}#genesis-about">How the lenses work {{ <meridian.arrow /> }}</a>
+                <a href="{{ get_url(path='library/genesis-woh/lenses', trailing_slash=true) }}">All chapters {{ <meridian.arrow /> }}</a>
+            </div>
+        </aside>
+        </div>
+
+        {# One polite live region for every lens change, page or card. #}
+        <p class="visually-hidden" id="genesis-live" aria-live="polite" aria-atomic="true"></p>
+
+        <footer class="genesis__colophon">
+            <p class="genesis__colophon-line">
+                Literal translation: <a href="{{ get_url(path='library/genesis-woh/', lang=detected_lang, trailing_slash=true) }}">Genesis, Wheel of Heaven translation</a>, version {{ chapter.translation?.version or "" }}, reviewed{% if chapter.translation?.signedOffAt or "" %} and signed off {{ chapter.translation?.signedOffAt | date(format="%Y-%m-%d") }}{% endif %}.
+            </p>
+            {% if has_lenses %}
+            <p class="genesis__colophon-line">
+                Reading and Meaning: version {{ lensfile.lens?.version }}{% if lens_status == "stable" %}, reviewed{% if lensfile.lens?.signedOffAt %} and signed off {{ lensfile.lens?.signedOffAt | date(format="%Y-%m-%d") }}{% endif %}{% else %}, {{ lens_status }}{% endif %}.
+            </p>
+            {% endif %}
+        </footer>
+
+        <nav class="genesis__pager" aria-label="Chapters">
+            {% if page?.lower %}
+            <a class="genesis__pager-link genesis__pager-link--prev" href="{{ page?.lower?.permalink | safe }}" rel="prev"><span aria-hidden="true">←</span> {{ page?.lower?.title }}</a>
+            {% else %}<span></span>{% endif %}
+            <a class="genesis__pager-link genesis__pager-link--index" href="{{ get_url(path='library/genesis-woh/lenses/', lang=detected_lang, trailing_slash=true) }}">All chapters</a>
+            {% if page?.higher %}
+            <a class="genesis__pager-link genesis__pager-link--next" href="{{ page?.higher?.permalink | safe }}" rel="next">{{ page?.higher?.title }} <span aria-hidden="true">→</span></a>
+            {% else %}<span></span>{% endif %}
+        </nav>
+    </div>
+</div>
+
+{% endblock content %}

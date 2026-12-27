@@ -1,0 +1,24 @@
+{# Project chronology, not a scheduled public event. expanded BCE years and
+   prose bounds such as "before -21810" are kept verbatim on the chapter,
+   without inventing ISO dates or implying an organizer or attendance. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": {{ current_url | json_encode | safe }},
+    "url": {{ current_url | json_encode | safe }},
+    "mainEntityOfPage": {"@id": {{ (current_url ~ "#webpage") | json_encode | safe }}},
+    "name": {{ page.title | json_encode | safe }},
+    "description": {{ (page.description or "") | striptags | trim | json_encode | safe }},
+    {% if page.extra?.same_as %}
+    "sameAs": {{ page.extra.same_as | json_encode | safe }},
+    {% endif %}
+    {% if page.extra?.start_year and page.extra.start_year is matching(pat="^[0-9]{4}$") %}
+    "startDate": {{ page.extra.start_year | json_encode | safe }},
+    {% endif %}
+    {% if page.extra?.end_year and page.extra.end_year is matching(pat="^[0-9]{4}$") %}
+    "endDate": {{ page.extra.end_year | json_encode | safe }},
+    {% endif %}
+    "inLanguage": {{ detected_lang | json_encode | safe }}
+}
+</script>

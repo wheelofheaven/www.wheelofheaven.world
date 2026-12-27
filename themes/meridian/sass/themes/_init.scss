@@ -1,0 +1,201 @@
+// Theme Initialization
+//
+// This file sets up default theme values and ensures proper CSS custom property fallbacks
+
+@use "sass:color";
+@use "../abstracts/colors" as colors;
+@use "../base/typography" as typo;
+
+// Default theme values (fallback to dark theme if no theme is set)
+:root {
+    // Typography — see docs/typography.md for the layer system.
+    --font-family-body: #{typo.$font-family-body};            // Layer 1
+    --font-family-lead: #{typo.$font-family-lead};            // Layer 2
+    --font-family-citation: #{typo.$font-family-citation};    // Layer 3
+    --font-family-tech: #{typo.$font-family-tech};            // Layer 4
+
+    // Core colors
+    --color-text: #{colors.$gray-100};
+    --color-text-muted: #{colors.$gray-400};
+    --color-text-subtle: #{colors.$gray-500};
+    --color-background: #{colors.$gray-950};
+    --color-background-secondary: #{colors.$gray-900};
+    --color-background-tertiary: #{colors.$gray-800};
+    // The accent is ink, not a hue: the same colour as the text, so an
+    // accent never reads as "the cyan" or "the purple". What marks an
+    // accent is the rainbow, drawn wherever a line can carry it (link
+    // underlines, rules, borders) through --accent-rainbow.
+    --color-accent-primary: #{colors.$gray-100};
+    --color-link: var(--color-accent-primary);
+    --accent-rainbow: linear-gradient(90deg, #{colors.$pink-300}, #{colors.$lavender-300}, #{colors.$mauve-300}, #{colors.$blue-300}, #{colors.$cyan-300}, #{colors.$mint-300}, #{colors.$green-300}, #{colors.$pink-300});
+    --accent-rainbow-wash: linear-gradient(90deg, #{rgba(colors.$pink-300, 0.3)}, #{rgba(colors.$lavender-300, 0.3)}, #{rgba(colors.$mauve-300, 0.3)}, #{rgba(colors.$blue-300, 0.3)}, #{rgba(colors.$cyan-300, 0.3)}, #{rgba(colors.$mint-300, 0.3)}, #{rgba(colors.$green-300, 0.3)}, #{rgba(colors.$pink-300, 0.3)});
+    --color-accent-secondary: #{colors.$blue};
+    --color-hairline: #{colors.$gray-800};
+    --color-hairline-subtle: #{colors.$gray-900};
+
+    // Interactive states
+    --color-hover: rgba(255, 255, 255, 0.1);
+    --color-active: rgba(255, 255, 255, 0.2);
+    --color-focus: #{colors.$gray-100};
+
+    // Component-specific colors
+    //
+    // The landing's video sections paint this behind their pinned media.
+    // It is the frame the cross-fade dissolves against, and it is what
+    // shows in the strip of the *next* section that peeks above the fold
+    // before that section goes active — so it has to follow the theme or
+    // light mode gets a black band under every hero.
+    --color-landing-backdrop: #0a0a0a;
+    --color-navbar-bg: rgba(27, 31, 34, 0.1);
+    --color-menu-bg: rgba(27, 31, 34, 0.94);
+    --color-badge-bg: #{colors.$gray-100};
+    --color-badge-text: #{colors.$gray-950};
+    --color-footer-bg: #{colors.$gray-950};
+    --color-card-bg: #{colors.$gray-900};
+    --color-border: rgba(255, 255, 255, 0.01);
+    --color-border-strong: rgba(255, 255, 255, 0.02);
+
+    // Input and form colors
+    --color-input-bg: rgba(27, 31, 34, 0.9);
+    --color-input-border: rgba(255, 255, 255, 0.15);
+    --color-placeholder: rgba(255, 255, 255, 0.6);
+
+    // Overlay and glass effects
+    --color-overlay: rgba(0, 0, 0, 0.5);
+    --color-glass-bg: rgba(27, 31, 34, 0.9);
+    --color-glass-border: rgba(255, 255, 255, 0.015);
+
+    // Status colors (theme-independent for consistency)
+    --color-success: #{colors.$green-500};
+    --color-warning: #{colors.$yellow-500};
+    --color-error: #{colors.$soft-pink-500};
+    --color-info: #{colors.$blue-400};
+
+    // Scrollbar colors (dark theme default)
+    --color-scrollbar-track: transparent;
+    --color-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+    --color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+}
+
+// Ensure smooth theme transitions
+* {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+// Theme detection and automatic application
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        // Core colors
+        --color-text: #{colors.$gray-900};
+        // Greys for secondary text on white. gray-500 measured 2.07:1 and
+        // gray-600 3.95:1 on the tinted surfaces, against a 4.5:1 minimum;
+        // these two steps towards gray-700 pass on white, gray-100 and (muted)
+        // gray-200 while keeping muted and subtle distinct.
+        --color-text-muted: #{color.mix(colors.$gray-700, colors.$gray-600, 30%)};
+        --color-text-subtle: #{color.mix(colors.$gray-700, colors.$gray-600, 10%)};
+        --color-background: #{colors.$white};
+        --color-background-secondary: #{colors.$gray-100};
+        --color-background-tertiary: #{colors.$gray-200};
+        // The accent is ink, as in the dark theme. On white the rainbow uses
+        // the 500 band: the pastel 300 band all but disappears as a 1-2px line.
+        --color-accent-primary: #{colors.$gray-900};
+        --color-link: var(--color-accent-primary);
+        --accent-rainbow: linear-gradient(90deg, #{colors.$pink-500}, #{colors.$lavender-500}, #{colors.$mauve-500}, #{colors.$blue-500}, #{colors.$cyan-500}, #{colors.$mint-500}, #{colors.$green-500}, #{colors.$pink-500});
+        --accent-rainbow-wash: linear-gradient(90deg, #{rgba(colors.$pink-500, 0.26)}, #{rgba(colors.$lavender-500, 0.26)}, #{rgba(colors.$mauve-500, 0.26)}, #{rgba(colors.$blue-500, 0.26)}, #{rgba(colors.$cyan-500, 0.26)}, #{rgba(colors.$mint-500, 0.26)}, #{rgba(colors.$green-500, 0.26)}, #{rgba(colors.$pink-500, 0.26)});
+        --color-accent-secondary: #{colors.$blue-500};
+        --color-hairline: #{colors.$gray-300};
+        --color-hairline-subtle: #{colors.$gray-200};
+
+        // Interactive states
+        --color-hover: rgba(0, 0, 0, 0.1);
+        --color-active: rgba(0, 0, 0, 0.2);
+        --color-focus: #{colors.$gray-900};
+
+        // Component-specific colors
+        --color-landing-backdrop: #{colors.$white};
+        --color-navbar-bg: rgba(255, 255, 255, 0.1);
+        --color-menu-bg: rgba(255, 255, 255, 0.96);
+        --color-badge-bg: #{colors.$gray-900};
+        --color-badge-text: #{colors.$white};
+        --color-footer-bg: #{colors.$gray-100};
+        --color-card-bg: #{colors.$white};
+        --color-border: rgba(0, 0, 0, 0.01);
+        --color-border-strong: rgba(0, 0, 0, 0.02);
+
+        // Input and form colors
+        --color-input-bg: rgba(255, 255, 255, 0.8);
+        --color-input-border: rgba(0, 0, 0, 0.1);
+        --color-placeholder: rgba(0, 0, 0, 0.6);
+
+        // Overlay and glass effects
+        --color-overlay: rgba(255, 255, 255, 0.5);
+        --color-glass-bg: rgba(255, 255, 255, 0.8);
+        --color-glass-border: rgba(0, 0, 0, 0.01);
+
+        // Scrollbar colors (light theme)
+        --color-scrollbar-track: transparent;
+        --color-scrollbar-thumb: rgba(0, 0, 0, 0.15);
+        --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+    }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+    :root {
+        --color-border: currentColor;
+        --color-border-strong: currentColor;
+        --color-hairline: currentColor;
+    }
+}
+
+// Reduced-transparency support. iOS's "Reduce Transparency" accessibility
+// setting (and the equivalent on macOS/Windows) signals that the user
+// can't or doesn't want to rely on `backdrop-filter` to make glassy
+// surfaces legible. Many of our chrome surfaces (navbar, FAB, glossary
+// tooltip, dropdowns, to-top, listen button, PWA banner, reading list)
+// share the `--color-navbar-bg` token at ~10% alpha — visible only when
+// backdrop-filter renders. Drop the alpha when the user has asked to
+// reduce transparency so the surfaces stay readable.
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --color-navbar-bg: #{colors.$gray-900};
+        --color-menu-bg: #{colors.$gray-900};
+    }
+    :root:not([data-theme]) {
+        @media (prefers-color-scheme: light) {
+            --color-navbar-bg: #{colors.$gray-100};
+            --color-menu-bg: #{colors.$gray-100};
+        }
+    }
+}
+
+// No-backdrop-filter fallback. Every glass chrome surface (navbar, burger
+// overlay, dropdowns, FABs, reader popovers) shares `--color-navbar-bg` at
+// ~10% alpha + blur — one glass recipe on every engine that renders
+// backdrop-filter (all evergreen browsers). The WebKit
+// transformed-ancestor caveat is handled structurally: ancestor chains of
+// glass surfaces stay transform-free (see layout/_navbar.scss). If an
+// engine truly lacks backdrop-filter, a 10% surface would be illegible —
+// swap the token for the near-opaque glass tone instead. The `var()`
+// indirection resolves per theme, and the selector list matches every
+// theme branch's specificity so the fallback always wins.
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root,
+    :root:not([data-theme]),
+    :root[data-theme] {
+        --color-navbar-bg: var(--color-glass-bg);
+        --color-menu-bg: var(--color-card-bg);
+    }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,41 @@
+{# A catalogue entry can have a published description before its edition is
+   available to read. Keep that description and link to any existing,
+   separately catalogued translation without assigning it to this edition. #}
+{% set reference = [it for it in catalog.books if it.slug == book_slug] | first %}
+{% set counterparts = {"atrahasis": "atrahasis-woh", "epic-of-gilgamesh": "gilgamesh-woh"} %}
+{% set target = counterparts?[book_slug] or "" %}
+{% set key = "library/" ~ target %}
+<article class="catalogue edition-note">
+    <header class="catalogue__intro">
+        <h1 class="catalogue__title">{{ page.title }}</h1>
+        <p data-ai-summary="true" data-speakable="true">{{ page.description }}</p>
+    </header>
+    <div class="edition-note__columns">
+        <aside class="edition-note__edition">
+            {% if reference?.status == "planned" %}
+                <p>{{ copy.status }} · {{ trans(key="libraryComingSoon", lang=detected_lang) }}</p>
+            {% endif %}
+            {% if target and _routes?[key] %}
+                {% set available = load_data(path="data/library/" ~ target ~ "/_meta.json", required=false) %}
+                {% if available %}
+                    <h2>{{ copy.available }}</h2>
+                    <a href="{{ <i18n_url.content path={key} lang={detected_lang} /> | safe }}">
+                        <bdi{{ <fallback.attrs map={available.titles or false} lang={detected_lang} /> }}>{{ <library.get_book_title book_data={available} lang={detected_lang} /> }}</bdi>
+                        {{ <meridian.arrow /> }}
+                    </a>
+                    {% if detected_lang not in _routes[key] %}<small>{{ copy.english }}</small>{% endif %}
+                {% endif %}
+            {% endif %}
+        </aside>
+        {# These notices refer back to this book's English edition. #}
+        {% set original = '/library/' ~ book_slug ~ '/' %}
+        <div class="edition-note__text">{{ page.content | replace(from='<a href="' ~ original ~ '"', to='<a hreflang="en" href="' ~ original ~ '"') | safe }}</div>
+    </div>
+    <div class="catalogue__resources">
+        {% if _record_path %}
+        <a href="{{ woh_api ~ '/v1' ~ _record_path | safe }}" hreflang="{{ _record_lang }}">{{ L["Book record"] or "Book record" }} · JSON{% if _record_lang != detected_lang %} <bdi lang="en">EN</bdi>{% endif %} {{ <meridian.arrow /> }}</a>
+        {% endif %}
+        <a href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="navbarLibrary", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+        <a href="{{ get_url(path='sources', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="navbarSources", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+    </div>
+</article>

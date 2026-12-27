@@ -1,0 +1,188 @@
+// Snackbar — short receipts ("Added to reading list", "Link copied").
+//
+// One compact glass card, one line, one optional text action (View/Undo).
+// It speaks the same material as the navbar and the FABs (shared
+// `--color-menu-bg` + blur, hairline border, 1rem radius) and never
+// competes with them for space:
+//
+//   phones   → docks bottom-left, its right edge stops short of the FAB
+//              rail, its bottom edge level with the lowest FAB
+//   desktop  → centred at the bottom (the FAB rail is hidden ≥ 1000px)
+//
+// Only the open card carries backdrop-filter, and a newer toast replaces
+// the older one, so there is never more than one blur layer here.
+
+@use "../abstracts/variables" as vars;
+@use "../base/typography" as typo;
+
+.snackbar-container {
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    right: 0;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
+    // Centred with auto margins, never a transform: a transformed
+    // ancestor makes iOS/WebKit drop the card's backdrop-filter.
+    margin-inline: auto;
+    width: max-content;
+    max-width: min(30rem, calc(100vw - 2rem));
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+
+    @media (max-width: 999px) {
+        // Clear of the FAB rail: inset 1.5rem + 3rem FAB + 0.75rem gap.
+        left: max(1rem, env(safe-area-inset-left));
+        right: calc(max(1.5rem, env(safe-area-inset-right)) + 3.75rem);
+        width: auto;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    // Lift above the docked audio player, like the FABs do.
+    body.has-audio-player & {
+        bottom: calc(max(1.5rem, env(safe-area-inset-bottom)) + 4.5rem);
+    }
+}
+
+.snackbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background: var(--color-menu-bg);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    pointer-events: auto;
+    // Self-transform only (allowed: WebKit keeps blur on the element that
+    // carries the transform; it drops it for transformed ANCESTORS).
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &--visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    &--hiding {
+        opacity: 0;
+        transform: translateY(0.25rem);
+        transition-duration: 0.18s;
+    }
+
+    &__icon {
+        flex: none;
+        display: flex;
+        width: 1.125rem;
+        height: 1.125rem;
+        color: var(--color-text-muted);
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__message {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 0.875rem;
+        line-height: 1.35;
+    }
+
+    &__action {
+        flex: none;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--color-border);
+        border-radius: vars.$border-radius-full;
+        background: transparent;
+        color: var(--color-text);
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--color-hover);
+            border-color: var(--color-text-muted);
+        }
+    }
+
+    &__close {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--color-text-muted);
+        cursor: pointer;
+
+        svg {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: var(--color-hover);
+            color: var(--color-text);
+        }
+    }
+
+    // Semantic tint lives on the icon only — no side stripes.
+    &--success &__icon,
+    &--saved &__icon {
+        color: var(--color-accent-primary);
+    }
+
+    &--error &__icon {
+        color: var(--color-error, #ef4444);
+    }
+
+    &--warning &__icon {
+        color: var(--color-warning, #f59e0b);
+    }
+
+    // Legacy shell: pwa.js / reading-list.js fall back to a bare
+    // `.snackbar.snackbar--visible` with text content when the global
+    // helper is missing. Keep it legible.
+    &:not(:has(.snackbar__message)) {
+        position: fixed;
+        left: 1rem;
+        right: 5.25rem;
+        bottom: max(1.5rem, env(safe-area-inset-bottom));
+        font-size: 0.875rem;
+        z-index: 9999;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: opacity 0.15s ease;
+        transform: none;
+
+        &--hiding {
+            transform: none;
+        }
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .snackbar {
+        background: var(--color-card-bg, var(--color-background));
+    }
+}

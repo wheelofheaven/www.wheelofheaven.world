@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set prose = page.content or "" %}
+{% set timed_route = "" %}
+{% if page.slug == "start" and '<nav class="aid-route"' in prose %}
+    {# The route shortcode supplies the translated links, units and durations.
+       Use it in the margin instead of reproducing the five steps. #}
+    {% set parts = prose | split(pat="</nav>") %}
+    {% set timed_route = (parts | first) ~ "</nav>" %}
+    {% set prose = parts[1:] | join(sep="</nav>") %}
+{% elif page.slug == "press" %}
+    {# Replace the old inline copy handler with a localized, accessible one. #}
+    {% set prose = prose | regex_replace(pattern="(?s)<script>[^<]*function copyHandler.*?</script>", rep="") %}
+    {# The archived square release carries an outdated size label in each
+       language. Read its real dimensions from the downloadable PNG. #}
+    {% set square = get_image_metadata(path="brand/wheel-of-heaven-square.png") %}
+    {% set square_size = square.width ~ "×" ~ square.height %}
+    {% set prose = prose | regex_replace(pattern='(src="/brand/wheel-of-heaven-square[.]png"[^>]*></div>[[:space:]]*<figcaption>[[:space:]]*<strong>PNG · )1080×1080</strong>', rep='${1}' ~ square_size ~ '</strong>') %}
+    {# Reserve the intrinsic size of the shared brand and preview images. #}
+    {% set prose = prose
+        | replace(from='<img src="/brand/logomark.svg', to='<img width="49" height="49" src="/brand/logomark.svg')
+        | replace(from='<img src="/brand/wordmark.svg', to='<img width="1920" height="200" src="/brand/wordmark.svg')
+        | replace(from='<img src="/brand/wheel-of-heaven-square.png', to='<img width="' ~ square.width ~ '" height="' ~ square.height ~ '" src="/brand/wheel-of-heaven-square.png')
+        | replace(from='<img src="/brand/wheel-of-heaven.png', to='<img width="1200" height="630" src="/brand/wheel-of-heaven.png')
+        | replace(from='<img src="/brand/favicon.svg', to='<img width="512" height="512" src="/brand/favicon.svg')
+        | replace(from='<img src="/brand/favicon-192x192.png', to='<img width="192" height="192" src="/brand/favicon-192x192.png')
+        | replace(from='<img src="/brand/favicon-512x512.png', to='<img width="512" height="512" src="/brand/favicon-512x512.png')
+        | replace(from='<img src="/brand/apple-touch-icon.png', to='<img width="180" height="180" src="/brand/apple-touch-icon.png')
+        | replace(from='<img src="https://assets.wheelofheaven.world/images/og/', to='<img width="1200" height="630" src="https://assets.wheelofheaven.world/images/og/')
+    %}
+{% endif %}
+<article class="info-page guide guide--{{ page.slug }}" aria-labelledby="info-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} block="info-page" id="info-title" lang={detected_lang} updated={page.extra.last_updated or ""} /> }}
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+            {% include "partials/guide-outline.html" %}
+        </aside>
+        <div class="guide__body">
+            {% if prose %}
+            <div class="info-page__content guide__prose"{% if page.slug == 'press' %} data-copy-success="{{ trans(key='snackbarCopiedToClipboard', lang=detected_lang) }}" data-copy-failure="{{ trans(key='snackbarCopyFailed', lang=detected_lang) }}"{% endif %}>
+                {% if page.slug == "start" %}
+                    {% include "partials/guide-datasets.html" %}
+                {% else %}
+                    {{ <meridian.prose_links html={prose} lang={detected_lang} /> }}
+                {% endif %}
+            </div>
+            {% endif %}
+            {% if page.extra.cta_url %}
+            <footer class="info-page__footer guide__next">
+                {% if page.extra.cta_title %}<h2>{{ page.extra.cta_title }}</h2>{% endif %}
+                {% if page.extra.cta_text %}<p>{{ page.extra.cta_text }}</p>{% endif %}
+                <a class="guide__go" href="{{ page.extra.cta_url | escape_xml | safe }}"{% if page.extra.cta_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    <span>{{ page.extra.cta_label or trans(key="readMore", lang=detected_lang) }}</span> {{ <meridian.arrow /> }}
+                </a>
+            </footer>
+            {% endif %}
+        </div>
+    </div>
+</article>
+<script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

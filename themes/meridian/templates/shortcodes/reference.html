@@ -1,0 +1,22 @@
+{% component reference(key="", number="", text="") -%}
+{% set ref_key = key %}
+{% set ref_number = number %}
+{% set ref_text = text %}
+
+{% if ref_key %}
+    {% set ref_id = ref_key %}
+    {% set display_text = ref_text or ref_key %}
+{% elif ref_number %}
+    {% set ref_id = ref_number %}
+    {% set display_text = ref_text or ref_number %}
+{% else %}
+    {% set ref_id = "unknown" %}
+    {% set display_text = ref_text or "?" %}
+{% endif %}
+
+<sup class="wiki-reference">
+    <a href="#ref-{{ ref_id }}" class="wiki-reference__link" title="View reference: {{ display_text }}">
+        [{{ display_text }}]
+    </a>
+</sup>
+{%- endcomponent reference %}

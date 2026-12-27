@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate config.dev.toml — a fast, English-only variant of config.toml.
 
-A full build renders ~10,700 pages and writes ~3.8 GB, and takes about three
-minutes. The nine translated locales are ~90% of those pages and ~92% of those
-bytes, and you almost never need them while adjusting a hover state in bifrost.
-Building against this config instead takes about 20 seconds.
+The nine translated locales account for most output pages. They are not
+needed when adjusting, for example, the spacing of a guide. Use the full
+preview when testing translated text, RTL layouts and edition navigation.
 
 It differs from the production config in three ways:
 
@@ -92,7 +91,7 @@ def render(src: str, note: str, extra_patterns: list[str]) -> str:
     # Both keys also appear inside the per-language tables further down, so
     # anchor to the line start and rewrite only the first (top-level) match.
     out, n_search = re.subn(
-        r"^build_search_index = true$", "build_search_index = false", src, count=1, flags=re.M
+        r"^build_search_index = (?:true|false)$", "build_search_index = false", src, count=1, flags=re.M
     )
     out, n_feeds = re.subn(
         r"^generate_feeds = true$", "generate_feeds = false", out, count=1, flags=re.M

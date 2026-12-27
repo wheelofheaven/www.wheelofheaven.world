@@ -1,15 +1,9 @@
 {
   "_meta": {
-    "generated_at": "2026-12-27T11:57:30+00:00",
-    "count": 1426
+    "generated_at": "2026-12-27T22:58:09+00:00",
+    "count": 1421
   },
   "paths": {
-    "AGENTS": [
-      "en"
-    ],
-    "README": [
-      "en"
-    ],
     "_root": [
       "de",
       "en",
@@ -47,9 +41,6 @@
       "zh-Hant"
     ],
     "articles/anunnaki-and-the-elohim": [
-      "en"
-    ],
-    "articles/as-foolish-to-search-for-the-beginning": [
       "en"
     ],
     "articles/lucifer-and-satan": [
@@ -346,18 +337,6 @@
     "articles/watchers-and-the-nephilim": [
       "en"
     ],
-    "author": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "he",
-      "ja",
-      "ko",
-      "ru",
-      "zh",
-      "zh-Hant"
-    ],
     "author/zara-zinsfuss": [
       "de",
       "en",
@@ -498,10 +477,28 @@
       "zh-Hant"
     ],
     "gallery": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "graph": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "library": [
       "de",
@@ -2010,7 +2007,15 @@
       "en"
     ],
     "library/zephaniah": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "library/zephaniah-woh": [
       "en"
@@ -2259,9 +2264,6 @@
       "zh-Hant"
     ],
     "ref": [
-      "en"
-    ],
-    "search-index": [
       "de",
       "en",
       "es",
@@ -12873,7 +12875,16 @@
       "en"
     ],
     "timeline/chronology": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "timeline/in-the-beginning": [
       "de",
@@ -13904,7 +13915,7 @@
       "zh",
       "zh-Hant"
     ],
-    "wiki/council-of-eternals": [
+    "wiki/council-of-the-eternals": [
       "de",
       "en",
       "es",

@@ -1,0 +1,23 @@
+name = "Meridian"
+description = "A multilingual knowledge base theme for Zola"
+license = "CC0-1.0"
+homepage = "https://github.com/wheelofheaven/www.wheelofheaven.world"
+min_version = "0.23.6"
+demo = "https://www.wheelofheaven.world"
+
+[author]
+name = "Wheel of Heaven"
+homepage = "https://www.wheelofheaven.world"
+
+[extra]
+# Theme features
+multilingual = true
+dark_mode = true
+search = true
+responsive = true
+
+# Color palette
+palette = "meridian"
+
+# Supported sections
+sections = ["wiki", "timeline", "library", "articles", "news", "sources"]

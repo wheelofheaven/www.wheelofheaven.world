@@ -1,0 +1,1130 @@
+// Interactive map page.
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+@use "../abstracts/mixins" as m;
+
+main:has(.map-page) {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+// The map sits on the site's own background colour (it used to be pure
+// #000 / #fff, a separate surface from every other page).
+body.map-route {
+    --map-surface-bg: var(--color-background);
+    background: var(--map-surface-bg);
+}
+
+body.map-route main:has(.map-page) {
+    padding: 0;
+}
+
+
+body:has(.map-page) .pwa-install-banner,
+body:has(.map-page) .search-fab,
+body:has(.map-page) .to-top {
+    display: none !important;
+}
+
+.map-page {
+    // No top clearance: the canvas slides beneath the floating glass navbar
+    // so its backdrop blur actually has map content to sample.
+    --map-top-clearance: 0rem;
+    --map-frame: 1.25rem;
+    // Top inset for the scroll stage so the canvas (story + graph) starts
+    // clear of the floating navbar instead of tucking behind it.
+    --map-top-gap: calc(var(--navbar-h, 4rem) + var(--map-frame));
+    --map-zoom: 1;
+    --map-bg: var(--map-surface-bg);
+    // Align floating chrome to the navbar's content edge. The navbar is
+    // width:90% capped at max-width:80rem and centred, so its gutter is
+    // whichever of those two is wider at the current viewport.
+    --map-chrome-gutter: max(5vw, calc((100vw - 80rem) / 2));
+    --map-line: color-mix(in srgb, var(--color-text) 44%, transparent);
+    --map-line-soft: color-mix(in srgb, var(--color-text) 22%, transparent);
+    --map-text: var(--color-text);
+    --map-muted: var(--color-text-muted);
+    --map-shadow: #{c.$blue-900};
+    --map-earth-glow-a: #{c.$cyan-300};
+    --map-earth-glow-b: #{c.$blue-800};
+    --map-node: #{c.$cyan-600};
+    --map-node-halo: #{c.$cyan-300};
+
+    position: relative;
+    height: 100svh;
+    min-height: 42rem;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--map-bg);
+    color: var(--map-text);
+
+    @media (max-width: 768px) {
+        --map-frame: 0.75rem;
+        min-height: 42rem;
+    }
+
+    > .breadcrumbs {
+        display: none;
+    }
+}
+
+[data-theme="dark"] .map-page {
+    --map-bg: var(--color-background);
+    --map-line: rgb(238 244 255 / 46%);
+    --map-line-soft: rgb(238 244 255 / 24%);
+    --map-shadow: #000;
+    --map-earth-glow-a: #{c.$cyan-700};
+    --map-earth-glow-b: #{c.$blue-900};
+}
+
+[data-theme="dark"] body.map-route {
+    --map-surface-bg: var(--color-background);
+}
+
+.map-hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+
+    &__eyebrow,
+    &__lede {
+        margin: 0;
+    }
+
+    &__eyebrow {
+        font-family: var(--font-family-tech, var(--font-family-body));
+        font-size: v.$font-size-sm;
+        font-weight: 700;
+        color: var(--map-muted);
+        text-transform: uppercase;
+        letter-spacing: 0;
+    }
+
+    &__title {
+        margin: 0.35rem 0 0.75rem;
+        font-family: var(--font-family-lead);
+        font-size: 4rem;
+        line-height: 1;
+        color: var(--map-text);
+
+        @media (max-width: 760px) {
+            font-size: 2.5rem;
+        }
+    }
+
+    &__lede {
+        width: min(48rem, calc(100vw - 2rem));
+        max-width: 100%;
+        font-size: v.$font-size-lg;
+        line-height: 1.65;
+        color: var(--map-muted);
+        overflow-wrap: anywhere;
+    }
+}
+
+.map-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.map-layout {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: calc(100% - var(--map-top-clearance));
+    min-width: 0;
+    // Offset with `top`, not `translateY`. Every floating overlay on the
+    // graph view (legend, node card, footer, zoom controls) is a child of
+    // this element, and WebKit silently refuses to paint `backdrop-filter`
+    // anywhere under a transformed ancestor — so a transform here disables
+    // the glass on all of them in Safari. Same invariant as the navbar; see
+    // layout/_navbar.scss.
+    top: var(--map-top-clearance);
+}
+
+.map-stage {
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    padding: var(--map-frame);
+    padding-top: var(--map-top-gap);
+    background: var(--map-bg);
+    overflow: auto;
+    box-shadow: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.map-canvas {
+    display: block;
+    width: calc(100% * var(--map-zoom));
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin-inline: auto;
+    aspect-ratio: 1668 / 2388;
+    font-family: var(--font-family-body);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+
+    @media (max-width: 760px) {
+        width: calc(48rem * var(--map-zoom));
+        min-width: calc(48rem * var(--map-zoom));
+        max-width: none;
+        height: auto;
+        margin-inline: auto;
+    }
+
+    &.is-grabbing {
+        cursor: grabbing;
+
+        a {
+            cursor: grabbing;
+        }
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--map-text);
+            outline-offset: 4px;
+        }
+    }
+
+    &__bg {
+        fill: var(--map-bg);
+    }
+
+    &__frame {
+        fill: none;
+        stroke: var(--map-line-soft);
+        stroke-width: 1;
+        stroke-dasharray: 1 6;
+        stroke-linecap: round;
+        opacity: 0.8;
+    }
+}
+
+.map-brand-title {
+    fill: var(--map-text);
+    opacity: 0.92;
+}
+
+.map-zoom-controls {
+    position: absolute;
+    top: calc(var(--navbar-h, 4rem) + 1.25rem);
+    right: var(--map-chrome-gutter);
+    z-index: 4;
+    display: flex;
+    gap: 0.45rem;
+
+    // Two groups on a raised surface, as on /graph/: what to look at, and how
+    // close. They lie on the drawing, so they bring their own edge.
+    &__group {
+        display: flex;
+        border: 1px solid var(--raised-line);
+        border-radius: 999px;
+        background: var(--raised-bg);
+        box-shadow: var(--raised-shadow);
+        overflow: hidden;
+    }
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.625rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: var(--color-text);
+
+        & + & {
+            border-inline-start: 1px solid var(--raised-line);
+        }
+
+        &:hover,
+        &[aria-pressed="true"] {
+            background: var(--raised-press);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-text);
+            outline-offset: -3px;
+            border-radius: 999px;
+        }
+
+        &:disabled {
+            cursor: default;
+
+            svg {
+                opacity: 0.35;
+            }
+        }
+
+        svg {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+    }
+
+    // Up to tablet width the top belongs to the title, which the controls
+    // would cover: they go to the thumb.
+    @media (max-width: 1100px) {
+        top: auto;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        right: 1rem;
+
+        &__button {
+            width: 3rem;
+            height: 2.75rem;
+        }
+    }
+}
+
+.map-stars {
+    fill: var(--map-muted);
+    opacity: 0.7;
+}
+
+.map-rim {
+    fill: none;
+    stroke: var(--map-line-soft);
+    stroke-width: 1.4;
+}
+
+.map-const {
+    color: var(--map-muted);
+    opacity: 0.62;
+    pointer-events: none;
+    transition: opacity 0.18s ease, color 0.18s ease;
+
+    &.is-active,
+    &.is-earth-related {
+        color: var(--color-accent-primary);
+        opacity: 1;
+    }
+}
+
+.map-icons {
+    color: var(--map-muted);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.map-sun {
+    &__disc {
+        fill: none;
+        stroke: var(--map-line);
+        stroke-width: 1.2;
+    }
+
+    &__venus-dot {
+        fill: var(--map-text);
+    }
+}
+
+.map-moon {
+    fill: none;
+    stroke: var(--map-line);
+    stroke-width: 1.2;
+}
+
+.map-venus__dot {
+    fill: none;
+    stroke: var(--map-line);
+    stroke-width: 1.2;
+}
+
+.map-rim-label {
+    fill: var(--map-text);
+
+    &--lead {
+        font-family: var(--font-family-lead);
+        font-size: 17px;
+        font-weight: 700;
+        font-style: italic;
+    }
+
+    &--script {
+        fill: var(--map-muted);
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+}
+
+.map-rim-block--link {
+    cursor: pointer;
+
+    .map-rim-label {
+        transition: fill 0.18s ease;
+    }
+
+    &:hover .map-rim-label,
+    &:focus-visible .map-rim-label {
+        fill: var(--color-accent-primary);
+    }
+}
+
+.map-strip__word {
+    fill: var(--map-muted);
+    font-family: var(--font-family-tech, var(--font-family-body));
+    font-size: 15px;
+    letter-spacing: 4px;
+    opacity: 0.78;
+
+    &--lead {
+        fill: var(--map-text);
+        font-weight: 700;
+        opacity: 0.94;
+    }
+}
+
+.map-age-stamp {
+    fill: var(--map-muted);
+    font-family: var(--font-family-tech, var(--font-family-body));
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    transition: fill 0.18s ease, opacity 0.18s ease;
+
+    &.is-active,
+    &.is-earth-related {
+        fill: var(--color-accent-primary);
+        opacity: 1;
+    }
+}
+
+.map-genesis {
+    &__arc {
+        fill: none;
+        stroke: var(--map-line-soft);
+        stroke-width: 1;
+    }
+
+    &__arc-label {
+        fill: var(--map-text);
+        font-size: 14px;
+        font-style: italic;
+        font-weight: 700;
+        opacity: 0.85;
+    }
+}
+
+.map-day {
+    &__box {
+        fill: var(--map-bg);
+        stroke: var(--map-line);
+        stroke-width: 1.3;
+        transition: stroke 0.18s ease;
+    }
+
+    &__label {
+        fill: var(--map-text);
+        font-family: var(--font-family-tech, var(--font-family-body));
+        font-size: 14px;
+        font-style: italic;
+        font-weight: 700;
+    }
+
+    &.is-active &__box,
+    &.is-earth-related &__box {
+        stroke: var(--color-accent-primary);
+    }
+}
+
+.map-genesis-box {
+    cursor: pointer;
+
+    &__frame {
+        fill: var(--map-bg);
+        stroke: var(--map-line);
+        stroke-width: 1.4;
+        transition: stroke 0.18s ease;
+    }
+
+    &__kicker {
+        fill: var(--map-muted);
+        font-size: 10px;
+        font-style: italic;
+    }
+
+    &__title {
+        fill: var(--map-text);
+        font-family: var(--font-family-tech, var(--font-family-body));
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    &__hebrew {
+        fill: var(--map-muted);
+        font-size: 11px;
+    }
+
+    &:hover &__frame,
+    &:focus-visible &__frame {
+        stroke: var(--color-accent-primary);
+    }
+}
+
+.map-humanity {
+    &__guide {
+        fill: none;
+        stroke: var(--map-line-soft);
+        stroke-width: 1;
+        stroke-dasharray: 6 8;
+    }
+
+    &__label {
+        fill: var(--map-text);
+        font-size: 13px;
+        font-style: italic;
+        font-weight: 700;
+        opacity: 0.85;
+    }
+}
+
+.map-golden {
+    cursor: pointer;
+
+    &__guide {
+        fill: none;
+        stroke: var(--map-line-soft);
+        stroke-width: 1;
+        stroke-dasharray: 2 6;
+    }
+
+    &__label {
+        fill: var(--map-text);
+        font-size: 14px;
+        font-style: italic;
+        font-weight: 700;
+        transition: fill 0.18s ease;
+    }
+
+    &:hover &__label,
+    &:focus-visible &__label {
+        fill: var(--color-accent-primary);
+    }
+}
+
+.map-note {
+    fill: var(--map-muted);
+    font-size: 12px;
+    opacity: 0.85;
+
+    &--xs {
+        font-size: 10px;
+    }
+
+    &--sm {
+        font-size: 12px;
+    }
+
+    &--md {
+        font-size: 14px;
+    }
+
+    &--em {
+        font-style: italic;
+    }
+
+    &--display {
+        font-family: var(--font-family-tech, var(--font-family-body));
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+}
+
+.map-elohim-vignette {
+    &__planet {
+        fill: none;
+        stroke: var(--map-line);
+        stroke-width: 1.2;
+
+        &--filled {
+            fill: var(--map-bg);
+        }
+    }
+
+    &__link {
+        cursor: pointer;
+
+        text {
+            transition: fill 0.18s ease;
+        }
+    }
+
+    &__script {
+        fill: var(--map-text);
+        font-size: 16px;
+    }
+
+    &__translit {
+        fill: var(--map-muted);
+        font-size: 10px;
+        font-style: italic;
+    }
+
+    &__name {
+        fill: var(--map-text);
+        font-family: var(--font-family-tech, var(--font-family-body));
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    &__hebrew {
+        fill: var(--map-text);
+        font-size: 13px;
+    }
+
+    &__sub {
+        fill: var(--map-muted);
+        font-size: 10px;
+        font-style: italic;
+    }
+
+    &__link:hover text,
+    &__link:focus-visible text {
+        fill: var(--color-accent-primary);
+    }
+}
+
+.map-earth {
+    filter: url("#map-soft-shadow");
+
+    &__atmosphere {
+        fill: url("#map-earth-glow");
+    }
+
+    &__image {
+        opacity: 0.62;
+    }
+
+    &__shade {
+        fill: color-mix(in srgb, var(--map-bg) 30%, transparent);
+    }
+
+    &__horizon,
+    &__axis {
+        fill: none;
+        stroke: var(--map-line);
+        stroke-linecap: round;
+    }
+
+    &__horizon {
+        stroke-width: 2.4;
+    }
+}
+
+.map-earth-connectors {
+    pointer-events: none;
+
+    .map-earth-connector {
+        fill: none;
+        stroke: color-mix(in srgb, #{c.$cyan-300} 76%, transparent);
+        stroke-width: 2;
+        stroke-dasharray: 8 12;
+        stroke-linecap: round;
+        opacity: 0.7;
+    }
+}
+
+.map-earth-cluster {
+    --earth-accent: #{c.$cyan-300};
+
+    &--mint {
+        --earth-accent: #{c.$mint-300};
+    }
+
+    &--mauve {
+        --earth-accent: #{c.$mauve-300};
+    }
+
+    &--yellow {
+        --earth-accent: #{c.$yellow-300};
+    }
+
+    &--teal {
+        --earth-accent: #{c.$teal-300};
+    }
+}
+
+.map-earth-node {
+    --earth-accent: #{c.$cyan-300};
+
+    color: var(--earth-accent);
+    cursor: pointer;
+    opacity: 0.78;
+    transition: opacity 0.18s ease;
+
+    &--mint {
+        --earth-accent: #{c.$mint-300};
+    }
+
+    &--mauve {
+        --earth-accent: #{c.$mauve-300};
+    }
+
+    &--yellow {
+        --earth-accent: #{c.$yellow-300};
+    }
+
+    &--teal {
+        --earth-accent: #{c.$teal-300};
+    }
+
+    &__label {
+        fill: var(--map-text);
+        font-size: 15px;
+        font-weight: 600;
+        paint-order: stroke;
+        pointer-events: bounding-box;
+        stroke: color-mix(in srgb, var(--map-bg) 86%, transparent);
+        stroke-linejoin: round;
+        stroke-width: 5px;
+        transition: fill 0.18s ease, filter 0.18s ease;
+    }
+
+    &--strong {
+        opacity: 0.94;
+
+        .map-earth-node__label {
+            font-size: 17px;
+            font-weight: 800;
+        }
+    }
+
+    &--caps {
+        opacity: 0.94;
+
+        .map-earth-node__label {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+    }
+
+    &--quiet {
+        opacity: 0.62;
+
+        .map-earth-node__label {
+            font-size: 14px;
+            font-weight: 550;
+        }
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-selected {
+        opacity: 1;
+
+        .map-earth-node__label {
+            fill: var(--earth-accent);
+            filter: drop-shadow(0 0 5px color-mix(in srgb, var(--earth-accent) 64%, transparent));
+        }
+    }
+}
+
+.map-age {
+    --map-accent: #{c.$blue-600};
+    --map-accent-soft: #{c.$blue-300};
+
+    color: var(--map-accent);
+    cursor: pointer;
+
+    &__hit,
+    &__segment {
+        fill: none;
+        stroke-linecap: round;
+    }
+
+    &__hit {
+        stroke: transparent;
+        stroke-width: 46;
+        pointer-events: stroke;
+    }
+
+    &__segment {
+        stroke: currentColor;
+        stroke-width: 10;
+        opacity: 0.42;
+        transition: opacity 0.18s ease, stroke-width 0.18s ease;
+        pointer-events: none;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.is-active,
+    &.is-earth-related {
+        .map-age__segment {
+            opacity: 1;
+            stroke-width: 14;
+        }
+    }
+
+    &--yellow { --map-accent: #{c.$yellow-700}; --map-accent-soft: #{c.$yellow-300}; }
+    &--pink { --map-accent: #{c.$pink-700}; --map-accent-soft: #{c.$pink-300}; }
+    &--soft-pink { --map-accent: #{c.$soft-pink-700}; --map-accent-soft: #{c.$soft-pink-300}; }
+    &--lavender { --map-accent: #{c.$lavender-700}; --map-accent-soft: #{c.$lavender-300}; }
+    &--mauve { --map-accent: #{c.$mauve-700}; --map-accent-soft: #{c.$mauve-300}; }
+    &--blue { --map-accent: #{c.$blue-700}; --map-accent-soft: #{c.$blue-300}; }
+    &--cyan { --map-accent: #{c.$cyan-700}; --map-accent-soft: #{c.$cyan-300}; }
+    &--teal { --map-accent: #{c.$teal-700}; --map-accent-soft: #{c.$teal-300}; }
+    &--mint { --map-accent: #{c.$mint-700}; --map-accent-soft: #{c.$mint-300}; }
+    &--green { --map-accent: #{c.$green-700}; --map-accent-soft: #{c.$green-300}; }
+}
+
+[data-theme="dark"] .map-age {
+    &--yellow { --map-accent: #{c.$yellow-300}; }
+    &--pink { --map-accent: #{c.$pink-300}; }
+    &--soft-pink { --map-accent: #{c.$soft-pink-300}; }
+    &--lavender { --map-accent: #{c.$lavender-300}; }
+    &--mauve { --map-accent: #{c.$mauve-300}; }
+    &--blue { --map-accent: #{c.$blue-300}; }
+    &--cyan { --map-accent: #{c.$cyan-300}; }
+    &--teal { --map-accent: #{c.$teal-300}; }
+    &--mint { --map-accent: #{c.$mint-300}; }
+    &--green { --map-accent: #{c.$green-300}; }
+}
+
+.map-age-label {
+    color: var(--map-text);
+    cursor: pointer;
+    opacity: 0.92;
+    transition: opacity 0.18s ease, color 0.18s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-active,
+    &.is-earth-related {
+        opacity: 1;
+        color: var(--color-accent-primary);
+    }
+
+    &__name {
+        fill: currentColor;
+        font-family: var(--font-family-lead);
+        font-size: 27px;
+        font-style: italic;
+        font-weight: 350;
+        letter-spacing: 2px;
+    }
+}
+
+.map-core {
+    cursor: pointer;
+
+    &__ring {
+        fill: var(--map-bg);
+        stroke: var(--map-line);
+        stroke-width: 1.2;
+        transition: stroke 0.18s ease;
+    }
+
+    &__kicker,
+    &__title {
+        fill: var(--map-text);
+        font-family: var(--font-family-lead);
+        font-style: italic;
+        font-weight: 700;
+        transition: fill 0.18s ease;
+    }
+
+    &__kicker {
+        font-size: 12px;
+    }
+
+    &__title {
+        font-size: 15px;
+    }
+
+    &:hover,
+    &:focus-visible {
+        .map-core__ring {
+            stroke: var(--color-accent-primary);
+        }
+
+        .map-core__kicker,
+        .map-core__title {
+            fill: var(--color-accent-primary);
+        }
+    }
+}
+
+.map-node {
+    --node-color: var(--map-node);
+    --node-halo: var(--map-node-halo);
+
+    color: var(--node-color);
+    opacity: 0.52;
+    cursor: pointer;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+
+    &__label {
+        fill: var(--map-text);
+        font-size: 17px;
+        font-weight: 650;
+        paint-order: stroke;
+        pointer-events: bounding-box;
+        stroke: var(--map-bg);
+        stroke-width: 5px;
+        stroke-linejoin: round;
+        transition: fill 0.18s ease, filter 0.18s ease;
+    }
+
+    &--source {
+        --node-color: #{c.$mauve-700};
+        --node-halo: #{c.$mauve-300};
+    }
+
+    &--list {
+        opacity: 0.8;
+
+        .map-node__label {
+            font-family: var(--font-family-tech, var(--font-family-body));
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    }
+
+    &--timeline {
+        --node-color: #{c.$green-700};
+        --node-halo: #{c.$green-300};
+    }
+
+    &--priority-1 {
+        opacity: 0.68;
+
+        .map-node__label {
+            font-size: 19px;
+        }
+    }
+
+    &--priority-3 {
+        .map-node__label {
+            font-size: 15px;
+            font-weight: 600;
+        }
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-related,
+    &.is-selected {
+        opacity: 1;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.is-selected {
+        .map-node__label {
+            fill: var(--node-color);
+            filter: drop-shadow(0 0 5px color-mix(in srgb, var(--node-halo) 64%, transparent));
+        }
+    }
+
+}
+
+[data-theme="dark"] .map-node {
+    &--source {
+        --node-color: #{c.$mauve-300};
+    }
+
+    &--timeline {
+        --node-color: #{c.$green-300};
+    }
+}
+
+// Poster mode: monochrome line work, like the original print poster.
+// Toggled via the #map-poster-toggle button (class on .map-page).
+.map-page.is-poster {
+    --color-accent-primary: var(--map-text);
+    --map-node: var(--map-text);
+    --map-node-halo: transparent;
+
+    .map-earth {
+        filter: none;
+    }
+
+    .map-earth__image,
+    .map-earth__atmosphere,
+    .map-earth__shade {
+        display: none;
+    }
+
+    .map-earth__horizon {
+        stroke-width: 1.6;
+    }
+
+    .map-age {
+        --map-accent: var(--map-text);
+        --map-accent-soft: var(--map-text);
+    }
+
+    .map-age__segment {
+        stroke-width: 2.5;
+        opacity: 0.8;
+    }
+
+    .map-age:hover .map-age__segment,
+    .map-age:focus-visible .map-age__segment,
+    .map-age.is-active .map-age__segment,
+    .map-age.is-earth-related .map-age__segment {
+        stroke-width: 5;
+        opacity: 1;
+    }
+
+    .map-earth-cluster,
+    .map-earth-node {
+        --earth-accent: var(--map-text);
+    }
+
+    .map-earth-connectors .map-earth-connector {
+        stroke: var(--map-line);
+    }
+
+    .map-node--source,
+    .map-node--timeline {
+        --node-color: var(--map-text);
+    }
+}
+
+@media print {
+    @page map {
+        size: A4 portrait;
+        margin: 0.4in;
+    }
+
+    body,
+    .map-page {
+        background: #fff !important;
+    }
+
+    .map-page {
+        page: map;
+    }
+
+    // Everything outside the map is hidden for all pages in
+    // components/_print.scss.
+    .map-hero {
+        display: none !important;
+    }
+
+    .map-shell {
+        width: 100%;
+        height: auto;
+        padding: 0;
+        margin: 0;
+    }
+
+    .map-layout {
+        display: block;
+    }
+
+    .map-stage {
+        min-height: 0;
+        overflow: visible;
+        border: 0;
+        box-shadow: none;
+        padding-top: var(--map-frame);
+    }
+
+    .map-canvas {
+        width: 100% !important;
+        min-height: 0;
+    }
+
+    .map-zoom-controls {
+        display: none !important;
+    }
+}
+
+
+
+
+
+// ---- Shelves below the equator ---------------------------------------------
+// Library traditions (with live counts) and the open datasets, set on the
+// lower band of the Earth disc — the same label recipe as the Earth nodes
+// (map text on a background-coloured halo) and the strip's spaced caps.
+.map-shelves text {
+    paint-order: stroke;
+    stroke: color-mix(in srgb, var(--map-bg) 86%, transparent);
+    stroke-linejoin: round;
+    stroke-width: 5px;
+}
+
+.map-shelf__caption {
+    cursor: pointer;
+
+    text {
+        fill: var(--map-text);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+}
+
+.map-shelf__item {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.18s ease;
+
+    text {
+        fill: var(--map-text);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    &--data text {
+        font-style: italic;
+        font-weight: 500;
+    }
+}
+
+.map-shelf__count {
+    fill: var(--map-muted);
+    font-family: var(--font-family-tech, var(--font-family-body));
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+}

@@ -1,0 +1,43 @@
+{# The interface language describes the WebPage. An edition may only
+   supply one text, even when its catalogue entry appears in ten locales. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": {{ current_url | json_encode | safe }},
+    "url": {{ current_url | json_encode | safe }},
+    "mainEntityOfPage": {"@id": {{ (current_url ~ "#webpage") | json_encode | safe }}},
+    {% if page?.extra?.same_as %}
+    "sameAs": {{ page.extra.same_as | json_encode | safe }},
+    {% endif %}
+    {% if page?.extra?.author %}
+    "author": {"@type": "Person", "name": {{ page.extra.author | json_encode | safe }}},
+    {% endif %}
+    {% if book_data %}
+    "bookFormat": "https://schema.org/EBook",
+    "isAccessibleForFree": true,
+    "publisher": {
+        "@type": "Organization",
+        "@id": {{ (config.extra.organization_id or config.base_url ~ "/#organization") | json_encode | safe }}
+    },
+    {% if _reading_line %}
+    "inLanguage": [{% for code, count in _reading_line %}{{ (_html_lang_tags?[code] or code) | json_encode | safe }}{% if not loop.last %},{% endif %}{% endfor %}],
+    {% endif %}
+    {% if _credit?.name %}"bookEdition": {{ _credit.name | json_encode | safe }},{% endif %}
+    {% if _credit?.sourceUrl %}"isBasedOn": {{ _credit.sourceUrl | json_encode | safe }},{% endif %}
+    {% if _credit?.year %}"datePublished": "{{ _credit.year }}",{% endif %}
+    {# The reader resolves rights from the edition before including this node.
+       Never apply the site's CC0 default to an unprovided source text. #}
+    {% if out_url %}
+    "license": {{ out_url | json_encode | safe }},
+    {% if _credit?.license and _credit.license != "Public Domain" %}
+    "copyrightNotice": {{ _credit.license | json_encode | safe }},
+    {% endif %}
+    {% elif lic and lic.source?.label %}
+    "copyrightNotice": {{ lic.source.label | json_encode | safe }},
+    {% endif %}
+    {% endif %}
+    "name": {{ (book_data?.titles?[detected_lang] or page.title) | json_encode | safe }},
+    "description": {{ (_book_description or page.description or "") | striptags | trim | json_encode | safe }}
+}
+</script>

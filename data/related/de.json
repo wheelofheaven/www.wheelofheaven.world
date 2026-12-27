@@ -1134,6 +1134,28 @@
         "description": "Das erste Zeitalter des Großen Jahres, in dem die Elohim-Wissenschaftler an einer formlosen, wasserbedeckten Erde eintrafen, sie aus der Umlaufbahn vermaßen und"
       }
     ],
+    "de/timeline/chronology": [
+      {
+        "path": "/de/timeline/age-of-aquarius/",
+        "title": "Zeitalter des Wassermanns",
+        "description": "Das zwölfte und gegenwärtige Zeitalter des Großen Jahres – das Zeitalter der Offenbarung, in dem der gesammelte Inhalt aller vorhergehenden Zeitalter für eine M"
+      },
+      {
+        "path": "/de/timeline/age-of-aries/",
+        "title": "Zeitalter des Widders",
+        "description": "Das zehnte Zeitalter des Großen Jahres — Mose, der Auszug, das Gesetz am Sinai, die Hörner des Propheten des Widder-Zeitalters, die Eroberung Kanaans, die proph"
+      },
+      {
+        "path": "/de/timeline/age-of-cancer/",
+        "title": "Zeitalter des Krebses",
+        "description": "Das siebte Zeitalter des Großen Jahres — der Tag der Ruhe und seine Folgen. Die Vertreibung aus Eden, Kain und Abel, die verbannten Schöpfer, die sich mit mensc"
+      },
+      {
+        "path": "/de/timeline/age-of-capricorn/",
+        "title": "Zeitalter des Steinbocks",
+        "description": "Das erste Zeitalter des Großen Jahres, in dem die Elohim-Wissenschaftler an einer formlosen, wasserbedeckten Erde eintrafen, sie aus der Umlaufbahn vermaßen und"
+      }
+    ],
     "de/timeline/in-the-beginning": [
       {
         "path": "/de/timeline/age-of-aquarius/",

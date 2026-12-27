@@ -1,0 +1,131 @@
+// Wiki Citation Component
+//
+// Styling for inline citation links and reference markers
+
+@use "../base/typography" as typo;
+
+// Inline reference markers — [1] citations, [a] editorial footnotes and
+// Markdown footnote refs share one quiet treatment: a small superscript in
+// the accent colour, no chip, no border. They should read as a light
+// annotation riding on the line, never as buttons competing with the text.
+%ref-marker-link {
+    color: var(--color-accent-primary);
+    text-decoration: none;
+    font-family: typo.$font-family-tech;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    border-radius: 0.2rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 1px;
+    }
+}
+
+%ref-marker {
+    display: inline;
+    vertical-align: super;
+    font-size: 0.62em;
+    line-height: 0;
+    margin-left: 0.08em;
+
+    // Adjacent markers ([1][2]) get a hairline of air between them.
+    & + & {
+        margin-left: 0.15em;
+    }
+
+    // Host pages underline body links (.article__content a, wiki content
+    // links); markers opt out. :link/:visited lifts specificity above those
+    // `<container> a` rules without !important.
+    > a:link,
+    > a:visited {
+        text-decoration: none;
+    }
+
+    > a:hover,
+    > a:focus-visible {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.15em;
+    }
+}
+
+.wiki-cite {
+    @extend %ref-marker;
+
+    &__link {
+        @extend %ref-marker-link;
+    }
+
+    &__text {
+        font-family: typo.$font-family-tech;
+        font-weight: 600;
+        color: var(--color-text-muted);
+    }
+}
+
+// Footnote inline reference — superscript [a], [b], [c], typographically
+// identical to .wiki-cite so a reader's eye reads both as the same kind of
+// marker. The two systems remain semantically distinct (letters point at
+// editorial notes; numbers at bibliographic references).
+.wiki-footnote {
+    @extend %ref-marker;
+    margin-left: 0.12em;
+
+    &__link {
+        @extend %ref-marker-link;
+    }
+}
+
+// Back-to-reference links in footnotes
+.footnote-definition {
+    position: relative;
+
+    .footnote-definition-label {
+        &::before {
+            content: '[';
+            color: var(--color-accent-primary);
+        }
+
+        &::after {
+            content: ']';
+            color: var(--color-accent-primary);
+        }
+    }
+
+    .footnote-return {
+        color: var(--color-accent-primary);
+        text-decoration: none;
+        font-family: typo.$font-family-tech;
+        margin-left: 0.5rem;
+        padding: 0.125rem 0.25rem;
+        border-radius: 0.25rem;
+        background: var(--color-background-tertiary);
+        border: 1px solid var(--color-hairline);
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: var(--color-accent-primary);
+            color: var(--color-background);
+        }
+
+        &::before {
+            content: '↩';
+        }
+    }
+}
+
+// Footnote reference links in content (Markdown [^1] syntax)
+.footnote-ref {
+    @extend %ref-marker;
+
+    a {
+        @extend %ref-marker-link;
+    }
+}

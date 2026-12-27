@@ -1,0 +1,37 @@
+{# Standalone figures share the Observatory player. The article and
+   its original diagrams remain available without canvas or JavaScript. #}
+{% set embedded = true %}
+{% set obs_labels = load_data(path="data/meridian-observatory.json") %}
+{% set instrument = obs_labels[detected_lang] %}
+{% if wheel_mode == "ages" %}
+{% set ages_data = load_data(path="data/ages.json") %}
+{% set ages_i18n = load_data(path="data/ages.i18n.json") %}
+{% set ages_strings = ages_i18n[detected_lang] %}
+{% endif %}
+<div data-wheel-embed="{{ wheel_mode }}" data-instrument="{{ instrument.controls | json_encode | escape_xml | safe }}" data-sky-url="{{ get_url(path='data/zodiac-sky.json', cachebust=true) | safe }}">
+    <section class="wheel wheel--embed" aria-label="{{ instrument.figure }}" hidden>
+        {% if wheel_mode == "precession" %}
+        <fieldset class="wheel__views">
+            <legend>{{ instrument.motion }}</legend>
+            <label><input type="radio" name="wheel-view" value="0">{{ instrument.views[0] }}</label>
+            <label><input type="radio" name="wheel-view" value="1" checked>{{ instrument.views[1] }}</label>
+        </fieldset>
+        {% endif %}
+        {% include "partials/wheel-player.html" %}
+        <div class="wheel__caption">
+            {% if wheel_mode == "precession" %}
+            <p data-motion-description data-rotation="{{ instrument.spin }}" data-precession="{{ instrument.precession }}">{{ instrument.precession }}</p>
+            {% elif wheel_mode == "sky" %}
+            <p>{{ instrument.sky }}</p>
+            {% elif wheel_mode == "horizon" %}
+            <p>{{ instrument.horizon }}</p>
+            {% elif wheel_mode == "ages" %}
+            <p>{{ instrument.ages | join(sep="") }}</p>
+            {% endif %}
+            <a data-open-guide href="{{ get_url(path='timeline/chronology/', lang=detected_lang, trailing_slash=true) }}">{{ instrument.guide }} {{ <meridian.arrow /> }}</a>
+        </div>
+        <details data-static-figure hidden><summary>{{ instrument.diagram }}</summary></details>
+    </section>
+</div>
+<script defer src="{{ get_url(path='js/wheel.js', cachebust=true) | safe }}"></script>
+<script defer src="{{ get_url(path='js/wheel-embed.js', cachebust=true) | safe }}"></script>

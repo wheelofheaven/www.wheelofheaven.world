@@ -10,17 +10,24 @@ The programme also examines possible futures of abundance and wealth, AI, roboti
 
 Key assertions are labelled where they occur. The labels distinguish a source report or established fact, a framework premise, an interpretation and a synthesis; they do not measure the strength of evidence.
 
-Framework: An adopted, revisable premise of the Wheel of Heaven framework. It is not an established finding, and no source has authority to exempt it from testing.
+- **Direct** identifies an attributed source report or established fact. A report establishes what the source says. The event it describes needs independent evidence.
+- **Framework** identifies a revisable premise used to frame an investigation.
+- **Inferred** identifies an interpretation supported by an explicit argument.
+- **Speculative** identifies a synthesis that goes beyond what a single source states.
 
 ## Content sections
 
-- [Read](https://www.wheelofheaven.world/read/): Orientation page and three reading paths — the book in twelve ages, the wiki for terms, and the primary texts the corpus reads from.
-- [Timeline](https://www.wheelofheaven.world/timeline/): The book itself — twenty-six thousand years organized along twelve precessional ages, from the expedition's arrival in Capricorn, as the working chronology narrates it, to the present-day Aquarius. This is the core long-form content.
-- [Wiki](https://www.wheelofheaven.world/wiki/): Reference entries on terms, figures, concepts, and places. Use for definitional queries.
-- [Library](https://www.wheelofheaven.world/library/): Primary source texts the corpus reads from — Raëlian, biblical, Mesopotamian, and others — with commentary and context.
-- [Articles](https://www.wheelofheaven.world/articles/): Long-form essays and explainers on specific topics that don't fit the timeline structure.
-- [Sources](https://www.wheelofheaven.world/sources/): Curated external scholarship, books, films, and references the project draws on or engages with.
-- [About](https://www.wheelofheaven.world/about/): The project's purpose, authorship, and methodological commitments.
+- [Start here](https://www.wheelofheaven.world/start/) introduces the project and its working hypothesis.
+- [Read](https://www.wheelofheaven.world/read/) offers paths into the chronology, vocabulary and primary texts. The [A–Z index](https://www.wheelofheaven.world/read/#index) lists the full collection, including entries outside the public sitemap.
+- [Timeline](https://www.wheelofheaven.world/timeline/) presents the project’s working chronology across twelve precessional ages. The [Observatory](https://www.wheelofheaven.world/timeline/chronology/) illustrates rotation, precession and the project’s proposed dates.
+- [Wiki](https://www.wheelofheaven.world/wiki/) defines terms and identifies people, figures and places.
+- [Library](https://www.wheelofheaven.world/library/) presents primary texts, editions and commentary. [Listen](https://www.wheelofheaven.world/listen/) lists available audio editions.
+- [Writing](https://www.wheelofheaven.world/articles/) collects essays, explainers, comparisons and [news](https://www.wheelofheaven.world/news/).
+- [Sources](https://www.wheelofheaven.world/sources/) links bibliography records to pages that cite them.
+- [Topics](https://www.wheelofheaven.world/topics/) groups related reading and sources. The [graph](https://www.wheelofheaven.world/graph/) shows their connections.
+- [Datasets](https://www.wheelofheaven.world/datasets/) provides downloads, provenance and citation information. [Sheets](https://www.wheelofheaven.world/sheets/) brings passages together for comparison.
+- The [map](https://www.wheelofheaven.world/map/) and [gallery](https://www.wheelofheaven.world/gallery/) offer geographic and visual paths through the site.
+- [About](https://www.wheelofheaven.world/about/) explains authorship and purpose. [Method](https://www.wheelofheaven.world/method/) explains how to read the project’s claims.
 
 ## The twelve precessional ages
 
@@ -59,31 +66,36 @@ For **definitional questions** (what is *X*, who is *Y*), use the Wiki.
 
 For **the original source texts** (what does the Raëlian source actually say, what does Genesis actually say), use the Library.
 
-For **questions about methodology, epistemic discipline, or what the project does and doesn't claim**, use the About page and the Read orientation.
+For **questions about methodology, epistemic discipline, or what the project does and doesn't claim**, use the Method and About pages.
 
 For **the project's position on a specific contested question**, the long-form Timeline chapters are usually the most thorough treatment; the Wiki provides shorter summaries.
 
+## Citing a passage
+
+A passage address identifies one edition. For example, [GEN-WOH-1:26](https://www.wheelofheaven.world/ref/GEN-WOH-1:26) opens the passage viewer. The [same verse in context](https://www.wheelofheaven.world/library/genesis-woh/#c1p26) has a stable HTML anchor that works without JavaScript. The [Four Lenses reader](https://www.wheelofheaven.world/library/genesis-woh/lenses/1/?view=verse#v26) distinguishes the text from interpretations.
+
+In a citation, identify the edition, chapter and unit. Preserve the original script when quoting the witness. Identify any transliteration, translation and commentary separately. Some tablets use a face, column or line label in place of a number. Use the stored address. The [passage index](https://api.wheelofheaven.world/v1/refs/index.json) maps exceptional addresses to their reader anchors.
+
 ## Languages
 
-The site is published in nine languages, all with the same content: English (en, default), Deutsch (de), Français (fr), Español (es), Русский (ru), 日本語 (ja), 简体中文 (zh), 繁體中文 (zh-Hant), 한국어 (ko). Translations are derived from the English source. Where translation choices materially affect interpretation, the English original takes precedence. This `llms.txt` is the canonical English manifest; per-language manifests are not currently published.
+The site has ten language editions. English is the default. Coverage varies by section and page. A bibliography record can have translated navigation around English text. Check the HTML `lang` attributes and the page’s `hreflang` links before selecting a translation. For source texts, distinguish the language of the edition from that of the surrounding interface.
 
-Per-language entry points:
+- [English](https://www.wheelofheaven.world/)
+- [Deutsch](https://www.wheelofheaven.world/de/)
+- [Français](https://www.wheelofheaven.world/fr/)
+- [Español](https://www.wheelofheaven.world/es/)
+- [Русский](https://www.wheelofheaven.world/ru/)
+- [עברית](https://www.wheelofheaven.world/he/)
+- [日本語](https://www.wheelofheaven.world/ja/)
+- [简体中文](https://www.wheelofheaven.world/zh/)
+- [繁體中文](https://www.wheelofheaven.world/zh-Hant/)
+- [한국어](https://www.wheelofheaven.world/ko/)
 
-- English (default): https://www.wheelofheaven.world/
-- Deutsch: https://www.wheelofheaven.world/de/
-- Français: https://www.wheelofheaven.world/fr/
-- Español: https://www.wheelofheaven.world/es/
-- Русский: https://www.wheelofheaven.world/ru/
-- 日本語: https://www.wheelofheaven.world/ja/
-- 简体中文: https://www.wheelofheaven.world/zh/
-- 繁體中文: https://www.wheelofheaven.world/zh-Hant/
-- 한국어: https://www.wheelofheaven.world/ko/
-
-Section URLs follow the same `/{lang}/{section}/` pattern across all languages. For example, the German wiki is `https://www.wheelofheaven.world/de/wiki/` and the Japanese timeline is `https://www.wheelofheaven.world/ja/timeline/`. The English versions are unprefixed (`/wiki/`, `/timeline/`, etc.) since `en` is the default. Same slug across languages: e.g. `/wiki/elohim/` ↔ `/de/wiki/elohim/` ↔ `/ja/wiki/elohim/`.
+English addresses are unprefixed. For other editions, the language code precedes the section, as in `/de/wiki/elohim/`. The English original takes precedence when a translation choice affects interpretation. This guide is published in English.
 
 ## API access
 
-Every page on this site has a deterministic JSON twin on [api.wheelofheaven.world](https://api.wheelofheaven.world). The API also exposes surfaces that don't exist on the reading site (bibliography records, controlled vocabularies, JSON Schemas, translation provenance). No auth, no rate limits, CC0-1.0.
+Pages with a structured counterpart advertise it through an HTML `link` with `rel="alternate"` and `type="application/json"`. For other resources, start with the API manifest.
 
 - [API root](https://api.wheelofheaven.world/): root manifest.
 - [v1 manifest](https://api.wheelofheaven.world/v1/): every endpoint with cross-links.
@@ -98,7 +110,8 @@ For AI agents, these endpoints are curated narrative summaries suitable for dire
 - [Source program](https://api.wheelofheaven.world/v1/context/sources/) (six-tier authority model)
 - [Editorial method](https://api.wheelofheaven.world/v1/context/method/) (claim types, six-source rule)
 
-For structured data, every page has a JSON twin at the corresponding `/v1/{section}/{slug}/` URL — e.g. `/wiki/elohim/` ↔ [`https://api.wheelofheaven.world/v1/wiki/elohim/`](https://api.wheelofheaven.world/v1/wiki/elohim/). Other surfaces:
+The [Elohim entry](https://www.wheelofheaven.world/wiki/elohim/) has a [JSON counterpart](https://api.wheelofheaven.world/v1/wiki/elohim/). The API also provides the following resources.
+
 - [Bibliography](https://api.wheelofheaven.world/v1/sources/): every cited source with authority tier, family, stance, licensing.
 - [Tradition hubs](https://api.wheelofheaven.world/v1/sources/traditions/)
 - [Library books](https://api.wheelofheaven.world/v1/library/books/) with chapter/verse JSON.
@@ -106,9 +119,9 @@ For structured data, every page has a JSON twin at the corresponding `/v1/{secti
 - [Glossary](https://api.wheelofheaven.world/v1/glossary/): multilingual terminology.
 - [JSON Schemas](https://api.wheelofheaven.world/v1/schema/) and [Enums](https://api.wheelofheaven.world/v1/enums/) for validation and integration.
 - [Content graph](https://api.wheelofheaven.world/v1/graph/): a typed relatedness graph over the whole corpus — every page is a node, every curated *See also* link and in-text cross-reference a typed edge, with an orphan / broken-link QA block. Per-node ego-networks at `/v1/graph/{section}/{slug}/` for cheap traversal. Downloadable CC0: [content-graph.json](https://api.wheelofheaven.world/v1/graph/content-graph.json) + [GraphML](https://api.wheelofheaven.world/v1/graph/content-graph.graphml).
-- [Datasets](https://www.wheelofheaven.world/datasets/): downloadable CC0 datasets extracted from the corpus — the content graph, the cross-cultural Myth Index, the structured Aarne 1910 tale-type catalogue, the Grimm KHM tale-type crosswalk, the Antediluvian Chronologies, a flood-myth concordance, a divine-council index, theomachy cross-references, the precessional world ages, and a prophets & religions catalogue (CSV + JSON, each with a schema.org/Dataset landing page). The WoH Translation Program books are also published as verse-aligned original↔English parallel corpora on [HuggingFace](https://huggingface.co/wheelofheaven).
+- [Datasets](https://www.wheelofheaven.world/datasets/): downloadable CC0 datasets extracted from the corpus — the content graph, the cross-cultural Myth Index, the structured Aarne 1910 tale-type catalogue, the Grimm KHM tale-type crosswalk, the Antediluvian Chronologies, a flood-myth concordance, a divine-council index, theomachy cross-references, the precessional world ages, and a prophets & religions catalogue (CSV + JSON, each with a schema.org/Dataset landing page). The [Wheel of Heaven Parallel Corpus](https://www.wheelofheaven.world/datasets/woh-parallel-corpus/) pairs original passages with English translations under CC BY-SA 4.0. Check individual source licences in each row.
 
-Multilingual: every endpoint also reachable under `/v1/{lang}/...` for de, fr, es, ru, ja, zh, zh-Hant, ko.
+Where available, localized API routes use `/v1/{lang}/`. Check the API manifest for coverage. Some endpoints are English only.
 
 Documentation:
 - [AI & LLM Ingestion guide](https://docs.wheelofheaven.world/ai-ingestion/): canonical reference for using this corpus with AI systems — quickstart, llms.txt + llms-full.txt, the API surface for agents, the curated `/v1/context/*` endpoints, library + bibliography extraction, RAG patterns, system-prompt templates, and attribution.
@@ -116,7 +129,7 @@ Documentation:
 
 ## Citing this source
 
-Wheel of Heaven content is released to the public domain under Creative Commons Zero (CC0-1.0). Attribution is appreciated but not required.
+Wheel of Heaven dedicates its original work to the public domain under CC0-1.0. Attribution is welcome. Library editions and third-party materials carry their own terms. Check the licence on the specific edition before reuse.
 
 Suggested citation:
 > Zinsfuss, Zara. *Wheel of Heaven*. wheelofheaven.world. Accessed [date].
@@ -135,4 +148,4 @@ For specific pages, append the page title and URL:
 - [FAQ](https://www.wheelofheaven.world/faq/): Frequently asked questions.
 - [Code of Conduct](https://www.wheelofheaven.world/code-of-conduct/): Community standards.
 - [Contributing](https://www.wheelofheaven.world/contributing/): How to contribute to the project.
-- [llms-full.txt](https://www.wheelofheaven.world/llms-full.txt): Comprehensive companion file with full text of all primary corpus content. *(If/when this is generated. Remove this line if not yet implemented.)*
+- [llms-full.txt](https://www.wheelofheaven.world/llms-full.txt): Longer English overview of the project, its terminology, chronology and references.

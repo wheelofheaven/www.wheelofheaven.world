@@ -1,0 +1,390 @@
+@use "sass:list";
+@use "grammar";
+@use "wheel";
+@use "../abstracts/variables" as vars;
+@use "../abstracts/colors" as c;
+
+// Only the drawings reach the window edges. Keep the standard navbar offset.
+main:has(> .chronology:not(.chronology--preview)) {
+    max-width: none;
+    padding-inline: 0;
+}
+
+// The chapter hues use pastel lines on charcoal and deep ink on paper.
+$chronology-age-colors: (
+    "yellow": (c.$yellow-300, c.$yellow-900),
+    "mauve": (c.$mauve-300, c.$mauve-900),
+    "blue": (c.$blue-300, c.$blue-900),
+    "cyan": (c.$cyan-300, c.$cyan-900),
+    "teal": (c.$teal-300, c.$teal-900),
+    "mint": (c.$mint-300, c.$mint-900),
+    "green": (c.$green-300, c.$green-900),
+    "pink": (c.$pink-300, c.$pink-900),
+    "soft-pink": (c.$soft-pink-300, c.$soft-pink-900),
+    "lavender": (c.$lavender-300, c.$lavender-900),
+);
+
+@mixin paper-sky {
+    --sky-axis: #{c.$yellow-900};
+    --sky-grid: #{c.$blue-800};
+    --sky-star: #{c.$gray-900};
+    --sky-cool: #{c.$blue-800};
+    --sky-warm: #{c.$pink-800};
+    --sky-light: 1;
+    @each $name, $pair in $chronology-age-colors {
+        &[data-active-color="#{$name}"] { --age-accent: #{list.nth($pair, 2)}; }
+    }
+}
+
+.chronology, .wheel--embed {
+    --sky-axis: #{c.$yellow-300};
+    --sky-grid: #{c.$cyan-300};
+    --sky-star: #{c.$gray-100};
+    --sky-cool: #{c.$blue-200};
+    --sky-warm: #{c.$pink-300};
+    --sky-light: 0;
+    @each $name, $pair in $chronology-age-colors {
+        &[data-active-color="#{$name}"] { --age-accent: #{list.nth($pair, 1)}; }
+    }
+    [data-theme="light"] & { @include paper-sky; }
+    @media (prefers-color-scheme: light) {
+        :root:not([data-theme]) & { @include paper-sky; }
+    }
+
+}
+
+.chronology {
+    @include grammar.grammar-prism;
+    --scene-height: clamp(20rem, 55svh, 44rem);
+    --orb: min(92vw, 58svh, 52rem);
+    --sun-y: 55%;
+    color: var(--color-text);
+    > :not(dialog) { position: relative; }
+    &--preview {
+        display: contents;
+        &::before { content: none; }
+    }
+    // Restore main's outer gutter on the framed content only.
+    @media (min-width: 1025px) {
+        .chronology__frame { max-width: min(78rem, 90vw); }
+    }
+    @media (max-width: 1024px) {
+        .chronology__frame { padding-inline: 1.75rem; }
+    }
+    @media (max-width: 768px) {
+        .chronology__frame { padding-inline: 1.5rem; }
+        --scene-height: clamp(17rem, min(100vw, 46svh), 30rem);
+        --orb: min(92vw, 47svh, 32rem);
+    }
+    @media (max-height: 32rem) and (orientation: landscape) {
+        --scene-height: max(17rem, 58svh);
+    }
+    &__chapter {
+        padding-block: clamp(1.5rem, 5vw, 4rem);
+        overflow-wrap: anywhere;
+    }
+    &__story { @include wheel.caption-row; }
+    &__readout { max-width: 64ch; }
+    &__cinema {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: var(--color-background);
+        color: var(--color-text);
+        &::backdrop { background: var(--color-background); }
+        .chronology__player {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .chronology__stage {
+            flex: 1 1 0;
+            min-height: 0;
+            --orb: min(84vw, 70dvh);
+        }
+        .chronology__deck {
+            &::after { content: none; }
+            padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+            padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+        }
+    }
+    &__expand {
+        @include grammar.grammar-pill;
+        justify-content: center;
+        min-height: 44px;
+        margin-inline-start: auto;
+        background: var(--color-text);
+        color: var(--color-background);
+        &[hidden], &[aria-expanded="false"] path:last-child,
+        &[aria-expanded="true"] path:first-child { display: none; }
+    }
+    &__intro small, &__meta { @include grammar.grammar-eyebrow; }
+    &__intro h2 { @include wheel.caption; }
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        color: var(--color-text);
+    }
+    &__readout-badge { color: var(--color-text-muted); }
+    &__readout-event {
+        color: var(--color-text-muted);
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        margin: 1rem 0;
+    }
+    &__readout-cta, &__back {
+        @include grammar.grammar-pill;
+        min-height: 44px;
+        margin: .25rem .15rem .25rem 0;
+    }
+    &__readout-cta {
+        background: var(--color-text);
+        color: var(--color-background);
+    }
+    &__chapter-art {
+        margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+        img {
+            width: 100%;
+            aspect-ratio: 21 / 9;
+            object-fit: cover;
+            border-radius: 1rem;
+            transition: opacity .4s ease;
+            &.is-swapping { opacity: .35; }
+            @media (max-width: 50rem) { aspect-ratio: 16 / 10; }
+        }
+    }
+
+    &__stage {
+        @include wheel.sky;
+        height: clamp(20rem, 68svh, 60rem);
+        @media (max-width: 50rem) { height: clamp(18rem, 57svh, 40rem); }
+        touch-action: pan-y pinch-zoom;
+        cursor: grab;
+        outline: none;
+        transition: background vars.$transition-slower ease;
+
+        &:active { cursor: grabbing; }
+
+        &:focus-visible {
+            box-shadow: inset 0 0 0 2px var(--age-accent);
+        }
+    }
+
+    &__sky {
+        position: absolute;
+        inset: 0;
+        display: block;
+    }
+
+    &__sun-tag {
+        position: absolute;
+        left: 50%;
+        top: calc(var(--sun-y) + 1rem);
+        transform: translateX(-50%);
+        white-space: nowrap;
+        @include grammar.grammar-eyebrow;
+        color: var(--color-text);
+        text-shadow: 0 0 4px var(--color-background), 0 0 8px var(--color-background);
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    // ---- Earth: a half-visible orb rising from the bottom edge -------
+    &__earth {
+        position: absolute;
+        left: 50%;
+        bottom: calc(var(--orb) / -2);
+        width: var(--orb);
+        height: var(--orb);
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    &__earth-atmo {
+        position: absolute;
+        inset: -0.6%;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow:
+            0 0 1.8rem 0.2rem color-mix(in srgb, var(--age-accent) 42%, #{c.$blue-300}),
+            0 0 5.5rem 0.9rem color-mix(in srgb, var(--age-accent) 38%, transparent);
+        opacity: 0.55;
+        transition: box-shadow vars.$transition-slower ease;
+    }
+
+    &__earth-orb {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        background: c.$gray-950;
+        box-shadow: inset 0 2.5rem 5rem rgba(170, 200, 255, 0.14);
+    }
+
+    &__earth-layer {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+
+        &.is-active { opacity: 1; }
+    }
+
+    &__earth-img {
+        // The globe renders leave a margin around the sphere (it spans
+        // ~87% of the frame), so scale up until the sphere's edge meets
+        // the orb circle exactly.
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        max-width: none;
+        width: 115.5%;
+        height: 115.5%;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        display: block;
+    }
+
+    &__earth-shade {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        // Day at the crest under the sun, falling off toward the flanks;
+        // the orb's lower half is below the viewport edge.
+        background: radial-gradient(90% 62% at 50% -4%, transparent 42%, rgba(2, 3, 8, 0.62) 100%);
+    }
+
+    &__clock {
+        position: absolute;
+        bottom: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        gap: .55rem;
+        align-items: center;
+        white-space: nowrap;
+        background: var(--raised-panel);
+        color: var(--color-text);
+        border: 1px solid var(--raised-line);
+        box-shadow: var(--raised-shadow);
+        padding: .45rem .85rem;
+        border-radius: 999px;
+        font: 500 .9rem var(--font-family-tech);
+        svg { color: var(--age-accent); }
+    }
+    &__deck {
+        @include wheel.strip;
+        container-type: inline-size;
+        @container (max-width: 27rem) {
+            .chronology__play {
+                flex: 0 0 44px;
+                padding: 0;
+                justify-content: center;
+            }
+            .chronology__play-label { display: none; }
+            .chronology__pick { flex: 1 1 0; }
+            .chronology__expand, .chronology__enter {
+                flex: 0 0 44px;
+                padding: 0;
+                span:not([aria-hidden]) { display: none; }
+            }
+        }
+    }
+    &__play {
+        @include grammar.grammar-pill;
+        min-height: 44px;
+        &[hidden] { display: none; }
+    }
+    // The Genesis reader's chapter pill, on a native select.
+    &__pick {
+        position: relative;
+        min-width: 0;
+        flex: 0 1 15rem;
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline-end: 1.1rem;
+            top: 50%;
+            width: .4rem;
+            height: .4rem;
+            border-right: 1px solid currentColor;
+            border-bottom: 1px solid currentColor;
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+    }
+    &__picker {
+        @include grammar.grammar-pill;
+        appearance: none;
+        width: 100%;
+        min-height: 44px;
+        padding-inline: 1rem 2.25rem;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        background: var(--color-background);
+        // Below 16px iOS zooms the page when the select takes focus.
+        @media (max-width: 50rem) { font: 1rem var(--font-family-body); letter-spacing: 0; }
+        &:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    }
+    &__enter {
+        @include grammar.grammar-pill;
+        display: none;
+        min-height: 44px;
+        justify-content: center;
+        .chronology__cinema & { display: inline-flex; }
+    }
+
+    // The full-width zodiac strip sits on the same baseline as the guide selector.
+    &__scrubber { display: none; }
+    @media (min-width: 60rem) {
+        &__scrubber { display: block; margin-bottom: clamp(1.25rem, 4vh, 3rem); }
+        &__stops {
+            display: grid;
+            grid-template-columns: repeat(13, minmax(0, 1fr));
+            list-style: none;
+            padding: 4px;
+            margin: 0;
+            border: 1px solid var(--color-hairline);
+            border-radius: 999px;
+        }
+        &__stop {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            width: 100%;
+            color: var(--color-text-muted);
+            border-radius: 999px;
+            cursor: pointer;
+            &:hover { color: var(--color-text); background: var(--raised-press); }
+            &.is-active { background: var(--color-text); color: var(--color-background); }
+            &:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+        }
+    }
+
+    &__fallback-item a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid var(--color-hairline);
+        color: var(--color-text);
+        text-decoration: none;
+
+        strong { display: block; }
+        span { display: block; color: var(--color-text-muted); font-size: 0.9rem; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chronology__earth-layer, .chronology__chapter-art img { transition: none; }
+}
+
+html:has(.chronology__cinema[open]) { overflow: hidden; }

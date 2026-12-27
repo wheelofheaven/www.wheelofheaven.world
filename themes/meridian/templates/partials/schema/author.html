@@ -1,0 +1,18 @@
+{# Match named bylines to the Person entity on the public author page.
+   A byline without an entry still has a name, never a fabricated profile. #}
+{% if page?.extra?.author %}
+{
+    "@type": "Person",
+    {% if page.extra?.author_slug %}
+    "@id": {{ (config.base_url ~ "/#person-" ~ page.extra.author_slug) | json_encode | safe }},
+    "url": {{ get_url(path="author/" ~ page.extra.author_slug, trailing_slash=true) | json_encode | safe }},
+    {% endif %}
+    "name": {{ page.extra.author | json_encode | safe }}
+}
+{% else %}
+{
+    "@type": "Organization",
+    "@id": {{ (config.extra.organization_id or config.base_url ~ '/#organization') | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }}
+}
+{% endif %}

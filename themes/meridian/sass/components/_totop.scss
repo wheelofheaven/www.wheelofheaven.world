@@ -1,0 +1,228 @@
+.to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background-color: color-mix(in srgb, var(--color-background) 85%, transparent); // legible where blur is off
+    backdrop-filter: blur(12px);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    cursor: pointer;
+    z-index: 110;
+    opacity: 0;
+    pointer-events: none;
+    // Hidden, not just transparent, so the keyboard skips it while it is
+    // invisible; the delay lets it fade out first.
+    visibility: hidden;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0.3s;
+
+    &:hover,
+    &:focus {
+        background-color: var(--color-hover);
+        transform: scale(1.05);
+    }
+
+    &--visible {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+}
+
+// Below 1000px the reader-fab (see components/_reader-fab.scss) owns
+// the bottom-right corner on pages with reading context (a book, or a
+// wiki entry with a sidebar). Hide the legacy to-top button there so
+// the two don't stack — "Back to top" lives inside the FAB panel.
+//
+// On generic pages (landing, section overviews, news/article/timeline
+// indexes) the FAB only offers Theme + Back to top, both reachable
+// elsewhere on mobile (theme is in the burger menu). The FAB wrapper
+// just adds friction there, so we leave the plain to-top button on
+// instead. The matching rule in `_reader-fab.scss` hides the FAB in
+// the same condition.
+@media (max-width: 999px) {
+    body:has(.library-book) .to-top,
+    body:has(.wiki__sidebar) .to-top,
+    body:has(.article) .to-top,
+    body:has(.timeline-page) .to-top {
+        display: none;
+    }
+}
+
+// Search FAB — mobile only. By default it sits in the bottom-right
+// corner (the same slot as the to-top button). When the user scrolls
+// far enough for the to-top button to fade in, or when a reader-fab is
+// present on a detail page, the search FAB slides UP one button-height
+// so the two don't overlap. Desktop has the inline search icon in the
+// navbar, so this whole component hides at >=1000px.
+.search-fab {
+    position: fixed;
+    bottom: 1.5rem; // default: occupy the corner slot
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    background-color: color-mix(in srgb, var(--color-background) 85%, transparent); // legible where blur is off
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    color: var(--color-text);
+    cursor: pointer;
+    z-index: 110;
+    transition:
+        bottom 0.3s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        color 0.2s ease;
+
+    svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    // Two stacked icons: the search glyph and a transient "back to top"
+    // caret. library-reader.js sets `data-flash="to-top"` on this button for
+    // ~2.5s after auto-resuming the reader to their saved paragraph, then it
+    // fades back to search. Borrowing this button (rarely tapped the instant
+    // you open a book) keeps the primary reader FAB free for Listen etc.
+    &__icon {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    &__icon[data-icon="to-top"] {
+        opacity: 0;
+        transform: translateY(0.3rem);
+        color: var(--color-accent-primary);
+    }
+
+    &[data-flash="to-top"] {
+        border-color: var(--color-accent-primary);
+        // A couple of gentle pulses to draw the eye to the corner when the
+        // button momentarily becomes a "back to top" control, then it holds
+        // steady as the caret for the rest of the flash window.
+        animation: search-fab-flash-pulse 0.8s ease 2;
+
+        .search-fab__icon[data-icon="search"] {
+            opacity: 0;
+        }
+        .search-fab__icon[data-icon="to-top"] {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    &:hover,
+    &:focus {
+        background-color: var(--color-hover);
+        transform: scale(1.05);
+        color: var(--color-text);
+    }
+
+    @media (min-width: 1000px) {
+        display: none;
+    }
+}
+
+@keyframes search-fab-flash-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.14);
+    }
+}
+
+// Stack search above the to-top button once it fades in. Sibling
+// selector — `partials/totop.html` and `partials/search-fab.html` are
+// rendered as siblings of `<main>` in `base.html`.
+.to-top--visible ~ .search-fab {
+    bottom: 5rem;
+}
+
+// On detail pages (book / wiki / article) the reader-fab owns the
+// corner permanently. Push search up one slot so the two don't stack
+// on top of each other.
+@media (max-width: 999px) {
+    body:has(.library-book) .search-fab,
+    body:has(.wiki__sidebar) .search-fab,
+    body:has(.article) .search-fab,
+    body:has(.timeline-page) .search-fab {
+        bottom: 5rem;
+    }
+}
+
+// PWA install banner lifts every bottom-right FAB clear of itself so
+// the Install button stays tappable. Each FAB's idle offset becomes
+// "banner height + 1.5rem"; stacked offsets layer on top of that.
+body:has(.pwa-install-banner--visible) {
+    .to-top {
+        bottom: 6rem;
+    }
+
+    .search-fab {
+        bottom: 6rem; // banner-lifted corner slot
+    }
+
+    .to-top--visible ~ .search-fab {
+        bottom: 9.5rem; // banner-lifted stacked slot
+    }
+}
+
+// Detail pages + PWA banner: search needs the banner-lifted stacked
+// offset since the reader-fab still owns the corner.
+@media (max-width: 999px) {
+    body:has(.pwa-install-banner--visible):has(.library-book) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.wiki__sidebar) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.article) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.timeline-page) .search-fab {
+        bottom: 9.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    // Banner stacks into a column on narrow screens, so it's taller.
+    body:has(.pwa-install-banner--visible) {
+        .to-top {
+            bottom: 10rem;
+        }
+
+        .search-fab {
+            bottom: 10rem;
+        }
+
+        .to-top--visible ~ .search-fab {
+            bottom: 13.5rem;
+        }
+    }
+
+    body:has(.pwa-install-banner--visible):has(.library-book) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.wiki__sidebar) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.article) .search-fab,
+    body:has(.pwa-install-banner--visible):has(.timeline-page) .search-fab {
+        bottom: 13.5rem;
+    }
+}
+
+
+@media (max-width: 64rem) { body .to-top { display: none; } }

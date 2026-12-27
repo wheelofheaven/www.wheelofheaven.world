@@ -1,0 +1,206 @@
+// The authored type specimens reference the original brand families.
+// These font files are requested only where a matching sample is visible.
+@font-face {
+  font-family: "Jost";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/vendor/jost/jost-full-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/vendor/space-grotesk/space-grotesk-v21-latin-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "iA Writer Quattro S";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/vendor/ia-writer-quattro/iAWriterQuattroS-Bold.woff2") format("woff2");
+}
+
+.guide--press { --guide-measure: 54rem; }
+
+.press {
+  p { margin: 0; }
+  p + p { margin-block-start: 1em; }
+  &__cta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  &__btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    min-height: 2.85rem;
+    font-size: 1.15rem;
+    line-height: 1.34;
+    &--primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: .45rem;
+      padding: .7rem 1.2rem;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+  &__section {
+    margin-block-start: clamp(3.15rem, 5.2vw, 5rem);
+    > h2 { margin-block-end: 1.1rem; }
+    > h3 { margin-block: 2.2rem .85rem; }
+    > p { max-width: var(--measure); }
+    > ul { padding-inline-start: 1.35em; }
+  }
+  .press__contact-line { margin-block: 1.6rem; }
+}
+.press-boilerplate {
+  margin-block-start: 1.6rem;
+  padding-block-start: 1.3rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 1.18rem;
+  line-height: 1.52;
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .8rem;
+    margin-block-end: .75rem;
+    h3 { margin-inline-end: auto; }
+  }
+  &__meta, &__status {
+    color: var(--soft);
+    font: 400 .85rem/1.5 var(--meta);
+    letter-spacing: normal;
+  }
+  &__meta { display: inline-block; }
+  &__status:empty { display: none; }
+  &__copy {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.15rem;
+    border: 1px solid var(--soft);
+    border-radius: .4rem;
+    font: 400 1.08rem/1.3 var(--font-family-body);
+    background: transparent;
+    color: var(--ink);
+    &:hover { background: var(--hover); }
+    &[aria-label] { display: inline-flex; }
+  }
+}
+.press-facts {
+  display: grid;
+  grid-template-columns: minmax(9rem, 28%) minmax(0, 1fr);
+  margin: 1.6rem 0 0;
+  line-height: 1.41;
+  font-size: 1.15rem;
+  dt, dd { margin: 0; border-block-start: 1px solid var(--rule); padding-block: .85rem; }
+  dt { color: var(--soft); padding-inline-end: 1rem; }
+}
+.press-usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--gap);
+  margin-block-start: 1.9rem;
+  &__col {
+    border-block-start: 1px solid var(--ink);
+    padding-block-start: 1.2rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    ul { padding-inline-start: 1.15em; margin-block: 1rem 0; }
+  }
+}
+.press-assets, .press-og-grid, .press-palette {
+  display: grid;
+  gap: 1.45rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-block-start: 1.5rem;
+}
+.press-assets--compact { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.press-asset {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  &__preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16/10;
+    width: 100%;
+    border-radius: .4rem;
+    background: var(--hover);
+    img { display: block; width: 82%; height: 82%; min-height: 0; object-fit: contain; }
+  }
+  &--icon .press-asset__preview { aspect-ratio: 1; }
+  &--icon .press-asset__preview img { width: 50%; height: 50%; }
+  &--dark .press-asset__preview { background: #0a0e1a; }
+  &--dark .press-asset__preview img { filter: invert(1); }
+  &--light .press-asset__preview { background: #faf9f5; border: 1px solid #cccfc9; }
+  &--checker .press-asset__preview {
+    background: repeating-conic-gradient(#fff 0% 25%, #e3e5e7 0% 50%) 0 0 / 1.35rem 1.35rem;
+  }
+  figcaption {
+    display: flex;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-block-start: .8rem;
+    line-height: 1.35;
+    font-size: 1.1rem;
+    strong, span { width: 100%; }
+  }
+  &__meta { color: var(--soft); }
+  &__btn { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+.press-palette {
+  grid-template-columns: repeat(auto-fit, minmax(min(9.3rem, 100%), 1fr));
+  gap: .6rem;
+  &__swatch {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    min-height: 8.4rem;
+    padding: 1rem;
+    font-size: 1.06rem;
+    line-height: 1.32;
+    border-radius: .36rem;
+    code { background: none; color: inherit; user-select: all; }
+  }
+  // Keep the published swatch colour and give the caption AA contrast.
+  &__swatch[style*="#90dbf4"] { color: #14556c !important; }
+  &__use { margin-block-start: auto; }
+}
+.press-type {
+  margin-block-start: 1.5rem;
+  &__sample { padding-block: 1.75rem; border-block-start: 1px solid var(--rule); }
+  &__line { text-wrap: pretty; }
+  &__meta {
+    color: var(--soft);
+    font: 400 .92rem/1.55 var(--meta);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+.press-og-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200/630;
+    object-fit: contain;
+    background: var(--hover);
+    border: 1px solid var(--rule);
+    border-radius: .4rem;
+  }
+}
+@media (max-width: 38rem) {
+  .press-facts {
+    grid-template-columns: minmax(0, 1fr);
+    dt { padding-block-end: .25rem; }
+    dd { border-block-start: none; padding-block-start: 0; }
+  }
+  .press-asset:only-child .press-asset__preview { aspect-ratio: 1200/630; }
+}
+@media print {
+  .press-boilerplate__copy[aria-label], .press-boilerplate__status { display: none; }
+  .press-asset, .press-type__sample { break-inside: avoid; }
+}

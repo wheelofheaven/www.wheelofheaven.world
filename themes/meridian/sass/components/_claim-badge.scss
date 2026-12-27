@@ -1,0 +1,133 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+
+// A classification is information, not a choice between four buttons.
+.claim-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: v.$spacing-2xs v.$spacing-sm;
+    border: 1px solid var(--claim-border);
+    border-radius: v.$border-radius-full;
+    background: var(--claim-bg);
+    color: var(--claim-text);
+    font-size: v.$font-size-xs;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+$types: (
+    "direct": (c.$cyan-100, c.$cyan-800, c.$cyan-300, c.$cyan-200, c.$cyan-600),
+    "framework": (c.$mauve-100, c.$mauve-800, c.$mauve-300, c.$mauve-200, c.$mauve-600),
+    "inferred": (c.$yellow-100, c.$yellow-900, c.$yellow-300, c.$yellow-200, c.$yellow-600),
+    "speculative": (c.$lavender-100, c.$lavender-800, c.$lavender-300, c.$lavender-200, c.$lavender-600)
+);
+
+@each $type, $palette in $types {
+    .claim-badge--#{$type} {
+        --claim-bg: #{nth($palette, 1)};
+        --claim-text: #{nth($palette, 2)};
+        --claim-border: #{nth($palette, 3)};
+    }
+    [data-theme="dark"] .claim-badge--#{$type} {
+        --claim-bg: #{rgba(nth($palette, 5), 0.25)};
+        --claim-text: #{nth($palette, 4)};
+        --claim-border: #{rgba(nth($palette, 5), 0.5)};
+    }
+}
+
+.claim-badges--disclosure {
+    max-width: 100%;
+    text-align: start;
+
+    &[open] {
+        flex-basis: 100%;
+    }
+}
+
+.claim-badges__summary {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-xs;
+    width: fit-content;
+    min-height: 2.75rem;
+    max-width: 100%;
+    cursor: pointer;
+    list-style: none;
+    border-radius: v.$border-radius-sm;
+
+    &::-webkit-details-marker { display: none; }
+    &::marker { content: ""; }
+    &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+    }
+}
+
+.claim-badges__info {
+    flex: 0 0 auto;
+    color: var(--color-text-muted);
+}
+
+.claim-badges__explanation {
+    max-width: 40ch;
+    padding: v.$spacing-sm v.$spacing-md;
+    margin-block: v.$spacing-xs;
+    border-inline-start: 2px solid var(--color-hairline);
+    background: var(--color-background-secondary);
+    border-radius: v.$border-radius-sm;
+    color: var(--color-text);
+    font-size: v.$font-size-sm;
+    font-weight: 400;
+    line-height: 1.6;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: normal;
+
+    p { margin: 0 0 v.$spacing-xs; }
+    a { color: var(--color-link); text-decoration: underline; }
+}
+
+.claim-badges--legend {
+    list-style: none;
+    padding: 0;
+    margin: v.$spacing-xl auto 0;
+    max-width: 44rem;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+}
+
+.claim-badges__legend-item {
+    display: flex;
+    align-items: baseline;
+    gap: v.$spacing-md;
+    .claim-badge { flex-shrink: 0; }
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: v.$spacing-2xs;
+    }
+}
+
+.claim-badges__legend-desc {
+    font-family: var(--font-family-body);
+    font-size: v.$font-size-sm;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    text-align: start;
+}
+
+// Mobile Contents is moved into the article by wiki-page.html.
+.wiki__toc--inline {
+    margin: 1.5rem var(--doc-gutter, 0) 2rem;
+    padding: 1rem 1.25rem 1.25rem;
+    background: var(--color-background-tertiary);
+    border-radius: v.$border-radius-md;
+    max-height: none;
+    position: static;
+    top: auto;
+}

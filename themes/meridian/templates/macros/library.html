@@ -1,0 +1,787 @@
+{# BCP-47 / ISO language code -> human-readable display name. Used by
+   library cards + book pages to surface the original language of a
+   translated work. Falls back to the upper-case code for unknown
+   codes so the field never goes silent. #}
+{% component library.lang_name(code, lang="en", @config) %}
+{#- Other languages come from the site's [extra.language_names] table; the
+    English name below stands in for a missing row. -#}
+{%- set _names = config.extra.language_names or false -%}
+{%- set _local = "" -%}
+{%- if _names and lang != "en" and code in _names -%}
+    {%- set _row = _names | get(key=code) -%}
+    {%- set_global _local = _row | get(key=lang, default="") -%}
+{%- endif -%}
+{%- if _local -%}{{ _local }}
+{%- elif code == "he" -%}Ancient Hebrew
+{%- elif code == "grc" -%}Ancient Greek
+{%- elif code == "akk" -%}Akkadian
+{%- elif code == "sux" -%}Sumerian
+{%- elif code == "uga" -%}Ugaritic
+{%- elif code == "hit" -%}Hittite
+{%- elif code == "arc" -%}Aramaic
+{%- elif code == "syc" -%}Syriac
+{%- elif code == "ar" or code == "arb" -%}Classical Arabic
+{%- elif code == "fa" -%}Persian
+{%- elif code == "pal" -%}Middle Persian
+{%- elif code == "ave" -%}Avestan
+{%- elif code == "gez" -%}Geʿez
+{%- elif code == "cop" -%}Coptic
+{%- elif code == "egy" -%}Ancient Egyptian
+{%- elif code == "sa" -%}Sanskrit
+{%- elif code == "pli" -%}Pali
+{%- elif code == "pka" -%}Ardhamagadhi
+{%- elif code == "chu" -%}Church Slavonic
+{%- elif code == "la" -%}Latin
+{%- elif code == "lzh" -%}Classical Chinese
+{%- elif code == "vi" -%}Vietnamese
+{%- elif code == "fr" -%}French
+{%- elif code == "en" -%}English
+{%- elif code == "de" -%}German
+{%- elif code == "es" -%}Spanish
+{%- elif code == "ru" -%}Russian
+{%- elif code == "ja" -%}Japanese
+{%- elif code == "ko" -%}Korean
+{%- elif code == "zh" -%}Chinese
+{%- elif code == "zh-Hant" -%}Traditional Chinese
+{%- else -%}{{ code | upper }}
+{%- endif -%}
+{% endcomponent library.lang_name %}
+
+{# Render a licence as a badge. `label` is the human display string
+   (e.g. "CC0 1.0", "CC BY-NC-SA 4.0"); `url` links to the canonical
+   licence deed when present. Used by the library-book sidebar's
+   Licensing section for both the WoH text's own licence and, when it
+   differs, the underlying source text's licence. #}
+{% component library.license_badge(label, url="") %}
+{%- if url -%}
+<a class="library-book__license-badge" href="{{ url | safe }}" target="_blank" rel="license noopener noreferrer">{{ label }}</a>
+{%- else -%}
+<span class="library-book__license-badge">{{ label }}</span>
+{%- endif -%}
+{% endcomponent library.license_badge %}
+
+{# Component to get the title of a book in the current language #}
+{% component library.get_book_title(book_data, lang) %}
+    {%- if book_data.titles?[lang] -%}
+        {{ book_data.titles?[lang] }}
+    {%- elif book_data.titles?.en -%}
+        {{ book_data.titles?.en }}
+    {%- elif book_data.primaryLang and book_data.titles?[book_data.primaryLang] -%}
+        {{ book_data.titles?[book_data.primaryLang] }}
+    {%- endif -%}
+{% endcomponent library.get_book_title %}
+
+{# Component to get the subtitle of a book in the current language.
+   Returns empty string if no subtitles dict or no usable entry. #}
+{% component library.get_book_subtitle(book_data, lang) %}
+    {%- if book_data.subtitles and book_data.subtitles?[lang] -%}
+        {{ book_data.subtitles?[lang] }}
+    {%- elif book_data.subtitles and book_data.subtitles?.en -%}
+        {{ book_data.subtitles?.en }}
+    {%- endif -%}
+{% endcomponent library.get_book_subtitle %}
+
+{# The text of a book's card: its description; in a language without one the
+   subtitle, which is translated for every book, rather than an English
+   paragraph. Mark it with <fallback.attrs … />. #}
+{% component library.get_book_blurb(book_data, lang) %}
+    {%- if book_data.descriptions and book_data.descriptions?[lang] -%}
+        {{ book_data.descriptions?[lang] }}
+    {%- elif lang != "en" and book_data.subtitles and book_data.subtitles?[lang] -%}
+        {{ book_data.subtitles?[lang] }}
+    {%- elif book_data.descriptions and book_data.descriptions?.en -%}
+        {{ book_data.descriptions?.en }}
+    {%- endif -%}
+{% endcomponent library.get_book_blurb %}
+
+{# Component to get the description of a book in the current language.
+   Returns empty string if no descriptions dict or no usable entry. #}
+{% component library.get_book_description(book_data, lang) %}
+    {%- if book_data.descriptions and book_data.descriptions?[lang] -%}
+        {{ book_data.descriptions?[lang] }}
+    {%- elif book_data.descriptions and book_data.descriptions?.en -%}
+        {{ book_data.descriptions?.en }}
+    {%- endif -%}
+{% endcomponent library.get_book_description %}
+
+{# Version title (translation / edition label) of a book in the current
+   language. Distinct from book.titles — the title is the canonical work
+   ("Genesis"), the version is the translation/edition ("American Standard
+   Version (1901)", "Wheel of Heaven Translation"). See Sefaria's
+   `versionTitle` / `shortVersionTitle` field convention. #}
+{% component library.get_book_version_title(book_data, lang) %}
+    {%- if book_data.versionTitles and book_data.versionTitles?[lang] -%}
+        {{ book_data.versionTitles?[lang] }}
+    {%- elif book_data.versionTitles and book_data.versionTitles?.en -%}
+        {{ book_data.versionTitles?.en }}
+    {%- endif -%}
+{% endcomponent library.get_book_version_title %}
+
+{# Short version label — for compact contexts like card listings or chips.
+   Falls back to full versionTitle if shortVersionTitle isn't set. #}
+{% component library.get_book_short_version_title(book_data, lang) %}
+    {%- if book_data.shortVersionTitles and book_data.shortVersionTitles?[lang] -%}
+        {{ book_data.shortVersionTitles?[lang] }}
+    {%- elif book_data.shortVersionTitles and book_data.shortVersionTitles?.en -%}
+        {{ book_data.shortVersionTitles?.en }}
+    {%- elif book_data.versionTitles and book_data.versionTitles?[lang] -%}
+        {{ book_data.versionTitles?[lang] }}
+    {%- elif book_data.versionTitles and book_data.versionTitles?.en -%}
+        {{ book_data.versionTitles?.en }}
+    {%- endif -%}
+{% endcomponent library.get_book_short_version_title %}
+
+{# Component to get the text of a paragraph in the specified language #}
+{% component library.get_paragraph_text(paragraph, lang) %}
+    {%- if paragraph.i18n and paragraph.i18n?[lang] -%}
+        {{ paragraph.i18n?[lang] }}
+    {%- elif (paragraph.alignment?[lang]?.status or "") == "covered-by" -%}
+        English counterpart included at {{ paragraph.alignment?[lang]?.refId }}.
+    {%- elif (paragraph.alignment?[lang]?.status or "") == "not-in-witness" -%}
+        No counterpart in this English edition.
+    {%- else -%}
+        {{ paragraph.text }}
+    {%- endif -%}
+{% endcomponent library.get_paragraph_text %}
+
+{# Chapter enumeration label — "Chapter 1", "Sūra 21", "Part 1", "Oracle 1",
+   "Message 1", "Fragment 1"… Uses the book's own segment terminology
+   (schemaLabels[1], always stored in English) when it is more specific than
+   the generic "Chapter"; otherwise the localized trans-based label so
+   `第1章` etc. still work for the biblical/BoM corpus. #}
+{% component library.chapter_label(book_data, chapter, lang) %}
+{%- set seg = book_data.schemaLabels?.en?[1] or "" -%}
+{%- if seg and seg != "Chapter" -%}{{ seg }} {{ chapter.n }}{%- else -%}{{ trans(key="libraryChapter", lang=lang) }}{{ chapter.n }}{{ trans(key="libraryChapterSuffix", lang=lang) }}{%- endif -%}
+{% endcomponent library.chapter_label %}
+
+{# Explicit print layout only: ordinary prose still collapses whitespace.
+   Escape each text part normally; never interpret source text as HTML. #}
+{# The printed citation stays in its witness. Localize the tooltip and
+   announce a change of edition without changing the text used by audio. #}
+{% component library.cite_attrs(href, title, lang, copy) -%}
+    {%- set destination = href | split(pat="/library/") -%}
+    {%- set edition = destination | first | trim_start(pat="/") or "en" -%}
+    {%- set caption = title -%}
+    {%- if lang != "en" and title is ending_with(pat=" — Wheel of Heaven translation") -%}
+        {%- set slug = destination | last | split(pat="/") | first -%}
+        {%- set meta = load_data(path="data/library/" ~ slug ~ "/_meta.json", required=false) -%}
+        {%- set address = title | split(pat=" — ") | first -%}
+        {%- if meta?.titles?[lang] -%}
+            {%- set position = address | split(pat=" ") | last -%}
+            {%- set address = meta.titles[lang] ~ " " ~ position -%}
+        {%- endif -%}
+        {%- set caption = address ~ " — " ~ copy.translation -%}
+        {%- if edition == "en" %}{% set caption = caption ~ " · " ~ copy.english %}{% endif -%}
+    {%- endif -%}
+    title="{{ caption }}"{% if edition != lang %} hreflang="{{ edition }}"{% endif %}
+{%- endcomponent library.cite_attrs %}
+
+{% component library.formatted_text(text, preserve_line_breaks=none, preserve_paragraph_breaks=none, links=none, marks=none, emphasis=none, lang="en", @copy={}) -%}
+    {#- `links`: optional [[raw, href, title], ...] — exact substrings of
+        `text` (the canon books' scripture citations, from
+        data/canon_citations/) to wrap in a quiet link to the cited verse.
+        The text is escaped first and each escaped citation replaced, so
+        the output is as safe as the plain autoescaped branch.
+        `marks`: citation marks kept as metadata (TBWTT, ETTMTTP; founder
+        ruling 2026-12-12), [{label, href, title, after}, ...]: each
+        is inserted after `after`, a piece of `text` that occurs once, or
+        at the end when `after` is null. They are references, not prose:
+        word highlighting and the spoken text skip them.
+        `emphasis`: translations mark words kept in the original language
+        with *asterisks*; a pair around a word or phrase becomes <em>. A
+        lone asterisk is a footnote mark (TBWTT 2, "Mammon*") and stays.
+        Never set it for source text, where an asterisk is a sign of the
+        edition. The text is escaped first, as with `links`. -#}
+    {%- if marks -%}
+        {%- set_global marked_text = text | escape -%}
+        {%- set_global marks_tail = "" -%}
+        {%- for m in marks -%}
+            {%- set cite_label = m.label | escape -%}
+            {%- if m.href -%}
+                {%- set attrs = <library.cite_attrs href={m.href} title={m.title} lang copy /> -%}
+                {%- set cite_html = '<a class="library-book__cite" href="' ~ m.href ~ '" ' ~ attrs ~ '>' ~ cite_label ~ '</a>' -%}
+            {%- else -%}
+                {%- set cite_html = '<span class="library-book__cite">' ~ cite_label ~ '</span>' -%}
+            {%- endif -%}
+            {%- if m.after -%}
+                {%- set cite_after = m.after | escape -%}
+                {%- set_global marked_text = marked_text | replace(from=cite_after, to=cite_after ~ cite_html) -%}
+            {%- else -%}
+                {%- set_global marks_tail = marks_tail ~ cite_html -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- set_global marked_text = marked_text ~ marks_tail -%}
+        {%- if preserve_line_breaks -%}
+            {%- for part in marked_text | split(pat="\n") -%}{% if not loop.first %}<br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- elif preserve_paragraph_breaks -%}
+            {%- for part in marked_text | split(pat="\n\n") -%}{% if not loop.first %}<br><br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- else -%}{{ marked_text | safe }}{%- endif -%}
+    {%- elif links -%}
+        {%- set_global linked_text = text | escape -%}
+        {%- for link in links -%}
+            {%- set raw = link[0] | escape -%}
+            {%- set attrs = <library.cite_attrs href={link[1]} title={link[2]} lang copy /> -%}
+            {%- set anchor = '<a class="library-book__canon-cite" href="' ~ link[1] ~ '" ' ~ attrs ~ '>' ~ raw ~ '</a>' -%}
+            {%- set_global linked_text = linked_text | replace(from=raw, to=anchor) -%}
+        {%- endfor -%}
+        {%- if preserve_line_breaks -%}
+            {%- for part in linked_text | split(pat="\n") -%}{% if not loop.first %}<br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- elif preserve_paragraph_breaks -%}
+            {%- for part in linked_text | split(pat="\n\n") -%}{% if not loop.first %}<br><br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- else -%}{{ linked_text | safe }}{%- endif -%}
+    {%- elif emphasis and text is containing(pat="*") -%}
+        {%- set em_text = text | escape | regex_replace(pattern=`\\*([^*\\s](?:[^*\n]*[^*\\s])?)\\*`, rep=`<em>${1}</em>`) -%}
+        {%- if preserve_line_breaks -%}
+            {%- for part in em_text | split(pat="\n") -%}{% if not loop.first %}<br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- elif preserve_paragraph_breaks -%}
+            {%- for part in em_text | split(pat="\n\n") -%}{% if not loop.first %}<br><br>{% endif %}{{ part | safe }}{%- endfor -%}
+        {%- else -%}{{ em_text | safe }}{%- endif -%}
+    {%- elif preserve_line_breaks -%}
+        {%- for part in text | split(pat="\n") -%}{% if not loop.first %}<br>{% endif %}{{ part }}{%- endfor -%}
+    {%- elif preserve_paragraph_breaks -%}
+        {%- for part in text | split(pat="\n\n") -%}{% if not loop.first %}<br><br>{% endif %}{{ part }}{%- endfor -%}
+    {%- else -%}{{ text }}{%- endif -%}
+{%- endcomponent library.formatted_text %}
+
+{# A chapter number is an address, not an offset into the book.
+   Never load an unpublished chapter from disk. The library can have a
+   description of an edition before any of its text has been released. #}
+{% component library.address(book, lang, chapter=none, verse=none) -%}
+{%- set href = <i18n_url.content path={"library/" ~ book} lang /> -%}
+{%- set meta = load_data(path="data/library/" ~ book ~ "/_meta.json", required=false) -%}
+{%- if not chapter or not meta -%}
+    {{- href | safe -}}
+{%- elif chapter not in (meta.unpublished?.chapters or []) -%}
+    {%- set parts = [it for it in (meta.chapterFiles or []) if it.n == chapter] -%}
+    {%- if parts | length == 0 -%}
+        {{- href | safe -}}
+    {%- elif not verse -%}
+        {{- href | safe -}}#chapter-{{ chapter }}
+    {%- else -%}
+        {%- set part = parts | first -%}
+        {%- set doc = load_data(path="data/library/" ~ book ~ "/" ~ part.file, required=false) -%}
+        {%- set anchor = "c" ~ chapter ~ "p" ~ verse -%}
+        {%- set_global matched = false -%}
+        {%- for row in doc?.paragraphs or doc?.lines or [] -%}
+            {%- if row.n == verse or (row.through and row.n < verse and verse <= row.through) -%}
+                {%- set_global matched = true -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- for part in doc?.segments or doc?.tablets or [] -%}
+            {%- for row in part.lines -%}
+                {%- if row.anchor == anchor or (not row.anchor and row.n == verse) -%}
+                    {%- set_global matched = true -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endfor -%}
+        {{- href | safe -}}#{% if matched %}{{ anchor }}{% else %}chapter-{{ chapter }}{% endif %}
+    {%- endif -%}
+{%- endif -%}
+{%- endcomponent library.address %}
+
+{# Component to render a single verse (paragraph or line) for library-book.html.
+   Supports both `paragraphs`-shape chapters (source in `verse.text`) and
+   `lines`-shape chapters (source in `verse.translit`). The caller computes
+   `ref_paragraph_text` for the parallel-reference display. #}
+{% component library.render_verse(verse, chapter_n, lang, original_lang, ref_paragraph_text, ref_label="", portrait_registry=none, preserve_paragraph_breaks=none, citations=none, text_is_original=true, layers=none, layer_meta=none, anchor=none, note_alias="", @_dialogue, @book_slug, @L, @primary_lang, @ref_text_lang, @_html_lang_tags, @_routes, @copy) -%}
+    {#- Element id: c{chapter}p{n}, or the unit's own `anchor` where n repeats
+        within a chapter (tablet columns in Atrahasis, the Baal Cycle). -#}
+    {%- set pid = verse.anchor or anchor or "c" ~ chapter_n ~ "p" ~ verse.n -%}
+    {#- Notes model: verse.notes.official is the WoH-sanctioned commentary
+       (markdown); verse.notes.community is an array of contributed notes
+       (empty for now). has_notes drives the actions-gutter trigger and the
+       popover. (Field migrated from the legacy `commentary` string.)
+
+       `official` is either a plain string (books not yet localized) or an
+       i18n map {en, de, fr, ...} (localized books). Resolve to the active
+       language with an English fallback. -#}
+    {%- set official_raw = verse.notes?.official or "" -%}
+    {%- if official_raw is map -%}
+    {%- set official_note = official_raw[lang] | default(value=official_raw.en or "") %}{#- An empty note in a language is deliberate: no English there. -#}
+    {%- else -%}
+    {%- set official_note = official_raw -%}
+    {%- endif -%}
+    {%- set community_notes = verse.notes?.community or [] -%}
+    {%- set has_notes = official_note | trim != "" or community_notes | length > 0 -%}
+    {%- set number_text = verse.n ~ "" -%}
+    {%- if verse.through %}{% set number_text = number_text ~ "–" ~ verse.through %}{% endif -%}
+    {%- set verse_label = (L["Verse {n}"] or "Verse {n}") | replace(from="{n}", to=number_text) -%}
+    {#- display_text: the verse's own `text`, the reading line whenever no
+       translation exists for the page language. orig_text / source_text:
+       what the interlinear shows as the original. In public-domain editions
+       `text` is a translation (ASV Genesis), so the original comes from the
+       dedicated `original` field (WLC Hebrew, SBLGNT Greek) or `he`. -#}
+    {%- set display_text = verse.text or verse.he or verse.translit or "" -%}
+    {%- if text_is_original -%}
+    {%- set orig_text = verse.text or "" -%}
+    {%- set source_text = display_text -%}
+    {%- else -%}
+    {%- set orig_text = verse.original or verse.he or "" -%}
+    {%- set source_text = orig_text -%}
+    {%- endif -%}
+    {%- set has_translation = verse.i18n and verse.i18n?[lang] -%}
+    {#- The reading line is a translation of the original either when the page
+       language has one, or when the book's own text is itself a translation. -#}
+    {%- set shows_translation = has_translation or not text_is_original -%}
+    {#- Scripture citations in the canon books, linked to the cited verse
+       of the Wheel of Heaven translation (data/canon_citations/). -#}
+    {%- set cite_links = false -%}
+    {%- set cite_marks = false -%}
+    {%- set cite_part_marks = false -%}
+    {%- set cite_marks_fr = false -%}
+    {%- if citations and verse.refId -%}
+        {%- set verse_cites = citations | get(key=verse.refId, default="") -%}
+        {%- if verse_cites -%}
+            {%- set lang_cites = verse_cites | get(key=lang, default=false) -%}
+            {%- set fr_cites = verse_cites | get(key="fr", default=false) -%}
+            {#- Marks kept as metadata come as {marks: [...]}; older books
+               still link the printed parenthetical ([[raw, href, title]]). -#}
+            {%- if lang_cites is map -%}
+                {%- set cite_marks = lang_cites.marks -%}
+                {%- set cite_part_marks = lang_cites.part_marks or false -%}
+            {%- else %}{% set cite_links = lang_cites %}{% endif -%}
+            {%- if fr_cites is map %}{% set cite_marks_fr = fr_cites.marks %}{% endif -%}
+        {%- endif -%}
+    {%- endif -%}
+    {%- set preserve_lines = verse.preserveLineBreaks or false -%}
+    {%- set alignment = (verse.alignment[lang] or false) if verse.alignment is map else false -%}
+    {%- set has_cuneiform = (verse.cuneiform or "") | trim != "" -%}
+    {%- set has_hebrew_pair = (verse.he or "") | trim != "" and (verse.translit or "") | trim != "" -%}
+    {#- CJK scripts have no space-delimited word boundaries, so the word-pair
+       alignment used for Greek/Arabic/Hebrew doesn't apply — render the whole
+       original line with any transliteration beneath it instead. -#}
+    {%- set is_cjk = original_lang == "ja" or original_lang == "zh" or original_lang == "zh-Hant" or original_lang == "ko" -%}
+    {%- set has_cjk_pair = is_cjk and orig_text | trim != "" -%}
+    {%- set has_text_translit_pair = not is_cjk and orig_text | trim != "" and (verse.translit or "") | trim != "" -%}
+    {%- set cuneiform_confidence = verse.cuneiform_confidence or "" -%}
+    {#- The line's own language. Books that mix witnesses (1 Enoch: Aramaic,
+       Greek, Ge'ez; Jubilees: Hebrew, Ge'ez, Greek; Daniel: Hebrew, Aramaic)
+       tag each verse with `text_lang`; everything else falls back to the
+       book's language. Direction follows the line, so a Greek line in an
+       Aramaic book reads left to right and a Hebrew line right to left. -#}
+    {%- set line_code = verse.text_lang or original_lang -%}
+    {%- set line_lang = _html_lang_tags?[line_code] or line_code -%}
+    {%- set line_rtl = line_lang in ["he", "hbo", "arc", "ar", "ara", "arb", "fa", "fas", "syr", "sam", "ae"] -%}
+    {#- Paragraph kind — see docs.wheelofheaven.world Audio Play Cue Sheets.
+       Absent means "body" (default verse). "title" renders as a heading;
+       "continuation" joins the preceding reference unit into one reading
+       paragraph. The book template groups these units while retaining
+       their individual anchors. Interlinear mode keeps separate rows. -#}
+    {%- set kind = verse.kindByLang?[lang] or verse.kind or "body" -%}
+    {#- Use the `get` filter (not bracket-indexing) so speaker keys with
+       non-ASCII characters — e.g. "Raël" — resolve. Tera's map[key] access
+       silently misses on Unicode keys, which is why only ASCII speakers like
+       "Yahweh" were getting a portrait. -#}
+    {%- set speaker_id = "" -%}
+    {%- if portrait_registry and verse.speaker and portrait_registry.speakerAliases -%}
+    {%- set speaker_id = portrait_registry.speakerAliases | get(key=verse.speaker, default="") -%}
+    {%- endif -%}
+    {%- set speaker_portrait = false -%}
+    {%- if speaker_id and portrait_registry.portraits and portrait_registry.portraits?[speaker_id] -%}
+    {%- set speaker_portrait = portrait_registry.portraits?[speaker_id] -%}
+    {%- endif -%}
+    {%- if verse.headingBefore -%}
+    <h3 class="library-book__subheading" id="{{ pid }}-heading">{% if verse.headingBefore?.i18n?[lang] %}{{ verse.headingBefore?.i18n?[lang] }}{% else %}{{ verse.headingBefore?.text }}{% endif %}</h3>
+    {%- endif -%}
+    <div class="library-book__paragraph{% if kind != 'body' %} library-book__paragraph--{{ kind }}{% endif %}" id="{{ pid }}" data-ref-id="{{ verse.refId or '' }}"{% if kind != 'body' %} data-kind="{{ kind }}"{% endif %}{% if verse.speaker %} data-speaker="{{ verse.speaker }}"{% endif %}{% if speaker_id %} data-speaker-id="{{ speaker_id }}"{% endif %}>
+        {#- The gutter places portraits beside the numeral on desktop and
+           below it on narrow screens. -#}
+        <div class="library-book__para-gutter">
+            {#- A merged quotation (`through`) holds a range of addresses:
+               show it, and keep an anchor for each address it absorbed so
+               old links (#c5p6, TBWTT-5:6) land on it. -#}
+            {#- Non-numeric manuscript references are the only stable key on
+               some older saved notes. Name the numeral itself so offline,
+               script-free exports land on the same line. -#}
+            <a{% if verse.refId and verse.refId is not matching(pat='^.+-[0-9]+:[0-9]+$') %} id="{{ verse.refId }}"{% endif %} class="library-book__para-num{% if verse.through %} library-book__para-num--range{% endif %}" href="#{{ pid }}" tabindex="-1" aria-label="{{ verse_label }}">{% if verse.through %}<bdi dir="ltr">{{ verse.n }}<wbr>–{{ verse.through }}</bdi>{% else %}{{ verse.n }}{% endif %}</a>
+            {%- if note_alias and has_notes -%}
+                <span class="library-book__alias" id="{{ note_alias }}" aria-hidden="true"></span>
+            {%- endif -%}
+            {%- if verse.through %}{% for k in range(start=verse.n + 1, end=verse.through + 1) %}<span class="library-book__alias" id="c{{ chapter_n }}p{{ k }}" aria-hidden="true"></span>{% endfor %}{% endif -%}
+            {#- A dialogue repeats the same few thumbnails hundreds of times.
+               Give each link the localized name. Keep the full portrait
+               descriptions in the book's People section. -#}
+            {%- if speaker_portrait and speaker_portrait.composite -%}
+            {#- Keep the voice and the person speaking for it in that order,
+               each with a separate link to the corresponding wiki page. -#}
+            <span class="library-book__speaker library-book__speaker--pair"
+                  role="group"
+                  aria-label="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"
+                  title="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}">
+                {%- for pid in speaker_portrait.composite | reverse -%}
+                {%- set p = portrait_registry.portraits?[pid] -%}
+                <a class="library-book__speaker-layer"
+                   href="{{ <meridian.local_path path={p.wiki} lang /> | safe }}"
+                   aria-label="{{ copy.people?[pid] or p.displayName or p.name }}"
+                   >
+                    <img class="library-book__speaker-image" width="32" height="32"
+                         src="{{ (p.thumb or p.image) | safe }}" alt="" decoding="async">
+                </a>
+                {%- endfor -%}
+            </span>
+            {%- elif speaker_portrait -%}
+            <a class="library-book__speaker"
+               href="{{ <meridian.local_path path={speaker_portrait.wiki} lang /> | safe }}"
+               aria-label="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"
+               title="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"
+               >
+                <img class="library-book__speaker-image" width="32" height="32"
+                     src="{{ (speaker_portrait.thumb or speaker_portrait.image) | safe }}" alt="" decoding="async">
+            </a>
+            {%- endif -%}
+        </div>
+        {%- set reading_lang = lang if has_translation or alignment else (line_lang if text_is_original else primary_lang) -%}
+        {#- Estimate only the speech, never the size or position of its
+           interactive gutter. A full-width character occupies about twice
+           the space of an average Latin letter in the reading typeface. -#}
+        {%- set speech_length = 0 -%}
+        {%- if _dialogue and verse.speaker -%}
+            {%- set speech_length = (verse.i18n?[lang] or display_text) | length -%}
+            {%- if reading_lang in ["zh", "zh-Hant", "ja", "ko"] %}{% set speech_length = speech_length * 2 %}{% endif -%}
+        {%- endif -%}
+        <div class="library-book__para-content"{% if speech_length %} style="--speech-length:{{ speech_length }}"{% endif %}>
+            <div class="library-book__para-translation"{% if reading_lang != lang %} lang="{{ _html_lang_tags?[reading_lang] or reading_lang }}" dir="auto"{% endif %}>
+                {%- set parts_ready = false -%}
+                {%- if has_translation and verse.parts -%}
+                {%- set parts_ready = true -%}
+                {%- for part in verse.parts %}{% if not part.i18n?[lang] %}{% set_global parts_ready = false %}{% endif %}{% endfor -%}
+                {%- endif -%}
+                {%- if parts_ready -%}
+                {#- A unit the edition prints as several paragraphs: one block
+                   per part, inside the same address. A part spoken by someone
+                   other than the unit's speaker carries that speaker's small
+                   portrait. The space between parts keeps textContent (copy,
+                   cite, word highlighting) identical to the unit text. -#}
+                {%- for part in verse.parts %}{% if not loop.first %} {% endif %}<span class="library-book__part" data-speaker="{{ part.speaker }}">
+                    {%- if part.speaker != verse.speaker and portrait_registry and portrait_registry.speakerAliases -%}
+                    {%- set part_pid = portrait_registry.speakerAliases | get(key=part.speaker, default="") -%}
+                    {%- if part_pid and portrait_registry.portraits?[part_pid] and not portrait_registry.portraits?[part_pid]?.composite -%}
+                    {%- set pp = portrait_registry.portraits?[part_pid] -%}
+                    <img class="library-book__part-speaker" width="22" height="22" src="{{ (pp.thumb or pp.image) | safe }}" alt="" title="{{ copy.people?[part_pid] or pp.displayName or pp.name }}" loading="lazy" decoding="async">
+                    {%- endif -%}
+                    {%- endif -%}
+                    {%- if cite_part_marks %}{% set part_marks = [it for it in cite_part_marks if it.part == loop.index0] %}{% else %}{% set part_marks = false %}{% endif -%}
+                    {{ <library.formatted_text text={part.i18n?[lang]} preserve_line_breaks={preserve_lines} lang links={cite_links} marks={part_marks} emphasis={true} /> }}</span>{% endfor -%}
+                {%- elif has_translation %}{{ <library.formatted_text text={verse.i18n?[lang]} preserve_line_breaks={preserve_lines} preserve_paragraph_breaks lang links={cite_links} marks={cite_marks} emphasis={true} /> }}
+                {%- elif (alignment.status or "") == "covered-by" -%}
+                {%- set target = alignment.refId | split(pat="-") | last | replace(from=":", to="p") -%}
+                <em class="library-book__edition-note">English counterpart included at <a href="#c{{ target }}" >{{ alignment.refId }}</a>.</em>
+                {%- elif (alignment.status or "") == "not-in-witness" -%}
+                <em class="library-book__edition-note">No counterpart in this English edition.</em>
+                {%- else %}{{ <library.formatted_text text={display_text} preserve_line_breaks={preserve_lines} lang links={cite_links} marks={cite_marks_fr} /> }}{% endif -%}
+                {#- Keep the marker text-free so copy, search and audio see the reading alone. -#}
+                {%- if has_notes %} <button class="library-book__commentary-link" type="button" data-passage-action="notes" aria-label="{{ L["Open notes"] or "Open notes" }} · {{ verse_label }}" aria-controls="commentary-{{ pid }}" aria-haspopup="dialog" aria-expanded="false" title="{{ L["Open notes"] or "Open notes" }}"></button>{% endif -%}
+            </div>
+            {%- if (alignment.status or "") == "group" -%}
+            <p class="library-book__edition-note">Shared English passage for {{ alignment.refIds | join(sep=", ") }}.</p>
+            {%- elif alignment and not has_translation -%}
+            <details>
+                <summary>{{ L["French source"] or "French source" }}</summary>
+                <p lang="{{ _html_lang_tags?[original_lang] or original_lang }}">{{ <library.formatted_text text={source_text} preserve_line_breaks={preserve_lines} /> }}</p>
+                {%- if alignment.note %}<p>{{ alignment.note }}</p>{% endif -%}
+            </details>
+            {%- endif -%}
+            {%- if ref_paragraph_text -%}
+            {%- set ref_lang = ref_text_lang -%}
+            {%- if verse.reference -%}
+                {%- set ref_lang = lang if verse.reference?[lang] else "en" -%}
+            {%- endif -%}
+            <div class="library-book__para-reference" role="group" aria-label="{{ L["Reference translation"] or "Reference translation" }}"{% if ref_lang and ref_lang != lang %} lang="{{ ref_lang }}" dir="auto"{% endif %}>{% if ref_label %}<span class="library-book__para-reference-label">{{ ref_label }}</span>{% endif %}{{ <library.formatted_text text={ref_paragraph_text} preserve_line_breaks={preserve_lines} /> }}</div>
+            {%- endif -%}
+            {%- for layer_doc in layers or [] -%}
+                {%- set layer_text = layer_doc.units | get(key=verse.refId, default="") -%}
+                {%- if layer_text -%}
+                    {%- set lm = [it for it in layer_meta if it.id == layer_doc.layer] | first -%}
+                    <div class="library-book__para-reference" role="group" aria-label="{{ L["Reference translation"] or "Reference translation" }}"{% if lm %} aria-describedby="witness-{{ lm.id }}"{% endif %}{% if lang != "en" %} lang="en" dir="ltr"{% endif %}><span class="library-book__para-reference-label">{{ lm?.label or layer_doc.layer }}</span>{{ <library.formatted_text text={layer_text} preserve_line_breaks={preserve_lines} /> }}</div>
+                {%- endif -%}
+            {%- endfor -%}
+            {#- Interlinear original block. Hidden by default; surfaces when
+               the Interlinear toggle is on (root carries
+               `.library-book--interlinear`).
+
+               Two render shapes:
+                 - Cuneiform-augmented: chapters with both `verse.cuneiform`
+                   and `verse.translit` get a row of word-pair columns —
+                   cuneiform on top, transliteration beneath, each pair
+                   aligned so the translit sits under its cuneiform. Used
+                   by Sumerian (and future Akkadian) books.
+                 - Plain: Hebrew/Greek/etc. books just have one source
+                   line — render it directly. No alignment pass needed
+                   because there's only one layer. -#}
+            {%- if shows_translation and (has_cuneiform or has_hebrew_pair or has_text_translit_pair or source_text) -%}
+            <div class="library-book__para-original{% if has_cuneiform or has_hebrew_pair or has_text_translit_pair or has_cjk_pair %} library-book__para-original--interlinear{% endif %}" lang="{{ line_lang }}"{% if line_rtl and not has_cuneiform %} dir="rtl"{% endif %}>
+                {#- Oldest-witness books (e.g. quran-woh) carry the manuscript's
+                   consonantal text in `verse.rasm` beside the vocalised reading
+                   in `text`: show the witness first, labelled, then the reading. -#}
+                {%- if verse.rasm -%}
+                <span class="library-book__para-rasm" lang="{{ line_lang }}"{% if line_rtl %} dir="rtl"{% endif %}><span class="library-book__para-rasm-label" dir="ltr">Manuscript{% if verse.witness_label %}: {{ verse.witness_label }}{% elif verse.witness_primary %}: {{ verse.witness_primary }}{% endif %}</span>{{ verse.rasm | replace(from=" | ", to=" ") }}</span>{{ " " }}
+                {%- endif -%}
+                {#- Word pairs (original above, transliteration beneath) go out as two
+                   whole lines and are split into columns in the browser when the
+                   interlinear view is first shown (splitInterlinear in
+                   library-reader.js). Word by word they made Genesis 12 MB and
+                   53,000 elements that most readers never see.
+                   Words are divided at the space; Ugaritic (data-pairs="uga")
+                   at the word divider 𐎟 and, in the transliteration, at " . ". -#}
+                {%- if has_cuneiform or has_hebrew_pair or has_text_translit_pair -%}
+                {%- if has_cuneiform %}{% set pair_top = verse.cuneiform %}{% set pair_below = source_text %}{% if original_lang == "uga" %}{% set pair_lang = "uga-Ugar" %}{% else %}{% set pair_lang = original_lang ~ "-Xsux" %}{% endif -%}
+                {%- elif has_hebrew_pair %}{% set pair_top = verse.he %}{% set pair_below = verse.translit %}{% set pair_lang = "he" -%}
+                {%- else %}{% set pair_top = orig_text %}{% set pair_below = verse.translit %}{% set pair_lang = line_lang %}{% endif -%}
+                <div class="library-book__interlinear-row" data-pairs="{% if has_cuneiform and original_lang == 'uga' %}uga{% endif %}"><span class="library-book__interlinear-cun" lang="{{ pair_lang }}"{% if not has_cuneiform %}{% if has_hebrew_pair or line_rtl %} dir="rtl"{% endif %}{% endif %}>{{ pair_top }}</span> <span class="library-book__interlinear-translit"{% if not has_cuneiform %} dir="ltr"{% endif %}>{{ pair_below }}</span>
+                    {%- if has_cuneiform and cuneiform_confidence in ["partial", "low"] -%}
+                    <details class="library-book__cuneiform-badge library-book__cuneiform-badge--{{ cuneiform_confidence }}" lang="en" dir="ltr">
+                        <summary>
+                            <span aria-hidden="true">{% if cuneiform_confidence == "partial" %}◑{% else %}◔{% endif %}</span>
+                            <span class="visually-hidden">{% if cuneiform_confidence == "partial" %}Partial{% else %}Low-confidence{% endif %} cuneiform back-rendering</span>
+                        </summary>
+                        <div class="library-book__cuneiform-warning">
+                            {% if cuneiform_confidence == "partial" %}
+                            <strong>Partial back-rendering</strong>
+                            The source transliteration carries editorial restorations, damaged-sign markers, or uncertain readings the OGSL mapper could not fully resolve. The cuneiform shown is rendered for everything the mapper could map — treat as a reading aid, not an attested tablet score.
+                            {% else %}
+                            <strong>Low-confidence back-rendering</strong>
+                            Most of this line is broken or unmappable in the source transliteration. The cuneiform shown is a fragmentary reconstruction; the underlying tablet is too damaged for a confident reading.
+                            {% endif %}
+                        </div>
+                    </details>
+                    {%- endif -%}
+                </div>
+                {%- elif has_cjk_pair -%}
+                {#- CJK (Japanese, etc.): render the whole original line with the
+                   transliteration beneath it — no space-delimited word-pairs. -#}
+                <span class="library-book__interlinear-row">
+                    <span class="library-book__interlinear-word library-book__interlinear-word--whole">
+                        <span class="library-book__interlinear-cun" lang="{{ _html_lang_tags?[original_lang] or original_lang }}">{{ orig_text }}</span>
+                        {%- if (verse.translit or "") | trim != "" %} <span class="library-book__interlinear-translit">{{ verse.translit }}</span>{% endif -%}
+                    </span>
+                </span>
+                {%- else -%}
+                {{ <library.formatted_text text={source_text} preserve_line_breaks={preserve_lines} /> }}
+                {%- endif -%}
+            </div>
+            {%- endif -%}
+        </div>
+        {%- if has_notes -%}
+        <div class="library-book__commentary-popover" id="commentary-{{ pid }}" role="dialog" aria-label="{{ L["Verse notes"] or "Verse notes" }} · {{ verse_label }}" tabindex="-1">
+            {%- if official_note | trim != "" -%}
+            <div class="library-book__note library-book__note--official"{% if lang != "en" and not (official_raw is map and official_raw?[lang]) %} lang="en" dir="ltr"{% endif %}>
+                {#- Emphasis goes in as tags: Markdown does not close "**…。**" before
+                    a letter, which is how Chinese, Japanese and Korean write. -#}
+                {%- set note_html = official_note | regex_replace(pattern=`\\*\\*([^*\\s]|[^*\\s][^*\n]*[^*\\s])\\*\\*`, rep=`<strong>$1</strong>`) | regex_replace(pattern=`\\*([^*\\s]|[^*\\s][^*\n]*[^*\\s])\\*`, rep=`<em>$1</em>`) | markdown -%}
+                {{- <meridian.prose_links html={note_html} lang /> -}}
+            </div>
+            {%- endif -%}
+            {%- if community_notes | length > 0 -%}
+            <div class="library-book__community-notes">
+                <h4 class="library-book__community-notes-title">{{ L["Community notes"] or "Community notes" }}</h4>
+                {%- for note in community_notes -%}
+                <div class="library-book__note library-book__note--community">
+                    {%- set note_html = (note.body or "") | regex_replace(pattern=`\\*\\*([^*\\s]|[^*\\s][^*\n]*[^*\\s])\\*\\*`, rep=`<strong>$1</strong>`) | regex_replace(pattern=`\\*([^*\\s]|[^*\\s][^*\n]*[^*\\s])\\*`, rep=`<em>$1</em>`) | markdown -%}
+                {{- <meridian.prose_links html={note_html} lang /> -}}
+                    {%- if note.author %}<cite class="library-book__note-author">— {{ note.author }}</cite>{% endif -%}
+                </div>
+                {%- endfor -%}
+            </div>
+            {%- endif -%}
+        </div>
+        {%- endif -%}
+    </div>
+{% endcomponent library.render_verse %}
+
+{# Component to render a single paragraph with speaker and text #}
+{% component library.render_paragraph(paragraph, lang, primary_lang, @detected_lang = "en") %}
+    <div class="paragraph-container" id="para-{{ paragraph.n }}">
+        <div class="paragraph-number">{{ paragraph.n }}</div>
+        <div class="paragraph-content">
+            {% if paragraph.speaker %}
+                <div class="speaker-portrait" data-speaker="{{ paragraph.speaker }}">
+                    {% set speaker_parts = paragraph.speaker | split(pat=" ") %}
+                    {% if speaker_parts | length > 1 %}
+                        {{ speaker_parts[0] | truncate(length=1, end="") | upper }}{{ speaker_parts[1] | truncate(length=1, end="") | upper }}
+                    {% else %}
+                        {{ paragraph.speaker | truncate(length=2, end="") | upper }}
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <button class="copy-button" onclick="copyParagraph({{ paragraph.n }})" title="Copy paragraph">
+                {% include "partials/icons/feather-copy.html" %}
+            </button>
+
+            <div class="original-text" data-speaker="{{ paragraph.speaker or '' }}">
+                <span class="text">{{ paragraph.text }}</span>
+            </div>
+
+            {% if lang != primary_lang and paragraph.i18n and paragraph.i18n?[lang] %}
+                <div class="translated-text" data-lang="{{ lang }}">
+                    <span class="text">{{ <library.get_paragraph_text paragraph lang={detected_lang} /> }}</span>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endcomponent library.render_paragraph %}
+
+{# Component to render a chapter with all its paragraphs #}
+{% component library.render_chapter(chapter, lang, primary_lang, @detected_lang = "en") %}
+    <section class="chapter" id="chapter-{{ chapter.n }}">
+        <header class="chapter-header">
+            <h2 class="chapter-title">
+                <span class="chapter-number">Chapter {{ chapter.n }}</span>
+                {% if chapter.title %}
+                    <span class="chapter-name">{{ chapter.title }}</span>
+                {% endif %}
+            </h2>
+        </header>
+
+        <div class="chapter-content">
+            {% for paragraph in chapter.paragraphs %}
+                {{ <library.render_paragraph paragraph lang={detected_lang} primary_lang /> }}
+            {% endfor %}
+        </div>
+    </section>
+{% endcomponent library.render_chapter %}
+
+{# Component to render chapter navigation #}
+{% component library.render_chapter_navigation(book_data, current_chapter="", context="book", lang="en", @detected_lang = "en") %}
+    <nav class="chapter-navigation">
+        <div class="chapter-navigation__header">
+            <h3 class="chapter-navigation__title">Chapters</h3>
+            {% if context == "book" %}
+                <button class="original-text-toggle" onclick="toggleOriginalText()" title="Toggle original text">
+                    <span class="toggle-icon">🇫🇷</span>
+                    <span class="toggle-text">Original</span>
+                </button>
+            {% endif %}
+        </div>
+        <div class="chapter-navigation__buttons">
+            {% for chapter in book_data.chapters %}
+                {% if context == "book" %}
+                    <a href="#chapter-{{ chapter.n }}"
+                       class="chapter-navigation__button {% if current_chapter and current_chapter == chapter.n %}chapter-navigation__button--current{% endif %}"
+                       onclick="scrollToChapter({{ chapter.n }})"
+                       style="--chapter-index: {{ chapter.n }}">
+                        {{ chapter.n }}
+                    </a>
+                {% else %}
+                    <a href="{{ get_url(path='library/' ~ book_data.slug, lang=detected_lang, trailing_slash=true) }}#chapter-{{ chapter.n | escape_xml | safe }}"
+                       class="chapter-navigation__button"
+                       style="--chapter-index: {{ chapter.n }}">
+                        {{ chapter.n }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </nav>
+{% endcomponent library.render_chapter_navigation %}
+
+{# Component to render minimal book controls (removed translation controls) #}
+{% component library.render_book_controls(book_data, current_lang) %}
+    <div class="book-controls">
+        {{ <library.render_chapter_navigation book_data context="book" /> }}
+    </div>
+{% endcomponent library.render_book_controls %}
+
+{# Component to render book metadata #}
+{% component library.render_book_meta(book_data) %}
+    <div class="book-meta">
+        {% if book_data.chapters %}
+            <span>{{ book_data.chapters | length }} chapters</span>
+        {% endif %}
+        {% if book_data.updated %}
+            <span>Updated: {{ book_data.updated | date(format="%B %d, %Y") }}</span>
+        {% endif %}
+        {% if book_data.revision %}
+            <span>Revision {{ book_data.revision }}</span>
+        {% endif %}
+    </div>
+{% endcomponent library.render_book_meta %}
+
+{# Component to render a book card for the library index #}
+{% component library.render_book_card(book_data, lang, @detected_lang = "en") %}
+    <article class="book-card">
+        <div class="book-header">
+            <h3>
+                <a href="{{ get_url(path='library/' ~ book_data.slug, lang=detected_lang, trailing_slash=true) }}">
+                    {{ <library.get_book_title book_data lang={detected_lang} /> }}
+                </a>
+            </h3>
+            {% if book_data.primaryLang != lang and book_data.titles?[book_data.primaryLang] %}
+                <p class="book-original-title">
+                    Original: {{ book_data.titles?[book_data.primaryLang] }}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="book-meta">
+            {% if book_data.chapters %}
+                <span class="chapter-count">{{ book_data.chapters | length }} chapters</span>
+            {% endif %}
+            {% if book_data.updated %}
+                <span class="last-updated">Updated: {{ book_data.updated | date(format="%B %d, %Y") }}</span>
+            {% endif %}
+        </div>
+
+        <div class="book-languages">
+            <span class="available-languages">Available in:</span>
+            {% for lang_code, title in book_data.titles %}
+                <span class="language-tag" data-lang="{{ lang_code }}">{{ lang_code | upper }}</span>
+            {% endfor %}
+        </div>
+
+        {{ <library.render_chapter_navigation book_data context="section" lang={detected_lang} /> }}
+
+        {% if book_data.chapters and book_data.chapters?[0] and book_data.chapters?[0]?.paragraphs and book_data.chapters?[0]?.paragraphs?[0] %}
+            <div class="book-preview">
+                {% set first_paragraph = book_data.chapters?[0]?.paragraphs?[0] %}
+                <p class="preview-text">
+                    {{ <library.get_paragraph_text paragraph={first_paragraph} lang={detected_lang} /> | truncate(length=200) }}
+                </p>
+            </div>
+        {% endif %}
+    </article>
+{% endcomponent library.render_book_card %}
+
+{# Component to load and process all library books #}
+{% component library.get_all_books() %}
+    {%- set books = [] -%}
+    {# For now, we'll manually add known books. In the future, this can be automated #}
+    {%- set book_files = ["the-book-which-tells-the-truth.json"] -%}
+
+    {%- for book_file in book_files -%}
+        {%- set book_data = load_data(path="data/library/" ~ book_file, required=false) -%}
+        {%- if book_data -%}
+            {%- set_global books = [...books, book_data] -%}
+        {%- endif -%}
+    {%- endfor -%}
+
+    {{ books }}
+{% endcomponent library.get_all_books %}
+
+{# Archive citations can also be plain text. Provide meaningful link names
+   wherever the edition or the provenance record supplies a URL. #}
+{% component library.edition_source(url, title, @copy) %}
+    {%- if url is starting_with(pat="https://") or url is starting_with(pat="http://") -%}
+        <a href="{{ url | escape_xml | safe }}" target="_blank" rel="noopener noreferrer">
+            {%- if url is containing(pat="source-text-translation/roadmap") -%}{{ copy.roadmap }}
+            {%- elif url is containing(pat="source-text-translation") -%}{{ copy.method }}
+            {%- elif url is containing(pat="etcsl.orinst.ox.ac.uk") -%}<bdi>ETCSL · {{ url | split(pat="text=") | last }}</bdi>
+            {%- else -%}{{ title }} · <bdi>{{ url | split(pat="/") | nth(n=2) }}</bdi>
+            {%- endif -%}
+        </a>
+    {%- else -%}{{ url }}
+    {%- endif -%}
+{% endcomponent library.edition_source %}
+
+{# The language of the reading line can differ from that of the interface.
+   Mixed editions give an exact count for each language, including fallbacks. #}
+{% component library.coverage(reading, lang, label) %}
+{%- if reading and (reading | length > 1 or lang not in reading) -%}
+    {{ label }} · {% if lang in reading %}<bdi>{{ <meridian.locale code={lang} /> }} ({{ reading[lang] }})</bdi>{% endif %}
+    {%- for code, count in reading -%}
+        {%- if code != lang -%}
+            {%- if lang in reading %} · {% endif -%}
+            <bdi>{{ <library.lang_name code lang /> }}{% if reading | length > 1 %} ({{ count }}){% endif %}</bdi>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endif -%}
+{% endcomponent library.coverage %}

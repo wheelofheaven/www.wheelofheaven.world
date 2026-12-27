@@ -1,10 +1,11 @@
 base_url = "https://www.wheelofheaven.world"
 default_language = "en"
-theme = "bifrost"
+theme = "meridian"
 title = "Wheel of Heaven"
 description = "Independent research into engineered life, a human-like parent civilization and humanity's possible future, with open sources, evidence and methods."
 compile_sass = true
-build_search_index = true
+# Meridian loads a localized /search-index/ only on search intent.
+build_search_index = false
 generate_feeds = true
 
 # Content uses extra.category/keywords and dedicated author pages, not Zola
@@ -15,21 +16,11 @@ feed_limit = 20
 
 [markdown]
 
-[search]
-index_format = "fuse_json"
-# Cap the per-record body to 2000 chars. Without this, Zola dumps the
-# entire rendered page into each record, ballooning search_index.en.json
-# to ~64 MB — which destroys mobile Lighthouse when Fuse loads it. At
-# 2000 chars (~400 words) we keep title + first 2–3 paragraphs, which
-# covers ~95% of entity / concept queries. Long phrase matches deep
-# inside articles degrade; the alternative was an unusable index.
-truncate_content_length = 2000
-
 [extra]
 author = "Wheel of Heaven"
 author_type = "Organization"
 twitter_username = "wheelofheaven"
-logo = "brand/logo.png"
+logo = "brand/icon-512.png"
 cdn_url = "https://assets.wheelofheaven.world"
 
 # Translation-dilution policy — strategy-distribution-2026 (Decision 15 / H1.4).
@@ -930,6 +921,7 @@ authorOnCorpus = "On the corpus"
 title = "Wheel of Heaven"
 description = "Unabhängige Forschung zu gestaltetem Leben, einer menschenähnlichen Ursprungszivilisation und unserer möglichen Zukunft, mit offenen Quellen und Methoden."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.de.translations]
@@ -1773,6 +1765,7 @@ authorOnCorpus = "Zum Korpus"
 title = "Wheel of Heaven"
 description = "Une recherche indépendante sur la vie conçue, une civilisation mère semblable à l'humanité et nos futurs possibles, avec des sources et méthodes ouvertes."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.fr.translations]
@@ -2617,6 +2610,7 @@ authorOnCorpus = "À propos du corpus"
 title = "Wheel of Heaven"
 description = "Investigación independiente sobre vida diseñada, una civilización progenitora de aspecto humano y nuestro posible futuro, con fuentes y métodos abiertos."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.es.translations]
@@ -3460,6 +3454,7 @@ authorOnCorpus = "Sobre el corpus"
 title = "Wheel of Heaven"
 description = "Независимое исследование гипотезы о создании жизни человекоподобной родительской цивилизацией и возможного будущего человечества. Открытые источники и методы."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.ru.translations]
@@ -4304,6 +4299,7 @@ authorOnCorpus = "О корпусе"
 title = "Wheel of Heaven"
 description = "地球の生命が人間に似た親文明によって設計されたという仮説と、人類の未来の可能性を独立して探究する。資料・根拠・方法を公開する研究。"
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.ja.translations]
@@ -4721,7 +4717,7 @@ wikiFeaturedTitle = "注目記事"
 wikiFeaturedLede = "出発点としての要となる項目 — プロジェクトで最も重要な概念。"
 wikiSearchPlaceholder = "項目を検索..."
 wikiFilterAllTopics = "すべてのトピック"
-wikiFilterGroupAlpha = "A–Z でグループ化"
+wikiFilterGroupAlpha = "五十音・アルファベット順"
 wikiFilterGroupBy = "記事をグループ化"
 wikiFilterGroupTopic = "トピックでグループ化"
 wikiFilterGroupDate = "日付でグループ化"
@@ -5147,6 +5143,7 @@ authorOnCorpus = "コーパスについて"
 title = "Wheel of Heaven"
 description = "独立研究地球生命由类人母文明设计的假说及人类未来的可能性，公开原始资料、证据和方法，让读者检验、质疑并继续研究。"
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.zh.translations]
@@ -5565,7 +5562,7 @@ wikiFeaturedTitle = "精选"
 wikiFeaturedLede = "入门要点 — 项目中最重要的概念。"
 wikiSearchPlaceholder = "搜索条目..."
 wikiFilterAllTopics = "全部主题"
-wikiFilterGroupAlpha = "按 A–Z 分组"
+wikiFilterGroupAlpha = "按拼音或字母分组"
 wikiFilterGroupBy = "按以下方式分组文章"
 wikiFilterGroupTopic = "按主题分组"
 wikiFilterGroupDate = "按日期分组"
@@ -5991,6 +5988,7 @@ authorOnCorpus = "关于文集"
 title = "Wheel of Heaven"
 description = "獨立研究地球生命由類人母文明設計的假說及人類未來的可能性，公開原始資料、證據和方法，讓讀者檢驗、質疑並繼續研究。"
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.zh-Hant.translations]
@@ -6380,7 +6378,7 @@ wikiFeaturedTitle = "精選"
 wikiFeaturedLede = "入門要點 — 專案中最重要的概念。"
 wikiSearchPlaceholder = "搜尋條目..."
 wikiFilterAllTopics = "全部主題"
-wikiFilterGroupAlpha = "按 A–Z 分組"
+wikiFilterGroupAlpha = "按筆畫或字母分組"
 wikiFilterGroupBy = "依下列方式分組文章"
 wikiFilterGroupTopic = "按主題分組"
 wikiFilterGroupDate = "按日期分組"
@@ -6813,6 +6811,7 @@ authorOnCorpus = "關於文集"
 title = "Wheel of Heaven"
 description = "지구 생명이 인간과 닮은 모문명에 의해 설계되었다는 가설과 인류의 미래 가능성을 독립적으로 연구합니다. 자료, 근거, 방법을 공개합니다."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.ko.translations]
@@ -7202,7 +7201,7 @@ wikiFeaturedTitle = "주요 항목"
 wikiFeaturedLede = "시작점이 되는 핵심 항목 — 프로젝트의 가장 중요한 개념들."
 wikiSearchPlaceholder = "항목 검색..."
 wikiFilterAllTopics = "모든 주제"
-wikiFilterGroupAlpha = "A–Z로 그룹화"
+wikiFilterGroupAlpha = "가나다순·알파벳순"
 wikiFilterGroupBy = "기사 그룹화 기준"
 wikiFilterGroupTopic = "주제별 그룹화"
 wikiFilterGroupDate = "날짜별 그룹화"
@@ -7633,6 +7632,7 @@ authorOnCorpus = "코퍼스에 대하여"
 title = "Wheel of Heaven"
 description = "מחקר עצמאי בהשערה שהחיים תוכננו בידי תרבות־אם דמוית אדם ובאפשרויות העתיד של האנושות, עם מקורות, ראיות ושיטות פתוחים לבדיקה ולמחקר נוסף."
 generate_feeds = true
+feed_filenames = ["atom.xml", "rss.xml"]
 build_search_index = false
 
 [languages.he.translations]

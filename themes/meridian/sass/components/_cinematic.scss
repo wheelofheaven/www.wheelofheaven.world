@@ -1,0 +1,324 @@
+// Cinematic view (v5)
+// Fullscreen presentation mode for prerecorded audio plays: a crossfading
+// scene slideshow behind the current sentence, rendered as a caption, so a
+// library book reads like a video. Driven by listen-button.js against the
+// c{n}.cinematic.json sidecar.
+//
+// Visual values mirror the render spec at
+// data-cinematics/audiobook/style/<book>.json — that file is the source of
+// truth shared with the ffmpeg video compositor (Phase 3). Keep them in sync
+// so the exported video matches this on-screen view.
+
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+
+// The in-panel cinematic control moved from an icon toggle to a live scene
+// preview tile — see `.audio-player__cinematic-preview` in
+// components/_listen-button.scss. This file styles the fullscreen view below.
+
+.cinematic {
+    position: fixed;
+    inset: 0;
+    z-index: 200; // above the audio-player bar (z-index: 100)
+    background: #05060a;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    overflow: hidden;
+    user-select: none;
+
+    &--open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    // --- Background slideshow --------------------------------------------
+    &__stage {
+        position: absolute;
+        inset: 0;
+    }
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.8s ease; // render spec: scene.crossfade
+        will-change: opacity, transform;
+
+        &.is-active {
+            opacity: 1;
+        }
+
+        // Gradient backdrop used when a scene has no published still yet
+        // (Phase 1b). Also the resting look for `default` segments.
+        &--fallback {
+            background-image:
+                radial-gradient(120% 90% at 50% 8%, rgba(167, 139, 250, 0.18), transparent 60%),
+                radial-gradient(120% 90% at 80% 100%, rgba(34, 211, 238, 0.14), transparent 55%),
+                linear-gradient(160deg, #0b0d18 0%, #05060a 70%);
+        }
+
+        // Slow Ken Burns drift on the active still — render spec:
+        // scene.ken_burns zoom_from 1.0 → zoom_to 1.08.
+        &--kenburns {
+            animation: cinematic-kenburns 22s ease-out forwards;
+        }
+    }
+
+    &__scrim {
+        position: absolute;
+        inset: 0;
+        // render spec: overlay.scrim from_pct 55 → max_opacity 0.6
+        background: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+        pointer-events: none;
+    }
+
+    &__vignette {
+        position: absolute;
+        inset: 0;
+        box-shadow: inset 0 0 220px rgba(0, 0, 0, 0.55);
+        pointer-events: none;
+    }
+
+    // --- Brand watermark -------------------------------------------------
+    // Persistent top-left lockup (mark + wordmark). Opaque white with a
+    // drop-shadow for legibility over any backdrop; stays visible while the
+    // controls auto-hide so it reads as a channel bug / shows in recordings.
+    &__brand {
+        position: absolute;
+        top: v.$spacing-lg;
+        left: v.$spacing-xl;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: v.$spacing-sm;
+        color: #f4f4f5;
+        pointer-events: none;
+        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.7));
+    }
+
+    &__brandmark svg {
+        display: block;
+        width: 26px;
+        height: 26px;
+    }
+
+    &__brandtype svg {
+        display: block;
+        width: auto;
+        height: 15px;   // wordmark viewBox 1920×200 → ~144px wide
+    }
+
+    // --- Caption ---------------------------------------------------------
+    &__caption {
+        position: absolute;
+        left: 50%;
+        bottom: 12%; // render spec: caption.safe_area_bottom_pct
+        width: 78%;  // render spec: caption.max_width_pct
+        max-width: 60rem;
+        text-align: center;
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0;
+        transition: opacity 0.25s ease, transform 0.25s ease; // caption.fade
+        pointer-events: none;
+
+        &.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    &__speaker {
+        display: block;
+        margin-bottom: 0.6em;
+        font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: c.$lavender;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__text {
+        margin: 0;
+        font-family: var(--font-family-lead);
+        font-weight: 600;
+        // render spec: caption.font_size 46px @ 1080p
+        font-size: clamp(1.3rem, 3.4vw, 2.45rem);
+        line-height: 1.3;
+        color: #f4f4f5;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.9);
+    }
+
+    // --- Chrome (top bar + play bar) -------------------------------------
+    // Both auto-hide while playing and reveal on activity (JS toggles
+    // `cinematic--active` on pointer move / touch), on keyboard focus, or
+    // while paused (:not(.cinematic--playing)) so the frame stays clean
+    // during playback but controls are a flick away.
+    &__topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: flex-end;
+        padding: v.$spacing-lg v.$spacing-xl;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    &__bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: v.$spacing-md;
+        padding: v.$spacing-xl;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    &--active &__topbar,
+    &:focus-within &__topbar,
+    &:not(.cinematic--playing) &__topbar,
+    &--active &__bar,
+    &:focus-within &__bar,
+    &:not(.cinematic--playing) &__bar {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    // Hide the cursor during clean playback (revealed again on movement).
+    &--playing:not(.cinematic--active) {
+        cursor: none;
+    }
+
+    // --- Play bar internals ----------------------------------------------
+    &__time {
+        flex-shrink: 0;
+        min-width: 3ch;
+        font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+        font-variant-numeric: tabular-nums;
+        color: rgba(244, 244, 245, 0.85);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    &__progress {
+        position: relative;
+        flex: 1;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        touch-action: none;
+    }
+
+    &__progress-bg,
+    &__progress-fill {
+        position: absolute;
+        left: 0;
+        height: 4px;
+        border-radius: 2px;
+    }
+
+    &__progress-bg {
+        right: 0;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    &__progress-fill {
+        width: 0;
+        background: var(--color-accent-primary);
+    }
+
+    &__progress-handle {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        background: rgba(10, 12, 20, 0.45);
+        backdrop-filter: blur(8px);
+        color: #f4f4f5;
+        cursor: pointer;
+        transition: background-color v.$transition-base, transform v.$transition-fast, border-color v.$transition-base;
+
+        &:hover {
+            background: rgba(20, 24, 38, 0.7);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+    }
+
+    // Play/pause icon swap mirrors the audio-player bar convention.
+    &__icon {
+        display: none;
+        line-height: 0;
+    }
+
+    .cinematic__icon--play {
+        display: inline-flex;
+    }
+
+    &--playing .cinematic__icon--play {
+        display: none;
+    }
+
+    &--playing .cinematic__icon--pause {
+        display: inline-flex;
+    }
+}
+
+@keyframes cinematic-kenburns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinematic__bg {
+        transition: opacity 0.2s ease;
+
+        &--kenburns {
+            animation: none;
+        }
+    }
+
+    .cinematic__caption {
+        transition: opacity 0.15s ease;
+    }
+}

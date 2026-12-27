@@ -1,0 +1,210 @@
+// The chapters and the observatory share a chronology but have different
+// jobs. This index stays in normal flow, including on memory-limited phones.
+.sequence {
+  padding-block: clamp(2rem,4vw,5rem) var(--vspace);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+
+  h1, h2, p, ol { color: inherit; margin: 0; padding: 0; }
+  h1, h2 { font: 500 var(--headline)/1.08 var(--type); letter-spacing: var(--display-track); text-wrap: pretty; }
+  h2 { font-size: clamp(1.85rem,2.65vw,3rem); }
+  a:not(.m-button) { color: inherit; text-decoration: none; }
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);
+    gap: var(--gap);
+    align-items: center;
+    margin-block-end: clamp(2.75rem,5vw,6rem);
+  }
+  &__intro h1 { margin-block: .85rem 1.2rem; }
+  &__intro p { font: 400 clamp(1.32rem,1.74vw,1.85rem)/1.4 var(--quote); max-width: 24em; text-wrap: pretty; }
+  &__actions { display: flex; flex-wrap: wrap; gap: .9rem 1.5rem; align-items: center; margin-block-start: 1.7rem; }
+  &__actions a + a {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    font-size: 1.1rem;
+  }
+  &__actions a + a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  &__actions small { font: 400 .75rem/1.2 var(--meta); color: var(--soft); }
+  &__sky {
+    position: relative;
+    aspect-ratio: 16/9;
+    background-color: #0d141a;
+    border-radius: .65rem;
+    overflow: hidden;
+    color: white;
+    img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    video { opacity: 0; transition: opacity .65s; }
+    video.is-ready { opacity: 1; }
+    a {
+      display: flex;
+      gap: .65rem;
+      align-items: center;
+      position: absolute;
+      inset-inline-start: 1rem;
+      bottom: 1rem;
+      min-height: 44px;
+      padding: .5rem 1rem;
+      background: #101920bf;
+      font-size: 1.05rem;
+      border-radius: .45rem;
+      border: 1px solid #fff7;
+    }
+    a:hover { background: #101920; }
+    :focus-visible { outline-color: white; }
+  }
+  &__nav {
+    border-block: 1px solid var(--rule);
+    border-block-start-color: var(--ink);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-block: .66rem;
+    gap: .5rem var(--gap);
+    > div { display: flex; flex-wrap: wrap; flex: 1 1 39rem; justify-content: space-between; }
+    a { display: grid; place-items: center; min-height: 44px; min-width: 44px; font-size: 1.55rem; border-radius: .42rem; line-height: 1; }
+    a:hover { background: var(--hover); }
+  }
+  &__chapters { list-style: none; }
+  &__chapter {
+    display: grid;
+    position: relative;
+    grid-template-columns: 40% minmax(0,1fr);
+    grid-template-areas: "art copy";
+    gap: clamp(2rem,4.6vw,5rem);
+    align-items: center;
+    padding-block: clamp(2rem,3.5vw,4rem);
+  }
+  &__anchor { position: absolute; inset-block-start: 0; }
+  &__chapter + &__chapter { border-block-start: 1px solid var(--rule); }
+  &__copy {
+    grid-area: copy;
+    h2 a { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; }
+    h2 .m-arrow { width: .88em; height: .88em; }
+    h2 a::after { content: ""; position: absolute; inset: 0; }
+    h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+    p { font-size: clamp(1.13rem,1.35vw,1.38rem); max-width: 33em; margin-block-start: 1rem; line-height: 1.45; text-wrap: pretty; }
+    position: relative;
+  }
+  &__date { display: flex; gap: .83rem; align-items: center; margin-block-end: 1.16rem; font-size: .87rem; text-transform: none; letter-spacing: .035em; }
+  &__date > span { font-size: 1.32rem; line-height: 1; }
+  &__art { position: relative; grid-area: art; }
+  &__scene {
+    display: block;
+    aspect-ratio: 2;
+    background: #152534;
+    overflow: hidden;
+    border-radius: .53rem;
+    cursor: zoom-in;
+    picture, img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    img { transition: transform .7s cubic-bezier(.17,.55,.32,1); }
+  }
+  &__scene:hover img { transform: scale(1.025); }
+  &__pager {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    color: white;
+    background: #101920cc;
+    border-radius: 3rem;
+    span { font: 400 .78rem/1 var(--meta); padding-inline: .18rem; white-space: nowrap; }
+    .m-icon:hover { background: #ffffff21; }
+    .m-icon:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+    .m-icon svg { width: 1.13rem; height: 1.13rem; }
+    [data-step="-1"] { rotate: 180deg; }
+  }
+  &__art &__pager { position: absolute; inset-inline-end: .75rem; bottom: .75rem; }
+  &__lightbox {
+    box-sizing: border-box;
+    background: #101518;
+    color: #fff;
+    inset: 0;
+    height: fit-content;
+    max-height: 100dvh;
+    width: min(100%, 114rem);
+    max-width: 100%;
+    margin: auto;
+    padding: 0;
+    border: none;
+    &::backdrop { background: #0a0c0ef7; }
+    .m-icon:hover { background: #ffffff21; }
+    :focus-visible { outline-color: #fff; }
+    h2 { font-size: 1.42rem; }
+    p { font-size: 1.08rem; }
+  }
+  &__viewer img { width: 100%; height: auto; max-height: 72dvh; object-fit: contain; display: block; }
+  &__bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .75rem 1.15rem; }
+  @media (max-width: 55rem) {
+    &__intro { grid-template-columns: minmax(0,1fr); gap: 1.6rem; margin-block-end: 2rem; }
+    &__intro p { max-width: 30em; }
+    &__actions { margin-block-start: 1.2rem; }
+    &__nav > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(max(44px, 2.2rem), 1fr)); }
+    &__nav a { min-width: 0; }
+    &__chapter { grid-template-columns: minmax(0,1fr); grid-template-areas: "art" "copy"; gap: 1.4rem; }
+    &__copy p { margin-block-start: .65rem; }
+    &__date { margin-block-end: .68rem; }
+    &__bar:last-child { flex-direction: column-reverse; }
+  }
+  @media (max-width: 25rem) {
+    &__sky a { font-size: .97rem; padding-inline: .66rem; }
+    &__art &__pager { inset-inline-end: .48rem; bottom: .48rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__scene:hover img { transform: none; }
+    &__sky video { transition: none; }
+  }
+}
+html:has(.sequence__lightbox[open]) { overflow: hidden; }
+
+// The interactive controls take the place of the static diagram. Give the
+// fallback the same footprint while the planet and guide initialise.
+.chronology:not(.chronology--preview) {
+  .chronology__frame { width: var(--frame); max-width: none; padding-inline: 0; margin-inline: auto; }
+  .wheel {
+    padding-top: clamp(2.2rem,4vw,4.5rem);
+    &__header { max-width: none; margin-block-end: 1.7rem; }
+    &__title {
+      font: 500 var(--headline)/1.08 var(--type);
+      color: var(--ink);
+      letter-spacing: var(--display-track);
+      margin: 0;
+      text-wrap: balance;
+    }
+    &__header p {
+      color: var(--ink);
+      margin: 1rem 0 0;
+      font-size: clamp(1.3rem,2vw,2rem);
+      line-height: 1.3;
+      text-wrap: pretty;
+      max-width: 54ch;
+    }
+    &__views { border-radius: .65rem; background: var(--panel); border-color: var(--rule); box-shadow: none; }
+    &__views label { border-radius: .45rem; font: 500 1.13rem/1.2 var(--type); }
+    &__controls { border-color: var(--rule); }
+    &__views, &__story, &__controls, &__links, &__header { overflow-wrap: anywhere; }
+    &__nav button, &__controls button { white-space: normal; max-inline-size: 100%; }
+    &__scale, &__time [data-output] { min-inline-size: 0; }
+    &__links details { min-inline-size: 0; }
+    &__time { grid-template-columns: minmax(0,1fr) minmax(0,auto); }
+    &__time [data-output] { overflow-wrap: anywhere; }
+    &__views label { min-inline-size: 0; }
+    &__short { hyphens: none; }
+    &:lang(de) .wheel__title { font-size: min(var(--headline), max(2rem, 9vw)); }
+  }
+  @media (max-width: 48rem) {
+    .wheel__views { display: flex; flex-wrap: wrap; }
+    .wheel__views label { flex: 1 1 auto; font-size: 1rem; padding-inline: .2rem; }
+  }
+  @media (max-width: 25rem) {
+    .wheel__views label { font-size: .9rem; padding-inline: .1rem; }
+  }
+}
+@media screen {
+  html.js .chronology:not(.chronology--preview) .wheel:not([data-ready]) {
+    .wheel__views[hidden] { display: grid !important; visibility: hidden; }
+    @media (max-width: 48rem) { .wheel__views[hidden] { display: flex !important; } }
+    .wheel__still { height: var(--scene-height); width: 100%; margin: 0 auto 5.4rem; }
+  }
+}

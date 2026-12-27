@@ -1,0 +1,98 @@
+{% if page.extra.footnotes %}
+{% set numbered = page.extra?.numbered_notes or page.extra.footnotes | length > 26 %}
+{% set folded = numbered and kind == "timeline-page" %}
+<section class="{{ notes_kind }}__footnotes reading__notes" role="doc-endnotes" aria-labelledby="notes" data-ai-cite="true">
+    {% if folded %}
+    <details class="reading__notes-fold" data-notes-fold>
+        <summary>
+            <h2 class="reading__section" id="notes">{{ trans(key="sectionFootnotes", lang=detected_lang) }}</h2>
+            <span>{{ page.extra.footnotes | length }}</span>
+            {{ <meridian.chevron /> }}
+        </summary>
+    {% else %}
+    <h2 class="reading__section" id="notes">{{ trans(key="sectionFootnotes", lang=detected_lang) }}</h2>
+    {% endif %}
+    <ol class="{{ notes_kind }}__footnote-list reading__note-list">
+        {% set letters = "a b c d e f g h i j k l m n o p q r s t u v w x y z" | split(pat=" ") %}
+        {% for fn in page.extra.footnotes %}
+        {% if numbered %}{% set display = loop.index %}{% else %}{% set display = letters[loop.index0] or loop.index %}{% endif %}
+        {% set marker = "fnref-" ~ loop.index %}
+        {% set needle = 'id="' ~ marker ~ '"' %}
+        {% set count = (page.content | split(pat=needle) | length) - 1 %}
+        {% set back = trans(key="backToNote", lang=detected_lang) ~ " (" ~ display ~ ")" %}
+        <li class="{{ notes_kind }}__footnote-item reading__note" id="fn-{{ loop.index }}">
+            {% if count > 0 %}
+            <a href="#{{ marker }}" class="{{ notes_kind }}__footnote-backlink" aria-label="{{ display }}. {{ back }}" title="{{ back }}">{{ display }}.</a>
+            {% else %}
+            <span class="reading__letter">{{ display }}.</span>
+            {% endif %}
+            <span class="{{ notes_kind }}__footnote-content">{{ fn.content | markdown(inline=true) | safe }}</span>
+            {{ <reading.returns id={marker} count label={words.mentions} back /> }}
+        </li>
+        {% endfor %}
+    </ol>
+    {% if folded %}</details>{% endif %}
+</section>
+{% endif %}
+
+{% if page.extra.references or page.extra.sources %}
+{% set references = page.extra.references or page.extra.sources %}
+{% set sources_by_id = load_data(path="data/sources/by-id.json", required=false) %}
+{% set wiki = notes_kind == "wiki" %}
+<section class="{% if kind == 'dispatch' %}dispatch__sources{% else %}{{ notes_kind }}__references{% endif %}{% if kind == 'timeline-page' %} timeline-page__references{% endif %} reading__references" role="doc-bibliography" aria-labelledby="{{ ref_heading }}" data-ai-cite="true">
+    <h2 class="reading__section" id="{{ ref_heading }}">{{ ref_label }}</h2>
+    {{ <reading.filter total={references | length} lang={detected_lang} results={words.results} /> }}
+    <ol class="{% if wiki %}wiki__reference-list{% else %}{{ kind }}__source-list{% endif %} reading__ref-list" id="reading-references"{% if wiki %} itemscope itemtype="https://schema.org/ItemList"{% endif %}>
+        {% for ref in references %}
+        {# The wiki uses the source id, the others use the bibliography number. #}
+        {% set anchor = loop.index %}
+        {% if kind == "wiki" and ref.id %}{% set anchor = ref.id %}{% endif %}
+        {% set marker = "citeref-" ~ anchor %}
+        {% set needle = 'id="' ~ marker ~ '"' %}
+        {% set count = (page.content | split(pat=needle) | length) - 1 %}
+        {% set back = trans(key="backToCitation", lang=detected_lang) ~ " (" ~ loop.index ~ ")" %}
+        {% set source = false %}{% if ref.id %}{% set source = sources_by_id?.sources?[ref.id] or false %}{% endif %}
+        {% set title = ref.title or source?.title or ref.id or "" %}
+        {% set href = ref.url or "" %}
+        {% if ref.path or href is starting_with(pat="/") %}
+            {% set local = ref.path or href %}
+            {% set href = <i18n_url.content path={local} lang={detected_lang} /> %}
+        {% elif source and not href %}
+            {% set href = get_url(path="sources/" ~ source.id, lang=detected_lang, trailing_slash=true) %}
+        {% endif %}
+        <li class="{% if wiki %}wiki__reference-item{% else %}{{ kind }}__source-item{% endif %} reading__ref" id="{% if kind == 'dispatch' %}src{% else %}ref{% endif %}-{{ anchor }}" value="{{ loop.index }}">
+            {% if wiki %}
+            {% if count > 0 %}
+            <a href="#{{ marker }}" class="wiki__reference-backlink" aria-label="[{{ loop.index }}] {{ back }}" title="{{ back }}">[{{ loop.index }}]</a>
+            {% else %}
+            <span class="wiki__reference-backlink wiki__reference-backlink--uncited">[{{ loop.index }}]</span>
+            {% endif %}
+            {% endif %}
+            <div class="reading__record">
+                {% if href %}
+                <a href="{{ href | escape_xml | safe }}" class="{% if wiki %}wiki__reference-link{% else %}{{ kind }}__source-link{% endif %} reading__work"{% if ref.url and ref.url is starting_with(pat="http") %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ title }}</a>
+                {% else %}
+                <span class="reading__work">{{ title }}</span>
+                {% endif %}
+                {% if ref.author or ref.outlet or (source and not ref.title and source.authored_by) %}
+                {% set credit = ref.author or ref.outlet or source.authored_by | join(sep=", ") %}
+                <span class="reading__credit">{% if wiki %}{{ trans(key="referenceBy", lang=detected_lang) }} {% endif %}{{ credit | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</span>
+                {% endif %}
+                {% if ref.publication %}<span class="reading__credit">{{ ref.publication | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</span>{% endif %}
+                {% if ref.date or (source and not ref.title and source.publish_date) %}
+                {% set published = ref.date or source.publish_date %}
+                <span class="reading__date">({{ published }})</span>
+                {% endif %}
+                {% if ref.locator %}<span class="reading__locator">{{ ref.locator | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</span>{% endif %}
+                {% if ref.description %}<p>{{ ref.description | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>{% endif %}
+                {% if ref.note %}<p>{{ ref.note | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>{% endif %}
+                {% if not wiki and count > 0 %}
+                <a href="#{{ marker }}" class="article__source-backlink" aria-label="{{ back }}" title="{{ back }}">↩</a>
+                {% endif %}
+                {{ <reading.returns id={marker} count label={words.mentions} back /> }}
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endif %}

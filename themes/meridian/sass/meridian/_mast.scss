@@ -1,0 +1,467 @@
+@use "../components/nav-badge";
+
+.mast {
+  container: mast / inline-size;
+  --mast-room: calc(100dvh - var(--mast-height) - var(--notice-inset, 0px));
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--paper);
+  z-index: 55;
+  color: var(--ink);
+  border-block-end: 1px solid transparent;
+  transition: border-color .22s ease;
+}
+.mast--scrolled { border-color: var(--rule); }
+// Avoid inheriting the site-wide color transition on every glyph. On
+// a streamed first paint it fades links from the browser's default blue.
+.mast * { transition: none; }
+.mast__inner {
+  height: calc(var(--mast-height) - 1px);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+  font-size: 1rem;
+}
+.mast .m-brand {
+  direction: inherit;
+  margin-inline-end: auto;
+  flex-shrink: 1;
+  min-width: 44px;
+  min-height: 44px;
+  --turn: 1;
+  --tuck: inset(0 0 0 100%);
+}
+[dir=rtl] .mast .m-brand {
+  --turn: -1;
+  --tuck: inset(0 100% 0 0);
+}
+.mast .m-brand img + img { min-width: 0; }
+.mast__nav, .mast__tools, .m-drop > summary, .mast__nav > a {
+  display: flex;
+  align-items: center;
+}
+.mast__nav { gap: .5rem; }
+.mast__inner a:not(.m-button), .m-drop summary, .m-popup a {
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.24;
+}
+.mast__nav > a, .m-drop > summary {
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.m-drop > summary {
+  gap: .24rem;
+  list-style: none;
+}
+.m-drop > summary::-webkit-details-marker { display: none; }
+// Sample the footer band in viewport coordinates across gaps and in RTL.
+.mast { --idle-stroke: .64; }
+[data-theme=dark] .mast { --idle-stroke: .27; }
+.mast :is(.mast__pill, .m-icon, .m-languages__trigger) {
+  --face: color-mix(in srgb, var(--hover) 58%, var(--paper));
+  --side: 0px;
+  --radius: 99rem;
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  // The face covers the center of the stroke. Only their edges move,
+  // keeping the type still and the hit area at least 44px tall.
+  &::before, &::after {
+    position: absolute;
+    content: "";
+    z-index: -1;
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+  &::before {
+    inset: 5px var(--side);
+    background: var(--rule) var(--accent) fixed left top / var(--bifrost-width, 100vw) 2px repeat;
+    opacity: var(--idle-stroke);
+  }
+  &::after {
+    inset: 6px calc(var(--side) + 1px);
+    border-radius: calc(var(--radius) - 1px);
+    background-color: var(--face);
+  }
+  &:is(:hover, :focus-visible) { --face: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
+  &:is(:hover, :focus-visible, :active, [aria-current], [aria-expanded=true], [open] > :where(summary))::before {
+    inset: 4px calc(var(--side) - 1px);
+    opacity: 1;
+  }
+  &:active::before { inset: 5px var(--side); }
+  &:active::after { inset: 7px calc(var(--side) + 2px); }
+}
+.mast .mast__pill { padding-inline: 1rem; }
+// Hovering another section can light two strokes at once.
+.mast .mast__pill[aria-current] { font-weight: 700; }
+.mast .m-icon {
+  --side: 5px;
+  --radius: .58rem;
+  svg { width: 1.15rem; height: 1.15rem; }
+}
+.mast .m-languages__trigger { padding-inline: .74rem; margin-inline-start: .2rem; }
+.mast__tools .m-button {
+  margin-inline-start: .5rem;
+  min-height: 44px;
+  padding-block: .35rem;
+  gap: .48rem;
+  white-space: nowrap;
+  border: none;
+  font-size: inherit;
+}
+.mast .m-drop[open] > summary, .mast .m-icon[aria-expanded=true],
+.mast .mast__pill.m-button {
+  --face: var(--ink);
+  color: var(--paper);
+}
+.mast .mast__pill.m-button:is(:hover, :focus-visible) {
+  --face: color-mix(in srgb, var(--ink) 87%, var(--paper));
+}
+.mast__bookmarks { position: relative; }
+.mast__bookmarks .nav-badge { font-size: .64rem; min-width: 1rem; height: 1rem; }
+.m-drop { position: relative; }
+.m-popup {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: -.8rem;
+  inset-block-start: calc(100% + .35rem);
+  // A percentage here would resolve against the disclosure button.
+  // Size a single column to its longest label, bounded by the viewport.
+  width: max-content;
+  min-width: min(14rem, 100vw - 2 * var(--gutter));
+  max-width: calc(100vw - 2 * var(--gutter));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: .65rem;
+  padding: .66rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  font: 400 1.1rem/1.28 var(--font-family-body);
+}
+.m-popup a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .48rem .85rem;
+  border-radius: .32rem;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.m-popup a:hover, .m-popup a[aria-current] { background: var(--hover); }
+.m-popup a small, .endpaper small { color: var(--soft); font: .74rem/1.35 var(--meta); }
+.mast__atlas { display: grid; grid-template-columns: 1fr 1fr; width: 27rem; }
+.mast__atlas > div + div { border-inline-start: 1px solid var(--rule); padding-inline-start: .5rem; }
+.mast__atlas > div:first-child { padding-inline-end: .5rem; }
+.m-languages__trigger { padding: 0 .45rem; font: .88rem/1 var(--meta); border-radius: .5rem; }
+.endpaper .m-languages__trigger:hover { background: var(--hover); }
+.m-languages__options { width: 16rem; }
+.m-languages__options bdi { font-weight: 400; }
+.m-languages__options [lang="he"] { font-family: "Miriam Libre", sans-serif; }
+.mast .mast__phone, .mast__toggle { display: none; }
+.mast__toggle path { transform-origin: center; }
+.mast__toggle[aria-expanded=true] path:first-child { transform: rotate(45deg) translateY(4px); }
+.mast__toggle[aria-expanded=true] path + path { transform: rotate(-45deg) translateY(-4px); }
+
+.mast .m-popup {
+  inset-inline-end: 0;
+  // The visual gap comes from the inset surface. The pointer can move
+  // from the bottom of the hit area straight into the panel at any speed.
+  inset-block-start: 100%;
+  max-height: calc(var(--mast-room) - 1.25rem);
+  border-radius: 1rem;
+  padding: .55rem;
+  font-size: 1.04rem;
+  transform-origin: calc(100% - 2.75rem) top;
+}
+[dir=rtl] .mast .m-popup { transform-origin: 2.75rem top; }
+.mast .m-popup a { border-radius: .55rem; }
+.mast .m-popup a:focus-visible { background: var(--hover); }
+
+// Equal flexible tracks center the mark. Long translations can borrow
+// room from the other side before either group collides with it.
+@container mast (min-width: 87.5rem) {
+  .mast__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "sections home tools";
+    reading-flow: grid-rows;
+  }
+  .mast .m-brand {
+    grid-area: home;
+    // Half the gap and lettering puts the wheel exactly on the axis.
+    --wheel-shift: calc(var(--turn) * (var(--brand-gap) + var(--wordmark-size)) / 2);
+    --wordmark-shift: calc(-1 * var(--wheel-shift));
+  }
+  .mast__nav { grid-area: sections; }
+  .mast__tools { grid-area: tools; justify-self: end; }
+  .mast__nav .m-popup {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    transform-origin: 2.75rem top;
+  }
+  [dir=rtl] .mast__nav .m-popup { transform-origin: calc(100% - 2.75rem) top; }
+}
+
+[data-theme=dark] .mast .m-theme svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .mast :is(.mast__pill, .m-icon, .m-languages__trigger) {
+    &:is(summary, [aria-expanded]) { transition: color .15s ease-in-out; }
+    &::before { transition: opacity .16s ease-in-out, inset .16s ease-out; }
+    &::after { transition: background-color .16s ease-in-out, inset .16s ease-out; }
+    &:active::before, &:active::after { transition-duration: .07s; }
+  }
+  .mast .m-arrow { transition: translate .2s ease; }
+  .mast .m-chevron { transition: transform .16s ease-out; }
+  .mast .m-popup a { transition: background-color .18s ease; }
+  .mast__toggle path { transition: transform .24s cubic-bezier(.2, .7, .2, 1); }
+  .mast .m-theme svg { transition: transform .38s cubic-bezier(.2, .7, .2, 1); }
+  // Retract the lettering into the wheel without resizing the home link.
+  // In the left-aligned layout the wheel turns in place.
+  $fold: .54s cubic-bezier(.42, 0, .14, 1);
+  .mast .m-brand img:first-child {
+    transition: translate $fold, rotate $fold, transform .46s ease-out;
+  }
+  .mast .m-brand img + img {
+    clip-path: inset(0);
+    transition: translate $fold, clip-path $fold, opacity $fold;
+  }
+  .mast--reading .m-brand:not(:focus-visible) {
+    img:first-child {
+      translate: var(--wheel-shift, 0);
+      rotate: calc(120deg * var(--turn));
+    }
+    img + img {
+      translate: var(--wordmark-shift, calc(-100% * var(--turn)));
+      clip-path: var(--tuck);
+      opacity: 0;
+    }
+  }
+  .mast .m-brand:is(:hover, :focus-visible) img:first-child { transform: rotate(calc(60deg * var(--turn))); }
+
+  // Only defer hiding when links leave the tab order immediately.
+  // Escape followed by Tab must skip the panel even during the fade.
+  @supports (interactivity: inert) {
+    .mast .m-drop:not([open])::details-content { transition: content-visibility .15s allow-discrete; }
+    .mast .m-drop:not([open]) > .m-popup { interactivity: inert; }
+  }
+  .mast .m-popup {
+    transition: opacity .15s ease, transform .18s cubic-bezier(.2, .75, .22, 1);
+  }
+  // The focused row and its outline must be legible on the very first
+  // frame, including when Tab arrives before the entry fade finishes.
+  .mast .m-popup:focus-within, .mast summary:focus-visible + .m-popup { transition: none; }
+  .mast .m-drop:not([open]) > .m-popup {
+    opacity: 0;
+    transform: translateY(-3px) scale(.94);
+    pointer-events: none;
+  }
+  @starting-style {
+    .mast .m-drop[open] > .m-popup { opacity: 0; transform: translateY(-3px) scale(.94); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .mast a:hover .m-arrow { translate: none; }
+}
+@media (forced-colors: active) {
+  .mast :is([aria-current], [open] > summary) { text-decoration: underline; }
+  .mast :is(.mast__pill, .m-icon, .m-languages__trigger)::before {
+    background: none;
+    border: 1px solid ButtonText;
+    opacity: 1;
+  }
+}
+
+// One centered panel for LTR and RTL. Native focus can scroll to any
+// shortcut, even when large type fills a short landscape viewport.
+.skip-links {
+  position: fixed;
+  z-index: 10000;
+  inset-block-start: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 1rem);
+  max-block-size: 95vh;
+  max-block-size: 95dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: max(.25rem, 5px);
+  border: 1px solid var(--rule);
+  border-block-start: 0;
+  border-radius: 0 0 .75rem .75rem;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  &:focus-within { transform: none; opacity: 1; pointer-events: auto; }
+  &__link {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    padding: .5rem min(.85rem, 4vw);
+    scroll-margin-block: .3rem;
+    border-radius: .5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: start;
+    text-decoration: none;
+    color: var(--ink);
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    &:hover { background: var(--hover); }
+    &:focus {
+      color: var(--paper);
+      background: var(--ink);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+  }
+  @media (max-width: 48rem) {
+    flex-flow: column nowrap;
+    &__link { flex: none; }
+  }
+}
+@media (max-width: 80rem) {
+  .mast__inner { gap: 1rem; }
+  .mast__nav { gap: .35rem; }
+  .mast .mast__pill { padding-inline: .75rem; }
+  .mast__tools .m-button { margin-inline-start: .5rem; padding-inline: .85rem; }
+  .mast .m-brand { --wordmark-size: 9.75rem; }
+  .mast .m-brand img:first-child { width: 2.24rem; }
+}
+html:has(.mast__toggle[aria-expanded=true]) { overflow: hidden; }
+html:not(.js) .mast { position: relative; }
+@mixin compact {
+
+  .mast__inner { gap: .35rem; }
+  .mast__tools { gap: 0; }
+  .mast__inner .mast__desktop, .mast__tools .m-theme { display: none; }
+  .mast__inner .mast__phone { display: flex; }
+  .mast__toggle { display: inline-flex; order: 3; }
+  .mast__nav {
+    position: absolute;
+    display: none;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    font-size: 1.3rem;
+    background-color: var(--paper);
+    border-block: 1px solid var(--rule);
+    padding: .5rem var(--gutter) 1rem;
+    max-height: var(--mast-room);
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 40vh 0 40vh rgb(17 22 28 / .18);
+  }
+  .mast__toggle[aria-expanded="true"] + .mast__nav { display: block; }
+  .mast__nav .mast__pill {
+    --idle-stroke: 0;
+    --face: var(--paper);
+    --radius: .65rem;
+    --row-pad: min(.65rem, var(--gutter) / 2);
+    padding-inline: var(--row-pad);
+    margin-inline: calc(-1 * var(--row-pad));
+    border-radius: 0;
+  }
+  .mast__nav .m-drop[open] > summary { color: var(--ink); --face: var(--hover); }
+  @media (prefers-reduced-motion: no-preference) {
+    // A transformed drawer would anchor fixed gradients to each button.
+    html.js .mast__nav { transition: opacity .16s ease, inset-block-start .2s ease-out; }
+    html.js .mast__nav:has(:focus-visible) { transition: none; }
+    html.js .mast__toggle[aria-expanded=false] + .mast__nav {
+      @supports (interactivity: inert) {
+        transition: opacity .16s ease, inset-block-start .2s ease-out, display .2s allow-discrete;
+        interactivity: inert;
+      }
+      opacity: 0;
+      inset-block-start: calc(100% - .5rem);
+      pointer-events: none;
+    }
+    @starting-style {
+      html.js .mast__toggle[aria-expanded=true] + .mast__nav { opacity: 0; inset-block-start: calc(100% - .5rem); }
+    }
+  }
+  .mast__nav > a, .mast__nav > .m-drop > summary, .mast__settings {
+    overflow-wrap: anywhere;
+    justify-content: space-between;
+    white-space: normal;
+    padding-block: .55rem;
+    min-height: 3.45rem;
+    gap: .65rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  .mast__nav .m-popup {
+    position: static;
+    max-height: none;
+    width: 100%;
+    min-width: 0;
+    background: var(--hover);
+    box-shadow: none;
+    padding: .5rem;
+    border: 0;
+  }
+  .mast__nav .m-popup a { padding-inline: .57rem; }
+  .mast__settings { border: 0; }
+  .mast__settings button:first-child {
+    display: flex;
+    align-items: center;
+    gap: min(.65rem, 3vw);
+    text-align: start;
+    hyphens: auto;
+  }
+  .mast .m-languages__options { inset-inline-end: -44px; }
+  .mast .m-languages__trigger { margin-inline-start: 0; }
+  html:not(.js) .mast__toggle { display: none; }
+  html:not(.js) .mast__inner { height: auto; flex-wrap: wrap; padding-block-start: .75rem; }
+  html:not(.js) .mast__nav { display: block; position: static; box-shadow: none; width: 100%; max-height: none; order: 3; padding: 0; }
+}
+// Container queries respond to the computed rem, including text-only zoom.
+// The media rule preserves the phone menu in older browsers.
+@container mast (max-width: 74rem) { @include compact; }
+@supports not (container-type: inline-size) {
+  @media (max-width: 74rem) { @include compact; }
+}
+@media (max-width: 28rem) {
+  .mast__inner { gap: 0; }
+  .mast .m-brand { --brand-gap: .4rem; }
+  .mast .m-brand img:first-child { width: 2rem; }
+  .mast .m-brand img + img { width: min(35vw, 9rem); }
+  .mast__tools .m-languages__trigger { min-width: 44px; justify-content: center; padding-inline: .15rem; font-size: .8rem; }
+  .mast__atlas { gap: 0; display: block; }
+  .mast__atlas > div + div { padding: 0; border: none; }
+  .mast__atlas > div:first-child { padding: 0; }
+}
+@media (max-width: 28rem) {
+  .mast:has(.reader-fab) .m-brand img + img { width: min(26vw, 8rem); }
+}
+@media (max-width: 25rem) {
+  .mast:has(.reader-fab) .m-brand img + img { width: max(3rem, 88vw - 15.5rem); }
+}
+@container mast (max-width: 22rem) {
+  .mast .m-brand img + img { display: none; }
+  .mast .m-brand img:first-child { width: min(2rem, 42px); }
+  .mast .m-icon svg { width: min(1.28rem, 30px); height: auto; }
+  .mast__atlas { display: block; }
+  .mast__atlas > div + div { border: none; padding-inline: 0; }
+  .mast__nav .m-popup a { padding-inline: .25rem; }
+  .mast__tools .m-languages__trigger { font-size: .75rem; }
+}
+@media (max-width: 22rem) {
+  .mast .m-brand img + img { display: none; }
+}
+@media print { .mast, body > .skip-links { display: none; } }
+
+// Preserve the slots for document-dependent actions during a streamed load.
+.mast button:disabled { opacity: .5; cursor: progress; }

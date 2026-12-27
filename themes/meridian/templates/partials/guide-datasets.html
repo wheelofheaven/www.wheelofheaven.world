@@ -1,0 +1,20 @@
+{# The Start and Read introductions link to datasets from localized Markdown.
+   Keep the supplied link wording and use the same edition cue as the mast. #}
+{%- if detected_lang == "en" or '<a href="/datasets/' not in prose -%}
+    {{- prose | safe -}}
+{%- else -%}
+    {%- set pieces = prose | split(pat='<a href="/datasets/') -%}
+    {{- pieces | first | safe -}}
+    {%- for rest in pieces[1:] -%}
+        {%- set tail = rest | split(pat='"') | first | split(pat='#') | first | split(pat='?') | first -%}
+        {%- set slug = ("datasets/" ~ tail) | trim_end(pat="/") -%}
+        {%- set editions = _routes?[slug] or [] -%}
+        {%- if detected_lang in editions -%}
+            <a href="/{{ detected_lang }}/datasets/{{ rest | safe }}
+        {%- elif "en" in editions -%}
+            <a hreflang="en" href="/datasets/{{ rest | regex_replace(pattern='(?s)^(.*?)</a>', rep='$1&nbsp;<small lang="en" dir="ltr">EN</small></a>') | safe }}
+        {%- else -%}
+            <a href="/datasets/{{ rest | safe }}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endif -%}

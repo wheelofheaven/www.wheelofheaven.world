@@ -13,7 +13,7 @@
 /js/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# Embeddable linker (/linker.js, from bifrost static/) - a stable URL on
+# Embeddable linker (/linker.js, from the reading theme) - a stable URL on
 # third-party pages, so a short cache: fixes reach embedders within a day
 /linker.js
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
@@ -54,7 +54,7 @@
 /graph/detail.json
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# Data behind the site search, one file per language (bifrost
+# Data behind the site search, one file per language (Meridian
 # templates/search-index.html). Zola can only write a page, so name the type here.
 /search-index/
   Content-Type: application/json; charset=utf-8
@@ -72,6 +72,11 @@
 
 # Web manifest - cache for 1 day
 /site.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=86400
+
+/*/site.webmanifest
+  Content-Type: application/manifest+json
   Cache-Control: public, max-age=86400
 
 # Agent discovery — see https://docs.wheelofheaven.world/ai-ingestion/agent-discovery/
@@ -118,10 +123,11 @@
 # rather than duplicated. Preload is deliberately off.
 # Cloudflare injects RUM only for eligible regions; versioned beacon URLs use this host.
 # Automatic RUM posts to /cdn-cgi/rum, already permitted by connect-src 'self'.
+# The Markdown copy button reads the public data-content tree on demand.
 /*
   Link: </.well-known/api-catalog>; rel="api-catalog"
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://assets.wheelofheaven.world data: blob:; font-src 'self'; connect-src 'self' https://assets.wheelofheaven.world https://api.wheelofheaven.world https://mcp.wheelofheaven.world; media-src 'self' https://assets.wheelofheaven.world; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://assets.wheelofheaven.world data: blob:; font-src 'self'; connect-src 'self' https://assets.wheelofheaven.world https://api.wheelofheaven.world https://mcp.wheelofheaven.world https://raw.githubusercontent.com/wheelofheaven/data-content/main/; media-src 'self' https://assets.wheelofheaven.world; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

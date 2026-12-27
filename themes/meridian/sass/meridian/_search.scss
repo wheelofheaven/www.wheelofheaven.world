@@ -1,0 +1,72 @@
+// The first keystroke belongs to a real input before the search code loads.
+.mast .navbar__search {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.mast .navbar__search:focus-within {
+  inset: 0;
+  width: var(--frame);
+  margin-inline: auto;
+  block-size: 100%;
+  clip-path: none;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+}
+.search-modal-open .mast { z-index: 41; }
+.search-modal .navbar__search { display: block; width: 100%; min-width: 0; flex: 1; }
+.navbar__search-input {
+  width: 100%;
+  padding: .72rem .8rem;
+  font: 400 1.35rem/1.3 var(--font-family-body);
+  color: var(--ink);
+  border: 1px solid var(--soft);
+  border-radius: .4rem;
+  background: var(--paper);
+}
+.navbar__search-input::placeholder { color: var(--soft); }
+.search-modal .navbar__search-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+body .search-modal {
+  width: min(60rem, 100% - 2 * var(--gutter));
+  inset-block-start: 8vh;
+  z-index: 400;
+}
+.search-modal .search-modal__container {
+  color: var(--ink);
+  border-radius: .85rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  background: var(--panel);
+  max-height: 84dvh;
+}
+.search-modal .search-modal__header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  background: var(--panel);
+  min-height: 5.4rem;
+  flex-shrink: 0;
+}
+.search-modal .search-modal__close { min-height: 44px; min-width: 44px; color: var(--ink); }
+.search-modal .search-modal__results { max-height: calc(84dvh - 5.4rem); overflow: auto; }
+.search-modal .search-result:hover { background: var(--hover); }
+.search-modal .search-result__title { font-family: var(--type); }
+.search-modal .search-result__description { font-family: var(--font-family-body); font-size: 1.08rem; }
+@media (max-width: 52rem) {
+  body .search-modal { top: 0; width: 100%; }
+  .search-modal .search-modal__container { border-radius: 0; max-height: 100dvh; }
+  .search-modal .search-modal__results { max-height: calc(100dvh - 5.4rem); }
+  .search-modal .search-modal__shortcut { display: none; }
+  .search-modal .search-modal__header { padding-inline: 1rem .5rem; gap: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .search-modal, body .search-modal--active { transition: none; }
+}

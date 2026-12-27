@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+{% set catalog = load_data(path="data/library/catalog.json") %}
+{% set prefix = "" %}{% if detected_lang != "en" %}{% set prefix = detected_lang ~ "/" %}{% endif %}
+{% set encyclopedia = get_section(path=prefix ~ "wiki/_index.md", lang=config.default_language) %}
+{% set selected = [p for p in encyclopedia.pages if p.extra.featured_order] | sort(attribute="extra.featured_order") %}
+{% set dates = load_data(path="data/ages.json") %}
+{% set glossary = load_data(path="data/ages.i18n.json") %}
+{% set ages = glossary[detected_lang] or glossary.en %}
+<div class="m-frame paths" id="read-root">
+    <header class="paths__header">
+        <div>
+            <div class="m-intro">
+                <h1>{{ section.title }}</h1>
+                <p data-ai-summary="true">{{ section.extra.lede or section.description }}</p>
+            </div>
+            <div class="paths__actions">
+                <a href="{{ get_url(path='start', lang=detected_lang, trailing_slash=true) }}" class="m-button">{{ trans(key="startHereLink",lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
+                <a href="#index">{{ _ui.directory }}{{ <meridian.arrow /> }}</a>
+            </div>
+        </div>
+        <img alt="" width="1280" height="720" src="{{ get_url(path='images/meridian/desk.webp') }}" fetchpriority="high">
+    </header>
+    <section class="continue-module" data-continue-module aria-live="polite"></section>
+    <nav class="paths__ways" aria-label="{{ trans(key='readingPathsLabel', lang=detected_lang) }}">
+        {% for path in ["timeline","wiki","library","listen"] %}
+            {% if path == "timeline" %}
+                {% set title = trans(key="navbarTimeline", lang=detected_lang) %}
+                {% set copy = trans(key="readWoHDesc", lang=detected_lang) %}
+                {% set discover = trans(key="readDiscoverAges", lang=detected_lang) %}
+            {% elif path == "wiki" %}
+                {% set title = trans(key="navbarWiki", lang=detected_lang) %}
+                {% set copy = trans(key="navbarReadWikiDesc", lang=detected_lang) %}
+                {% set discover = trans(key="readDiscoverEntries", lang=detected_lang) %}
+            {% elif path == "library" %}
+                {% set title = trans(key="navbarLibrary", lang=detected_lang) %}
+                {% set copy = trans(key="navbarReadSourcesDesc", lang=detected_lang) %}
+                {% set discover = trans(key="readDiscoverTraditions", lang=detected_lang) %}
+            {% else %}
+                {% set title = trans(key="navbarListen", lang=detected_lang) %}
+                {% set copy = trans(key="readListenDesc", lang=detected_lang) %}
+            {% endif %}
+            <section class="paths__way">
+                <h2><a href="{{ get_url(path=path, lang=detected_lang, trailing_slash=true) }}">{{ title }}{{ <meridian.arrow /> }}</a></h2>
+                <p>{{ copy }}</p>
+                {% if path != "listen" %}
+                <details name="paths">
+                    <summary>{{ discover }}{{ <meridian.chevron /> }}</summary>
+                    <div class="paths__choices">
+                        {% if path == "timeline" %}
+                            <div>
+                                <h3>{{ trans(key="timelineGreatYear",lang=detected_lang) }}</h3>
+                                <p>{{ trans(key="greatYearLede",lang=detected_lang) }}</p>
+                            </div>
+                            {% for age in dates %}
+                                {% if not loop.first %}
+                                    {% set key = age.link | split(pat="/") | last %}
+                                    <a href="{{ get_url(path='timeline/' ~ key,lang=detected_lang,trailing_slash=true) }}">
+                                        <strong>{{ <zodiac.icon name={key | replace(from="age-of-",to="")} size={21} /> }}{{ ages[key].name }}</strong>
+                                        <small>{{ <years.span from={age.start} to={age.end} lang={detected_lang} /> }}</small>
+                                        <span>{{ ages[key].event | truncate(length=140,end="…") }}</span>
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        {% elif path == "wiki" %}
+                            <div><h3>{{ trans(key="featuredEntriesTitle", lang=detected_lang) }}</h3><p>{{ trans(key="featuredEntriesLede",lang=detected_lang) }}</p></div>
+                            {% for p in selected %}
+                            <a href="{{ p.permalink | safe }}">
+                                <strong>{{ p.title }}</strong>
+                                {% if p.extra.category %}<small>{{ <category.name cat={p.extra.category} lang={detected_lang} /> }}</small>{% endif %}
+                                {% set summary = p.extra.seo_description or p.description or p.extra.summary %}
+                                {% if summary %}<span>{{ summary | markdown(inline=true) | striptags | truncate(length=154,end="…") | safe }}</span>{% endif %}
+                            </a>
+                            {% endfor %}
+                        {% else %}
+                            <div><h3>{{ trans(key="readRailTitle", lang=detected_lang) }}</h3><p>{{ trans(key="readRailLede",lang=detected_lang) }}</p></div>
+                            {% for tradition in catalog.traditions %}
+                                {% set books = [b for b in catalog.books if b.tradition == tradition.id and (b.status == "complete" or b.status == "partial")] %}
+                                {% if books %}
+                                    <a href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}#tradition-{{ tradition.id }}">
+                                        <strong>{{ tradition.name?[detected_lang] or tradition.name.en }}</strong>
+                                        <small>{{ books | length }} {{ trans(key="libraryCountSuffix",lang=detected_lang) }}</small>
+                                        <span>{% for book in books[:3] %}{% if not loop.first %} · {% endif %}<bdi>{{ book.originalTitle or book.slug }}</bdi>{% endfor %}</span>
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </details>
+                {% endif %}
+            </section>
+        {% endfor %}
+    </nav>
+    {% include "partials/directory.html" %}
+    {% if section.content %}
+        {% set prose = section.content %}
+        <div class="paths__intro">{% include "partials/guide-datasets.html" %}</div>
+    {% endif %}
+</div>
+<script src="{{ get_url(path='js/meridian-directory.js',cachebust=true) | safe }}" defer></script>
+{% endblock content %}

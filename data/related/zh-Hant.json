@@ -1134,6 +1134,28 @@
         "description": "大年的第一個時代:耶洛因科學家抵達一個無形、覆水的地球,從軌道進行勘測,並為一項橫跨數千年的創造計畫奠定基礎。"
       }
     ],
+    "zh-Hant/timeline/chronology": [
+      {
+        "path": "/zh-Hant/timeline/age-of-aquarius/",
+        "title": "水瓶座時代",
+        "description": "大年的第十二個也是當前的時代——啟示的時代,前面所有時代累積的內容向終於有能力理解它的人類變得清晰可讀。1946年的門檻、1973年的接觸、大使館計畫、黃金時代,以及人類最終參與創造循環。"
+      },
+      {
+        "path": "/zh-Hant/timeline/age-of-aries/",
+        "title": "白羊座時代",
+        "description": "大年第十個時代——摩西、出埃及、西奈山的律法、白羊時代先知的雙角、征服迦南、先知傳統、訊息被保留而未傳揚、議會對波斯與希臘的培育,以及為雙魚座時代所做的全世界軸心時代準備。"
+      },
+      {
+        "path": "/zh-Hant/timeline/age-of-cancer/",
+        "title": "巨蟹座時代",
+        "description": "大年的第七個時代——安息日及其後果。伊甸園的逐出、該隱與亞伯、流亡的造物者與人類女子交合、拿非利人,以及一個將令母星警覺的洪水前文明的興起。"
+      },
+      {
+        "path": "/zh-Hant/timeline/age-of-capricorn/",
+        "title": "摩羯座時代",
+        "description": "大年的第一個時代:耶洛因科學家抵達一個無形、覆水的地球,從軌道進行勘測,並為一項橫跨數千年的創造計畫奠定基礎。"
+      }
+    ],
     "zh-Hant/timeline/in-the-beginning": [
       {
         "path": "/zh-Hant/timeline/age-of-aquarius/",

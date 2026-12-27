@@ -1,0 +1,104 @@
+{% component meridian.arrow() %}<svg class="m-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>{% endcomponent meridian.arrow %}
+{% component meridian.chevron() %}<svg class="m-chevron" aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m5 8 5 5 5-5"/></svg>{% endcomponent meridian.chevron %}
+{% component meridian.brand(lang="en") %}
+<a class="m-brand" href="{{ get_url(path='', lang=lang, trailing_slash=true) }}" aria-label="Wheel of Heaven · {{ trans(key='footerHome', lang=lang) }}">
+    <img alt="" src="{{ get_url(path='brand/logomark.svg') }}" width="41" height="41">
+    <img alt="Wheel of Heaven" src="{{ get_url(path='brand/wordmark.svg') }}" width="180" height="19">
+</a>
+{% endcomponent meridian.brand %}
+{% component meridian.theme(lang="en") %}
+<button class="m-icon m-theme" type="button" data-theme-switch aria-label="{{ trans(key='navbarToggleTheme', lang=lang) }}" title="{{ trans(key='navbarToggleTheme', lang=lang) }}">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 1 0 0 18Z" fill="currentColor"/></svg>
+</button>
+{% endcomponent meridian.theme %}
+{% component meridian.languages(available, path, lang="en", full=false) %}
+<details class="m-languages m-drop">
+    <summary class="m-languages__trigger" title="{{ trans(key='navbarSelectLanguage', lang=lang) }}">
+        <span class="visually-hidden">{{ trans(key="navbarSelectLanguage", lang=lang) }} · </span>
+        <bdi>{% if full %}{{ <meridian.locale code={lang} /> }}{% elif lang == "zh-Hant" %}繁中{% elif lang == "zh" %}简中{% else %}{{ lang | upper }}{% endif %}</bdi>
+        {{ <meridian.chevron /> }}
+    </summary>
+    <div class="m-popup m-languages__options">
+        {% for code in ["en","de","es","fr","he","ja","ko","ru","zh","zh-Hant"] %}
+            {% set target = "" %}
+            {% if code in available %}{% set target = path %}{% endif %}
+            <a href="{{ get_url(path=target, lang=code, trailing_slash=true) }}" hreflang="{{ code }}"{% if code == lang and code in available %} aria-current="page"{% endif %}{% if code in available %} data-edition-link{% endif %}>
+                <bdi lang="{{ code }}">{{ <meridian.locale code={code} /> }}</bdi>
+                {% if code not in available %}
+                    <small>{{ trans(key="footerHome", lang=lang) }}</small>
+                {% elif lang == code %}
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m2 8 4 4 8-8"/></svg>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</details>
+{% endcomponent meridian.languages %}
+{% component meridian.locale(code) %}{% if code == "en" %}English{% elif code == "de" %}Deutsch{% elif code == "es" %}Español{% elif code == "fr" %}Français{% elif code == "he" %}עברית{% elif code == "ja" %}日本語{% elif code == "ko" %}한국어{% elif code == "ru" %}Русский{% elif code == "zh" %}简体中文{% else %}繁體中文{% endif %}{% endcomponent meridian.locale %}
+{% component meridian.link(path, text, lang="en", english=false, here=none, suffix="") %}
+{%- set loc = lang -%}{% if english %}{% set loc = "en" %}{% endif %}
+<a href="{{ get_url(path=path, lang=loc, trailing_slash=true) }}{{ suffix }}"{% if here == path and loc == lang %} aria-current="page"{% endif %}{% if loc != lang %} hreflang="en"{% endif %}>{{ text }}{% if loc != lang %} <small lang="en" dir="ltr">EN</small>{% endif %}</a>
+{% endcomponent meridian.link %}
+
+{% component meridian.play(lang="en") %}
+<button type="button" class="m-play m-icon" data-play="{{ trans(key='audioPlay',lang=lang) }}" data-pause="{{ trans(key='audioPause',lang=lang) }}" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9Z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+{% endcomponent meridian.play %}
+
+{# Give each script its own line. In Hebrew the native sequence runs from
+   right to left, while the Latin range keeps the order A, B, C. #}
+{% component meridian.letters(alphabet, all_label="") %}
+{% for latin in [false, true] %}
+    <div class="m-letters__range"{% if latin %} dir="ltr"{% endif %}>
+        {%- for group in alphabet -%}
+            {%- set label = group[0] -%}
+            {%- set is_latin = label is matching(pat="^([A-Z]+|0–9)$") -%}
+            {%- if latin == is_latin -%}
+                {%- if all_label -%}
+                    <a dir="auto" href="#index-{{ loop.index }}" data-initial="{{ label }}">{{ label }}</a>
+                {%- else -%}
+                    <a dir="auto" href="#letter-{{ label }}">{{ label }}</a>
+                {%- endif -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- if latin and all_label -%}
+            <button type="button" class="js-only" dir="auto" data-all aria-pressed="false">{{ all_label }}</button>
+        {%- endif -%}
+    </div>
+{% endfor %}
+{% endcomponent meridian.letters %}
+
+{# A root-relative link in rendered Markdown is a publication link by
+   default. Respect explicit editions, absolute citations, downloads and
+   document fragments. Unknown or untranslated destinations stay intact. #}
+{%- component meridian.prose_links(html, lang, @_routes) -%}
+    {%- if lang == "en" or '<a href="/' not in html -%}
+        {{- html | safe -}}
+    {%- else -%}
+        {%- set chunks = html | split(pat='<a href="/') -%}
+        {{- chunks | first | safe -}}
+        {%- for chunk in chunks[1:] -%}
+            {%- set target = chunk | split(pat='"') | first -%}
+            {#- A heading identifier can change between translations. Keep
+                explicit fragments in their source edition and identify its
+                language even when the URL carries a verse or a query. -#}
+            {%- set key = target | split(pat="#") | first | split(pat="?") | first | trim_end(pat="/") -%}
+            {%- set editions = _routes?[key] or [] -%}
+            {%- if lang in editions and "#" not in target and "?" not in target -%}
+                <a href="/{{ lang }}/{{ chunk | safe }}
+            {%- elif "en" in editions -%}
+                <a hreflang="en" href="/{{ chunk | safe }}
+            {%- else -%}
+                <a href="/{{ chunk | safe }}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+{%- endcomponent meridian.prose_links -%}
+
+{%- component meridian.local_path(path, lang, @_routes) -%}
+    {%- set key = path | trim_start(pat="/") | trim_end(pat="/") -%}
+    {%- if lang != "en" and lang in (_routes?[key] or []) -%}/{{ lang }}{%- endif -%}
+    {{- path | safe -}}
+{%- endcomponent meridian.local_path -%}

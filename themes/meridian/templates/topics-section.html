@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set file = "data/graph/topics.json" %}
+{% if detected_lang != "en" %}{% set file = "data/graph/topics." ~ detected_lang ~ ".json" %}{% endif %}
+{% set data = load_data(path=file, required=false) or load_data(path="data/graph/topics.json") %}
+{% set labels = load_data(path="data/meridian-research.json") %}
+{% set strings = labels[detected_lang] %}
+{% set names = ["topicsKindThemes", "topicsKindTraditions", "topicsKindFigures", "topicsKindMethods", "topicsKindSciences", "topicsKindFuture"] %}
+<div class="research" data-directory>
+    <header class="research__head">
+        <div class="research__intro">
+            <h1 id="page-title">{{ section.title }}</h1>
+            <p data-ai-summary>{{ section.description }}</p>
+        </div>
+        <a class="research__action" href="{{ <i18n_url.content path='graph' lang={detected_lang} /> | safe }}"{% if detected_lang not in _routes.graph %} hreflang="en"{% endif %}>
+            {{ trans(key="topicsSeeGraph", lang=detected_lang) }}{% if detected_lang not in _routes.graph %} <small lang="en">EN</small>{% endif %}
+            {{ <meridian.arrow /> }}
+        </a>
+    </header>
+
+    <div class="research__grid">
+        <nav class="research__nav" aria-label="{{ strings.contents }}">
+            <span class="m-label">{{ strings.contents }}</span>
+            {% for kind in data.kinds %}
+            {% set name = trans(key=names | nth(n=loop.index0), lang=detected_lang) %}
+            {% set group_pages = [p for p in section.pages if data.topics?[p.extra?.topic]?.kind == kind] %}
+            {% if group_pages %}
+            <a href="#topics-{{ kind }}">{{ name }} <small>{{ group_pages | length }}</small></a>
+            {% endif %}
+            {% endfor %}
+        </nav>
+        <div>
+            <div class="research__tools js-only">
+                <label class="research__query">
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+                        <circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path>
+                    </svg>
+                    <input type="search" autocomplete="off" aria-label="{{ strings.topics }}" aria-controls="research-results" placeholder="{{ strings.topics }}">
+                </label>
+                <span role="status" aria-atomic="true">{{ section.title }} <bdi data-result-count>{{ section.pages | length }}</bdi></span>
+                <button type="button" data-filter-clear hidden>{{ trans(key="filterClear", lang=detected_lang) }}</button>
+            </div>
+            <div id="research-results">
+                {% for kind in data.kinds %}
+                {% set group_pages = [p for p in section.pages if data.topics?[p.extra?.topic]?.kind == kind] %}
+                {% if group_pages %}
+                <section class="research__group" aria-labelledby="topics-{{ kind }}">
+                    <h2 id="topics-{{ kind }}" tabindex="-1">{{ trans(key=names | nth(n=loop.index0), lang=detected_lang) }}</h2>
+                    <ul class="research__topics">
+                        {% for p in group_pages %}
+                        {% set t = data.topics[p.extra.topic] %}
+                        <li>
+                            <a href="{{ p.permalink | escape_xml | safe }}">
+                                <h3>{{ t.name }} {{ <meridian.arrow /> }}</h3>
+                                <p>{{ t.description }}</p>
+                                <small>{{ t.count }} {{ <topics.plural n={t.count} one={trans(key="topicPagesOne", lang=detected_lang)} few={trans(key="topicPagesFew", lang=detected_lang)} many={trans(key="topicPagesMany", lang=detected_lang)} lang={detected_lang} /> }}{% if t.source_count %} · {{ t.source_count }} {{ <topics.plural n={t.source_count} one={trans(key="topicSourcesOne", lang=detected_lang)} few={trans(key="topicSourcesFew", lang=detected_lang)} many={trans(key="topicSourcesMany", lang=detected_lang)} lang={detected_lang} /> }}{% endif %}</small>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <div class="research__empty" hidden>
+                <h2>{{ trans(key="searchEmptyTitle", lang=detected_lang) }}</h2>
+                <button type="button" data-filter-clear>{{ trans(key="filterClear", lang=detected_lang) }}</button>
+                <button type="button" data-filter-site>{{ trans(key="navbarSearchSite", lang=detected_lang) }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ get_url(path='js/section-filter.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='js/meridian-research.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

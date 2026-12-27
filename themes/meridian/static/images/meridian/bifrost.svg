@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <!-- Keep the seven stops in the order used by the footer aurora. The
+       repeated first stop closes the loop, one full band per viewport
+       of this image. No intrinsic aspect ratio, even on a 3px rule. -->
+  <defs>
+    <linearGradient id="band" spreadMethod="repeat" x2=".5">
+      <stop stop-color="#fde4cf"/>
+      <stop offset=".143" stop-color="#f1c0e8"/>
+      <stop offset=".286" stop-color="#cfbaf0"/>
+      <stop offset=".429" stop-color="#a3c4f3"/>
+      <stop offset=".571" stop-color="#90dbf4"/>
+      <stop offset=".714" stop-color="#98f5e1"/>
+      <stop offset=".857" stop-color="#b9fbc0"/>
+      <stop offset="1" stop-color="#fde4cf"/>
+    </linearGradient>
+    <linearGradient id="gleam" spreadMethod="repeat" x2=".5">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#fff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="down" xlink:href="#band" x2="0" y2=".5"/>
+    <linearGradient id="down-light" xlink:href="#gleam" x2="0" y2=".5"/>
+  </defs>
+  <style>
+    /* One band passes every 50s. A paler reflection drifts against it.
+       Both update on the same 100ms beat. */
+    @keyframes across { to { transform: translateX(-100%); } }
+    @keyframes along { to { transform: translateY(-100%); } }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      rect { animation: across 50s steps(500) -7.5s infinite; }
+      rect + rect { animation: across 16s steps(160) infinite reverse; }
+      #vertical rect { animation-name: along; }
+    }
+    /* Keep both animations running. WebKit can restart a shared image
+       on every paint if its fragment toggles display. */
+    #vertical { visibility:hidden; }
+    #vertical:target { visibility:visible; }
+    #vertical:target + g { visibility:hidden; }
+  </style>
+  <g id="vertical">
+    <rect width="100%" height="200%" fill="url(#down)"/>
+    <rect width="100%" height="200%" fill="url(#down-light)"/>
+  </g>
+  <g>
+    <rect width="200%" height="100%" fill="url(#band)"/>
+    <rect width="200%" height="100%" fill="url(#gleam)"/>
+  </g>
+</svg>

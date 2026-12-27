@@ -1,0 +1,53 @@
+{# On a slow connection the requested line may arrive seconds before the
+   end of the volume. Follow a plain verse anchor while the parser works.
+   The full reader handles other address formats and saved preferences. #}
+<script>
+(() => {
+    const initial = location.hash;
+    if (!/^#c\d+p\d+(?:-[\w-]+)?$/.test(initial)) return;
+    const content = document.currentScript.parentElement;
+    const id = initial.slice(1);
+    const events = new AbortController();
+    const {signal} = events;
+    const interrupt = () => {
+        if (location.hash === initial) content.dataset.movedFrom = initial;
+        events.abort();
+    };
+    for (const name of ['wheel', 'touchmove', 'pointerdown', 'keydown']) {
+        addEventListener(name, interrupt, {passive:true, signal});
+    }
+    addEventListener('DOMContentLoaded', () => events.abort(), {once:true, signal});
+
+    function locate() {
+        if (signal.aborted || document.readyState !== 'loading' || location.hash !== initial) return;
+        const row = document.getElementById(id);
+        if (!row?.querySelector('.library-book__para-translation')?.textContent.trim()) {
+            requestAnimationFrame(locate);
+            return;
+        }
+        // Near the final verse the browser can anchor to the sidebar
+        // below it. New material then pushes the target out of view.
+        // Resume native anchoring as soon as the reader takes control.
+        const root = document.documentElement;
+        root.setAttribute('data-verse-arriving', '');
+        signal.addEventListener('abort', () => root.removeAttribute('data-verse-arriving'), {once:true});
+        row.setAttribute('data-arriving', '');
+        // Opening another chapter can replace an estimated height above
+        // the target. Keep the address lined up until the reader takes over.
+        const align = () => row.scrollIntoView({behavior:'instant',block:'start'});
+        align();
+        if (!window.ResizeObserver) return;
+        let top = row.getBoundingClientRect().top;
+        const changes = new ResizeObserver(() => requestAnimationFrame(() => {
+            if (signal.aborted || document.readyState !== 'loading' || location.hash !== initial) return;
+            if (Math.abs(row.getBoundingClientRect().top - top) > 2 || top > innerHeight * .4) {
+                align();
+                top = row.getBoundingClientRect().top;
+            }
+        }));
+        changes.observe(content);
+        signal.addEventListener('abort', () => changes.disconnect(), {once:true});
+    }
+    requestAnimationFrame(locate);
+})();
+</script>

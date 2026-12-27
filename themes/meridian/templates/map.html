@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set map_ages = load_data(path="data/map/ages.json") %}
+{% set map_nodes = load_data(path="data/map/nodes.json") %}
+{% set earth_clusters = load_data(path="data/map/earth-nodes.json") %}
+{% set map_notes = load_data(path="data/map/notes.json") %}
+{% set map_i18n = load_data(path="data/map/i18n.json") %}
+{% set map_copy = map_i18n[detected_lang] %}
+
+<div class="map-page" id="map-page" data-map-root data-active-age="age-of-aquarius">
+
+    <header class="map-hero">
+        <h1 class="map-hero__title" id="map-title" tabindex="-1">{{ page?.title }}</h1>
+        <a class="map-index-link" href="#map-index">{{ _ui.mapIndex }} <span aria-hidden="true">↓</span></a>
+            <div class="map-zoom-controls" role="group" aria-label="{{ map_copy.zoomControlsAria }}">
+                <div class="map-zoom-controls__group">
+                {#- The graph has its own page now (/graph/); the old in-map mode and its
+                    ?view=graph links redirect there. -#}
+                <a class="map-zoom-controls__button map-zoom-controls__button--graph" href="{{ <i18n_url.content path='graph' lang={detected_lang} /> | safe }}" aria-label="{{ map_copy.graphToggle }}" title="{{ map_copy.graphToggle }}">
+                    {% include "partials/icons/lucide-waypoints.html" %}
+                </a>
+                <button class="map-zoom-controls__button map-zoom-controls__button--poster" id="map-poster-toggle" type="button" aria-pressed="false" aria-label="{{ map_copy.posterToggle }}" title="{{ map_copy.posterToggle }}">
+                    {% include "partials/icons/feather-image.html" %}
+                </button>
+                </div>
+                <div class="map-zoom-controls__group">
+                <button class="map-zoom-controls__button" aria-controls="map-stage" id="map-zoom-out" type="button" aria-label="{{ trans(key='mapZoomOut', lang=detected_lang) }}" title="{{ trans(key='mapZoomOut', lang=detected_lang) }}">
+                    {% include "partials/icons/lucide-zoom-out.html" %}
+                </button>
+                <button class="map-zoom-controls__button" aria-controls="map-stage" id="map-zoom-in" type="button" aria-label="{{ trans(key='mapZoomIn', lang=detected_lang) }}" title="{{ trans(key='mapZoomIn', lang=detected_lang) }}">
+                    {% include "partials/icons/lucide-zoom-in.html" %}
+                </button>
+                </div>
+            </div>
+    </header>
+    {% set_global labelled_nodes = [] %}
+    <section class="map-shell" aria-labelledby="map-title">
+        <div class="map-layout">
+            <div class="map-stage" id="map-stage" dir="ltr" tabindex="0" role="group" aria-label="{{ map_copy.svgTitle }}">
+                <svg
+                    class="map-canvas"
+                    viewBox="0 0 1668 2388"
+                    preserveAspectRatio="xMidYMid meet"
+                    role="group"
+                    aria-labelledby="map-svg-title map-svg-desc"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <title id="map-svg-title">{{ map_copy.svgTitle }}</title>
+                    <desc id="map-svg-desc">{{ map_copy.svgDescription }}</desc>
+
+                    <defs>
+                        <radialGradient id="map-earth-glow" cx="50%" cy="18%" r="82%">
+                            <stop offset="0%" stop-color="var(--map-earth-glow-a)" stop-opacity="0.75" />
+                            <stop offset="100%" stop-color="var(--map-earth-glow-b)" stop-opacity="0.08" />
+                        </radialGradient>
+                        <clipPath id="map-earth-clip">
+                            <circle cx="834" cy="2174.6" r="699.59" />
+                        </clipPath>
+                        <filter id="map-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="var(--map-shadow)" flood-opacity="0.18" />
+                        </filter>
+                        {% for age in map_ages %}
+                        <path id="map-age-arc-{{ age.id }}" d="{{ age.label_path }}" />
+                        {% endfor %}
+                        <path id="map-genesis-arc" d="M 1273.3 876.66 A 566.78 349.55 140.39 0 0 1352.45 620.31" />
+                        <path id="map-humanity-arc" d="M 487.42 740.7 A 565.52 351.5 135.78 0 1 692.7 528.62" />
+                        <path id="map-today-arc" d="m 871.28 1266.9 a 565.52 351.5 135.78 0 0 62.35 -34" />
+                        <path id="map-golden-arc" d="m 1022.75 1170.71 c 6.81 -5.42 13.56 -10.95 20.23 -16.58 2.8 -2.36 5.58 -4.74 8.36 -7.14 13.47 -11.66 26.63 -23.74 39.43 -36.22" />
+                    </defs>
+
+                    <rect class="map-canvas__bg" x="0" y="0" width="1668" height="2388" />
+                    <rect class="map-canvas__frame" x="134.4" y="213.4" width="1399.2" height="1961.2" />
+                    <a class="map-brand-link" href="{{ get_url(path='wiki/wheel-of-heaven/', lang=detected_lang, trailing_slash=true) }}" data-map-title="Wheel of Heaven">
+                        <title>Wheel of Heaven</title>
+                        {% include "partials/brand/map-title.html" %}
+                    </a>
+
+                    <g class="map-stars" aria-hidden="true">
+                        <circle cx="214" cy="306" r="1.6" />
+                        <circle cx="386" cy="328" r="1.1" />
+                        <circle cx="294" cy="454" r="1.2" />
+                        <circle cx="172" cy="626" r="1.4" />
+                        <circle cx="496" cy="266" r="1.4" />
+                        <circle cx="606" cy="442" r="1.1" />
+                        <circle cx="660" cy="298" r="1.2" />
+                        <circle cx="792" cy="252" r="1.3" />
+                        <circle cx="934" cy="322" r="1.1" />
+                        <circle cx="1105" cy="270" r="1.5" />
+                        <circle cx="1200" cy="248" r="1.1" />
+                        <circle cx="1346" cy="298" r="1.3" />
+                        <circle cx="1268" cy="600" r="1.2" />
+                        <circle cx="1432" cy="568" r="1.4" />
+                        <circle cx="1495" cy="276" r="1.2" />
+                        <circle cx="1550" cy="446" r="1.1" />
+                        <circle cx="164" cy="956" r="1.3" />
+                        <circle cx="300" cy="1054" r="1.1" />
+                        <circle cx="1548" cy="930" r="1.5" />
+                        <circle cx="1418" cy="1114" r="1.1" />
+                        <circle cx="230" cy="1360" r="1.2" />
+                        <circle cx="470" cy="1356" r="1.4" />
+                        <circle cx="1214" cy="1304" r="1.2" />
+                        <circle cx="1460" cy="1430" r="1.4" />
+                        <circle cx="350" cy="1780" r="1.1" />
+                        <circle cx="198" cy="1956" r="1.4" />
+                        <circle cx="1118" cy="1438" r="1.1" />
+                        <circle cx="1340" cy="1380" r="1.3" />
+                        <circle cx="1524" cy="1852" r="1.2" />
+                        <circle cx="1500" cy="2052" r="1.2" />
+                    </g>
+
+                    <g class="map-sun" aria-hidden="true">
+                        <path class="map-sun__disc" d="m 767.96264,1478.0916 a 70.77565,69.257317 0 0 1 21.43515,-82.2764 70.77565,69.257317 0 0 1 86.7694,-0.1273 70.77565,69.257317 0 0 1 21.68701,82.2133" />
+                        <text class="map-rim-label map-rim-label--lead" x="834" y="1396" text-anchor="middle">{{ map_copy.sunLabel }}</text>
+                        <text class="map-rim-label map-rim-label--script" x="834" y="1409" text-anchor="middle">SOL</text>
+                        <text class="map-rim-label map-rim-label--script" x="834" y="1422" text-anchor="middle">日</text>
+                        <circle class="map-sun__venus-dot" cx="834" cy="1430.7" r="2.2" />
+                    </g>
+
+                    <circle class="map-moon" cx="834" cy="1196.3" r="30.3" aria-hidden="true" />
+
+                    <g class="map-venus" aria-hidden="true">
+                        <circle class="map-venus__dot" cx="1008.6" cy="1339.3" r="7.6" />
+                    </g>
+
+                    <g class="map-earth" role="img" aria-label="{{ map_copy.earthLabel }}">
+                        <circle class="map-earth__atmosphere" cx="834" cy="2174.6" r="726" />
+                        <g clip-path="url(#map-earth-clip)">
+                            <image
+                                href="{{ config.extra.cdn_url | escape_xml | safe }}/images/earth/earth-ocean-blue.webp"
+                                x="134"
+                                y="1474.6"
+                                width="1400"
+                                height="1400"
+                                preserveAspectRatio="xMidYMid slice"
+                                class="map-earth__image"
+                            />
+                            <circle class="map-earth__shade" cx="834" cy="2174.6" r="699.59" />
+                        </g>
+                        <circle class="map-earth__horizon" cx="834" cy="2174.6" r="699.59" />
+                    </g>
+
+                    <g class="map-rim-marks">
+                        <g class="map-rim-block" aria-hidden="true">
+                            <text class="map-rim-label map-rim-label--script" x="603" y="1480" text-anchor="middle">天 𒀭</text>
+                            <text class="map-rim-label map-rim-label--lead" x="603" y="1506" text-anchor="middle">{{ map_copy.skyLabel }}</text>
+                        </g>
+                        <a class="map-rim-block map-rim-block--link" href="{{ get_url(path='wiki/living-earth/', lang=detected_lang, trailing_slash=true) }}"
+                           data-map-title="{{ map_copy.earthWord }}">
+                            <title>{{ map_copy.earthWord }}</title>
+                            <text class="map-rim-label map-rim-label--lead" x="1045" y="1521" text-anchor="middle">{{ map_copy.earthWord }}</text>
+                            <text class="map-rim-label map-rim-label--script" x="1045" y="1537" text-anchor="middle">地 𒆠 🜨</text>
+                        </a>
+                    </g>
+
+                    <g class="map-earth-connectors" id="map-earth-connectors" aria-hidden="true"></g>
+
+                    <g class="map-earth-navigation" role="group" aria-label="{{ map_copy.earthThemesAria }}">
+                        {% for cluster in earth_clusters %}
+                        <g class="map-earth-cluster map-earth-cluster--{{ cluster.color }} map-earth-cluster--{{ cluster.id }}" data-earth-cluster="{{ cluster.id }}">
+                            {% for node in cluster.nodes %}
+                            {% set node_label = map_copy.earthNodes?[node.id] %}
+                            <a
+                                class="map-earth-node map-earth-node--{{ cluster.color }} map-earth-node--{{ node.emphasis or 'normal' }}"
+                                href="{{ <i18n_url.content path={node.href} lang={detected_lang} /> | safe }}"
+                                data-earth-node-id="{{ node.id }}"
+                                data-earth-node-ages="{{ node.ages | join(sep=',') }}"
+                                data-earth-node-x="{{ node.x }}"
+                                data-earth-node-y="{{ node.y }}"
+                                data-map-title="{{ node_label }}"
+                                data-map-summary="{{ (node.summary or "") | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}"
+                                transform="translate({{ node.x }} {{ node.y }})"
+                            >
+                                <title>{{ node_label | replace(from="\n", to=" ") }}</title>
+                                <text class="map-earth-node__label" text-anchor="{{ node.anchor or 'middle' }}" y="5">
+                                    {%- for line in node_label | split(pat="\n") -%}
+                                    <tspan x="0" {% if not loop.first %}dy="1.25em"{% endif %}>{{ line }}</tspan>
+                                    {%- endfor -%}
+                                </text>
+                            </a>
+                            {% endfor %}
+                        </g>
+                        {% endfor %}
+                    </g>
+
+                    <g class="map-strip" aria-hidden="true">
+                        {% for word in map_copy.strip %}
+                        <text class="map-strip__word{% if loop.index == 3 %} map-strip__word--lead{% endif %}" x="{{ 434 + (loop.index0 * 160) }}" y="2160" text-anchor="middle">{{ word }}</text>
+                        {% endfor %}
+                    </g>
+
+                    {#- Below the equator: the Earth's lower band was bare photo. Two shelves
+                        generated from the content itself, so they stay current — the
+                        library's traditions with live book counts, and the open datasets.
+                        Rows are laid out evenly across the chord of the disc at their depth. -#}
+                    {% set shelf_catalog = load_data(path="data/library/catalog.json") %}
+                    {#- Tera has no object literals: keep the shown traditions as parallel lists. -#}
+                    {% set_global shelf_trads = [] %}{% set_global shelf_names = [] %}{% set_global shelf_counts = [] %}
+                    {% for t in shelf_catalog.traditions %}
+                        {% set t_n = [it for it in shelf_catalog.books if it.tradition == t.id] | length %}
+                        {% if t_n > 0 %}
+                        {% set t_name = t.name?[detected_lang] or t.name?.en %}
+                        {% set_global shelf_trads = [...shelf_trads, t.id] %}
+                        {% set_global shelf_names = [...shelf_names, t_name] %}
+                        {% set_global shelf_counts = [...shelf_counts, t_n] %}
+                        {% endif %}
+                    {% endfor %}
+                    {% set shelf_total = shelf_catalog.books | length %}
+                    {% set ds_section = get_section(path="datasets/_index.md", lang=config.default_language) %}
+                    {% set ds_pages = ds_section.pages | sort(attribute="title") %}
+                    {#- Flow layout: estimate each label's width (chars × 7.4 at 14px +
+                        count + gap), wrap rows at the chord width, centre each row. -#}
+                    {% set shelf_max = 1220 %}
+                    {% set_global shelf_row = 0 %}{% set_global shelf_cur = 0 %}
+                    {% set_global shelf_rows = [] %}{% set_global shelf_offs = [] %}{% set_global shelf_widths = [] %}
+                    {% for t_id in shelf_trads %}
+                        {% set t_name = shelf_names[loop.index0] %}
+                        {% set t_len = t_name | length %}{% set t_w = t_len * 7.4 + 52 %}
+                        {% if shelf_cur + t_w > shelf_max %}{% set_global shelf_widths = [...shelf_widths, shelf_cur] %}{% set_global shelf_row = shelf_row + 1 %}{% set_global shelf_cur = 0 %}{% endif %}
+                        {% set_global shelf_rows = [...shelf_rows, shelf_row] %}
+                        {% set_global shelf_offs = [...shelf_offs, shelf_cur] %}
+                        {% set_global shelf_cur = shelf_cur + t_w %}
+                    {% endfor %}
+                    {% set_global shelf_widths = [...shelf_widths, shelf_cur] %}
+                    <g class="map-shelves" role="group" aria-label="{{ map_copy.shelves?.library }} · {{ map_copy.shelves?.datasets }}">
+                        <a class="map-shelf__caption" href="{{ get_url(path='library/', lang=detected_lang, trailing_slash=true) }}" transform="translate(834 2206)">
+                            <text text-anchor="middle">{{ map_copy.shelves?.library }} · {{ shelf_total }} {{ map_copy.shelves?.texts }}</text>
+                        </a>
+                        {% for t_id in shelf_trads %}
+                        {% set t_name = shelf_names[loop.index0] %}{% set t_n = shelf_counts[loop.index0] %}
+                        {% set row = shelf_rows[loop.index0] %}
+                        {% set row_w = shelf_widths[row] %}
+                        {% set x = 834 - row_w / 2 + shelf_offs[loop.index0] + 15 %}
+                        {% set row_y = 2232 + row * 24 %}
+                        <a class="map-shelf__item map-shelf__item--library" href="{{ get_url(path='library/', lang=detected_lang, trailing_slash=true) }}#tradition-{{ t_id }}" transform="translate({{ x }} {{ row_y }})" data-map-title="{{ t_name }}">
+                            <title>{{ t_name }} — {{ t_n }} {{ map_copy.shelves?.texts }}</title>
+                            <text text-anchor="start">{{ t_name }}<tspan class="map-shelf__count" dx="5">{{ t_n }}</tspan></text>
+                        </a>
+                        {% endfor %}
+                        {% set ds_top = 2232 + (shelf_row + 1) * 24 + 12 %}
+                        <a class="map-shelf__caption" href="{{ get_url(path='datasets/', trailing_slash=true) }}" transform="translate(834 {{ ds_top }})">
+                            <text text-anchor="middle">{{ map_copy.shelves?.datasets }} · {{ map_copy.shelves?.datasetsNote }}</text>
+                        </a>
+                        {% set n_ds = ds_pages | length %}{% set ds_half = n_ds / 2 %}{% set ds_cols = ds_half | round(method="ceil") | int %}
+                        {% for d in ds_pages %}
+                        {% set row_f = loop.index0 / ds_cols %}{% set row = row_f | round(method="floor") | int %}
+                        {% set col = loop.index0 - row * ds_cols %}
+                        {% set x = 254 + (col + 0.5) * (1160 / ds_cols) %}
+                        <a class="map-shelf__item map-shelf__item--data" href="{{ d.permalink | safe }}" transform="translate({{ x }} {{ ds_top + 25 + row * 23 }})" data-map-title="{{ d.title }}">
+                            <title>{{ d.title }}</title>
+                            <text text-anchor="middle">{{ d.title | replace(from="Wheel of Heaven ", to="") }}</text>
+                        </a>
+                        {% endfor %}
+                    </g>
+
+                    <ellipse class="map-rim" cx="834" cy="864.7" rx="671.35" ry="414.05" transform="rotate(140.39 834 864.7)" aria-hidden="true" />
+
+                    {% include "partials/map/constellations.html" %}
+
+                    <g class="map-ages" role="group" aria-label="{{ map_copy.agesAria }}">
+                        {% for age in map_ages %}
+                        <a
+                            class="map-age map-age--{{ age.color }}{% if age.id == 'age-of-aquarius' %} is-active{% endif %}"
+                            href="{{ get_url(path=age.href, lang=detected_lang, trailing_slash=true) }}"
+                            data-map-age="{{ age.id }}"
+                            data-map-title="{{ map_copy.ages?[age.id] }}"
+                            data-map-summary="{{ (age.summary or "") | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}"
+                            data-map-point-x="{{ age.x }}"
+                            data-map-point-y="{{ age.y }}"
+                        >
+                            <title>{{ map_copy.ages?[age.id] }} — {{ age.dates }}</title>
+                            <path class="map-age__hit" d="{{ age.path }}" />
+                            <path class="map-age__segment" d="{{ age.path }}" />
+                        </a>
+                        <a
+                            class="map-age-label"
+                            href="{{ get_url(path=age.href, lang=detected_lang, trailing_slash=true) }}"
+                            data-map-age="{{ age.id }}"
+                            data-map-title="{{ map_copy.ages?[age.id] }}"
+                            data-map-summary="{{ (age.summary or "") | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}"
+                        >
+                            <text class="map-age-label__name">
+                                <textPath href="#map-age-arc-{{ age.id }}" startOffset="50%" text-anchor="middle">{{ map_copy.ages?[age.id] }}</textPath>
+                            </text>
+                        </a>
+                        <text class="map-age-stamp" data-map-age="{{ age.id }}" x="{{ age.stamp?.x }}" y="{{ age.stamp?.y }}" transform="rotate({{ age.stamp?.rotate }})" aria-hidden="true">{{ age.stamp?.text }}</text>
+                        {% endfor %}
+                    </g>
+
+                    <g class="map-genesis" aria-hidden="false">
+                        <path class="map-genesis__arc" d="M 1273.3 876.66 A 566.78 349.55 140.39 0 0 1352.45 620.31" aria-hidden="true" />
+                        <text class="map-genesis__arc-label" aria-hidden="true">
+                            <textPath href="#map-genesis-arc" startOffset="50%" text-anchor="middle">{{ map_copy.sixDays }}</textPath>
+                        </text>
+                        {% for age in map_ages %}
+                        {% if age.day_box %}
+                        <g class="map-day" data-map-age="{{ age.id }}" aria-hidden="true">
+                            <rect class="map-day__box" x="{{ age.day_box?.x }}" y="{{ age.day_box?.y }}" width="{{ age.day_box?.w }}" height="{{ age.day_box?.h }}" rx="2" />
+                            <text class="map-day__label" x="{{ age.day_box?.x + age.day_box?.w / 2 }}" y="{{ age.day_box?.y + age.day_box?.h / 2 + 5 }}" text-anchor="middle">{{ map_copy.days?[age.id] }}</text>
+                        </g>
+                        {% endif %}
+                        {% endfor %}
+                        <a class="map-genesis-box" href="{{ get_url(path='wiki/genesis/', lang=detected_lang, trailing_slash=true) }}" data-map-title="{{ map_copy.genesisTitle }}">
+                            <title>{{ map_copy.genesisTitle }}</title>
+                            <rect class="map-genesis-box__frame" x="1104.6" y="951.7" width="114" height="48.1" rx="2" />
+                            <text class="map-genesis-box__kicker" x="1161.6" y="966" text-anchor="middle">{{ map_copy.genesisKicker }}</text>
+                            <text class="map-genesis-box__title" x="1161.6" y="983" text-anchor="middle">{{ map_copy.genesisTitle }}</text>
+                            <text class="map-genesis-box__hebrew" x="1161.6" y="996" text-anchor="middle">{{ map_copy.genesisHebrew }}</text>
+                        </a>
+                    </g>
+
+                    <g class="map-humanity" aria-hidden="true">
+                        <path class="map-humanity__guide" d="M 487.42 740.7 A 565.52 351.5 135.78 0 1 692.7 528.62" />
+                        <text class="map-humanity__label">
+                            <textPath href="#map-humanity-arc" startOffset="50%" text-anchor="middle">{{ map_copy.humanSpecies }}</textPath>
+                        </text>
+                        <text class="map-humanity__label map-humanity__label--today">
+                            <textPath href="#map-today-arc" startOffset="50%" text-anchor="middle">{{ map_copy.today }}</textPath>
+                        </text>
+                    </g>
+
+                    <a class="map-golden" href="{{ get_url(path='wiki/golden-age/', lang=detected_lang, trailing_slash=true) }}" data-map-title="{{ map_copy.goldenAge }}">
+                        <title>{{ map_copy.goldenAge }}</title>
+                        <path class="map-golden__guide" d="m 1022.75 1170.71 c 6.81 -5.42 13.56 -10.95 20.23 -16.58 2.8 -2.36 5.58 -4.74 8.36 -7.14 13.47 -11.66 26.63 -23.74 39.43 -36.22" aria-hidden="true" />
+                        <text class="map-golden__label">
+                            <textPath href="#map-golden-arc" startOffset="50%" text-anchor="middle">{{ map_copy.goldenAge }}</textPath>
+                        </text>
+                    </a>
+
+                    <a class="map-core" href="{{ get_url(path='wiki/precession/', lang=detected_lang, trailing_slash=true) }}" data-map-title="{{ map_copy.coreKicker }} {{ map_copy.coreLine1 }} {{ map_copy.coreLine2 }}">
+                        <title>{{ map_copy.coreKicker }} {{ map_copy.coreLine1 }} {{ map_copy.coreLine2 }}</title>
+                        <ellipse class="map-core__ring" cx="834" cy="869.3" rx="62.9" ry="38.8" transform="rotate(140.39 834 869.3)" />
+                        <text class="map-core__title" x="834" y="856" text-anchor="middle">{{ map_copy.coreKicker }}</text>
+                        <text class="map-core__kicker" x="834" y="872" text-anchor="middle">{{ map_copy.coreLine1 }}</text>
+                        <text class="map-core__title" x="834" y="888" text-anchor="middle">{{ map_copy.coreLine2 }}</text>
+                    </a>
+
+                    <g class="map-notes" aria-hidden="true">
+                        {% for note in map_notes %}
+                        {% set note_text = map_copy.notes?[note.id] %}
+                        <text
+                            class="map-note map-note--{{ note.size }}{% if note.style %} map-note--{{ note.style }}{% endif %}"
+                            x="{{ note.x }}" y="{{ note.y }}"
+                            text-anchor="{{ note.anchor }}"
+                        >
+                            {%- for line in note_text | split(pat="\n") -%}
+                            <tspan x="{{ note.x }}" {% if not loop.first %}dy="1.3em"{% endif %}>{{ line }}</tspan>
+                            {%- endfor -%}
+                        </text>
+                        {% endfor %}
+                    </g>
+
+                    <g class="map-nodes" role="group" aria-label="{{ map_copy.nodesAria }}">
+                        {% for node in map_nodes %}
+                        {% set node_title = "" %}
+                        {% set node_summary = node.summary %}
+                        {% if node.label_key %}
+                            {% set node_title = map_copy.nodeLabels?[node.label_key] %}
+                        {% else %}
+                            {% set node_page_slug = node.href | trim_end(pat="/") %}
+                            {% set node_page_path = node_page_slug ~ ".md" %}
+                            {% if detected_lang != "en" %}
+                                {% set node_page_path = detected_lang ~ "/" ~ node_page_path %}
+                            {% endif %}
+                            {% set node_page = get_page(path=node_page_path, lang=config.default_language) %}
+                            {% set node_title = node_page.title %}
+                            {% set node_summary = node_page.description %}
+                        {% endif %}
+                        {% set_global labelled_nodes = [...labelled_nodes, node_title] %}
+                        <a
+                            class="map-node map-node--{{ node.type }} map-node--priority-{{ node.priority }}{% if node.age == 'age-of-aquarius' or node.age == 'core' %} is-related{% endif %}"
+                            href="{{ <i18n_url.content path={node.href} lang={detected_lang} /> | safe }}"
+                            data-node-id="{{ node.id }}"
+                            data-node-age="{{ node.age }}"
+                            data-node-type="{{ node.type }}"
+                            data-map-title="{{ node_title }}"
+                            data-map-summary="{{ (node_summary or "") | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}"
+                            transform="translate({{ node.x }} {{ node.y }})"
+                        >
+                            <title>{{ node_title | replace(from="\n", to=" ") }}</title>
+                            <text class="map-node__label" text-anchor="{{ node.anchor }}" y="5">
+                                {%- for line in node_title | split(pat="\n") -%}
+                                <tspan x="0" {% if not loop.first %}dy="1.25em"{% endif %}>{{ line }}</tspan>
+                                {%- endfor -%}
+                            </text>
+                        </a>
+                        {% endfor %}
+                    </g>
+
+                    <g class="map-elohim-vignette">
+                        <g class="map-elohim-vignette__planets" aria-hidden="true">
+                            <ellipse cx="1358.5" cy="1208.9" rx="17" ry="17.2" class="map-elohim-vignette__planet" />
+                            <ellipse cx="1374.5" cy="1221.6" rx="6.7" ry="6.7" class="map-elohim-vignette__planet map-elohim-vignette__planet--filled" />
+                            <ellipse cx="1399" cy="1188.4" rx="9.8" ry="9.8" class="map-elohim-vignette__planet map-elohim-vignette__planet--filled" />
+                        </g>
+                        <a class="map-elohim-vignette__link" href="{{ get_url(path='wiki/elohim/', lang=detected_lang, trailing_slash=true) }}" data-map-title="Elohim" data-node-age="core">
+                            <title>Elohim</title>
+                            <text class="map-elohim-vignette__script" x="1455" y="1243" text-anchor="middle">𒀭</text>
+                            <text class="map-elohim-vignette__translit" x="1455" y="1257" text-anchor="middle">i-lum</text>
+                            <text class="map-elohim-vignette__name" x="1455" y="1272" text-anchor="middle">ELOHIM</text>
+                            <text class="map-elohim-vignette__hebrew" x="1455" y="1287" text-anchor="middle">אֱלֹהִים</text>
+                            <text class="map-elohim-vignette__sub" x="1455" y="1300" text-anchor="middle">{{ map_copy.celestials }}</text>
+                        </a>
+                    </g>
+
+                    {% include "partials/map/icons.html" %}
+                </svg>
+
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<section class="map-index" aria-labelledby="map-index">
+    <header class="m-intro">
+        <h2 id="map-index" tabindex="-1">{{ _ui.mapIndex }}</h2>
+        <p data-ai-summary="true">{{ page?.description }}</p>
+    </header>
+    <div class="map-index__columns">
+        {% for age in map_ages %}
+        <div>
+            <h3><a href="{{ get_url(path=age.href,lang=detected_lang,trailing_slash=true) }}">{{ map_copy.ages?[age.id] }}</a></h3>
+            <ul role="list">
+            {% for node in map_nodes %}
+                {% if node.age == age.id %}
+                    <li><a href="{{ <i18n_url.content path={node.href} lang={detected_lang} /> | safe }}">{{ labelled_nodes | nth(n=loop.index0) }}</a></li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+        <div>
+            <h3>{{ map_copy.nodesAria }}</h3>
+            <ul role="list">
+                {% for node in map_nodes %}
+                    {% if node.age == "core" %}<li><a href="{{ <i18n_url.content path={node.href} lang={detected_lang} /> | safe }}">{{ labelled_nodes | nth(n=loop.index0) }}</a></li>{% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+        <div>
+            <h3>{{ map_copy.earthThemesAria }}</h3>
+            <ul role="list">
+                {% for cluster in earth_clusters %}
+                    {% for node in cluster.nodes %}
+                    <li><a href="{{ <i18n_url.content path={node.href} lang={detected_lang} /> | safe }}">{{ map_copy.earthNodes?[node.id] }}</a></li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <a class="map-index-link" href="#map-title">{{ _ui.mapBack }} <span aria-hidden="true">↑</span></a>
+</section>
+<script src="{{ get_url(path='js/map-native.js', cachebust=true) | safe }}" defer></script>
+<script>if (/[?&]view=graph\b/.test(location.search)) location.replace("{{ <i18n_url.content path='graph' lang={detected_lang} /> | safe }}");</script>
+{% endblock content %}
+
+{# Breadcrumbs render in the footer's brand column, under the description
+   (base.html `trail` block → partials/footer.html) — on phones the top of a
+   page belongs to the title. #}

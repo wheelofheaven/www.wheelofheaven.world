@@ -1,0 +1,40 @@
+<!-- Schema.org FAQPage - For pages with FAQ sections -->
+{% if page.extra.faq_groups %}
+{% set_global faq_items = [] %}
+{% for group in page.extra.faq_groups %}
+    {% for item in group.items %}
+        {% set_global faq_items = [...faq_items, item] %}
+    {% endfor %}
+{% endfor %}
+{% elif page.extra.faq %}
+{% set_global faq_items = page.extra.faq %}
+{% endif %}
+
+{% if faq_items %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "{{ current_url | safe }}#faq",
+  "url": {{ current_url | json_encode | safe }},
+  "inLanguage": {{ detected_lang | json_encode | safe }},
+  "mainEntity": [
+    {% for item in faq_items %}
+    {
+      "@type": "Question",
+      "name": {{ item.question | json_encode | safe }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item.answer | markdown | striptags | trim | json_encode | safe }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  "isPartOf": {
+    "@type": "WebPage",
+    "@id": {{ (current_url ~ "#webpage") | json_encode | safe }},
+    "name": {{ page.title | json_encode | safe }}
+  }
+}
+</script>
+{% endif %}

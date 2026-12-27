@@ -1,0 +1,71 @@
+<!-- Schema.org ScholarlyArticle - For Explainer pages with references -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "{{ current_url | safe }}",
+  "headline": {{ page?.title | json_encode | safe }},
+  "description": {{ _seo_text | json_encode | safe }},
+  "abstract": {{ _seo_text | json_encode | safe }},
+  "url": "{{ current_url | safe }}",
+  {% if og_image_url %}
+  "image": {{ og_image_url | json_encode | safe }},
+  {% endif %}
+  {% if page?.extra?.category %}
+  "articleSection": {{ page?.extra?.category | json_encode | safe }},
+  "keywords": {{ (page?.extra?.keywords or [page.extra.category]) | json_encode | safe }},
+  {% endif %}
+  "author": {% include "partials/schema/author.html" %},
+  "mainEntityOfPage": {"@id": {{ (current_url ~ "#webpage") | json_encode | safe }}},
+  "publisher": {
+    "@type": "Organization",
+    "@id": {{ (config.extra.organization_id or config.base_url ~ '/#organization') | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }}
+    {% if config.extra.logo %},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ get_url(path=config.extra.logo) | json_encode | safe }}
+    }
+    {% endif %}
+  },
+  {% if page?.date %}
+  "datePublished": "{{ page?.date | date(format='%Y-%m-%d') }}",
+  {% endif %}
+  {% if page?.updated %}
+  "dateModified": "{{ page?.updated | date(format='%Y-%m-%d') }}",
+  {% endif %}
+  {% if page?.reading_time %}
+  "timeRequired": "PT{{ page?.reading_time }}M",
+  {% endif %}
+  {% if page?.extra?.references %}
+  "citation": [
+    {% for ref in page?.extra?.references %}
+    {
+      "@type": "CreativeWork",
+      "name": {{ ((ref.title or ref.id) or '') | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | json_encode | safe }}
+      {% if ref.author %},
+      "author": {
+        "@type": "Person",
+        "name": {{ ref.author | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | json_encode | safe }}
+      }
+      {% endif %}
+      {% if ref.publication %},
+      "publisher": {{ ref.publication | json_encode | safe }}
+      {% endif %}
+      {% if ref.date %},
+      "datePublished": {{ ref.date | json_encode | safe }}
+      {% endif %}
+      {% if ref.url %},
+      "url": {{ ref.url | json_encode | safe }}
+      {% elif ref.id %},
+      "identifier": {{ ref.id | json_encode | safe }}
+      {% endif %}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "inLanguage": "{{ detected_lang }}",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+}
+</script>

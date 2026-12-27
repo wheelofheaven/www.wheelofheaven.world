@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set labels = load_data(path="data/meridian-research.json") %}
+{% set strings = labels[detected_lang] or labels.en %}
+{# A new dataset remains visible even before an editor assigns a group. #}
+{% set groups = labels.en.groups %}
+{% set_global listed = [] %}
+{% for group in groups %}{% set_global listed = [...listed, ...group.entries] %}{% endfor %}
+{% set rest = [p.slug for p in section.pages if p.slug not in listed] %}
+{% if rest %}{% set groups = [...groups, {"id":"additional", "name":"More datasets", "entries":rest}] %}{% endif %}
+<div class="research" data-directory>
+    <header class="research__head">
+        <div class="research__intro">
+            <h1>{{ section.title }}</h1>
+            <p data-ai-summary>{{ strings.datasets or labels.en.datasets }}</p>
+        </div>
+        <a class="research__action" href="{{ get_url(path='topics/open-data', lang=detected_lang, trailing_slash=true) }}">Read about open data {{ <meridian.arrow /> }}</a>
+    </header>
+    <div class="research__grid">
+        <nav class="research__nav" aria-label="{{ strings.contents }}">
+            <span class="m-label">{{ strings.contents }}</span>
+            {% for group in groups %}
+            {% set items = [p for p in section.pages if p.slug in group.entries] %}
+            {% if items %}<a href="#datasets-{{ group.id }}">{{ group.name }} <small>{{ items | length }}</small></a>{% endif %}
+            {% endfor %}
+        </nav>
+        <div>
+            <div class="research__tools js-only">
+                <label class="research__query">
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+                        <circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path>
+                    </svg>
+                    <input type="search" autocomplete="off" aria-label="Search datasets" aria-controls="research-results" placeholder="Find a dataset or file format">
+                </label>
+                <span role="status" aria-atomic="true">{{ section.title }} <bdi data-result-count>{{ section.pages | length }}</bdi></span>
+                <button type="button" data-filter-clear hidden>{{ trans(key="filterClear", lang=detected_lang) }}</button>
+            </div>
+            <div id="research-results">
+                {% for group in groups %}
+                {% set items = [p for p in section.pages if p.slug in group.entries] %}
+                {% if items %}
+                <section class="research__group" aria-labelledby="datasets-{{ group.id }}">
+                    <h2 id="datasets-{{ group.id }}" tabindex="-1">{{ group.name }}</h2>
+                    <ul class="research__works">
+                        {% for p in items %}
+                        <li>
+                            <a href="{{ p.permalink | escape_xml | safe }}">
+                                <div>
+                                    <h3>{{ p.title }}</h3>
+                                    <small>
+                                        {% set formats = [d.format for d in p.extra.downloads] %}
+                                        {% for type in formats | unique %}
+                                        {% if type == "application/graphml+xml" %}GraphML{% else %}{{ type | split(pat="/") | last | upper }}{% endif %}{% if not loop.last %} · {% endif %}
+                                        {% endfor %}
+                                        {% if p.extra.license %} · {{ p.extra.license }}{% endif %}
+                                        {% if p.extra.updated %} · <time datetime="{{ p.extra.updated }}">{{ p.extra.updated }}</time>{% endif %}
+                                    </small>
+                                    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+                                </div>
+                                {{ <meridian.arrow /> }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <div class="research__empty" hidden>
+                <h2>{{ trans(key="searchEmptyTitle", lang=detected_lang) }}</h2>
+                <button type="button" data-filter-clear>{{ trans(key="filterClear", lang=detected_lang) }}</button>
+                <button type="button" data-filter-site>{{ trans(key="navbarSearchSite", lang=detected_lang) }}</button>
+            </div>
+            <nav class="research__related" aria-label="Data repositories">
+                <div>
+                    <span class="m-label">Repositories</span>
+                    <a href="https://huggingface.co/wheelofheaven">Hugging Face</a>
+                    <a href="https://www.kaggle.com/zarazinsfuss">Kaggle</a>
+                    <a href="https://api.wheelofheaven.world/v1/">JSON API</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<script src="{{ get_url(path='js/section-filter.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='js/meridian-research.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

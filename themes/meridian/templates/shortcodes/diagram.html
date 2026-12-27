@@ -1,0 +1,53 @@
+{#
+  diagram component — inlines a hand-authored, theme-aware SVG figure,
+  localized to the page's language when a translated variant exists.
+
+  Usage (inline form — the component takes no body):
+    {{ <diagram name="precession" caption="…" alt="…" /> }}
+    {{ <diagram name="great-year" hero={true} caption="…" alt="…" /> }}
+
+  hero=true sets the figure as the page's lead image: a larger plate with
+  the prism glow, bleeding to the screen edge on phones. Place a hero
+  diagram first in the body, right under the page header.
+
+  Localization: the SVGs are generated per language by
+  themes/meridian/tools/gen_diagrams.py from diagram-strings/{lang}.json and
+  live at static/diagrams/{name}.{lang}.svg (English is the bare {name}.svg
+  fallback). This component loads the localized variant when present and
+  falls back to English otherwise, so a page in any language shows the
+  right labels. The SVG is inlined (not <img>-embedded) so it inherits the
+  page's theme colours via the .diagram SCSS component and recolours on the
+  light/dark toggle.
+#}
+{% component diagram(name, hero=false, caption="", alt="") %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+{%- set lang = <page_lang /> -%}
+{%- set _base = "themes/meridian/static/diagrams/" ~ name -%}
+{%- set svg = load_data(path=_base ~ "." ~ lang ~ ".svg", required=false, format="plain") -%}
+{%- if not svg -%}
+    {%- set svg = load_data(path=_base ~ ".svg", format="plain") -%}
+{%- endif -%}
+{#- Optional phone variant ({name}-narrow…svg), swapped in by a media query. -#}
+{%- set _nbase = _base ~ "-narrow" -%}
+{%- set narrow = load_data(path=_nbase ~ "." ~ lang ~ ".svg", required=false, format="plain") -%}
+{%- if not narrow -%}
+    {%- set narrow = load_data(path=_nbase ~ ".svg", required=false, format="plain") -%}
+{%- endif -%}
+{%- set _hero = hero -%}
+<figure class="diagram diagram--{{ name }}{% if _hero %} diagram--hero{% endif %}{% if narrow %} diagram--has-narrow{% endif %}"{% if alt %} aria-label="{{ alt }}"{% endif %}>
+    <div class="diagram__plate">
+        <div class="diagram__canvas{% if narrow %} diagram__canvas--wide{% endif %}">
+            {{ svg | safe }}
+        </div>
+        {%- if narrow %}
+        <div class="diagram__canvas diagram__canvas--narrow" aria-hidden="true">
+            {{ narrow | safe }}
+        </div>
+        {%- endif %}
+    </div>
+    {% if caption %}
+    <figcaption class="diagram__caption">{{ caption | markdown(inline=true) | safe }}</figcaption>
+    {% endif %}
+</figure>
+{% endfilter %}
+{% endcomponent diagram %}

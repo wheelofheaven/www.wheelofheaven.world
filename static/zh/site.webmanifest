@@ -1,0 +1,109 @@
+{
+  "name": "Wheel of Heaven",
+  "short_name": "Wheel",
+  "description": "独立研究地球生命由类人母文明设计的假说及人类未来的可能性，公开原始资料、证据和方法，让读者检验、质疑并继续研究。",
+  "version": "1.0.0",
+  "start_url": "/zh/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "lang": "zh",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "news",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-wide-zh.jpg",
+      "sizes": "1280x920",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Wheel of Heaven · 如果《创世记》中的众神是一个文明呢？"
+    },
+    {
+      "src": "/images/screenshot-narrow-zh.jpg",
+      "sizes": "412x900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Wheel of Heaven · 如果《创世记》中的众神是一个文明呢？"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "图书馆",
+      "url": "/zh/library/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "文章",
+      "url": "/zh/articles/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "百科",
+      "url": "/zh/wiki/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "从这里开始",
+      "url": "/zh/start/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

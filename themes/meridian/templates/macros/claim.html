@@ -1,0 +1,21 @@
+{#- Inline claim marker — the epistemic label on ONE assertion.
+
+    Shared by shortcodes/claim.html (`<claim>` in content) and the
+    Genesis reader (macros/genesis.html, claim-labelled segments), so both
+    print the same markup and claim-notes.js / _claim-inline.scss serve both.
+
+    type  direct | framework | inferred | speculative
+    text  the assertion, ALREADY rendered HTML (the caller runs
+          `markdown(inline=true)`; this component prints it as-is)
+    lang  page language (labels and the method link)
+    id    optional core claim record, e.g. "woh-claim-0073"
+
+    The output is a single line with no surrounding whitespace: the component
+    used to print it inline in running prose, and a stray space or newline
+    would show between a claim and the punctuation after it. -#}
+{% component claim.inline(type, text, lang="en", id="") -%}
+{%- set t = type | capitalize -%}
+{%- set _label = trans(key='claimType' ~ t, lang=lang) -%}
+{%- set method = trans(key='navbarMethod', lang=lang) -%}
+<span class="claim claim--{{ type }}"><span class="claim__text">{{ text | safe }}</span><a class="claim__marker" href="{{ get_url(path='method/', lang=lang, trailing_slash=true) }}" data-claim-type="{{ type }}" data-claim-label="{{ _label }}" data-claim-desc="{{ trans(key='claimBadge' ~ t ~ 'Desc', lang=lang) }}" data-claim-method-label="{{ method }}" data-claim-close="{{ trans(key='close', lang=lang) }}"{% if id %} data-claim-id="{{ id }}"{% endif %} title="{{ _label }}"><span class="visually-hidden">{{ _label }} · {{ method }}</span></a></span>
+{%- endcomponent claim.inline %}

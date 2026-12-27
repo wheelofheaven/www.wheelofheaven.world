@@ -1,0 +1,45 @@
+{# Zola's language is the same for pages under /de/, /he/, etc. Use the
+   section path for the actual edition. The English root feed needs its own
+   selection because Zola limits the all-language collection before rendering
+   a feed, so filtering "pages" alone would leave gaps. #}
+{%- set locale = lang -%}
+{%- set feed_title = config.title or config.extra?.author or config.base_url -%}
+{%- set subtitle = config.description or feed_title -%}
+{%- set homepage = config.base_url ~ "/" -%}
+{%- set entries = [p for p in pages if p.date and not p.draft and not p.extra?.noindex] -%}
+{%- if section -%}
+    {%- set segment = section.path | trim_start(pat="/") | split(pat="/") | first -%}
+    {%- if segment in config.languages %}{% set locale = segment %}{% endif -%}
+    {%- set homepage = section.permalink -%}
+    {%- if section.title %}{% set feed_title = feed_title ~ " - " ~ section.title %}{% endif -%}
+    {%- set subtitle = section.description or subtitle -%}
+{%- else -%}
+    {%- set prefix = "" -%}
+    {%- if locale != config.default_language %}{% set prefix = locale ~ "/" %}{% endif -%}
+    {%- set root = get_section(path=prefix ~ "_index.md", lang=config.default_language) -%}
+    {%- set feed_title = config.title or root.title or feed_title -%}
+    {%- set homepage = root.permalink -%}
+    {%- set subtitle = root.description or subtitle -%}
+    {%- set candidates = [p for p in root.pages if p.date and not p.draft and not p.extra?.noindex] -%}
+    {%- for child in root.subsections -%}
+        {%- set segment = child | split(pat="/") | first -%}
+        {%- if prefix or segment not in config.languages -%}
+            {%- set group = get_section(path=child, lang=config.default_language) -%}
+            {# Include the site's nested collections, such as source traditions.
+               Transparent sections contribute their pages to their parent. #}
+            {%- set nested = [get_section(path=path, lang=config.default_language) for path in group.subsections] -%}
+            {%- for collection in [group, ...nested] -%}
+                {%- if not collection.transparent -%}
+                    {%- set_global candidates = [...candidates, ...[p for p in collection.pages if p.date and not p.draft and not p.extra?.noindex]] -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- set ordered = candidates | sort(attribute="permalink") | reverse | sort(attribute="date") | reverse -%}
+    {%- set settings = load_data(path="config.toml") -%}
+    {%- set limit = settings.feed_limit or ordered | length -%}
+    {%- set entries = ordered[:limit] -%}
+{%- endif -%}
+{%- set publisher = config.author or config.extra?.author or feed_title -%}
+{%- set dates = [p.updated or p.date for p in entries] | sort | reverse -%}
+{%- block feed %}{% endblock feed -%}

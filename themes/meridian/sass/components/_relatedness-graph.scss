@@ -1,0 +1,147 @@
+// components/_relatedness-graph.scss
+// Relatedness mini-graph (Decision 15, G3) — a bounded SVG "neighbourhood"
+// constellation rendered above the see_also list on wiki / article pages.
+// The see_also list remains the semantic / a11y / crawl backbone; this is the
+// visual companion. See templates/macros/relatedness-graph.html.
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+
+.relatedness-graph {
+    margin: 0 auto v.$spacing-lg;
+    max-width: 520px;
+
+    &__figure {
+        margin: 0;
+    }
+
+    // Link out to /map/?view=graph. The mini-graph is a crop of that graph,
+    // and nothing else on the page tells you the whole thing exists.
+    &__full {
+        display: block;
+        margin-top: v.$spacing-xs;
+        text-align: center;
+        font-size: v.$font-size-sm;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        transition: color v.$transition-base;
+
+        &:hover,
+        &:focus-visible {
+            color: c.$cyan-500;
+        }
+
+        &:hover .relatedness-graph__full-arrow {
+            transform: translateX(3px);
+        }
+    }
+
+    &__full-arrow {
+        display: inline-block;
+        margin-left: v.$spacing-2xs;
+        transition: transform v.$transition-base;
+    }
+
+    &__svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    // Three tiers of edge, matching the three tiers of node. The figure is a
+    // scoped view of the content graph, so weight has to fall off with
+    // distance from the subject or the second-degree web swamps everything.
+    &__edge {
+        stroke: c.$cyan-500;
+        fill: none;
+
+        // This entry's own links — the strongest line in the figure.
+        &--spoke {
+            stroke-width: 1.4;
+            opacity: 0.45;
+        }
+
+        // Links *among* its neighbours. Dashed so the two read apart where
+        // they cross; this is what stops the figure looking like a star.
+        &--chord {
+            stroke-width: 1.2;
+            stroke-dasharray: 5 3;
+            opacity: 0.36;
+        }
+
+        // The second-degree web. Deliberately near the threshold of
+        // visibility — it should register as texture, not as content.
+        &--outer {
+            stroke-width: 0.8;
+            stroke-dasharray: 5 3;
+            opacity: 0.09;
+        }
+    }
+
+    // Nodes fill with the page background (reliable in both themes) so they
+    // read as clean cyan-ringed "cut-out" nodes over the spokes.
+    &__dot {
+        fill: var(--color-background);
+        stroke: c.$cyan-500;
+        stroke-width: 2;
+        transition: fill v.$transition-base, stroke v.$transition-base;
+
+        &--center {
+            fill: c.$cyan-500;
+            stroke: c.$cyan-500;
+        }
+
+        // Second-degree nodes: unlabelled, unlinked, and quiet. They exist to
+        // give the neighbourhood a shape, not to be read individually.
+        &--context {
+            stroke-width: 1.2;
+            opacity: 0.5;
+        }
+    }
+
+    &__label {
+        fill: var(--color-text-muted);
+        // Knockout behind the glyphs: with an organic layout a label can end
+        // up over an edge, and this keeps it legible without moving nodes.
+        stroke: var(--color-background);
+        stroke-width: 2.5px;
+        paint-order: stroke;
+        font-size: 9.5px;
+        font-weight: 500;
+
+        // The drawing shrinks with the column: on a phone these are user
+        // units at about 0.7 of a pixel.
+        @media (max-width: 600px) {
+            font-size: 12.5px;
+        }
+        transition: fill v.$transition-base;
+
+        &--center {
+            // Sits below the centre dot, not inside it, so it needs page-
+            // background contrast rather than the on-dot cyan it used when
+            // the label was printed over the fill.
+            fill: var(--color-text);
+            font-size: 11px;
+            font-weight: 700;
+
+            @media (max-width: 600px) {
+                font-size: 14px;
+            }
+        }
+    }
+
+    &__node {
+        cursor: pointer;
+
+        &:hover .relatedness-graph__dot {
+            fill: c.$cyan-300;
+            stroke: c.$cyan-600;
+        }
+
+        &:hover .relatedness-graph__label {
+            fill: var(--color-text);
+            visibility: visible;
+        }
+    }
+}

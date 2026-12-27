@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+{% set ages = load_data(path="data/ages.json") %}
+{% set lexicon = load_data(path="data/ages.i18n.json") %}
+{% set names = lexicon[detected_lang] or lexicon.en %}
+{% set gallery = load_data(path="data/timeline-slides.json") %}
+{% set cdn = config.extra.cdn_url or "https://assets.wheelofheaven.world" %}
+{% set prefix = "" %}
+{% if detected_lang != "en" %}{% set prefix = detected_lang ~ "/" %}{% endif %}
+{% set preamble = get_page(path=prefix ~ "timeline/preamble.md", allow_missing=true) or get_page(path="timeline/preamble.md") %}
+{% set wheel = get_page(path=prefix ~ "timeline/the-wheel-keeps-turning.md", allow_missing=true) or get_page(path="timeline/the-wheel-keeps-turning.md") %}
+{% set observatory = get_url(path="timeline/chronology", lang=detected_lang, trailing_slash=true) %}
+{% set obs_labels = load_data(path="data/meridian-observatory.json") %}
+
+<div class="sequence m-frame">
+    <header class="sequence__intro" id="start">
+        <div>
+            <span class="m-label">{{ trans(key="timelineOverviewEyebrow", lang=detected_lang) }}</span>
+            <h1>{{ section.title }}</h1>
+            <p data-ai-summary="true">{{ _ui.agesNote }}</p>
+            <div class="sequence__actions">
+                <a href="{{ preamble.permalink | safe }}" class="m-button">{{ preamble.title }}{{ <meridian.arrow /> }}</a>
+                <a href="{{ observatory | safe }}">{{ trans(key="navbarObservatory", lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
+                {% set bibliography = <i18n_url.content path="timeline/bibliography" lang={detected_lang} /> %}
+                {% set english = detected_lang != "en" and bibliography == get_url(path="timeline/bibliography", trailing_slash=true) %}
+                {% set reading_labels = load_data(path="data/meridian-reading.json") %}
+                <a href="{{ bibliography | safe }}"{% if english %} hreflang="en"{% endif %}>{{ reading_labels[detected_lang].bibliography }}{% if english %}<small lang="en" dir="ltr">EN</small>{% endif %}{{ <meridian.arrow /> }}</a>
+            </div>
+        </div>
+        <div class="sequence__sky" data-sky>
+            <img src="{{ get_url(path='images/meridian/horizon.webp') }}" width="1920" height="1080" alt="" fetchpriority="high">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-film="{{ cdn | safe }}/videos/timeline/timeline-hero.webm"></video>
+            <a href="{{ observatory | safe }}#observatory" data-preview-open aria-haspopup="dialog">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10V3h7M14 3h7v7M21 14v7h-7M10 21H3v-7"/></svg>
+                {{ obs_labels[detected_lang].openSky }}
+            </a>
+            {{ <meridian.play lang={detected_lang} /> }}
+        </div>
+    </header>
+
+    {# Keep the chronology's original named and numbered anchors, independent of the overall chapter count. #}
+    <nav class="sequence__nav" aria-label="{{ trans(key='timelineNavLabel', lang=detected_lang) }}">
+        <span class="m-label">{{ _ui.chapterIndex }}</span>
+        <div>
+            {% for age in ages %}
+                {% set slug = age.link | split(pat="/") | last %}
+                {% set label = names[slug]?.name or lexicon.en[slug].name %}
+                <a href="#{{ slug }}" title="{{ label }}" aria-label="{{ label }}">
+                    {% if loop.first %}<span aria-hidden="true">✦</span>{% else %}{{ <zodiac.icon name={slug | replace(from='age-of-',to='')} size={23} /> }}{% endif %}
+                </a>
+            {% endfor %}
+            <a href="#wheel" title="{{ wheel.title }}" aria-label="{{ wheel.title }}"><span aria-hidden="true">∞</span></a>
+        </div>
+    </nav>
+    {% set chapters = ["preamble"] %}
+    {% for age in ages %}
+        {% set slug = age.link | split(pat="/") | last %}
+        {% set_global chapters = [...chapters, slug] %}
+    {% endfor %}
+    {% set chapters = [...chapters, "wheel"] %}
+    <ol class="sequence__chapters">
+        {% for slug in chapters %}
+            {% set frames = gallery[slug] %}
+            {% set target = slug %}
+            {% set dated = not loop.first and not loop.last %}
+            {% if loop.first %}
+                {% set heading = preamble.title %}
+                {% set copy = preamble.description %}
+            {% elif loop.last %}
+                {% set heading = wheel.title %}
+                {% set copy = wheel.description %}
+                {% set target = "the-wheel-keeps-turning" %}
+            {% else %}
+                {% set age = ages | nth(n=loop.index0 - 1) %}
+                {% set heading = names[slug]?.name or lexicon.en[slug].name %}
+                {% set copy = names[slug]?.event or lexicon.en[slug].event %}
+            {% endif %}
+            <li id="{{ slug }}" class="sequence__chapter">
+                {% if dated %}<span id="{{ loop.index0 - 1 }}" class="sequence__anchor"></span>{% endif %}
+                <div class="sequence__copy">
+                    {% if dated %}
+                        <span class="sequence__date m-label">
+                            {% if loop.index0 == 1 %}<span aria-hidden="true">✦</span>{% else %}{{ <zodiac.icon name={slug | replace(from='age-of-',to='')} size={21} /> }}{% endif %}
+                            {{ <years.span from={age.start} to={age.end} lang={detected_lang} /> }}
+                        </span>
+                    {% endif %}
+                    <h2 id="{{ slug }}-title">
+                        <a href="{{ get_url(path='timeline/' ~ target, lang=detected_lang, trailing_slash=true) }}">{{ heading }}{{ <meridian.arrow /> }}</a>
+                    </h2>
+                    <p>{{ copy }}</p>
+                </div>
+
+                {# One native lazy picture per chapter. Other views remain inert until requested. #}
+                <div class="sequence__art" role="group" aria-labelledby="{{ slug }}-title" data-scenes>
+                    <a class="sequence__scene" aria-label="{{ _ui.enlarge }} · {{ heading }}" href="{{ cdn | safe }}/images/{{ frames[0].src }}.webp">
+                        {% for frame in frames %}
+                            {% if not loop.first %}<template>{% endif %}
+                            <picture>
+                                <source type="image/avif" srcset="{{ cdn | safe }}/images/{{ frame.src }}_thumb.avif 400w, {{ cdn | safe }}/images/{{ frame.src }}.avif 1774w" sizes="(max-width: 51rem) 89vw, (max-width: 94rem) 36vw, 540px">
+                                <img loading="lazy" decoding="async" width="1774" height="887" src="{{ cdn | safe }}/images/{{ frame.src }}.webp" alt="{{ frame.alt }}" lang="en">
+                            </picture>
+                            {% if not loop.first %}</template>{% endif %}
+                        {% endfor %}
+                    </a>
+                    <div class="sequence__pager" hidden>
+                        <button class="m-icon" type="button" data-step="-1" aria-label="{{ _ui.previousImage }}">{{ <meridian.arrow /> }}</button>
+                        <span aria-live="polite" aria-atomic="true" dir="ltr">1 / {{ frames | length }}</span>
+                        <button class="m-icon" type="button" data-step="1" aria-label="{{ _ui.nextImage }}">{{ <meridian.arrow /> }}</button>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+    <dialog class="sequence__lightbox" aria-labelledby="scene-title">
+        <div class="sequence__bar">
+            <h2 id="scene-title">{{ trans(key="footerGallery", lang=detected_lang) }}</h2>
+            <form method="dialog"><button class="m-icon" aria-label="{{ trans(key='close', lang=detected_lang) }}" autofocus>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+            </button></form>
+        </div>
+        <div class="sequence__viewer"></div>
+        <div class="sequence__bar">
+            <p lang="en" dir="ltr" aria-live="polite"></p>
+            <div class="sequence__pager">
+                <button class="m-icon" data-step="-1" aria-label="{{ _ui.previousImage }}">{{ <meridian.arrow /> }}</button>
+                <span dir="ltr"></span>
+                <button class="m-icon" data-step="1" aria-label="{{ _ui.nextImage }}">{{ <meridian.arrow /> }}</button>
+            </div>
+        </div>
+    </dialog>
+</div>
+{% set sky_preview = true %}
+{% include "partials/observatory.html" %}
+<script defer src="{{ get_url(path='js/meridian-sky.js',cachebust=true) | safe }}"></script>
+<script defer src="{{ get_url(path='js/meridian-sequence.js',cachebust=true) | safe }}"></script>
+{% endblock content %}

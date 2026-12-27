@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{# Zola sitemap template - entries is provided by Zola with all pages and sections #}
+{# Skip noindexed pages and generated source-record stubs (extra.source_id):
+   keeping them out of the sitemap stops them diluting crawl budget and avoids
+   advertising URLs we mark noindex. Mirrors the robots logic in partials/seo.html.
+   Also skip machine-translated locales while the translation-dilution policy
+   is on (Decision 15 / H1.4). Zola does NOT expose config.extra to the sitemap
+   render context, so the locale list is inlined below — config.extra drives the
+   robots meta in partials/seo.html, and this mirrors it. When the policy is
+   lifted, revert BOTH: set config.extra.noindex_translations = false (robots)
+   AND remove the _is_translation guard here (sitemap). #}
+{% for sitemap_entry in entries %}
+{%- set _first_segment = (sitemap_entry.permalink | split(pat="/"))[3] -%}
+{%- set _is_translation = _first_segment in ["de", "es", "fr", "he", "ja", "ko", "ru", "zh", "zh-Hant"] -%}
+{# Zola's first pagination URL is an HTML redirect to the section root. #}
+{%- set _is_pagination_redirect = sitemap_entry.permalink is ending_with(pat='/page/1/') -%}
+{% if not sitemap_entry.extra?.noindex and not sitemap_entry.extra?.source_id and not _is_translation and not _is_pagination_redirect %}
+    <url>
+        <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
+        {% if sitemap_entry.updated %}
+        <lastmod>{{ sitemap_entry.updated | date(format="%Y-%m-%d") }}</lastmod>
+        {% endif %}
+        <changefreq>{% if sitemap_entry.permalink is containing(pat='/wiki/') %}monthly{% elif sitemap_entry.permalink is containing(pat='/timeline/') %}monthly{% elif sitemap_entry.permalink is containing(pat='/articles/') %}weekly{% elif sitemap_entry.permalink is containing(pat='/read/') %}monthly{% else %}weekly{% endif %}</changefreq>
+        <priority>{% if sitemap_entry.permalink is matching(pat="^https?://[^/]+/?$") %}1.0{% elif sitemap_entry.permalink is containing(pat='/read/') %}0.9{% elif sitemap_entry.permalink is containing(pat='/wiki/') %}0.7{% elif sitemap_entry.permalink is containing(pat='/timeline/') %}0.7{% elif sitemap_entry.permalink is containing(pat='/library/') %}0.7{% elif sitemap_entry.permalink is containing(pat='/articles/') %}0.6{% else %}0.5{% endif %}</priority>
+        {#- Add image if available in extra data -#}
+        {%- if sitemap_entry.extra?.image and sitemap_entry.extra?.image is containing(pat="/") -%}
+        <image:image>
+            <image:loc>{% if sitemap_entry.extra?.image is starting_with(pat="http") %}{{ sitemap_entry.extra?.image | escape_xml | safe }}{% else %}{{ get_url(path=sitemap_entry.extra?.image) | escape_xml | safe }}{% endif %}</image:loc>
+            {%- if sitemap_entry.extra?.image_alt -%}
+            <image:caption>{{ sitemap_entry.extra?.image_alt | escape_xml | safe }}</image:caption>
+            {%- endif -%}
+        </image:image>
+        {%- endif -%}
+    </url>
+{% endif %}
+{% endfor %}
+</urlset>

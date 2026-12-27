@@ -1,0 +1,27 @@
+{# All ten language entrances belong to one publication. The collection
+   links go to its available sections in the reader's selected language. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": {{ (config.base_url ~ "/#website") | json_encode | safe }},
+    "url": {{ (config.base_url ~ "/") | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }},
+    "alternateName": ["WoH", "Wheel of Heaven Project", "wheelofheaven.world"],
+    "description": {{ _site_description | json_encode | safe }},
+    "inLanguage": {{ _equiv | json_encode | safe }},
+    "publisher": {
+        "@type": "Organization",
+        "@id": {{ (config.extra.organization_id or config.base_url ~ "/#organization") | json_encode | safe }}
+    },
+    "hasPart": [
+        {% for _item in ["read","library","timeline","wiki","articles","news","sources","topics"] %}
+        {
+            "@type": "CollectionPage",
+            "url": {{ get_url(path=_item, lang=detected_lang, trailing_slash=true) | json_encode | safe }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ],
+    "isAccessibleForFree": true
+}
+</script>

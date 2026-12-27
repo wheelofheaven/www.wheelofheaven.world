@@ -1,0 +1,94 @@
+// Nav badge — small encircled count pinned to the corner of a nav control
+//
+// Used by continue-reading.js on the burger toggle (mobile) and
+// .navbar__reading-btn (desktop) to show how many open reading items
+// exist. Positioned with top/right only: a transform here would sit inside
+// the navbar's backdrop-filter subtree, and WebKit drops the glass effect
+// for any element with a transformed ancestor.
+//
+// Colours come from --color-badge-bg / --color-badge-text (themes/), not
+// from the palette directly, because the pair has to invert per theme.
+
+@use "../abstracts/variables" as v;
+
+.nav-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    // Theme-aware, and drawn from the *accent* family rather than an
+    // unrelated pink, so the count reads as part of the same UI as the
+    // links, focus rings and section chips: mint on the dark theme, mauve
+    // on the light one. The pair inverts per theme so the digit clears
+    // 4.5:1 and the chip clears the chrome behind it — a pale fill pops on
+    // the dark navbar but vanishes into the near-white light one.
+    color: var(--color-badge-text);
+    background-color: var(--color-badge-bg);
+    border-radius: v.$border-radius-full;
+    // The badge overlaps the icon it annotates, so without separation the
+    // two shapes merge into one blob. A ring in the page colour cuts it
+    // free and is what makes the count read as a distinct chip rather than
+    // part of the glyph.
+    box-shadow: 0 0 0 2px var(--color-background);
+    pointer-events: none;
+
+    &--visible {
+        display: flex;
+    }
+
+    // Inline variant — sits after the description text in the Read
+    // dropdown's reading-list row rather than pinned to a control's
+    // corner, so it opts out of the corner geometry. It keeps the family's
+    // pill shape and colour tokens: it is the same count, so it should be
+    // the same chip.
+    //
+    // The ring goes: it exists to cut the badge free from the glyph it
+    // overlaps, and inline in a text row there is nothing to cut it free
+    // from. `margin-inline-start` rather than `margin-left` so the gap
+    // follows the text direction without an RTL override.
+    &--inline {
+        position: static;
+        margin-inline-start: 0.375rem;
+        vertical-align: middle;
+        box-shadow: none;
+
+        // Outranks `--visible` (0,2,0 vs 0,1,0) so the badge joins the text
+        // flow rather than becoming a block-level flex item.
+        &.nav-badge--visible {
+            display: inline-flex;
+        }
+    }
+}
+
+// The badge anchors to the burger button, which is otherwise unpositioned.
+// Its desktop host, `.navbar__reading-btn`, sets `position: relative` in
+// layout/_navbar.scss as part of its own rule; the bookmark button inside
+// the burger overlay gets it from `.reading-list-toggle`.
+.navbar__mobile-toggle {
+    position: relative;
+}
+
+// Inside the burger overlay the host is a 44px bordered pill around a 22px
+// glyph, so the button's own corner sits well clear of the bookmark it
+// annotates — and a badge pinned there straddles the pill's rounded edge.
+// Bring it in to the icon's shoulder.
+.reading-list-toggle.navbar__bar-btn .nav-badge {
+    top: 4px;
+    right: 4px;
+}
+
+// While the menu is open, the count belongs to the bookmark button inside
+// it: the burger has turned into a close control, and a count riding an X
+// reads as "3 things to close". Hand the number over for as long as the
+// overlay is up rather than showing it twice on two different meanings.
+.navbar--mobile-expanded .navbar__mobile-toggle .nav-badge {
+    display: none;
+}

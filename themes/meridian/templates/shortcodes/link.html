@@ -1,0 +1,44 @@
+{% component link(url="", text="", title="", class="", target="", @config) -%}
+{%- set lang = <page_lang /> -%}
+{% set href = url %}
+{% set link_text = text %}
+{% set title_attr = title %}
+{% set classes = class %}
+{% set target_attr = target %}
+
+{# Determine if this is an external link #}
+{% set is_external = false %}
+{% if href %}
+  {% if href is starting_with(pat="http://") or href is starting_with(pat="https://") %}
+    {% if not (href is containing(pat=config.base_url)) %}
+      {% set_global is_external = true %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{# Handle internal links with proper i18n #}
+{% set final_url = href %}
+{% if not is_external and href %}
+  {# If we're on a non-default language page and the link is internal #}
+  {% if lang != config.default_language %}
+    {# Check if the link is relative (doesn't start with /) #}
+    {% if not (href is starting_with(pat="/")) %}
+      {% set_global final_url = "/" ~ lang ~ "/" ~ href %}
+    {% else %}
+      {# For absolute internal links, add language prefix if not already there #}
+      {% if not (href is starting_with(pat="/" ~ lang ~ "/")) and href != "/" %}
+        {% set_global final_url = "/" ~ lang ~ href %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{# Build the link #}
+<a href="{{ final_url | escape_xml | safe }}"
+   {% if title_attr %}title="{{ title_attr }}"{% endif %}
+   {% if classes %}class="{{ classes }}"{% endif %}
+   {% if is_external or target_attr %}target="{{ target_attr or "_blank" }}"{% endif %}
+   {% if is_external %}rel="noopener noreferrer"{% endif %}>
+  {{ link_text }}{% if is_external %} ↗{% endif %}
+</a>
+{%- endcomponent link %}

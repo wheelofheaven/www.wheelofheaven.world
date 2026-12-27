@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Wrap Greek text with <span class="greek">...</span> so it renders in the
-GFS Didot stack defined in the bifrost theme. Mirrors wrap-hebrew.py.
+GFS Didot stack defined in the Meridian theme. Mirrors wrap-hebrew.py.
 
 Greek Unicode ranges covered:
 - U+0370–U+03FF  Greek and Coptic (basic + monotonic)

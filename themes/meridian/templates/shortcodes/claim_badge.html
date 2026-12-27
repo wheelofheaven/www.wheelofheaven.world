@@ -1,0 +1,9 @@
+{#- Inline single claim-type badge, colored and fully expanded — the same
+    pill the claim-badge component renders, but usable inside markdown prose.
+    Usage:  {% <claim_badge type="direct"> %}   (direct|framework|inferred|speculative)
+    Reuses the shared claimType*/claimBadge*Char/Rest translation keys. -#}
+{% component claim_badge(type) -%}
+{%- set lang = <page_lang /> -%}
+{%- set t = type | capitalize -%}
+<span class="claim-badge claim-badge--{{ type }} claim-badge--active" role="img" aria-label="{{ trans(key='claimType' ~ t, lang=lang) }}"><span class="claim-badge__label" aria-hidden="true"><span class="claim-badge__char">{{ trans(key='claimBadge' ~ t ~ 'Char', lang=lang) }}</span><span class="claim-badge__rest">{{ trans(key='claimBadge' ~ t ~ 'Rest', lang=lang) }}</span></span></span>
+{%- endcomponent claim_badge %}

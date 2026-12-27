@@ -1,0 +1,11 @@
+{# Marks a text that is shown in English because the page language has none,
+   so that screen readers switch voice and right-to-left pages keep its
+   punctuation in place. `map` is a table of languages ({ en = "…", de = "…" }).
+
+     <p{{ <fallback.attrs map={book.descriptions} lang={detected_lang} /> }}>…</p>
+
+   `instead` is a second table, used where the first has nothing. #}
+{% component fallback.attrs(map, lang, instead=none) %}
+{%- if instead and instead[lang] -%}
+{%- elif lang != "en" and map and not map[lang] %} lang="en" dir="ltr" data-fallback{% endif -%}
+{% endcomponent fallback.attrs %}

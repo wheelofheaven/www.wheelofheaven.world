@@ -1,0 +1,10 @@
+{# The menu and search engines must agree on the editions that exist.
+   base.html supplies route (without the locale or slashes) and _equiv
+   from the same rendered-path manifest used by the language switcher. #}
+{% for locale in _equiv %}
+    {% set _alternate_url = get_url(path=route, lang=locale, trailing_slash=true) %}
+    {% if locale == config.default_language %}
+    <link rel="alternate" hreflang="x-default" href="{{ _alternate_url | escape_xml | safe }}">
+    {% endif %}
+    <link rel="alternate" hreflang="{{ locale }}" href="{{ _alternate_url | escape_xml | safe }}">
+{% endfor %}

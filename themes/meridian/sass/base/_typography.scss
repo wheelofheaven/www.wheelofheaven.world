@@ -1,0 +1,280 @@
+// Typography
+//
+// Font, line-height, and color for body text, headings, and more.
+
+
+
+// Per-script font pairings. Each non-Latin script gets its own
+// "body" + "display" pair — the analog of Firmament Sans (humanist body) plus
+// Space Grotesk (geometric display) used for Latin. The web fonts
+// themselves are loaded conditionally in `partials/fonts-css.html`
+// based on detected_lang; system-font fallbacks come after so the page
+// stays readable if the network drops the web font.
+//
+// Every CJK body stack starts with Firmament Sans. Firmament has no CJK
+// glyphs, so kana, kanji, hanzi and hangul fall through to the regional
+// face, while Latin and Cyrillic — navigation labels, brand words,
+// transliterations, the "Русский" entry in the language menu — stay in
+// the same face as on every other page. Without it the regional face
+// supplies them: Noto Sans JP's Cyrillic is full-width, so "Русский"
+// rendered wide and wrapped in the switcher (reported 2026-10-25).
+//
+// The regional faces are the reader's system fonts: the site ships no CJK
+// text fonts, and its Content-Security-Policy blocks font services. The
+// "Noto Sans JP/SC/TC/KR" faces we do ship hold three or four glyphs each,
+// for the language menu. They come last: listed first, they put a Noto 中 or
+// 文 into a sentence set in PingFang.
+$font-family-ja-system:
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic",
+    "Meiryo", "Noto Sans CJK JP", "Noto Sans JP";
+$font-family-zh-system:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Noto Sans SC";
+$font-family-zh-hant-system:
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC";
+$font-family-ko-system:
+    "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", "Noto Sans CJK KR",
+    "Noto Sans KR";
+
+$font-family-ja-body: "Firmament Sans", "Firmament Fallback", $font-family-ja-system, sans-serif;
+$font-family-ja-display: $font-family-ja-system, sans-serif;
+$font-family-zh-body: "Firmament Sans", "Firmament Fallback", $font-family-zh-system, sans-serif;
+$font-family-zh-hant-body: "Firmament Sans", "Firmament Fallback", $font-family-zh-hant-system, sans-serif;
+$font-family-ko-body: "Firmament Sans", "Firmament Fallback", $font-family-ko-system, sans-serif;
+$font-family-ko-display: $font-family-ko-system, sans-serif;
+
+// Chinese headings: a Song serif against the sans body.
+$font-family-zh-serif:
+    "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC";
+$font-family-zh-hant-serif:
+    "Songti TC", "PMingLiU", "Noto Serif CJK TC", "Source Han Serif TC";
+$font-family-ko-serif:
+    "AppleMyungjo", "Batang", "Nanum Myeongjo", "Noto Serif CJK KR";
+$font-family-zh-display: $font-family-zh-serif, serif;
+$font-family-zh-hant-display: $font-family-zh-hant-serif, serif;
+
+// Russian: Space Grotesk has no Cyrillic in any version, so headings take
+// their Cyrillic from Firmament Sans and keep Space Grotesk for Latin.
+$font-family-ru-display: "SpaceGrotesk", "Firmament Sans", "Firmament Fallback", "Segoe UI", sans-serif;
+
+// Backwards-compat aliases (other files still reference these names).
+$font-family-cjk-ja: $font-family-ja-body;
+$font-family-cjk-zh: $font-family-zh-body;
+$font-family-cjk-zh-hant: $font-family-zh-hant-body;
+$font-family-cjk-ko: $font-family-ko-body;
+
+// Hebrew font stack — Frank Ruhl Libre is the classic Hebrew text serif
+// (originally cut by Raphael Frank in 1908, modernized for the web by
+// Yanek Iontef). It pairs with the project's scholarly register and gives
+// Hebrew terms the gravitas of biblical/scriptural typography. Used
+// site-wide for both inline Hebrew (.hebrew, [lang="he"]) and any block
+// Hebrew passages.
+$font-family-hebrew:
+    "Frank Ruhl Libre",
+    "IBM Plex Serif",
+    "David Libre",
+    "Noto Serif Hebrew",
+    "Times New Roman",
+    serif;
+
+// Hebrew locale (`:lang(he)`) body + display stacks — the Hebrew analog of
+// the Firmament Sans / Space Grotesk pair used for Latin. Miriam Libre is a
+// monolinear Hebrew sans (Michal Sahar's revival of Raphael Frank's Miriam)
+// whose stems and typographic colour measure within a few per cent of
+// Firmament Sans at 400 and 700; see the companion proof at
+// https://firmament.wheelofheaven.world/companions/. Its @font-face is
+// bounded to the Hebrew blocks, so listing it first is safe: Latin words,
+// digits and punctuation skip it and come from the usual Latin faces.
+// Frank Ruhl Libre follows as the fallback for the few Hebrew codepoints
+// Miriam Libre lacks (sof pasuq, cantillation), then system Hebrew sans.
+//
+// Inline Hebrew *citations* inside other-language prose, and explicitly
+// tagged source text, keep $font-family-hebrew (the citation serif).
+$font-family-he-body:
+    "Miriam Libre",
+    "Firmament Sans", "Firmament Fallback",
+    "Frank Ruhl Libre",
+    "Arial Hebrew",
+    "Noto Sans Hebrew",
+    "Segoe UI",
+    sans-serif;
+$font-family-he-display:
+    "Miriam Libre",
+    "SpaceGrotesk",
+    "Frank Ruhl Libre",
+    "Arial Hebrew",
+    "Noto Sans Hebrew",
+    "Segoe UI",
+    sans-serif;
+
+// Arabic font stacks — two faces for two jobs, chosen in the Firmament
+// companion proof (https://firmament.wheelofheaven.world/companions/).
+// Cairo (Mohamed Gaber; Kufi-based, drawn as the companion to a geometric
+// Latin) measures 0.96× Firmament's stem with its alef on the cap height:
+// the interface and inline-citation face. Noto Naskh Arabic is the
+// reading face for extended text (the Hidden Words in the library),
+// where Naskh is kinder than Kufi. Both @font-faces are unicode-range
+// bounded to the Arabic blocks, so listing them in the main stacks is
+// safe: Latin never touches them, and they load only when Arabic is on
+// the page. Until 2026-10-25 the site shipped no Arabic web font at all.
+$font-family-arabic:
+    "Cairo",
+    "Noto Naskh Arabic",
+    "Geeza Pro",
+    "Segoe UI",
+    "Noto Sans Arabic",
+    sans-serif;
+$font-family-arabic-reading:
+    "Noto Naskh Arabic",
+    "Cairo",
+    "Geeza Pro",
+    "Segoe UI",
+    "Noto Naskh Arabic UI",
+    serif;
+
+// Greek font stack — GFS Didot is the Greek Font Society's revival of
+// Didot's Greek, the typeface used in critical editions of classical
+// Greek texts. Full polytonic coverage (breathings, accents, iota
+// subscripts). Cardo follows for italic/bold contexts GFS Didot doesn't
+// ship; Noto Serif is the universal polytonic safety net. Used site-wide
+// for inline Greek (.greek, [lang="grc"], [lang="el"]) — Greek terms
+// appear as citations across every language page, so the stack is loaded
+// always-on alongside Frank Ruhl Libre.
+$font-family-greek:
+    "GFS Didot",
+    "Cardo",
+    "Noto Serif",
+    "Times New Roman",
+    serif;
+
+// Cuneiform font stack — covers both Sumero-Akkadian cuneiform
+// (U+12000–U+1247F, Noto Sans Cuneiform) and Ugaritic alphabetic
+// cuneiform (U+10380–U+1039F, Noto Sans Ugaritic). Both are
+// self-hosted via _fonts.scss with bounded unicode-range so the
+// browser auto-picks the right face per codepoint and never loads
+// either file on pages that have no cuneiform. macOS and modern
+// Linux ship Apple Symbols / Noto fallbacks; older Windows lacks
+// system cuneiform fonts, so the self-hosted faces are what actually
+// guarantee consistent rendering. Used in library-book for the
+// parallel script display alongside transliteration (ETCSL for
+// Sumerian, Foster/Izre'el for Akkadian, KTU for Ugaritic).
+$font-family-cuneiform:
+    "Noto Sans Cuneiform",
+    "Noto Sans Ugaritic",
+    "Akkadian",
+    "Segoe UI Historic",
+    "Apple Symbols",
+    serif;
+
+// Main font stacks with comprehensive fallbacks.
+//
+// "GFS Didot", "Noto Sans IPA" and "Cairo" sit right after the primary
+// Latin font in every stack. All three @font-face declarations are
+// bounded by `unicode-range` (Greek codepoints for GFS Didot, IPA/Phonetic
+// blocks for Noto Sans IPA, the Arabic blocks for Cairo), so the browser
+// only consults them when a glyph in the corresponding range appears — inline Greek terms
+// (ἀποκάλυψις) and IPA pronunciations (/əˈpɒkəlɪpsɪs/) thus get the
+// right typeface automatically, without requiring `lang="grc"` or a
+// `.greek` class on every span. Latin text continues to come from the
+// primary font (Firmament Sans / SpaceGrotesk) because it appears first in the
+// stack and has the matching glyphs.
+//
+// The CJK part follows the page language (`:lang()` in _base.scss sets the
+// two properties). Han characters are shared between the languages, so with
+// one fixed order Chinese labels mixed a Japanese and a Chinese face within
+// a word (目录). The fallback is for quotations in every other language.
+$_cjk-sans: var(
+    --font-family-cjk-sans,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic",
+    "PingFang SC", "Microsoft YaHei"
+);
+$_cjk-serif: var(
+    --font-family-cjk-serif,
+    "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "SimSun"
+);
+$font-family-sans:
+    "Firmament Sans", "Firmament Fallback",
+    "GFS Didot",
+    "Noto Sans IPA",
+    "Cairo",
+    $_cjk-sans,
+    // Hebrew fallback
+    "Arial Hebrew",
+    // System defaults
+    -apple-system,
+    blinkmacsystemfont,
+    "Segoe UI",
+    roboto,
+    "Helvetica Neue",
+    arial,
+    "Noto Sans",
+    sans-serif,
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji";
+
+$font-family-serif:
+    "SpaceGrotesk",
+    "GFS Didot",
+    "Noto Sans IPA",
+    "Cairo",
+    $_cjk-serif,
+    // Hebrew
+    "Arial Hebrew",
+    "Noto Serif Hebrew",
+    // Standard serif
+    Georgia, Times, "Times New Roman", serif;
+
+$font-family-mono:
+    "iAWriterQuattroS",
+    // CJK labels use the sans: more readable at small sizes
+    $_cjk-sans,
+    var(--font-family-hebrew-label, "Arial Hebrew"),
+    // Standard monospace
+    sfmono-regular, menlo, monaco, consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+// Layer 3 — citation / scholarly serif (see docs/typography.md).
+// IBM Plex Serif carries the layer; non-Latin scripts fall through to
+// their own scholarly serif (Frank Ruhl Libre for Hebrew, GFS Didot
+// for Greek) which take over via unicode-range on inline citation
+// spans. CJK citation passages drop into Noto Serif / Songti / Mincho.
+$font-family-citation:
+    "IBM Plex Serif",
+    "Frank Ruhl Libre",
+    "GFS Didot",
+    "Noto Sans IPA",
+    "Noto Naskh Arabic",
+    // Original scripts of the library interlinear, each bounded by
+    // unicode-range in _fonts.scss (Coptic, Avestan, Ge'ez, Devanāgarī).
+    "Noto Sans Coptic",
+    "Noto Sans Avestan",
+    "Noto Serif Ethiopic",
+    "Noto Serif Devanagari",
+    // CJK serif for scriptural / classical passages
+    $_cjk-serif,
+    // Hebrew + Greek already covered above via Frank Ruhl Libre / GFS
+    // Didot at unicode-range level. Arial Hebrew is a final safety net.
+    "Arial Hebrew",
+    "Noto Serif Hebrew",
+    "Noto Serif",
+    // Standard serif system fallback
+    Georgia, Times, "Times New Roman", serif;
+
+$font-family-body: $font-family-sans;
+$font-family-lead: $font-family-serif;
+$font-family-tech: $font-family-mono;
+
+// Code proper (listings, BibTeX): the strictly monospaced iA Writer Mono S,
+// falling back through the duospace Quattro stack above it.
+$font-family-code: "iAWriterMonoS", $font-family-mono;
+
+$font-size-base: 1rem;
+$font-size-xl: $font-size-base * 1.375;
+$font-size-lg: $font-size-base * 1.25;
+$font-size-md: $font-size-base * 1.125;
+$font-size-sd: $font-size-base * 1;
+$font-size-sm: $font-size-base * 0.875;
+
+$font-weight-lg: 700;
+$font-weight-sd: 400;

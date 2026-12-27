@@ -1,0 +1,66 @@
+{# Author Profile Components for Blockquote Citations #}
+
+{# Component to render author profile in blockquote citation #}
+{% component author.author_profile(author_key, custom_name="", custom_title="") %}
+    {% set authors = load_data(path="authors.toml") %}
+    {% set author = authors.authors?[author_key] %}
+
+    {% if author %}
+        <div class="author-profile">
+            <img class="author-profile__avatar"
+                 src="{{ get_url(path=author.image) }}"
+                 alt="{{ author.name }}"
+                 loading="lazy"
+                 decoding="async"
+                 sizes="48px"
+                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+            <div class="author-profile__avatar author-profile__avatar--placeholder hidden">
+                {{ author.name | truncate(length=1, end="") | upper }}
+            </div>
+
+            <div class="author-profile__info">
+                <div class="author-profile__name">{{ author.name }}</div>
+                <div class="author-profile__title">{{ author.title }}</div>
+                {% if author.birth_year %}
+                <div class="author-profile__dates">
+                    {{ author.birth_year }}{% if author.death_year %} - {{ author.death_year }}{% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    {% elif custom_name %}
+        <div class="author-profile">
+            <div class="author-profile__avatar author-profile__avatar--placeholder">
+                {{ custom_name | truncate(length=1, end="") | upper }}
+            </div>
+            <div class="author-profile__info">
+                <div class="author-profile__name">{{ custom_name }}</div>
+                {% if custom_title %}
+                <div class="author-profile__title">{{ custom_title }}</div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <cite>{{ author_key }}</cite>
+    {% endif %}
+{% endcomponent author.author_profile %}
+
+{# Component to check if author exists in database #}
+{% component author.has_author(author_key) %}
+    {% set authors = load_data(path="authors.toml") %}
+    {% if authors.authors?[author_key] %}true{% else %}false{% endif %}
+{% endcomponent author.has_author %}
+
+{# Component to get author name by key #}
+{% component author.author_name(author_key) %}
+    {% set authors = load_data(path="authors.toml") %}
+    {% if authors.authors?[author_key] %}{{ authors.authors?[author_key]?.name }}{% else %}{{ author_key }}{% endif %}
+{% endcomponent author.author_name %}
+
+{# Component to create author profile component #}
+{% component author.author_cite(author_key, quote_text, custom_name="", custom_title="") %}
+    <blockquote>
+        <p>{{ quote_text | markdown | safe }}</p>
+        {{ <author.author_profile author_key custom_name custom_title /> }}
+    </blockquote>
+{% endcomponent author.author_cite %}

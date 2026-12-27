@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="about guide" aria-labelledby="about-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} block="about" id="about-title" lang={detected_lang} /> }}
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+            {% include "partials/guide-outline.html" %}
+        </aside>
+        <div class="guide__body">
+            {% if page.content %}<div class="about__content guide__prose">{{ page.content | safe }}</div>{% endif %}
+            {% if page.extra.commitments %}
+            <section class="about__commitments" aria-labelledby="commitments-title">
+                <h2 id="commitments-title">{{ trans(key="aboutCommitmentsTitle", lang=detected_lang) }}</h2>
+                <p>{{ trans(key="aboutCommitmentsIntro", lang=detected_lang) }}</p>
+                <ol class="about__commitment-list">
+                    {% for c in page.extra.commitments %}
+                    <li class="about__commitment" id="{{ c.slug }}">
+                        <h3>{{ c.title }}</h3>
+                        <p>{{ c.body }}</p>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+            {% endif %}
+            <footer class="about__footer guide__next">
+                <h2>{{ trans(key="aboutDiscussTitle", lang=detected_lang) }}</h2>
+                <p>{{ trans(key="aboutDiscussText", lang=detected_lang) }}</p>
+                <a class="guide__go" href="https://github.com/orgs/wheelofheaven/discussions" target="_blank" rel="noopener noreferrer">
+                    <span>{{ trans(key="aboutDiscussCta", lang=detected_lang) }}</span> {{ <meridian.arrow /> }}
+                </a>
+            </footer>
+        </div>
+    </div>
+</article>
+<script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

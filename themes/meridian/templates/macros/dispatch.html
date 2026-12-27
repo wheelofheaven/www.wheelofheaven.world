@@ -1,0 +1,134 @@
+{# Dispatch components — Newsroom
+
+   Render-helpers for the Newsroom section.
+
+   Usage:
+     {{ <dispatch.chip event_type={page?.extra?.event_type | default(value="")} /> }}
+     {{ <dispatch.card page /> }}
+
+   See .claude/rules/content-editing.md ("Newsroom Dispatches"). #}
+
+
+{# Chip — small pill labeling the page as a Newsroom dispatch.
+   Optionally tinted by event_type and stamped with the matching glyph. #}
+{% component dispatch.chip(event_type="", lang="en") %}
+<span class="dispatch-chip{% if event_type %} dispatch-chip--{{ event_type }}{% endif %}">
+    <span class="dispatch-chip__icon" aria-hidden="true">
+        {% if event_type %}{{ <section_icons.event_type slug={event_type} /> }}{% else %}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8z"></path></svg>{% endif %}
+    </span>
+    <span class="dispatch-chip__label">{{ trans(key="dispatchChipLabel", lang=lang) }}</span>
+</span>
+{% endcomponent dispatch.chip %}
+
+{# Attribution — Ground-News-style row of source-outlet pills + canon-link
+   pills used at the bottom of every dispatch card. Sources collapse to
+   unique outlet names; both columns cap at 4 with a "+N more" overflow
+   indicator. #}
+{% component dispatch.attribution(page, lang="en") %}
+{% set_global outlets = [] %}
+{% if page.extra.sources %}
+{% for s in page.extra.sources %}
+{% if s.outlet %}{% set_global outlets = [...outlets, s.outlet] %}{% endif %}
+{% endfor %}
+{% endif %}
+{% set outlets = outlets | unique %}
+{% set canon = page.extra.canon_links or [] %}
+{% if outlets | length > 0 or canon | length > 0 %}
+<footer class="dispatch-card__attribution">
+    {% if outlets | length > 0 %}
+    <div class="dispatch-card__sources">
+        <span class="dispatch-card__attribution-label">{{ trans(key="dispatchSources", lang=lang) }}</span>
+        {% for o in outlets[:4] %}
+        <span class="dispatch-card__source-pill">{{ o }}</span>
+        {% endfor %}
+        {% if outlets | length > 4 %}
+        <span class="dispatch-card__attribution-overflow">+{{ outlets | length - 4 }} {{ trans(key="wikiCardMore", lang=lang) }}</span>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if canon | length > 0 %}
+    <div class="dispatch-card__canon-pills">
+        <span class="dispatch-card__attribution-label">{{ trans(key="dispatchCanon", lang=lang) }}</span>
+        {% for item in canon[:4] %}
+        {# item.path is a raw EN path from canon_links frontmatter
+           (e.g. "/wiki/elohim/"); strip the leading slash and route via
+           get_url so the pill links to the same-language entry. #}
+        {% set item_path = item.path | trim_start(pat="/") %}
+        <a class="dispatch-card__canon-pill" href="{{ <i18n_url.content path={item_path} lang /> | safe }}">{{ item.title }}</a>
+        {% endfor %}
+        {% if canon | length > 4 %}
+        <span class="dispatch-card__attribution-overflow">+{{ canon | length - 4 }} {{ trans(key="wikiCardMore", lang=lang) }}</span>
+        {% endif %}
+    </div>
+    {% endif %}
+</footer>
+{% endif %}
+{% endcomponent dispatch.attribution %}
+
+{# Card — feed-view entry for a dispatch. #}
+{% component dispatch.card(page, lang="en") %}
+<article class="dispatch-card"
+         data-title="{{ page.title | lower }}"
+         data-event-type="{{ page.extra.event_type or '' }}"
+         data-date="{{ page.date or '' }}">
+    <div class="dispatch-card__meta">
+        {{ <dispatch.chip event_type={page.extra.event_type or ""} lang /> }}
+        {% if page.extra.event_date %}
+        <time class="dispatch-card__event-date" datetime="{{ page.extra.event_date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.extra.event_date} lang /> }}
+        </time>
+        {% elif page.date %}
+        <time class="dispatch-card__event-date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.date} lang /> }}
+        </time>
+        {% endif %}
+    </div>
+    <h2 class="dispatch-card__title">
+        <a href="{{ page.permalink | escape_xml | safe }}" class="dispatch-card__link">{{ page.title }}</a>
+    </h2>
+    {% if page.extra.summary or page.description %}
+    {% set card_summary = page.extra.summary or page.description %}
+    <p class="dispatch-card__summary">
+        {{ card_summary | markdown(inline=true) | safe }}
+    </p>
+    {% endif %}
+    {{ <dispatch.attribution page lang /> }}
+</article>
+{% endcomponent dispatch.card %}
+
+{# Lead card — magazine-cover treatment for the most recent dispatch
+   at the top of the section index. Same data, heavier visual weight:
+   "Lead dispatch" kicker, larger headline, longer lede. The `--lead`
+   modifier on the card root drives the size differences in CSS. #}
+{% component dispatch.card_lead(page, lang="en") %}
+<article class="dispatch-card dispatch-card--lead"
+         data-title="{{ page.title | lower }}"
+         data-event-type="{{ page.extra.event_type or '' }}"
+         data-date="{{ page.date or '' }}">
+    {# Meta row is intentionally lean on the lead — kicker + date.
+       Event type is communicated by the cloud-duo colour now, so the
+       redundant chip would just add chrome on top of the hero. #}
+    <div class="dispatch-card__meta">
+        <span class="dispatch-card__lead-kicker">{{ trans(key="dispatchLeadKicker", lang=lang) }}</span>
+        {% if page.extra.event_date %}
+        <time class="dispatch-card__event-date" datetime="{{ page.extra.event_date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.extra.event_date} lang /> }}
+        </time>
+        {% elif page.date %}
+        <time class="dispatch-card__event-date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.date} lang /> }}
+        </time>
+        {% endif %}
+    </div>
+    <h2 class="dispatch-card__title">
+        <a href="{{ page.permalink | escape_xml | safe }}" class="dispatch-card__link">{{ page.title }}</a>
+    </h2>
+    {% if page.extra.summary or page.description %}
+    {% set card_summary = page.extra.summary or page.description %}
+    <p class="dispatch-card__summary">
+        {{ card_summary | markdown(inline=true) | safe }}
+    </p>
+    {% endif %}
+    {{ <dispatch.attribution page lang /> }}
+</article>
+{% endcomponent dispatch.card_lead %}

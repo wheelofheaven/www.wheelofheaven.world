@@ -1,0 +1,26 @@
+{# Info Box Component for Wiki Content #}
+{% component info(title="", type="info", icon="") %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+{% set box_type = type %}
+{% set box_title = title %}
+{% set box_icon = icon %}
+
+<div class="wiki-info-box wiki-info-box--{{ box_type }}">
+    {% if box_title or box_icon %}
+    <div class="wiki-info-box__header">
+        {% if box_icon %}
+        <span class="wiki-info-box__icon">{{ box_icon | safe }}</span>
+        {% endif %}
+        {% if box_title %}
+        {#- A label, not a section: a heading here broke the page outline. -#}
+        <p class="wiki-info-box__title">{{ box_title }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="wiki-info-box__content">
+        {{ body | markdown | safe }}
+    </div>
+</div>
+{% endfilter %}
+{% endcomponent info %}

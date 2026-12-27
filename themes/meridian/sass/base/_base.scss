@@ -1,0 +1,362 @@
+// Base
+//
+// This file contains the base styles for the website.
+
+@use "typography" as typo;
+@use "../abstracts/variables" as vars;
+
+// `--font-family-body` (reading text, Firmament Sans for Latin) and
+// `--font-family-lead` (display/headings, Space Grotesk for Latin) are
+// declared at :root in `themes/_init.scss`. The `:lang()` blocks below
+// override them per-script so that the display font swaps correctly on
+// CJK and Korean pages without every component selector needing to be
+// aware of which language it's in.
+
+body {
+    font-family: var(--font-family-body);
+    font-size: typo.$font-size-sd;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+}
+
+// Per-language font stacks for inline language-tagged elements.
+//
+// CSS custom properties cascade as variables, but `font-family` inherits
+// as a resolved value — so an inline `<li lang="zh">简体中文</li>` on an
+// English page would otherwise inherit body's already-resolved Latin
+// stack even though `:lang(zh)` overrides `--font-family-body` on the
+// <li>. The attribute selectors below pin each language-tagged element
+// directly to its own font stack so the right script-specific glyphs
+// resolve regardless of the page's primary language. Used by the
+// language switcher and any inline `<span lang="...">` in prose.
+[lang="ja"] {
+    font-family: typo.$font-family-ja-body;
+}
+[lang="zh"],
+[lang="zh-Hans"],
+[lang="zh-CN"] {
+    font-family: typo.$font-family-zh-body;
+}
+[lang="zh-Hant"],
+[lang="zh-TW"] {
+    font-family: typo.$font-family-zh-hant-body;
+}
+[lang="ko"] {
+    font-family: typo.$font-family-ko-body;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: typo.$font-weight-lg;
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+ul,
+ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+// Count emergency wrap opportunities when sizing flex and grid columns.
+:where(h1, h2, h3, h4, p, li, dd, a) {
+    overflow-wrap: anywhere;
+}
+
+// German joins words into long compounds that, at large text sizes on a
+// phone, are wider than the screen and pushed boxes off it. Hyphenation
+// lets such a word break at a syllable; short words are left alone.
+@media (max-width: 640px) {
+    :lang(de) {
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+    }
+}
+
+// Page titles stand in flexible rows, where only `anywhere` lets them shrink.
+:where(main h1) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+// English text on a right-to-left page (macros/fallback.html) reads left to
+// right but stays on the page's own edge.
+[dir="rtl"] [data-fallback] {
+    text-align: right;
+}
+
+// A link nobody styled keeps its underline but takes the colour of the text:
+// the browser's own blue is unreadable on the dark theme.
+:where(a) {
+    color: inherit;
+}
+
+/*
+This ensures smooth transitions for most UI components during theme toggling.
+*/
+html,
+body,
+.navbar,
+footer,
+main,
+button,
+a,
+.card,
+input,
+select,
+textarea {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+// Legacy skip link (kept for backwards compatibility)
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 1rem 2rem;
+    background: var(--color-accent-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 0 0 0.5rem 0.5rem;
+    font-weight: 600;
+    transition: top 0.3s ease;
+
+    &:focus {
+        top: 0;
+        outline: 2px solid var(--color-accent-secondary);
+        outline-offset: 2px;
+    }
+}
+
+// Utility classes
+
+// Hide element completely
+.hidden {
+    display: none !important;
+}
+
+// Hide visually but keep accessible to screen readers
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+// Responsive visibility
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mobile-only {
+        display: block;
+    }
+
+    .desktop-only {
+        display: none;
+    }
+}
+
+// Custom scrollbar styles - subtle and theme-aware
+// Firefox
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+
+// Webkit (Chrome, Safari, Edge)
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-scrollbar-track);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar-thumb);
+    border-radius: 4px;
+    border: 2px solid var(--color-scrollbar-track);
+
+    &:hover {
+        background: var(--color-scrollbar-thumb-hover);
+    }
+}
+
+// Hide scrollbar corner (where horizontal and vertical meet)
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+// Text selection color — pastel orange across both themes
+::selection {
+    background-color: #ff8c3a;
+    color: #1a1a1a;
+}
+
+::-moz-selection {
+    background-color: #ff8c3a;
+    color: #1a1a1a;
+}
+
+// =============================================================================
+// Language-specific typography optimizations
+// =============================================================================
+
+// Per-script body + display overrides. Citation (layer 3) is not
+// overridden per-language — the root `--font-family-citation` stack
+// (IBM Plex Serif → Frank Ruhl Libre → GFS Didot → the page language's
+// CJK serif → ...) handles every script via font-family fallback and
+// unicode-range, so a Hebrew citation automatically lands on Frank Ruhl
+// Libre, a Greek one on GFS Didot, etc. See
+// docs/typography.md.
+
+// Japanese.
+:lang(ja) {
+    --font-family-body: #{typo.$font-family-ja-body};
+    --font-family-lead: #{typo.$font-family-ja-display};
+    line-height: 1.8;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+// Simplified Chinese — sans body, Song serif headings.
+:lang(zh),
+:lang(zh-Hans),
+:lang(zh-CN) {
+    --font-family-body: #{typo.$font-family-zh-body};
+    --font-family-lead: #{typo.$font-family-zh-display};
+    --font-family-cjk-sans: #{typo.$font-family-zh-system};
+    --font-family-cjk-serif: #{typo.$font-family-zh-serif};
+    line-height: 1.8;
+}
+
+// Traditional Chinese — sans body, Song serif headings.
+:lang(zh-Hant),
+:lang(zh-TW) {
+    --font-family-body: #{typo.$font-family-zh-hant-body};
+    --font-family-lead: #{typo.$font-family-zh-hant-display};
+    --font-family-cjk-sans: #{typo.$font-family-zh-hant-system};
+    --font-family-cjk-serif: #{typo.$font-family-zh-hant-serif};
+    line-height: 1.8;
+}
+
+// Russian — Firmament Sans carries the Cyrillic, in the body and in headings.
+:lang(ru) {
+    --font-family-lead: #{typo.$font-family-ru-display};
+    letter-spacing: 0.01em;
+}
+
+// Korean.
+:lang(ko) {
+    --font-family-body: #{typo.$font-family-ko-body};
+    --font-family-lead: #{typo.$font-family-ko-display};
+    --font-family-cjk-sans: #{typo.$font-family-ko-system};
+    --font-family-cjk-serif: #{typo.$font-family-ko-serif};
+    line-height: 1.8;
+    word-break: keep-all; // Prevent breaking within words
+}
+
+// Hebrew locale — the only RTL locale. Like the CJK blocks above, it
+// overrides the body and display layers through the custom properties so
+// every component picks up the Hebrew companion pair (Miriam Libre for
+// Hebrew glyphs, the usual Latin faces for everything else) without
+// knowing which language it is in. Before this, `:lang(he)` set the
+// citation serif directly on every element, which out-specified the
+// heading rules on plain elements and lost to component class selectors,
+// so Hebrew pages had no body/display layering and component headings
+// fell to system Hebrew fonts. The citation layer is untouched: scripture
+// and interlinear originals still read via --font-family-citation.
+// Let the document root supply direction. Setting it on every descendant
+// also flips LTR citations, map coordinates, <bdi> and numeric references.
+:root:lang(he) {
+    --font-family-body: #{typo.$font-family-he-body};
+    --font-family-lead: #{typo.$font-family-he-display};
+    --font-family-hebrew-label: "Miriam Libre", "Arial Hebrew";
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+// Hebrew *tagged inline* — a `<span lang="he">` citation inside Latin
+// prose, an interlinear token, the language-switcher item — stays in the
+// citation serif (Frank Ruhl Libre, which also carries sof pasuq and
+// cantillation). `:not(:root)` keeps `<html lang="he">` out of this rule
+// so the locale override above governs running Hebrew prose.
+:not(:root)[lang="he"] {
+    font-family: typo.$font-family-hebrew;
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+// For inline Hebrew within LTR content (e.g., Hebrew words in English text)
+.hebrew,
+.text-hebrew {
+    font-family: typo.$font-family-hebrew;
+    font-weight: 500;
+    direction: rtl;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+// Arabic — inline terms in prose (`.arabic`, as content writes them) read
+// in Cairo, right-to-left and bidi-isolated like inline Hebrew. Elements
+// tagged `lang="ar"` get direction and isolation only and keep the font
+// of their layer: in running prose that resolves to Cairo through the
+// body stack's unicode-range, in library originals and scripture blocks
+// to Noto Naskh Arabic through --font-family-citation, which is where
+// extended Arabic reading text belongs.
+.arabic,
+.text-arabic {
+    font-family: typo.$font-family-arabic;
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+:not(:root)[lang="ar"] {
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+// Greek text styling — single font stack (typo.$font-family-greek, which
+// leads with GFS Didot) used everywhere Greek renders, so terms stay
+// typographically consistent across the site. Both Ancient Greek (grc,
+// the dominant case in our wiki/timeline) and Modern Greek (el) get the
+// same scholarly serif treatment. No bidi handling — Greek is LTR.
+[lang="grc"],
+[lang="el"],
+:lang(grc),
+:lang(el) {
+    font-family: typo.$font-family-greek;
+}
+
+// For inline Greek within LTR content (e.g., Greek terms in English prose)
+.greek,
+.text-greek {
+    font-family: typo.$font-family-greek;
+}

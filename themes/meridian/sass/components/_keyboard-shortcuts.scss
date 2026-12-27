@@ -1,0 +1,76 @@
+html:has(#keyboardShortcutsModal[open]) { overflow: hidden; }
+.keyboard-shortcuts-modal {
+  border: 1px solid var(--rule);
+  border-radius: .9rem;
+  margin: auto;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  width: min(31rem, 100% - 2rem);
+  max-width: none;
+  max-height: min(87svh, 52rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  &:not([open]) { display: none; }
+  &::backdrop { background: rgb(15 16 20 / 50%); }
+  &__header, &__footer {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper);
+    padding: 1rem 1.5rem;
+  }
+  &__header { position: sticky; top: 0; border-bottom: 1px solid var(--rule); }
+  &__title { margin: 0; color: var(--ink); font: 500 1.48rem/1.15 var(--type); letter-spacing: -.018em; }
+  &__close {
+    display: grid;
+    place-items: center;
+    min-width: 2.65rem;
+    min-height: 2.65rem;
+    color: var(--ink);
+    background: transparent;
+    border-radius: .45rem;
+    border: 1px solid var(--rule);
+    cursor: pointer;
+    &:hover { background: var(--hover); }
+  }
+  &__body { padding: 0 1.5rem 1rem; }
+  &__section-title {
+    margin: 1.25rem 0 .55rem;
+    font: 400 .87rem/1.4 var(--meta);
+    color: var(--soft);
+  }
+  &__list { list-style: none; margin: 0; padding: 0; }
+  &__item:not([hidden]) {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+    padding-block: .35rem;
+    font-size: 1rem;
+    line-height: 1.32;
+  }
+  &__keys { min-width: 2.45rem; }
+  &__footer {
+    border-top: 1px solid var(--rule);
+    label { cursor: pointer; display: flex; gap: .64rem; align-items: center; }
+    input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+  }
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.83rem;
+  padding: 0 .44rem;
+  font: 500 .85rem/1 var(--meta);
+  color: var(--ink);
+  background-color: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  box-shadow: 0 1px 0 var(--rule);
+}

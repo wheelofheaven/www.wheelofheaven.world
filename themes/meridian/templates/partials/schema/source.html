@@ -1,0 +1,20 @@
+{# The Article is this site's bibliographic entry, distinct from the work
+   described. The record's identifier must never imply rights over that work. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": {{ current_url | json_encode | safe }},
+    "url": {{ current_url | json_encode | safe }},
+    "mainEntityOfPage": {"@id": {{ (current_url ~ "#webpage") | json_encode | safe }}},
+    "headline": {{ _seo_name | json_encode | safe }},
+    "description": {{ _seo_text | json_encode | safe }},
+    "inLanguage": {% if page.extra?.translation_status == "en_only" %}"en"{% else %}{{ detected_lang | json_encode | safe }}{% endif %},
+    "about": {
+        "@type": "CreativeWork",
+        "name": {{ _seo_name | json_encode | safe }},
+        "identifier": {{ page.extra.source_id | json_encode | safe }}
+    },
+    "publisher": {"@id": {{ (config.extra.organization_id or config.base_url ~ "/#organization") | json_encode | safe }}}
+}
+</script>

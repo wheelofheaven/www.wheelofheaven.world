@@ -1,0 +1,46 @@
+{# Only entries explicitly referenced by the published notes belong here.
+   The book-specific glossary takes precedence over the project glossary. #}
+{%- set keys = [] -%}
+{%- for chapter in book_chapters -%}
+    {%- for verse in chapter.paragraphs -%}
+        {%- if verse.notes?.official -%}
+            {%- set note_links = verse.notes.official | json_encode | split(pat="](#") -%}
+            {%- for link in note_links -%}
+                {%- if not loop.first -%}
+                    {%- set id = link | split(pat=")") | first -%}
+                    {%- if id not in keys %}{% set_global keys = [...keys, id] %}{% endif -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- set local = load_data(path="data/library/genesis-woh/_translation-glossary.json") -%}
+{%- set project = load_data(path="content/i18n/translation-glossary.json") -%}
+{%- set available = [] -%}
+{%- set linked = [] -%}
+{%- for registry in [local, project] -%}
+    {%- for term in registry.terms -%}
+        {%- if term.id in keys and term.id not in available -%}
+            {%- set_global available = [...available, term.id] -%}
+            {%- set_global linked = [...linked, term] -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- if linked -%}
+<details class="book-glossary" id="translation-glossary" data-return-label="{{ copy.returnVerse }}">
+    <summary>{{ copy.glossary }} <span>{% if detected_lang != "en" %}<bdi lang="en">EN</bdi> · {% endif %}{{ linked | length }}</span></summary>
+    <dl lang="en" dir="ltr">
+        {% for term in linked | sort(attribute="id") %}
+        <div id="{{ term.id }}" tabindex="-1">
+            <dt>
+                {% if term.source is matching(pat="[א-ת]") %}<bdi lang="he" dir="rtl">{{ term.source }}</bdi>{% else %}{{ term.source }}{% endif %}
+                {% if term.translit %}<bdi lang="he-Latn" dir="ltr">{{ term.translit }}</bdi>{% endif %}
+            </dt>
+            {% if term.literal %}<dd><span>Literal</span> {{ term.literal | markdown(inline=true) | safe }}</dd>{% endif %}
+            {% if term.standardEnglish %}<dd><span>Standard English</span> {{ term.standardEnglish | markdown(inline=true) | safe }}</dd>{% endif %}
+            {% if term.wohChoice %}<dd><span>Wheel of Heaven · {{ term.claim_type }}</span> {{ term.wohChoice | markdown(inline=true) | safe }}</dd>{% endif %}
+        </div>
+        {% endfor %}
+    </dl>
+</details>
+{% endif %}

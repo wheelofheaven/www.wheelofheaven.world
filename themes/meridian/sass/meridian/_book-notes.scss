@@ -1,0 +1,6 @@
+// Books use the citation rules and the two text tools. Article diagrams,
+// syntax highlighting and wiki shortcodes stay in documents.css.
+@use "../pages/grammar";
+@use "../components/glossary-tooltip";
+@use "../components/highlight-share";
+@include grammar.document-rules(".library-book", ".library-book__content");

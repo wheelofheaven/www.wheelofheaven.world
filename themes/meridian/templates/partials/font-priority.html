@@ -1,0 +1,39 @@
+{# Start the body face before the page metadata and CSS. Only
+   preload the display face used by the selected script and layout. #}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Regular.woff2') }}" as="font" type="font/woff2" crossorigin fetchpriority="high">
+{% if detected_lang == "he" %}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/miriam-libre/miriam-libre-hebrew.woff2') }}" as="font" type="font/woff2" crossorigin fetchpriority="high">
+{% elif detected_lang == "ru" and _is_landing %}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% elif detected_lang in ["en","de","es","fr"] %}
+{% if _is_landing %}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/space-grotesk/space-grotesk-v21-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% else %}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/space-grotesk/space-grotesk-v21-latin-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% endif %}
+{% endif %}
+{% if _is_landing %}
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="{{ get_url(path='images/meridian/sky.webp') }}">
+{% endif %}
+{# The first line is the original source text. Retrieve the small Hebrew
+   subset before layout, particularly for the single-verse deep link. #}
+{% if _is_landing or route == "ref" or route is starting_with(pat="library/genesis-woh/lenses/") %}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/vendor/noto-serif-hebrew/hebrew.woff2') }}">
+{% endif %}
+{# The citation serif has a separate Hebrew subset. Load it early only
+   for articles introducing a Hebrew term in the opening definition. #}
+{% if _kind == "reading" and detected_lang != "he" and page?.description and page.description is matching(pat="[א-ת]") %}
+<link rel="preload" href="{{ get_url(path='fonts/vendor/frank-ruhl-libre/frl-hebrew.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% endif %}
+{# A new definition may start in bold and introduce a term in italics.
+   Request the styles used in that opening together with the body face
+   so they do not each rewrap a paragraph on consecutive frames. #}
+{% if _kind == "reading" and page?.content and detected_lang in ["en", "de", "es", "fr", "ru"] %}
+    {% set _opening_prose = page.content | truncate(length=640, end="") %}
+    {% if "<strong>" in _opening_prose %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Bold.woff2') }}">
+    {% endif %}
+    {% if "<em>" in _opening_prose %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Italic.woff2') }}">
+    {% endif %}
+{% endif %}

@@ -1,0 +1,671 @@
+// Library · one navigable catalogue shared by list, card and tradition views.
+.catalogue {
+  width: var(--frame);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 5rem) var(--vspace);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+
+  :is(h1, h2, h3, p, ol, ul, dl, dd) { margin: 0; }
+  :is(ol, ul) { padding: 0; list-style: none; }
+  :is(h1, h2, h3) {
+    font-family: var(--type);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: var(--display-track);
+  }
+  :is(a, button, summary) { color: inherit; text-decoration: none; }
+  button {
+    min-height: 44px;
+    padding: .5rem 0;
+    background: transparent;
+    border: none;
+    text-align: start;
+    line-height: 1.25;
+  }
+  button:disabled { color: var(--soft); cursor: default; }
+  a:hover :is(h3 > :first-child, .catalogue__work), button:not(:disabled, .catalogue__icon):hover,
+  &__resources a:hover, &__family a:hover > span:nth-child(2), &__action:hover,
+  &__about a, &__plans a, &__credit a {
+    text-decoration-line: underline;
+    text-underline-offset: .18em;
+    text-decoration-thickness: 1px;
+  }
+  :is(.catalogue__book, .catalogue__pick, .catalogue__action, .catalogue__resources a) svg {
+    width: 1.22rem;
+    height: 1.22rem;
+    display: block;
+    transition: translate .2s ease;
+  }
+  &:dir(rtl) :is(.catalogue__book, .catalogue__pick, .catalogue__action, .catalogue__resources a) svg {
+    transform: scaleX(-1);
+  }
+
+  &__intro {
+    margin-block-end: clamp(2.65rem, 4vw, 4.5rem);
+
+    .catalogue__title { font-size: var(--headline); line-height: 1.08; }
+    p {
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      margin-block-start: 1rem;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      max-width: 53ch;
+      text-wrap: pretty;
+    }
+    &::after {
+      content: "";
+      display: block;
+      width: 5rem;
+      height: 4px;
+      margin-block-start: 1.55rem;
+      background: var(--accent);
+    }
+  }
+
+  &__heading, &__action, &__pick h3, &__resources a, &__display, &__filtered, &__options, &__options label {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__heading {
+    flex-wrap: wrap;
+    margin-block-end: 1.3rem;
+    row-gap: .25rem;
+    h2 { font-size: clamp(1.7rem, 2.35vw, 2.7rem); }
+  }
+  &__action {
+    min-height: 44px;
+    gap: .6rem;
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+  &__shelves {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  &__pick {
+    padding-block-start: 1.2rem;
+    border-block-start: 1px solid var(--ink);
+    h3 {
+      font-size: clamp(1.25rem, 1.6vw, 1.82rem);
+      align-items: flex-start;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+    svg { margin-block-start: .15em; }
+    p {
+      margin-block-start: .6rem;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--soft);
+    }
+  }
+  &__archive {
+    margin-block-start: clamp(2.6rem, 5vw, 5rem);
+  }
+  &__controls {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.55fr) minmax(0, 1fr) minmax(0, .78fr) minmax(0, .88fr);
+    gap: .75rem;
+    :is(.catalogue__find, select) {
+      min-height: 3rem;
+      min-width: 0;
+      max-width: 100%;
+      background-color: var(--panel);
+      border: 1px solid color-mix(in srgb, var(--soft) 72%, var(--paper));
+      border-radius: .45rem;
+      padding: .48rem .85rem;
+      font: 400 1.08rem/1.25 var(--font-family-body);
+      color: var(--ink);
+    }
+    select { width: 100%; cursor: pointer; }
+    select:hover, .catalogue__find:hover { border-color: var(--ink); }
+  }
+  &__find {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+    svg { display: block; width: 1.2rem; height: 1.2rem; }
+    input {
+      width: 100%;
+      border: 0;
+      min-width: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      &:focus-visible { outline: none; }
+      &::placeholder { color: var(--soft); opacity: 1; }
+    }
+    &:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  }
+
+  &__display {
+    flex-wrap: wrap;
+    row-gap: .3rem;
+    margin-block: .65rem .4rem;
+    min-height: 2.85rem;
+  }
+  &__status, &__language, &__filtered, small, &__credit {
+    color: var(--soft);
+    font: 400 .79rem/1.45 var(--meta);
+  }
+  &__language, &__status { letter-spacing: 0; }
+  &__options {
+    font-size: 1rem;
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: .15rem 1.15rem;
+    line-height: 1.2;
+    label {
+      cursor: pointer;
+      gap: .5rem;
+      min-height: 44px;
+    }
+    input {
+      width: 1.05rem;
+      height: 1.05rem;
+      margin: 0;
+      accent-color: var(--ink);
+      flex: none;
+    }
+    .catalogue__icon {
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      border-radius: .45rem;
+      &[aria-pressed=true] { background: var(--hover); box-shadow: inset 0 0 0 1px var(--rule); }
+      &:hover { background: var(--band); }
+    }
+    .catalogue__icon + .catalogue__icon { margin-inline-start: -.95rem; }
+  }
+  &__filtered {
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    button, a { text-decoration: underline; text-underline-offset: .18em; }
+    a { padding-block: .75rem; }
+  }
+  :is(.catalogue__families, .catalogue__disclosure, .catalogue__group) > summary {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    min-height: 3.5rem;
+    padding-block: .85rem;
+    border-block-start: 1px solid var(--rule);
+    font: 500 1.18rem/1.28 var(--type);
+    letter-spacing: -.02em;
+    list-style: none;
+    bdi { color: var(--soft); font: 400 .8rem/1.45 var(--meta); }
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      margin-inline: auto .25rem;
+      height: .54rem;
+      width: .54rem;
+      border-block-end: 1.5px solid currentColor;
+      border-inline-end: 1.5px solid currentColor;
+      transform: translateY(-.12rem) rotate(45deg);
+      flex: none;
+    }
+  }
+  details[open] > summary::after { transform: translateY(.12rem) rotate(225deg); }
+  &:dir(rtl) details > summary::after { transform: translateY(-.12rem) rotate(-45deg); }
+  &:dir(rtl) details[open] > summary::after { transform: translateY(.12rem) rotate(135deg); }
+  &__family {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--gap);
+    border-block-start: 1px solid var(--rule);
+    padding-block: 1rem;
+    h3 { font-size: 1.18rem; letter-spacing: -.02em; margin-block-start: .5rem; }
+    ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.5rem; }
+    a {
+      display: grid;
+      grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .6rem;
+      min-height: 44px;
+      padding-block: .4rem;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+    bdi { font: .8rem/1.4 var(--meta); color: var(--soft); }
+  }
+  &__glyph svg { width: 1.5rem; height: 1.5rem; display: block; fill: currentColor; }
+  .catalogue__credit { margin-block-end: 1.5rem; }
+  &__book {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, .6fr) minmax(0, .48fr) auto;
+    align-items: center;
+    gap: clamp(.85rem, 1.5vw, 1.4rem);
+    border-block-start: 1px solid var(--rule);
+    padding-block: 1.48rem;
+    padding-inline-end: .3rem;
+    &:last-child { border-block-end: 1px solid var(--rule); }
+    small { display: block; margin-block-start: .4rem; }
+    &:focus-visible { outline-offset: 0; }
+  }
+  &__work {
+    font: 500 clamp(1.22rem, 1.72vw, 2rem)/1.25 var(--type);
+    letter-spacing: -.028em;
+  }
+  &__tradition { font-size: 1.06rem; line-height: 1.25; }
+  &__extra { display: none; }
+
+  [data-view=grid] .catalogue__list {
+    display: grid;
+    gap: 1.8rem var(--gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-view=grid] .catalogue__book {
+    grid-template-columns: minmax(0, 1fr) min-content;
+    gap: .45rem;
+    align-content: start;
+    padding-block-end: .5rem;
+    border-block-end: 0;
+    line-height: 1.25;
+    > * { grid-column: 1 / -1; }
+    .catalogue__name { grid-column: 1; margin-block-end: .55rem; }
+    .catalogue__arrow { grid-column: 2; grid-row: 1; align-self: start; margin-block-start: .2rem; }
+    .catalogue__extra { display: block; }
+    .catalogue__blurb {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 1.08rem;
+      line-height: 1.43;
+      margin-block: .8rem 1rem;
+    }
+  }
+  &__more {
+    display: flex;
+    gap: .5rem 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 1.8rem;
+    button { font-size: 1.08rem; }
+    button:first-child {
+      color: var(--paper);
+      background: var(--ink);
+      border-radius: .45rem;
+      padding: .65rem 1.2rem;
+      text-align: center;
+    }
+  }
+  &__empty {
+    border-block-start: 1px solid var(--rule);
+    padding-block: 2rem;
+    h3 { font-size: 1.7rem; }
+    p { margin-block: .6rem .85rem; }
+    button { margin-inline-end: 1.4rem; text-decoration: underline; text-underline-offset: .18em; }
+  }
+  &__resources { margin-block-start: var(--vspace); }
+  &__resources a {
+    border-block-start: 1px solid var(--rule);
+    min-height: 3.5rem;
+    padding-block: 1rem;
+    font: 500 clamp(1.28rem, 1.7vw, 1.86rem)/1.25 var(--type);
+    letter-spacing: -.02em;
+  }
+  &__disclosure:last-child { border-block-end: 1px solid var(--rule); }
+  .catalogue__plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem var(--gap);
+    padding-block: 1.35rem 2.5rem;
+    small { display: block; margin-block-start: .25rem; }
+  }
+  &__about {
+    max-width: var(--measure);
+    padding-block: .75rem 2rem;
+    dl { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-block: 1.8rem; }
+    dt { color: var(--soft); font: .8rem/1.5 var(--meta); }
+    dd { font: 500 1.7rem/1.3 var(--type); }
+    h3 { margin-block: 1.35rem .55rem; font-size: 1.35rem; letter-spacing: -.02em; }
+    p + p { margin-block-start: .85rem; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .catalogue a:hover :is(.catalogue__arrow, h3 > span, [aria-hidden=true]) svg { translate: 3px; }
+  .catalogue:dir(rtl) a:hover :is(.catalogue__arrow, h3 > span, [aria-hidden=true]) svg { translate: -3px; }
+}
+
+@media (max-width: 68rem) {
+  .catalogue {
+    &__controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    &__find { grid-column: 1 / -1; }
+    &__family { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    &__shelves, [data-view=grid] .catalogue__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__book { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, .65fr) minmax(0, .55fr) auto; }
+  }
+}
+@media (max-width: 53rem) {
+  .catalogue {
+    &__family ul, .catalogue__plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__book {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+      gap: .4rem 1rem;
+    }
+    &__name { grid-column: 1; grid-row: 1 / 3; }
+    &__tradition { grid-column: 2; }
+    &__language { grid-column: 2; grid-row: 2; }
+    &__status, &__arrow { grid-row: 1 / 3; }
+    [data-view=grid] .catalogue__book > :not(.catalogue__arrow) { grid-row: auto; }
+  }
+}
+@media (max-width: 40rem) {
+  .catalogue {
+    &__shelves, &__family ul, .catalogue__plans, [data-view=grid] .catalogue__list { grid-template-columns: minmax(0, 1fr); }
+    &__shelves { gap: .95rem; }
+    &__pick {
+      padding-block-start: .95rem;
+      p { margin-block-start: .3rem; font-size: 1rem; }
+    }
+    &__action { font-size: 1rem; }
+    &__controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55rem;
+      select { padding-inline: .45rem; font-size: 1rem; }
+      select:first-of-type { grid-column: 1 / -1; }
+    }
+    &__options { gap: 0 .8rem; }
+    &__options .catalogue__icon + .catalogue__icon { margin-inline-start: -.7rem; }
+    &__book {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .9rem;
+      padding-block: 1.15rem;
+    }
+    &__book > :not(.catalogue__arrow) { grid-column: 1; grid-row: auto; }
+    &__name { margin-block-end: .28rem; }
+    &__work { font-size: 1.31rem; }
+    &__arrow { grid-column: 2; grid-row: 1 / 5; }
+    &__tradition { font-size: 1rem; }
+    &__language, &__status, small { font-size: .76rem; }
+    [data-view=grid] .catalogue__book > :not(.catalogue__arrow, .catalogue__name) { grid-column: 1 / -1; }
+  }
+}
+@media print {
+  .catalogue :is(.catalogue__controls, .catalogue__options, .catalogue__more, .catalogue__filtered, .catalogue__arrow) { display: none; }
+  .catalogue__group > summary { break-after: avoid; }
+  .catalogue__book { break-inside: avoid; }
+}
+
+// Recordings are grouped by work. Each language exposes an actual audio edition.
+.recordings {
+  &__entry {
+    display: grid;
+    grid-template-columns: minmax(5rem, .35fr) minmax(0, 1fr) minmax(14rem, .78fr);
+    gap: var(--gap);
+    border-block-start: 1px solid var(--rule);
+    padding-block: clamp(1.7rem, 4vw, 3.4rem);
+    &:first-of-type { border-color: var(--ink); }
+  }
+  &__number, &__editions h3, &__other {
+    display: flex;
+    gap: .7rem;
+    align-items: center;
+    align-self: start;
+    color: var(--soft);
+    font: 400 .92rem/1.25 var(--meta);
+    letter-spacing: normal;
+  }
+  &__number {
+    padding-block: .36rem;
+    svg { flex: none; }
+  }
+  &__other { display: inline-flex; }
+  &__work {
+    h2 {
+      font-size: clamp(1.8rem, 3.1vw, 3.25rem);
+      text-wrap: balance;
+      max-width: 28ch;
+    }
+    a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .14em;
+    }
+    .m-arrow {
+      display: inline-block;
+      width: .65em;
+      height: .65em;
+    }
+    p {
+      color: var(--soft);
+      line-height: 1.45;
+      max-width: 40ch;
+      margin-block-start: 1rem;
+      text-wrap: pretty;
+    }
+  }
+  &__editions {
+    padding-block-start: .45rem;
+    ul {
+      margin-block-start: .9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      border-radius: .45rem;
+      border: 1px solid var(--rule);
+      padding: .48rem 1rem;
+      min-height: 44px;
+      &:hover { border-color: var(--ink); }
+      &.recordings__preferred {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+        &:hover { text-decoration: underline; text-underline-offset: .2em; }
+      }
+    }
+  }
+  .catalogue__resources { margin: 0; }
+  &__about {
+    font-size: 1.04rem;
+    color: var(--soft);
+    padding-block-start: 1.4rem;
+    max-width: 63ch;
+  }
+
+  @media (max-width: 60rem) {
+    &__entry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__number { grid-column: 1/-1; padding: 0; }
+  }
+  @media (max-width: 42rem) {
+    &__entry { grid-template-columns: minmax(0, 1fr); }
+    &__editions a { padding-inline: .8rem; }
+  }
+}
+
+// Essay and catalogue records share a compact reference column.
+.edition-note__columns, .tradition-hub__layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(16rem, 21rem);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--gap) calc(1.5 * var(--gap));
+}
+.edition-note__text, .tradition-hub__content {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-size: clamp(1.15rem, 1rem + .38vw, 1.34rem);
+  line-height: 1.56;
+  overflow-wrap: anywhere;
+  :is(h2, h3) {
+    font: 500 clamp(1.55rem, 2.3vw, 2.55rem)/1.1 var(--type);
+    letter-spacing: var(--display-track);
+    margin-block: 1.75em .6em;
+    text-wrap: balance;
+  }
+  :is(p, ul, ol, blockquote) { margin-block: 0 1.12em; }
+  :is(ul, ol) { list-style: revert; padding-inline-start: 1.3em; }
+  :is(li + li) { margin-block-start: .6em; }
+  blockquote {
+    margin-inline: 0;
+    border-inline-start: 2px solid var(--soft);
+    padding-inline-start: 1.35rem;
+  }
+  a {
+    color: var(--ink);
+    text-underline-offset: .16em;
+    text-decoration: underline 1px;
+    &:hover { color: var(--focus); }
+  }
+  > :first-child { margin-block-start: 0; }
+}
+.edition-note__edition, .tradition-hub__directory, .tradition-hub__aside {
+  grid-column: 2;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+.edition-note__edition, .tradition-hub__shelf {
+  display: block;
+  padding-block: 1.15rem;
+  border-block: 1px solid var(--rule);
+  :is(p, span, small) { font: .94rem/1.35 var(--meta); color: var(--soft); }
+  h2 { font-size: 1.3rem; margin-block: 1.6rem .45rem; }
+  :is(a, strong) {
+    display: block;
+    margin-block: .45rem 0;
+    font: 500 1.55rem/1.14 var(--type);
+    letter-spacing: var(--display-track);
+  }
+  .m-arrow { display: inline-block; height: .82em; width: .82em; }
+  &:hover :is(a, strong) { text-decoration: underline 1px; text-underline-offset: .16em; }
+}
+
+.tradition-hub {
+  width: var(--frame);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 5rem) var(--vspace);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+
+  &__intro {
+    margin-block-end: clamp(2.8rem, 4vw, 4.2rem);
+    h1 {
+      margin: .5rem 0 1.25rem;
+      font: 500 var(--headline)/1.05 var(--type);
+      letter-spacing: var(--display-track);
+      text-wrap: balance;
+    }
+    p {
+      margin: 0;
+      max-width: 56ch;
+      font-size: clamp(1.32rem, 1rem + .83vw, 1.82rem);
+      line-height: 1.36;
+      text-wrap: pretty;
+    }
+    &::after {
+      content: "";
+      display: block;
+      width: 5rem;
+      height: 4px;
+      margin-block-start: 1.8rem;
+      background: var(--accent);
+    }
+  }
+  &__series {
+    font: 400 1rem/1.3 var(--meta);
+    color: var(--soft);
+    text-underline-offset: .18em;
+  }
+  &__shelf, &__aside a, &__directory a {
+    text-decoration: none;
+    color: var(--ink);
+  }
+  &__shelf { border-block-start-color: var(--ink); }
+  &__directory summary, &__aside h2 {
+    margin: 0;
+    font: 500 1.35rem/1.2 var(--type);
+    letter-spacing: -.02em;
+    padding-block: 1rem .75rem;
+  }
+  &__directory summary {
+    border-block-end: 1px solid var(--rule);
+    padding-bottom: 1rem;
+  }
+  &__aside p {
+    margin: 0;
+    color: var(--soft);
+    line-height: 1.48;
+  }
+  &__block + &__block {
+    margin-block-start: 1.7rem;
+    border-block-start: 1px solid var(--rule);
+  }
+  &__aside ul { list-style: none; padding: 0; margin: 0; }
+  &__directory ol { padding-inline-start: 1.5rem; margin: .8rem 0 0; }
+  &__directory li, &__aside li {
+    &::marker { font: .88rem/1.3 var(--meta); color: var(--soft); }
+    a {
+      display: block;
+      padding-block: .36rem;
+      &:hover { text-decoration: underline 1px; text-underline-offset: .16em; }
+    }
+  }
+}
+
+@media (max-width: 52rem) {
+  .edition-note__columns, .tradition-hub__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+    > * { grid-area: auto; }
+  }
+  .tradition-hub__aside { border-block-start: 1px solid var(--ink); }
+}
+
+// The hub index uses Zola's general section template.
+body[data-layout="stacks"] .section-page {
+  width: var(--frame);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 5rem) var(--vspace);
+
+  &__title, &__item-title, &__group-title {
+    margin: 0;
+    font: 500 var(--headline)/1.05 var(--type);
+    letter-spacing: var(--display-track);
+  }
+  &__description {
+    max-width: 52ch;
+    font-size: clamp(1.35rem, 1rem + .85vw, 1.8rem);
+    line-height: 1.36;
+    margin-block-start: 1.1rem;
+  }
+  &__content { max-width: var(--measure); margin-block: 2.25rem; }
+  &__group-title { margin-block: 3rem 1.35rem; font-size: 1.5rem; }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+    gap: var(--gap);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  &__item-title { font-size: clamp(1.6rem, 2.35vw, 2.6rem); overflow-wrap: anywhere; }
+  &__item-desc { color: var(--soft); }
+  &__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-content: start;
+    padding-block: 1.45rem;
+    border-block-start: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    &:hover .section-page__item-title { text-decoration: underline 1px; text-underline-offset: .17em; }
+  }
+}

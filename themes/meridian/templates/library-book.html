@@ -1,0 +1,1257 @@
+{% extends "base.html" %}
+
+{% block content %}
+{#- The reader's own words in this language. The English words are the keys:
+    L["Licensing"] | default(value="Licensing"). -#}
+{% set reader_labels = load_data(path="data/reader-labels.json", required=false) %}
+{% set L = reader_labels?[detected_lang] or {} %}
+{% set labels = load_data(path="themes/meridian/data/meridian-library.json") %}
+{% set copy = labels[detected_lang] %}
+
+{% set book_slug = page?.slug %}
+{% set catalog = load_data(path="data/library/catalog.json") %}
+{% set portrait_registry = load_data(path="data/personality_portraits.json", required=false) %}
+{# Scripture citations in the Raëlian canon books → verse links into the
+   Wheel of Heaven translations (scripts/build_canon_citations.py). #}
+{% set canon_citations = load_data(path="data/canon_citations/" ~ book_slug ~ ".json", required=false) %}
+
+{# Four-lens reader entry points. A book has one when
+   data/library/{slug}/lenses/_lenses.json exists; only chapters whose row
+   there is `stable` get a link, and the reader lives at
+   library/{slug}/lenses/ (English, so other locales fall back to it). #}
+{% set lens_index = load_data(path="data/library/" ~ book_slug ~ "/lenses/_lenses.json", required=false) %}
+{% set_global lens_chapters = [] %}
+{% if lens_index and lens_index.chapters %}
+    {% set_global lens_chapters = [it.chapter for it in lens_index.chapters if it.status == "stable"] %}
+{% endif %}
+{% set has_lenses = lens_chapters | length > 0 %}
+{% set_global lens_url = "" %}
+{% if has_lenses %}
+    {% set_global lens_url = <i18n_url.content path={"library/" ~ book_slug ~ "/lenses"} lang={detected_lang} /> %}
+{% endif %}
+
+{# Try split format first (directory with _meta.json), fall back to single file #}
+{% set book_meta = load_data(path="data/library/" ~ book_slug ~ "/_meta.json", required=false) %}
+{% if book_meta %}
+    {% set_global book_data = book_meta %}
+    {% set_global book_chapters = [] %}
+    {% for ch_info in book_meta.chapterFiles %}
+        {% set chapter_data = load_data(path="data/library/" ~ book_slug ~ "/" ~ ch_info.file, required=false) %}
+        {% if chapter_data %}
+            {% set_global book_chapters = [...book_chapters, chapter_data] %}
+        {% endif %}
+    {% endfor %}
+{% else %}
+    {% set_global book_data = load_data(path="data/library/" ~ book_slug ~ ".json", required=false) %}
+    {% if book_data %}
+        {% set_global book_chapters = book_data.chapters %}
+    {% endif %}
+{% endif %}
+
+{# Reference translation lookup. For WoH translations (slug ends in
+   '-woh'), attempt to load the parallel non-WoH book's chapters as the
+   reference (e.g., genesis-woh → genesis = ASV 1901). Source and parallel
+   editions frequently cover different chapters. Match their numbered
+   addresses, respecting explicit cross-chapter correspondences below. #}
+{% set reference_book_slug = book_slug | replace(from="-woh", to="") %}
+{% set has_reference = reference_book_slug != book_slug %}
+{% set_global ref_chapters = [] %}
+{% set_global ref_book_title = "" %}
+{% set_global ref_book_version = "" %}
+{% set_global ref_text_lang = "" %}
+{% if has_reference %}
+    {% set ref_meta = load_data(path="data/library/" ~ reference_book_slug ~ "/_meta.json", required=false) %}
+    {% if ref_meta %}
+        {% set_global ref_text_lang = ref_meta.primaryLang or "" %}
+        {% if ref_meta.titles and ref_meta.titles?[detected_lang] %}
+            {% set_global ref_book_title = ref_meta.titles?[detected_lang] %}
+        {% elif ref_meta.titles and ref_meta.titles?.en %}
+            {% set_global ref_book_title = ref_meta.titles?.en %}
+        {% else %}
+            {% set_global ref_book_title = reference_book_slug %}
+        {% endif %}
+        {% if ref_meta.versionTitles and ref_meta.versionTitles?[detected_lang] %}
+            {% set_global ref_book_version = ref_meta.versionTitles?[detected_lang] %}
+        {% elif ref_meta.versionTitles and ref_meta.versionTitles?.en %}
+            {% set_global ref_book_version = ref_meta.versionTitles?.en %}
+        {% endif %}
+        {% for ch_info in ref_meta.chapterFiles %}
+            {% set ref_chapter_data = load_data(path="data/library/" ~ reference_book_slug ~ "/" ~ ch_info.file, required=false) %}
+            {% if ref_chapter_data %}
+                {% set_global ref_chapters = [...ref_chapters, ref_chapter_data] %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endif %}
+{% set show_reference_toggle = ref_chapters | length > 0 or book_data?.referenceLayers %}
+{# Named on each reference line, so it can't be mistaken for a duplicate of
+   the translation above it. #}
+{% set ref_verse_label = L["Reference translation"] or "Reference translation" %}
+{% if ref_book_version %}
+    {% set ref_verse_label = ref_book_version %}
+{% endif %}
+
+{# ---- Licensing ----------------------------------------------
+   Authoritative rights display, always rendered so every book
+   states its licence openly. Output-licence resolution order:
+   Named translations and the catalogue's explicit public-domain notices
+   supplement the structured edition fields. A
+   `source` licence + `note` render only when the underlying
+   source text carries terms that differ from CC0 — e.g. an
+   eBL CC-BY-NC-SA transliteration whose ShareAlike term the
+   WoH text inherits as a documented exception. Resolved here, before
+   the Book schema, so the JSON-LD `license`, the citation note and the
+   Licensing panel all state the same licence. #}
+{% set lic = book_data?.licensing or false %}
+{% set_global out_spdx = "" %}
+{% set_global out_label = "" %}
+{% set_global out_url = "" %}
+{% if lic and lic.output %}
+    {% set_global out_spdx = lic.output?.spdx or "" %}
+    {% set_global out_label = lic.output?.label or "" %}
+    {% set_global out_url = lic.output?.url or "" %}
+{% elif book_data?.version?.license %}
+    {% set_global out_spdx = book_data.version?.license?.spdx or "" %}
+    {% set_global out_label = book_data.version?.license?.label or "" %}
+    {% set_global out_url = book_data.version?.license?.url or "" %}
+{% elif book_data?.versionLicense %}
+    {% set_global out_spdx = book_data?.versionLicense %}
+{% endif %}
+{% if _declared_rights == "Public Domain" %}
+    {% set_global out_spdx = "Public Domain" %}
+    {% set_global out_label = _credit?.license or out_spdx %}
+    {% set_global out_url = "https://creativecommons.org/publicdomain/mark/1.0/" %}
+{% endif %}
+{% if not out_label %}
+    {% if out_spdx == "CC0-1.0" %}{% set_global out_label = "CC0 1.0" %}{% else %}{% set_global out_label = out_spdx %}{% endif %}
+{% endif %}
+{% if not out_url and out_spdx == "CC0-1.0" %}{% set_global out_url = "https://creativecommons.org/publicdomain/zero/1.0/" %}{% endif %}
+{% if not out_url and out_spdx == "Public Domain" %}{% set_global out_url = "https://creativecommons.org/publicdomain/mark/1.0/" %}{% endif %}
+<!-- Book Schema (renders from frontmatter, independent of book_data, so
+     data-less reference pages still carry their sameAs / identity) -->
+{% include "partials/schema/book.html" %}
+
+{% if book_data %}
+{# Request deferred tools while a long edition streams. They run after
+   all paragraphs, templates and labels have been parsed. #}
+<script defer src="{{ get_url(path='js/dist/library.bundle.js', cachebust=true) | safe }}"></script>
+{% if _book_audio %}<script defer src="{{ get_url(path='js/dist/audio.bundle.js', cachebust=true) | safe }}"></script>{% endif %}
+{% for bundle in ["core","documents","reader-tools"] %}
+<link rel="preload" as="script" fetchpriority="low" href="{{ get_url(path='js/dist/' ~ bundle ~ '.bundle.js', cachebust=true) | safe }}">
+{% endfor %}
+{# Pre-resolve a few values to keep the template body tidy. #}
+{% set book_title = <library.get_book_title book_data lang={detected_lang} /> %}
+{% set book_subtitle = <library.get_book_subtitle book_data lang={detected_lang} /> | trim %}
+{# Reader-facing status for in-house (Wheel of Heaven) translations. A page
+   that sets [extra] review_status supplies its own plain intro (page body),
+   subtitle, edition / coverage / review status and a collapsed editorial
+   history; these replace the _meta.json lede and subtitle, which carry
+   production wording. Pages without the field render as before. #}
+{% set reader_status = page?.extra?.review_status or "" %}
+{% if reader_status and page?.extra?.subtitle %}
+    {% set book_subtitle = page?.extra?.subtitle %}
+{% endif %}
+{% set book_description = <library.get_book_description book_data lang={detected_lang} /> | trim %}
+{% set book_version_title = <library.get_book_version_title book_data lang={detected_lang} /> | trim %}
+{% if _credit?.name %}{% set_global book_version_title = _credit.name %}{% endif %}
+{% set availability = <library.coverage reading={_reading_line} lang={detected_lang} label={copy.text} /> | trim %}
+{% set original_lang = book_data.originalLang or book_data.primaryLang %}
+{# `text` holds the original only when the book's primary language is its
+   original language. Public-domain editions (ASV Genesis: primaryLang en,
+   originalLang he) carry a translation in `text`, which must never be shown
+   in the interlinear as the original. #}
+{% set primary_lang = book_data.primaryLang or original_lang %}
+{# Editorial headings accompany many different witnesses in English. The
+   French and Vietnamese editions retain their source headings. Chapter
+   titles supplied in the selected locale take precedence in both views. #}
+{% set heading_lang = primary_lang if primary_lang in ["fr", "vi"] else "en" %}
+{% set segment_label = book_data.schemaLabels?.en?[1] or "" %}
+{% set chapter_label_lang = "en" if segment_label and segment_label != "Chapter" else detected_lang %}
+{% set text_is_original = primary_lang == original_lang %}
+{% set audio_hold = book_data.audioHold?[detected_lang] or "" %}
+{% set original_title_differs = original_lang != detected_lang and book_data.titles and book_data.titles?[original_lang] %}
+
+{# Look up the catalog entry to surface tradition + code + year. #}
+{% set_global current_book_entry = false %}
+{% for entry in catalog.books %}
+    {% if entry.slug == book_slug %}
+        {% set_global current_book_entry = entry %}
+    {% endif %}
+{% endfor %}
+
+{% set_global tradition_name = "" %}
+{% if current_book_entry %}
+    {% for t in catalog.traditions %}
+        {% if t.id == current_book_entry.tradition %}
+            {% set_global tradition_name = t.name?[detected_lang] or t.name?.en %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% set first_chapter = book_chapters | first %}
+{% set connected = load_data(path="static/data/connections/" ~ book_slug ~ ".json", format="plain", required=false) %}
+<div class="library-book" data-book-slug="{{ book_slug }}" data-book-code="{{ book_data.code or '' }}" data-catalog-code="{% if current_book_entry %}{{ current_book_entry.code or '' }}{% endif %}" data-book-title="{{ book_title }}"{% if connected %} data-connections{% endif %}>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="book-note-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+        <symbol id="book-close-icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    </svg>
+    <div class="library-book__container">
+        <header class="library-book__page-header">
+            <div class="library-book__title-row">
+                <h1 class="library-book__title" id="book-title" tabindex="-1"{{ <fallback.attrs map={book_data.titles or false} lang={detected_lang} /> }}>{{ book_title }}</h1>
+                {# Featured Listen button — only revealed by
+                   listen-button.js once the prerecorded audio play
+                   manifest is confirmed for this book + language.
+                   Renders as a circular play button on the right of
+                   the title. Shares behaviour with the sidebar
+                   `.listen-trigger` via the .listen-trigger class. #}
+                {% if _book_audio %}<button type="button"
+                        class="listen-trigger listen-trigger--featured library-book__title-listen"
+                        aria-label="{{ trans(key='listenToPage', lang=detected_lang) }}"
+                        title="{{ trans(key='listenToPage', lang=detected_lang) }}"
+                        hidden>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </button>{% endif %}
+            </div>
+            {% if book_version_title %}
+            <p class="library-book__version"{% if not _credit %}{{ <fallback.attrs map={book_data.versionTitles or false} lang={detected_lang} /> }}{% endif %} title="{{ L["Translation / edition"] or "Translation / edition" }}">{{ book_version_title }}</p>
+            {% endif %}
+            {% if availability %}<p class="library-book__languages">{{ availability | safe }}</p>{% endif %}
+            {% if book_subtitle %}
+            <p class="library-book__subtitle"{{ <fallback.attrs map={book_data.subtitles or false} lang={detected_lang} /> }}>{{ book_subtitle | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>
+            {% endif %}
+            {% set work_articles = load_data(path="data/library-articles.json", required=false) %}
+            {% set work_article = work_articles?[book_slug] %}
+            {% if work_article %}
+            {% set work_url = <i18n_url.content path={work_article.path} lang={detected_lang} /> %}
+            {% set english_work = detected_lang != "en" and work_url == get_url(path=work_article.path, trailing_slash=true) %}
+            <p class="library-book__work-article">
+                {{ L["About this work"] or "About this work" }}:
+                <a href="{{ work_url | safe }}"{% if english_work %} hreflang="en"{% endif %}><bdi>{{ work_article.title }}</bdi>{% if english_work %} <small lang="en" dir="ltr">EN</small>{% endif %}</a>
+            </p>
+            {% endif %}
+            <div class="library-book__head-actions">
+                {% if first_chapter %}
+                <a class="library-book__begin" href="#chapter-{{ first_chapter.n }}">{{ copy.read }} {{ <meridian.arrow /> }}</a>
+                {% endif %}
+                {% if has_lenses %}
+                <a class="library-book__lenses" href="{{ lens_url | safe }}">{{ trans(key="libraryLensesRead", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+                {% endif %}
+                {% if book_slug == "genesis-woh" %}
+                <a href="#translation-glossary" class="library-book__glossary-link">{{ copy.glossary }}{% if detected_lang != "en" %} <small lang="en" dir="ltr">EN</small>{% endif %}</a>
+                {% endif %}
+            </div>
+            {% if _book_audio %}
+                {% include "partials/chapter-audio.html" %}
+            {% endif %}
+        </header>
+
+        {# The mobile layout uses the same controls, already in the right
+           position below the title when the very first HTML arrives. #}
+        <div class="library-book__rail">
+            <div class="library-book__toolbar">
+                <div class="library-book__reading-section" inert>
+                    <div class="library-book__meta-label">{{ trans(key="libraryReading", lang=detected_lang) | trim_end(pat=":") | trim }}</div>
+                    <div class="library-book__progress">
+                        <span id="chapter-progress" lang="{{ chapter_label_lang }}" dir="auto">{% if first_chapter %}{{ <library.chapter_label book_data chapter={first_chapter} lang={detected_lang} /> | trim }}{% endif %}</span>
+                        <span class="library-book__progress-sep">·</span>
+                        <bdi id="paragraph-progress" dir="ltr">¶ 1</bdi>
+                    </div>
+                    {# Find in this book (library-search.js); the bar with the count
+                       and the arrows floats over the text while there are matches. #}
+                    <div class="library-search" role="search" aria-label="{{ copy.passage }}">
+                        <div class="library-search__field">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+                            <input type="text" id="library-book-search" class="library-search__input" placeholder="{{ trans(key="libraryFind", lang=detected_lang) }}" aria-label="{{ trans(key="libraryFind", lang=detected_lang) }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+                            <button type="button" class="library-search__clear" id="library-search-clear" aria-label="{{ trans(key="filterClear", lang=detected_lang) }}" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+                        </div>
+                        <p class="library-search__status" id="library-search-status" role="status" data-none="{{ trans(key="searchEmptyTitle", lang=detected_lang) }}"></p>
+                    </div>
+                    {# Interlinear control. Combines the previous Interlinear
+                       (show original-language line) and Reference (show
+                       parallel translation, e.g. ASV 1901) buttons into one
+                       split control: a main toggle + a caret that opens a
+                       listbox of available interlinear sources. The caret +
+                       listbox only render when at least two sources exist
+                       (i.e. a reference is wired up). Default source is the
+                       original language. #}
+                    {% set_global interlinear_original_label = <library.lang_name code={original_lang} lang={detected_lang} /> | trim %}
+                    {# A book based on manuscripts in two languages names both. #}
+                    {% if book_data.secondOriginalLang %}
+                        {% set second_lang_label = <library.lang_name code={book_data.secondOriginalLang} lang={detected_lang} /> | trim %}
+                        {% set_global interlinear_original_label = interlinear_original_label ~ " / " ~ second_lang_label %}
+                    {% endif %}
+
+                    {% set ref_button_label = "" %}
+                    {% if show_reference_toggle %}
+                        {% set first_line = (first_chapter?.paragraphs or []) | first %}
+                        {% if first_line?.reference?.source %}
+                            {% set ref_button_label = first_line.reference.source %}
+                        {% elif ref_book_version %}
+                            {% set ref_button_label = ref_book_version %}
+                        {% elif ref_book_title %}
+                            {% set ref_button_label = ref_book_title %}
+                        {% else %}
+                            {% set ref_button_label = L["Reference translation"] or "Reference translation" %}
+                        {% endif %}
+                    {% endif %}
+
+                    <div class="library-book__actions">
+                        {# originalWithdrawn in _meta: the book has no original line to show. #}
+                        {% if show_reference_toggle or not (book_data.originalWithdrawn or false) %}
+                        <div class="library-book__interlinear" data-default-source="original">
+                            <button type="button" id="interlinear-toggle" class="library-book__btn library-book__btn--secondary library-book__interlinear-main" title="{{ L["Show the selected interlinear source below each translated paragraph"] or "Show the selected interlinear source below each translated paragraph" }}" aria-pressed="false">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                                </svg>
+                                <span>{{ L["Interlinear"] or "Interlinear" }}</span>
+                            </button>
+                            {% if show_reference_toggle %}
+                            <button type="button" id="interlinear-menu-toggle" class="library-book__btn library-book__btn--ghost library-book__interlinear-caret" aria-haspopup="listbox" aria-expanded="false" aria-controls="interlinear-menu" aria-label="{{ L["Choose interlinear source"] or "Choose interlinear source" }}">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <ul id="interlinear-menu" class="library-book__interlinear-menu" role="listbox" aria-label="{{ L["Interlinear source"] or "Interlinear source" }}" hidden>
+                                <li role="option" data-source="original" aria-selected="true" tabindex="-1">{{ interlinear_original_label }}</li>
+                                <li role="option" data-source="reference" aria-selected="false" tabindex="-1">{{ ref_button_label }}{% for layer in book_data.referenceLayers or [] %} · <bdi>{{ layer.label }}</bdi>{% endfor %}</li>
+                            </ul>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <details class="library-book__settings" inert>
+                    <summary class="library-book__settings-summary">
+                        <span class="library-book__meta-label">{{ trans(key="libraryReaderSettings", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                        <svg class="library-book__settings-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </summary>
+                    <div id="reader-settings-panel" class="library-book__settings-panel">
+                        <fieldset class="library-book__settings-section">
+                            <legend class="library-book__settings-title">{{ trans(key="libraryFontSize", lang=detected_lang) }}</legend>
+                            <div class="library-book__settings-options">
+                                <button type="button" data-font-size="small" aria-label="A · {{ trans(key='libraryFontSize', lang=detected_lang) }} 80%" class="library-book__settings-btn">A</button>
+                                <button type="button" data-font-size="medium" aria-label="A · {{ trans(key='libraryFontSize', lang=detected_lang) }} 100%" class="library-book__settings-btn active">A</button>
+                                <button type="button" data-font-size="large" aria-label="A · {{ trans(key='libraryFontSize', lang=detected_lang) }} 114%" class="library-book__settings-btn">A</button>
+                                <button type="button" data-font-size="x-large" aria-label="A · {{ trans(key='libraryFontSize', lang=detected_lang) }} 130%" class="library-book__settings-btn">A</button>
+                            </div>
+                        </fieldset>
+                        <fieldset class="library-book__settings-section">
+                            <legend class="library-book__settings-title">{{ trans(key="libraryReaderTheme", lang=detected_lang) }}</legend>
+                            <div class="library-book__settings-options">
+                                <button type="button" data-reader-theme="auto" class="library-book__settings-btn active">{{ L["Auto"] or "Auto" }}</button>
+                                <button type="button" data-reader-theme="light" class="library-book__settings-btn">{{ L["Light"] or "Light" }}</button>
+                                <button type="button" data-reader-theme="sepia" class="library-book__settings-btn">{{ L["Sepia"] or "Sepia" }}</button>
+                                <button type="button" data-reader-theme="dark" class="library-book__settings-btn">{{ L["Dark"] or "Dark" }}</button>
+                            </div>
+                        </fieldset>
+                        <div class="library-book__settings-section">
+                            <p class="library-book__settings-hint">{{ (L["Press {key} for keyboard shortcuts"] or "Press {key} for keyboard shortcuts") | replace(from="{key}", to="<kbd>?</kbd>") | safe }}</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="library-book__toc" data-toc-compact="1">
+                    <summary class="library-book__toc-title" id="book-toc-heading">{{ trans(key="tocContents", lang=detected_lang) }} <bdi>{{ book_chapters | length }}</bdi></summary>
+                    <nav class="library-book__toc-nav" aria-labelledby="book-toc-heading">
+                        <ul class="library-book__toc-list">
+                            {% for chapter in book_chapters %}
+                            {% set chap_label = <library.chapter_label book_data chapter lang={detected_lang} /> | trim %}
+                            {% set chap_title = chapter.title or "" %}
+                            {% set chap_lang = chapter.titleLang or heading_lang %}
+                            {% if chapter.titleI18n and chapter.titleI18n?[detected_lang] %}{% set chap_title = chapter.titleI18n?[detected_lang] %}{% set chap_lang = detected_lang %}{% endif %}
+                            {% set chap_title = chap_title | trim %}
+                            {% set bare_chapter = "Chapter " ~ chapter.n %}
+                            {% set show_chap_title = chap_title != "" and chap_title != chap_label and chap_title != bare_chapter %}
+                            <li class="library-book__toc-item" data-chapter="{{ chapter.n }}">
+                                <a href="#chapter-{{ chapter.n }}" class="library-book__toc-link">
+                                    <span class="library-book__toc-chapter-number">{{ chapter.n }}</span>
+                                    <span class="library-book__toc-chapter-title" lang="{{ chap_lang if show_chap_title else chapter_label_lang }}" dir="auto">{% if show_chap_title %}{{ chap_title | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}{% else %}{{ chap_label }}{% endif %}</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </nav>
+                </details>
+                <script>document.currentScript.previousElementSibling.open = matchMedia('(min-width: 1000px)').matches;</script>
+            </div>
+            <aside class="library-book__sidebar" aria-labelledby="book-title">
+                <header class="library-book__sidebar-header">
+                    {% if original_title_differs %}
+                    <div class="library-book__original-title">
+                        <span class="library-book__meta-label">{{ trans(key="libraryOriginalTitle", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                        {# Prefer the catalog `originalTitle` when present — for
+                           Sumerian/Akkadian books this carries the cuneiform-
+                           plus-transliteration display string (e.g. "𒀭𒂗𒆠 𒅇
+                           𒀭𒊩𒈠𒅗 (den-ki u3 dnin-maḫ)"). Falls back to the bare
+                           per-language title from _meta.json, which is what
+                           Hebrew/Greek books rely on. #}
+                        <bdi class="library-book__original-text" lang="{{ _html_lang_tags?[original_lang] or original_lang }}">{% if current_book_entry and current_book_entry.originalTitle %}{{ current_book_entry.originalTitle }}{% else %}{{ book_data.titles?[original_lang] }}{% endif %}</bdi>
+                    </div>
+                    {% endif %}
+
+                    {% if portrait_registry and book_data.portraits %}
+                    <section class="library-book__portraits" aria-label="{{ L["People and figures in this book"] or "People and figures in this book" }}">
+                        <div class="library-book__meta-label">{{ L["People"] or "People" }}</div>
+                        <div class="library-book__portrait-list">
+                            {% for portrait_ref in book_data.portraits %}
+                            {% if portrait_ref.id and portrait_registry.portraits and portrait_registry.portraits?[portrait_ref.id] %}
+                            {% set portrait = portrait_registry.portraits?[portrait_ref.id] %}
+                            <a class="library-book__portrait" href="{{ <meridian.local_path path={portrait.wiki} lang={detected_lang} /> | safe }}">
+                                <picture class="library-book__portrait-media">
+                                    {% if portrait.thumbAvif %}<source srcset="{{ portrait.thumbAvif | safe }}" type="image/avif">{% endif %}
+                                    <img class="library-book__portrait-image" width="48" height="48"
+                                         src="{{ (portrait.thumb or portrait.image) | safe }}"
+                                         alt="{{ portrait.alt }}" lang="en" dir="ltr"
+                                         loading="lazy"
+                                         decoding="async">
+                                </picture>
+                                <span class="library-book__portrait-text">
+                                    <span class="library-book__portrait-name">{{ copy.people?[portrait_ref.id] or portrait.displayName or portrait.name }}</span>
+                                    {% if portrait_ref.role %}<span class="library-book__portrait-role">{{ copy.roles | get(key=portrait_ref.role, default=portrait_ref.role) }}</span>{% endif %}
+                                </span>
+                            </a>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </section>
+                    {% endif %}
+
+                    <div class="library-book__meta">
+                        {% if tradition_name %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryTradition", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">
+                                <span class="section-mark section-mark--chip" aria-hidden="true">{{ <section_icons.tradition slug={current_book_entry.tradition} /> }}</span>
+                                <a href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}#tradition-{{ current_book_entry.tradition }}">{{ tradition_name }}</a>
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        {% if current_book_entry and current_book_entry.code %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryReferenceCode", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value"><code>{{ current_book_entry.code }}</code></span>
+                        </div>
+                        {% endif %}
+
+                        {% if book_version_title %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ L["Version"] or "Version" }}</span>
+                            <span class="library-book__meta-value"{% if not _credit %}{{ <fallback.attrs map={book_data.versionTitles or false} lang={detected_lang} /> }}{% endif %}><bdi>{{ book_version_title }}</bdi></span>
+                        </div>
+                        {% endif %}
+
+                        {# Original language of the source text. Distinct from
+                           `primaryLang` (which is the language this edition
+                           reads in). Only render when the field is set —
+                           most editions of canonical works (Bible books,
+                           Quran, ANE compositions, etc.) have it. #}
+                        {% if current_book_entry and current_book_entry.originalLang %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ L["Original"] or "Original" }}</span>
+                            <span class="library-book__meta-value">{{ <library.lang_name code={current_book_entry.originalLang} lang={detected_lang} /> }}{% if current_book_entry.secondOriginalLang %}, {{ <library.lang_name code={current_book_entry.secondOriginalLang} lang={detected_lang} /> }}{% endif %}</span>
+                        </div>
+                        {% endif %}
+
+                        {# Source / witness text — where this edition came from.
+                           Prefers the structured `versionSource` (URL or short
+                           citation, used by WoH translations). Falls back to
+                           a truncated `translationNote` for legacy imports
+                           where the source info is in prose form. #}
+                        {# Hidden when the page states its own edition (reader_status). #}
+                        {% if not reader_status and current_book_entry and (_credit?.sourceUrl or current_book_entry.versionSource or current_book_entry.translationNote) %}
+                        <div class="library-book__meta-row library-book__meta-row--source">
+                            <span class="library-book__meta-label">{{ L["Source"] or "Source" }}</span>
+                            <span class="library-book__meta-value">
+                                {% if _credit?.sourceUrl %}
+                                    <a href="{{ _credit.sourceUrl }}" rel="external">{{ _credit.name }}</a>
+                                {% elif _credit?.name and detected_lang in _reading_line and detected_lang != primary_lang %}
+                                    {{ _credit.name }}
+                                {% elif current_book_entry.versionSource %}
+                                    {{ <library.edition_source url={current_book_entry.versionSource} title={book_title} /> }}
+                                {% else %}
+                                    {{ current_book_entry.translationNote | truncate(length=240, end="…") }}
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        {% if book_chapters %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryChapters", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">{{ book_chapters | length }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if current_book_entry and current_book_entry.paragraphs %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryParagraphs", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">{{ current_book_entry.paragraphs }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% set edition_key = "library/" ~ book_slug %}
+                        {% set paths = _routes?[edition_key] or [] %}
+                        {% set editions = [it for it in paths if it in (_volume?.texts or [])] %}
+                        {% if editions %}
+                        <div class="library-book__meta-row library-book__meta-row--languages">
+                            <span class="library-book__meta-label">{{ trans(key="libraryLanguages", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">
+                                {% for code in editions %}
+                                {% if code == detected_lang %}<bdi lang="{{ code }}">{{ <meridian.locale code={code} /> }}</bdi>
+                                {% else %}<a href="{{ get_url(path=edition_key, lang=code, trailing_slash=true) }}" hreflang="{{ code }}" data-edition-link><bdi lang="{{ code }}">{{ <meridian.locale code={code} /> }}</bdi></a>{% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        {% set edition_year = _credit?.year or current_book_entry?.publicationYear %}
+                        {% if edition_year %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryPublished", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">{{ edition_year }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if not reader_status and current_book_entry and current_book_entry.status == "partial" %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="libraryStatus", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value">{{ trans(key="libraryStatusInProgress", lang=detected_lang) }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if book_data.updated %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ trans(key="pageLastUpdated", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+                            <span class="library-book__meta-value"><time>{{ <dates.day value={book_data.updated} lang={detected_lang} long={true} /> }}</time></span>
+                        </div>
+                        {% endif %}
+
+                        {# Cross-link to the source. `source_id` comes from
+                           data-library/catalog.json; the title is resolved
+                           by looking the id up in the flat data/sources.json
+                           artifact. Detail pages don't exist in V1, so the
+                           link goes to /sources/ (the index page handles
+                           deep-linking via search). #}
+                        {% if current_book_entry and current_book_entry.source_id %}
+                        {% set sources_by_id = load_data(path="data/sources/by-id.json", required=false) %}
+                        {% set_global src_title = current_book_entry.source_id %}
+                        {% if sources_by_id and sources_by_id.sources and current_book_entry.source_id in sources_by_id.sources %}
+                            {% set src_record = sources_by_id.sources?[current_book_entry.source_id] %}
+                            {% set_global src_title = src_record.title %}
+                        {% endif %}
+                        <div class="library-book__meta-row">
+                            <span class="library-book__meta-label">{{ L["Source"] or "Source" }}</span>
+                            <span class="library-book__meta-value">
+                                <a href="{{ get_url(path='sources/' ~ current_book_entry.source_id, lang=detected_lang, trailing_slash=true) }}">{{ src_title }}</a>
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% include "partials/cite-book.html" %}
+
+                    <section class="library-book__licensing" aria-labelledby="book-licensing-heading" data-ai-cite="true">
+                        <h2 class="library-book__licensing-title" id="book-licensing-heading">{{ L["Licensing"] or "Licensing" }}</h2>
+                        <dl class="library-book__licensing-list">
+                            <div class="library-book__licensing-item">
+                                <dt class="library-book__provenance-term">{{ L["This text"] or "This text" }}</dt>
+                                <dd class="library-book__licensing-value">{{ <library.license_badge label={out_label} url={out_url} /> }}</dd>
+                            </div>
+                            {% if lic and lic.source %}
+                            <div class="library-book__licensing-item">
+                                <dt class="library-book__provenance-term">{{ L["Source text"] or "Source text" }}</dt>
+                                <dd class="library-book__licensing-value">
+                                    {{ <library.license_badge label={lic.source?.label or lic.source?.spdx or "—"} url={lic.source?.url or ""} /> }}
+                                    {% if lic.source?.attribution %}<span class="library-book__license-attribution" lang="en" dir="ltr">{{ lic.source?.attribution }}</span>{% endif %}
+                                </dd>
+                            </div>
+                            {% endif %}
+                            {# Public-domain editions carry the original-language text for the
+                               interlinear separately (`originalText` in _meta); SBLGNT's
+                               CC BY 4.0 requires this credit. #}
+                            {% if book_data.originalText %}
+                            {% set ot = book_data.originalText %}
+                            <div class="library-book__licensing-item">
+                                <dt class="library-book__provenance-term">{{ L["Original text (interlinear)"] or "Original text (interlinear)" }}</dt>
+                                <dd class="library-book__licensing-value">
+                                    {{ <library.license_badge label={ot.license} url={ot.licenseUrl or ""} /> }}
+                                    <span class="library-book__license-attribution" lang="en" dir="ltr">{% if ot.url %}<a href="{{ ot.url | safe }}" target="_blank" rel="noopener noreferrer">{{ ot.edition }}</a>{% else %}{{ ot.edition }}{% endif %}</span>
+                                </dd>
+                            </div>
+                            {% endif %}
+                        </dl>
+                        {% if lic and lic.note %}
+                        <details class="library-book__licensing-note">
+                            <summary>{{ L["About this licence"] or "About this licence" }}</summary>
+                            <p lang="en" dir="ltr">{{ lic.note }}</p>
+                        </details>
+                        {% endif %}
+                    </section>
+
+                    {# Keep the complete citation once, readable on touch
+                       screens and associated with each parallel line. #}
+                    {% if book_data.referenceLayers %}
+                    <section class="library-book__provenance-section" aria-labelledby="book-references">
+                        <h2 id="book-references">{{ L["Reference translation"] or "Reference translation" }}</h2>
+                        <dl class="library-book__provenance-list">
+                            {% for layer in book_data.referenceLayers %}
+                            <div class="library-book__provenance-item library-book__provenance-item--stack">
+                                <dt><bdi>{{ layer.label }}</bdi></dt>
+                                <dd id="witness-{{ layer.id }}" class="library-book__provenance-description" lang="en" dir="ltr">
+                                    <p>{{ layer.title }}{% if layer.license %} · {{ layer.license }}{% endif %}</p>
+                                    {% if layer.via %}<p>{{ layer.via }}{% if layer.transcription %}, {{ layer.transcription }}{% endif %}</p>{% endif %}
+                                    {% if layer.corrections %}<p>{{ layer.corrections }}</p>{% endif %}
+                                </dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                    </section>
+                    {% endif %}
+                    {% set book_version_meta = book_data.version or false %}
+                    {% if book_version_meta %}
+                    {% set version_license = book_version_meta.license or false %}
+                    {% set version_provenance = book_version_meta.provenance or false %}
+                    {% set version_responsibility = book_version_meta.responsibility or false %}
+                    <section class="library-book__provenance-section" aria-labelledby="book-provenance-heading" data-ai-cite="true">
+                        <h2 class="library-book__provenance-title" id="book-provenance-heading">{{ L["Version provenance"] or "Version provenance" }}</h2>
+                        <dl class="library-book__provenance-list">
+                            {% if book_version_meta.title %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L["Title"] or "Title" }}</dt>
+                                <dd class="library-book__provenance-description" lang="en" dir="ltr">{{ book_version_meta.title }}</dd>
+                            </div>
+                            {% endif %}
+
+                            {% if book_version_meta.type %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L["Type"] or "Type" }}</dt>
+                                <dd class="library-book__provenance-description">
+                                    {% if book_version_meta.type == "curated-translation" %}{{ L["Curated translation"] or "Curated translation" }}
+                                    {% elif book_version_meta.type == "translation" %}{{ L["Translation"] or "Translation" }}
+                                    {% else %}<bdi lang="en">{{ book_version_meta.type | replace(from="-", to=" ") }}</bdi>{% endif %}
+                                </dd>
+                            </div>
+                            {% endif %}
+
+                            {% if book_version_meta.scope %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L["Scope"] or "Scope" }}</dt>
+                                <dd class="library-book__provenance-description" lang="en" dir="ltr">{{ book_version_meta.scope }}</dd>
+                            </div>
+                            {% endif %}
+
+                            {% if book_version_meta.sourceLanguage %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L["Source language"] or "Source language" }}</dt>
+                                <dd class="library-book__provenance-description">{{ <library.lang_name code={book_version_meta.sourceLanguage} lang={detected_lang} /> }}</dd>
+                            </div>
+                            {% endif %}
+
+                            {% if version_provenance and version_provenance.sourceRecordId %}
+                            {% set source_record_matches = [it for it in catalog.books if it.slug == version_provenance.sourceRecordId] %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L["Source record"] or "Source record" }}</dt>
+                                <dd class="library-book__provenance-description">
+                                    {% if source_record_matches | length > 0 %}
+                                    <a href="{{ <i18n_url.content path={'library/' ~ version_provenance.sourceRecordId} lang={detected_lang} /> | safe }}"><code>{{ version_provenance.sourceRecordId }}</code></a>
+                                    {% else %}
+                                    <code>{{ version_provenance.sourceRecordId }}</code>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            {% endif %}
+
+                            {% if version_provenance and version_provenance.sourceUrl %}
+                            <div class="library-book__provenance-item library-book__provenance-item--stack">
+                                <dt class="library-book__provenance-term">{{ L["Source URL"] or "Source URL" }}</dt>
+                                <dd class="library-book__provenance-description">
+                                    {{ <library.edition_source url={version_provenance.sourceUrl} title={book_title} /> }}
+                                </dd>
+                            </div>
+                            {% endif %}
+
+                            {% if version_provenance and version_provenance.baseText %}
+                            <div class="library-book__provenance-item library-book__provenance-item--stack">
+                                <dt class="library-book__provenance-term">{{ L["Base text"] or "Base text" }}</dt>
+                                <dd class="library-book__provenance-description" lang="en" dir="ltr">{{ version_provenance.baseText }}</dd>
+                            </div>
+                            {% endif %}
+
+                            {% if version_provenance and version_provenance.method %}
+                            <div class="library-book__provenance-item library-book__provenance-item--stack">
+                                <dt class="library-book__provenance-term">{{ L["Method"] or "Method" }}</dt>
+                                <dd class="library-book__provenance-description" lang="en" dir="ltr">{{ version_provenance.method }}</dd>
+                            </div>
+                            {% endif %}
+
+                            {% set show_version_citation = version_provenance and version_provenance.citation and version_provenance.citation != "See sourceCitation for bibliography." %}
+                            {% if show_version_citation or book_data.sourceCitation %}
+                            <div class="library-book__provenance-item library-book__provenance-item--stack">
+                                <dt class="library-book__provenance-term">{{ L["Citation"] or "Citation" }}</dt>
+                                <dd class="library-book__provenance-description">
+                                    {% if show_version_citation %}
+                                    <span lang="en" dir="ltr">{{ version_provenance.citation }}</span>
+                                    {% endif %}
+                                    {% if book_data.sourceCitation %}
+                                    <details class="library-book__provenance-details">
+                                        <summary>{{ L["Bibliography"] or "Bibliography" }}</summary>
+                                        <p lang="en" dir="ltr">{{ book_data.sourceCitation }}</p>
+                                    </details>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            {% endif %}
+
+                            {% if version_responsibility %}
+                            {% for role in [["translator", "Translator"], ["editor", "Editor"], ["reviewer", "Reviewer"]] %}
+                            {% set name = version_responsibility?[role[0]] or "" %}
+                            {% if name %}
+                            <div class="library-book__provenance-item">
+                                <dt class="library-book__provenance-term">{{ L?[role[1]] or role[1] }}</dt>
+                                <dd class="library-book__provenance-description"><bdi>{{ name }}</bdi></dd>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                            {% endif %}
+                        </dl>
+
+                        {% if version_provenance and version_provenance.witnesses %}
+                        <div class="library-book__witnesses">
+                            <div class="library-book__provenance-term">{{ L["Witnesses"] or "Witnesses" }}</div>
+                            <ol class="library-book__witness-list">
+                                {% for witness in version_provenance.witnesses %}
+                                <li class="library-book__witness">
+                                    {% if witness.role %}<span class="library-book__witness-role">
+                                        {% if witness.role == "primary" %}{{ L["Primary witness"] or "Primary witness" }}
+                                        {% elif witness.role == "secondary" %}{{ L["Secondary witness"] or "Secondary witness" }}
+                                        {% elif witness.role == "edition" %}{{ L["Edition"] or "Edition" }}
+                                        {% else %}<bdi lang="en">{{ witness.role }}</bdi>{% endif %}
+                                    </span>{% endif %}
+                                    <span class="library-book__witness-body">
+                                        {% if witness.language %}<span class="library-book__witness-language">{{ <library.lang_name code={witness.language} lang={detected_lang} /> }}</span>{% endif %}
+                                        {% if witness.label %}<span class="library-book__witness-label" lang="en" dir="ltr">{{ witness.label }}</span>{% endif %}
+                                    </span>
+                                </li>
+                                {% endfor %}
+                            </ol>
+                        </div>
+                        {% endif %}
+                    </section>
+                    {% endif %}
+
+                    {# Translation provenance — surfaces Wheel of Heaven's
+                       AI-assisted translation practice when the reader is
+                       viewing a language other than the book's original.
+                       Each translated chapter declares its own `translation`
+                       block, so the model name and coverage count come from
+                       the data, not the template. #}
+                    {% set_global translation_model_label = "" %}
+                    {% set_global translated_chapter_count = 0 %}
+                    {% for ch in book_chapters %}
+                        {% if ch.translation and ch.translation?.modelLabel %}
+                            {% set_global translated_chapter_count = translated_chapter_count + 1 %}
+                            {% if not translation_model_label %}
+                                {% set_global translation_model_label = ch.translation?.modelLabel %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% set is_translated_view = detected_lang in _reading_line and book_data.primaryLang != detected_lang %}
+                    {% if is_translated_view and translation_model_label %}
+                    <div class="library-book__translation-section">
+                        <span class="library-book__translation-chip" role="note">
+                            <span class="library-book__translation-credit">{{ trans(key="libraryTranslationMethodAI", lang=detected_lang) }} · {{ translation_model_label }}</span>
+                            <svg class="library-book__translation-info" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span class="library-book__translation-tooltip">{{ trans(key="libraryTranslationNote", lang=detected_lang) }}</span>
+                        </span>
+                        {% if translated_chapter_count < book_chapters | length %}
+                        <p class="library-book__translation-coverage">{{ translated_chapter_count }} / {{ book_chapters | length }} {{ trans(key="libraryTranslationCoverage", lang=detected_lang) }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Listen — gated on the audioplay frontmatter flag
+                         (v4.5). The prerecorded ElevenLabs audio play is the
+                         only Listen surface; pages without one don't show the
+                         UI at all. -->
+                    {% if audio_hold %}
+                    <p class="library-book__edition-note">{{ audio_hold }}</p>
+                    {% elif _book_audio %}
+                    <div class="library-book__listen-section">
+                        <div class="library-book__meta-label">{{ trans(key="pageListen", lang=detected_lang) | trim_end(pat=":") | trim }}</div>
+                        {% include "partials/listen-button.html" %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Share -->
+                    <div class="library-book__share-section">
+                        <div class="library-book__meta-label">{{ trans(key="shareThisPage", lang=detected_lang) | trim_end(pat=":") | trim }}</div>
+                        {% include "partials/social-share.html" %}
+                    </div>
+
+                    {% if _record_path %}
+                    {% set raw_url = woh_api ~ "/v1" ~ _record_path %}
+                    <div class="library-book__agent-section">
+                        <div class="library-book__meta-label" id="book-record-label">{{ L["Book record"] or "Book record" }} · JSON{% if _record_lang != detected_lang %} <bdi lang="en">EN</bdi>{% endif %}</div>
+                        <div class="library-book__agent-buttons">
+                            <button type="button"
+                                    class="library-book__agent-btn"
+                                    data-book-json="{{ raw_url | safe }}" data-book-lang="{{ _record_lang }}"
+                                    aria-describedby="book-record-label" aria-live="polite" aria-atomic="true" hidden
+                                    data-ok="{{ trans(key='snackbarCopiedToClipboard', lang=detected_lang) }}"
+                                    data-error="{{ trans(key='snackbarCopyFailed', lang=detected_lang) }}"
+                                    title="{{ trans(key='agentCopyForLLMs', lang=detected_lang) }} · JSON">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span class="library-book__agent-btn-label" data-agent-label>{{ trans(key="agentCopyForLLMs", lang=detected_lang) }}</span>
+                            </button>
+                            <a class="library-book__agent-btn"
+                               href="{{ raw_url | safe }}" hreflang="{{ _record_lang }}" aria-describedby="book-record-label"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               title="{{ L["Open the raw JSON in a new tab"] or "Open the raw JSON in a new tab" }}">
+                                <svg width="18" height="11" viewBox="0 0 208 128" fill="none" aria-hidden="true">
+                                    <rect x="5" y="5" width="198" height="118" rx="10" ry="10" stroke="currentColor" stroke-width="10" fill="none"></rect>
+                                    <path fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"
+                                          d="M78 30c-14 0-22 8-22 22v6c0 8-4 12-12 12 8 0 12 4 12 12v6c0 14 8 22 22 22"></path>
+                                    <path fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"
+                                          d="M130 30c14 0 22 8 22 22v6c0 8 4 12 12 12-8 0-12 4-12 12v6c0 14-8 22-22 22"></path>
+                                </svg>
+                                <span class="library-book__agent-btn-label">{{ trans(key="agentViewJSON", lang=detected_lang) }}</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </header>
+            </aside>
+        </div>
+
+        <article class="library-book__article" aria-labelledby="book-title">
+            {# Lede paragraph — localized description from _meta.json. Always
+               rendered in main body, never collapsed. Pages with a
+               reader_status use their own body as the intro instead,
+               followed by the edition / coverage / review-status block. #}
+            {% if reader_status %}
+            {% if page?.content %}
+            <div class="library-book__intro" data-ai-summary="true">
+                {{ page?.content | safe }}
+            </div>
+            {% endif %}
+            <section class="library-book__provenance-section library-book__status" aria-labelledby="book-status-heading">
+                <h2 class="library-book__provenance-title" id="book-status-heading">{{ copy.about }}</h2>
+                <dl class="library-book__provenance-list">
+                    {% if page?.extra?.edition %}
+                    <div class="library-book__provenance-item library-book__provenance-item--stack">
+                        <dt class="library-book__provenance-term">{{ copy.edition }}</dt>
+                        <dd class="library-book__provenance-description">{{ page?.extra?.edition | markdown(inline=true) | safe }}</dd>
+                    </div>
+                    {% endif %}
+                    {% if page?.extra?.coverage %}
+                    <div class="library-book__provenance-item library-book__provenance-item--stack">
+                        <dt class="library-book__provenance-term">{{ copy.coverage }}</dt>
+                        <dd class="library-book__provenance-description">{{ page?.extra?.coverage | markdown(inline=true) | safe }}</dd>
+                    </div>
+                    {% endif %}
+                    <div class="library-book__provenance-item library-book__provenance-item--stack">
+                        <dt class="library-book__provenance-term">{{ copy.review }}</dt>
+                        <dd class="library-book__provenance-description">{{ reader_status | markdown(inline=true) | safe }}</dd>
+                    </div>
+                </dl>
+            </section>
+            {% elif book_description and (not _credit or detected_lang == primary_lang or detected_lang not in _reading_line) %}
+            <div class="library-book__lede" data-ai-summary="true">
+                <p{{ <fallback.attrs map={book_data.descriptions or false} lang={detected_lang} /> }}>{{ book_description | markdown(inline=true) | safe }}</p>
+            </div>
+            {% endif %}
+
+            {# Reciprocal links to the parallel-corpus dataset mirrors, set per page via
+               [extra] hf_dataset / kaggle_dataset. dataset_license names the licence;
+               it varies with the source text, so it is never assumed. #}
+            {% if page?.extra?.hf_dataset or page?.extra?.kaggle_dataset %}
+            <p class="library-book__dataset">
+                {% if page?.extra?.dataset_license %}{{ (L["Available as a {license} dataset on"] or "Available as a {license} dataset on") | replace(from="{license}", to=page?.extra?.dataset_license) }}{% else %}Available as a dataset on{% endif %}
+                {% if page?.extra?.hf_dataset %}<a href="{{ page?.extra?.hf_dataset | escape_xml | safe }}" rel="external nofollow" class="library-book__dataset-link">Hugging Face</a>{% endif %}{% if page?.extra?.hf_dataset and page?.extra?.kaggle_dataset %} &middot; {% endif %}{% if page?.extra?.kaggle_dataset %}<a href="{{ page?.extra?.kaggle_dataset | escape_xml | safe }}" rel="external nofollow" class="library-book__dataset-link">Kaggle</a>{% endif %} &rarr;
+            </p>
+            {% endif %}
+
+            {% set _dialogue = book_data.portraits or false %}
+            <!-- Book Content -->
+            <div class="library-book__content">
+                {% include "partials/book-start.html" %}
+                {%- for chapter in book_chapters -%}
+                {#- For example, the first published Exodus chapter is 3. -#}
+                {%- set ref_chapter = [it for it in ref_chapters if it.n == chapter.n] | first -%}
+                {#- Additional reference layers (e.g. JPS 1917 under the Hebrew Bible
+                   books): _meta.json `referenceLayers`, one file per chapter at
+                   layers/{id}/chapter-{n}.json mapping refId -> text. -#}
+                {%- set_global chapter_layers = [] -%}
+                {%- if book_data.referenceLayers -%}
+                    {%- for layer in book_data.referenceLayers -%}
+                        {%- set layer_doc = load_data(path="data/library/" ~ book_slug ~ "/layers/" ~ layer.id ~ "/chapter-" ~ chapter.n ~ ".json", required=false) -%}
+                        {%- if layer_doc %}{% set_global chapter_layers = [...chapter_layers, layer_doc] %}{% endif -%}
+                    {%- endfor -%}
+                {%- endif -%}
+                {%- set chap_label = <library.chapter_label book_data chapter lang={detected_lang} /> | trim -%}
+                <section class="library-book__chapter" id="chapter-{{ chapter.n }}" data-chapter-label="{{ chap_label }}" tabindex="-1">
+                    {%- set chap_title = chapter.title or "" -%}
+                    {% set chap_lang = chapter.titleLang or heading_lang %}
+                    {%- if chapter.titleI18n and chapter.titleI18n?[detected_lang] %}{% set chap_title = chapter.titleI18n?[detected_lang] %}{% set chap_lang = detected_lang %}{% endif -%}
+                    {%- set chap_title = chap_title | trim -%}
+                    {%- set bare_chapter = "Chapter " ~ chapter.n -%}
+                    {#- Suppress the descriptive title when it merely restates the
+                       enumeration (biblical/BoM "Chapter N" titles) or the label. -#}
+                    {%- set show_chap_title = chap_title != "" and chap_title != chap_label and chap_title != bare_chapter -%}
+                    <header class="library-book__chapter-header">
+                        {#- Enumeration eyebrow only when the book has more than one
+                           chapter — a lone chapter that is the whole book doesn't
+                           need an artificial "Chapter 1" / "Oracle 1" label. -#}
+                        {%- if book_chapters | length > 1 and show_chap_title -%}
+                        <span class="library-book__chapter-number" lang="{{ chapter_label_lang }}" dir="auto">{{ chap_label }}</span>
+                        {%- endif -%}
+                        {%- if show_chap_title -%}
+                        <h2 class="library-book__chapter-title" lang="{{ chap_lang }}" dir="auto">{{ chap_title | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</h2>
+                        {%- else -%}
+                        <h2 class="library-book__chapter-title{% if book_chapters | length == 1 %} visually-hidden{% endif %}" lang="{{ chapter_label_lang }}" dir="auto">{{ chap_label }}</h2>
+                        {%- endif -%}
+                        {%- if has_lenses and chapter.n in lens_chapters -%}
+                        {%- set lens_chapter_n = chapter.n | str -%}
+                        <a class="lens-entry lens-entry--small library-book__chapter-lenses" href="{{ <i18n_url.content path={'library/' ~ book_slug ~ '/lenses/' ~ chapter.n} lang={detected_lang} /> | safe }}">
+                            <span class="lens-mark" aria-hidden="true"></span>
+                            <span>{{ trans(key="libraryLensesChapter", lang=detected_lang) | replace(from="%n%", to=lens_chapter_n) }}</span>
+                            <span class="lens-entry__arrow" aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+                        </a>
+                        {%- endif -%}
+                    </header>
+
+                    {% set row_count = (chapter.paragraphs or chapter.lines or []) | length %}
+                    {#- Speaker pairs and dialogue vary too much in height for a
+                       chapter estimate. Defer only the text beside a speaker. #}
+                    <div class="library-book__text" id="text-content-{{ chapter.n }}"{% if row_count and book_chapters | length > 1 and not book_data.portraits %} style="--rows:{{ row_count }}"{% endif %}>
+                        {#- Chapter shape can be `paragraphs` (verse books like Genesis),
+                           `lines` (Sumerian compositions like Enki and Ninmah), or
+                           `segments` (fragmentary tablets like the Sumerian Flood Story,
+                           where preserved line-blocks are interleaved with lacunae).
+                           `tablets` (Gilgamesh XI) is the same shape without
+                           segment ids or lacunae. -#}
+                        {%- if chapter.segments or chapter.tablets -%}
+                            {%- set_global line_numbers = [] -%}
+                            {%- set_global noted_numbers = [] -%}
+                            {%- for segment in chapter.segments or chapter.tablets -%}
+                                {%- if segment.preceding_lacuna -%}
+                                <div class="library-book__lacuna" role="note" aria-label="{{ L["Lacuna in the source text"] or "Lacuna in the source text" }}">
+                                    {%- if segment.preceding_lacuna?.i18n and segment.preceding_lacuna?.i18n?[detected_lang] %}{{ segment.preceding_lacuna?.i18n?[detected_lang] }}{% else %}{{ segment.preceding_lacuna?.text }}{% endif -%}
+                                </div>
+                                {%- endif -%}
+                                {#- `label` is the segment's title, often "place — title" ("§ 10, B i 13′ – 16′ —
+                                   Hupashiya binds the serpent"): the place goes above as an eyebrow. Labels are
+                                   English only. Without a label the bare id is shown. -#}
+                                {%- if segment.label -%}
+                                {%- set seg_parts = segment.label | split(pat=" — ") -%}
+                                <h3 class="library-book__segment-heading"{% if detected_lang != "en" %} lang="en"{% endif %}>
+                                    {%- if seg_parts | length > 1 %}<span class="library-book__segment-label">{{ seg_parts | first }}</span>{% endif -%}
+                                    <span class="library-book__segment-title">{% if seg_parts | length > 1 %}{{ seg_parts[1:] | join(sep=" — ") | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}{% else %}{{ segment.label | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}{% endif %}</span>
+                                </h3>
+                                {%- elif segment.id -%}
+                                <div class="library-book__segment-label">Segment {{ segment.id }}</div>
+                                {%- endif -%}
+                                {%- for verse in segment.lines -%}
+                                    {#- Segmented books (tablets) skip chapters, so their reference
+                                       chapter is found by chapter number, and the line by its number. -#}
+                                    {%- set seg_ref_text = "" -%}
+                                    {%- set seg_ref_label = ref_verse_label -%}
+                                    {%- if verse.reference and (verse.reference?[detected_lang] or verse.reference?.en) -%}
+                                        {%- set seg_ref_text = verse.reference?[detected_lang] or verse.reference?.en -%}
+                                        {%- set seg_ref_label = verse.reference?.source or ref_verse_label -%}
+                                    {%- elif ref_chapter and ref_chapter.paragraphs -%}
+                                        {%- set seg_ref_matches = [it for it in ref_chapter.paragraphs if it.n == verse.n] -%}
+                                        {%- if seg_ref_matches | length > 0 -%}
+                                            {%- set seg_ref_first = seg_ref_matches | first -%}
+                                            {%- set seg_ref_text = seg_ref_first.text or "" -%}
+                                        {%- endif -%}
+                                    {%- endif -%}
+                                    {#- Line numbers can restart at every tablet column. Keep the
+                                       original address for the first occurrence, then disambiguate
+                                       later occurrences by their stable manuscript identifier. -#}
+                                    {%- set unit_id = "" -%}
+                                    {%- set note_alias = "" -%}
+                                    {%- if not verse.anchor -%}
+                                        {%- if verse.n in line_numbers -%}
+                                            {%- set unit_id = "c" ~ chapter.n ~ "p" ~ verse.n ~ "-" ~ (verse.refId | slugify) -%}
+                                        {%- else -%}
+                                            {%- set_global line_numbers = [...line_numbers, verse.n] -%}
+                                        {%- endif -%}
+                                        {#- The first line with a note can be in a later column.
+                                           Keep its old note link on that exact witness. -#}
+                                        {%- if verse.notes and verse.n not in noted_numbers -%}
+                                            {%- set note = verse.notes?.official or "" -%}
+                                            {%- if note is map -%}
+                                                {%- set note = note[detected_lang] | default(value=note.en or "") -%}
+                                            {%- endif -%}
+                                            {%- if note | trim != "" or verse.notes?.community -%}
+                                                {%- if unit_id -%}
+                                                    {%- set note_alias = "commentary-c" ~ chapter.n ~ "p" ~ verse.n -%}
+                                                {%- endif -%}
+                                                {%- set_global noted_numbers = [...noted_numbers, verse.n] -%}
+                                            {%- endif -%}
+                                        {%- endif -%}
+                                    {%- endif -%}
+                                    {{- <library.render_verse verse chapter_n={chapter.n} lang={detected_lang} original_lang ref_paragraph_text={seg_ref_text} ref_label={seg_ref_label} portrait_registry preserve_paragraph_breaks={book_data.preserveParagraphBreaks?[detected_lang] or false} citations={canon_citations} text_is_original anchor={unit_id} note_alias={note_alias} /> -}}
+                                {%- endfor -%}
+                            {%- endfor -%}
+                        {%- else -%}
+                            {%- set verses = chapter.paragraphs or chapter.lines or [] -%}
+                            {#- Editorial notes (kind "note") with `attachTo` are shown right
+                               after the unit they explain (TBWTT 5:44, the Mamon footnote,
+                               under 5:40), not at their own position; their address is kept. -#}
+                            {%- set attached_notes = [it for it in verses if it.kind == "note"] -%}
+                            {#- Some chapters have hundreds of verses. Group ordinary verses for
+                               browser layout without dividing a paragraph or separating its note.
+                               Keep the speaker links in the normal flow even when
+                               the preceding speeches vary by several screens. -#}
+                            {%- set grouped = row_count > 64 and not book_data.portraits and not attached_notes and not [it for it in verses if (it.kindByLang?[detected_lang] or it.kind) == "continuation" or it.attachTo] -%}
+                            {%- for verse in verses -%}
+                            {%- if grouped and loop.index0 % 24 == 0 -%}
+                            <div class="library-book__verses" style="--rows:{% if row_count - loop.index0 < 24 %}{{ row_count - loop.index0 }}{% else %}24{% endif %}">
+                            {%- endif -%}
+                            {%- if not verse.attachTo -%}
+                                {#- Reading paragraphs can contain several stable reference units.
+                                   Keep every unit's anchor, actions and audio target intact. -#}
+                                {%- set continues = (verse.kindByLang?[detected_lang] or verse.kind or "body") == "continuation" -%}
+                                {%- set next_continues = false -%}
+                                {%- if not loop.last -%}
+                                    {%- set next_verse = verses[loop.index] -%}
+                                    {%- set next_continues = (next_verse.kindByLang?[detected_lang] or next_verse.kind or "body") == "continuation" -%}
+                                {%- endif -%}
+                                {%- if (not continues or loop.first) and next_continues -%}
+                                <div class="library-book__reading-paragraph" role="paragraph">
+                                {%- endif -%}
+                                {#- Look up the reference verse: same chapter and number, unless
+                                   the verse names its counterpart because the two editions
+                                   number differently (Daniel 6: BHS 6:1 = English 5:31). -#}
+                                {%- set ref_paragraph_text = "" -%}
+                                {%- set ref_source_chapter = ref_chapter -%}
+                                {%- set ref_source_n = verse.n -%}
+                                {%- if verse.referenceVerse -%}
+                                    {%- set ref_source_chapter = [it for it in ref_chapters if it.n == verse.referenceVerse.chapter] | first -%}
+                                    {%- set ref_source_n = verse.referenceVerse?.n -%}
+                                {%- endif -%}
+                                {%- set para_ref_label = ref_verse_label -%}
+                                {#- A verse may carry its own reference line (quran-woh: Pickthall 1930),
+                                   which wins over the parallel edition's text. -#}
+                                {%- if verse.reference and (verse.reference?[detected_lang] or verse.reference?.en) -%}
+                                    {%- set ref_paragraph_text = verse.reference?[detected_lang] or verse.reference?.en -%}
+                                    {%- set para_ref_label = verse.reference?.source or ref_verse_label -%}
+                                {%- elif ref_source_chapter and ref_source_chapter.paragraphs -%}
+                                    {%- set ref_paragraph_matches = [it for it in ref_source_chapter.paragraphs if it.n == ref_source_n] -%}
+                                    {%- if ref_paragraph_matches | length > 0 -%}
+                                        {%- set first_match = ref_paragraph_matches | first -%}
+                                        {%- set ref_paragraph_text = first_match.text or "" -%}
+                                    {%- endif -%}
+                                {%- endif -%}
+                                {%- if continues %} {% endif -%}
+                                {{- <library.render_verse verse chapter_n={chapter.n} lang={detected_lang} original_lang ref_paragraph_text ref_label={para_ref_label} portrait_registry preserve_paragraph_breaks={book_data.preserveParagraphBreaks?[detected_lang] or false} citations={canon_citations} text_is_original layers={chapter_layers} layer_meta={book_data.referenceLayers or []} /> -}}
+                                {%- if continues and not loop.first and not next_continues -%}
+                                </div>
+                                {%- endif -%}
+                                {%- if attached_notes | length > 0 %}{% for note in attached_notes %}{% if note.attachTo and note.attachTo == verse.n -%}
+                                {{- <library.render_verse verse={note} chapter_n={chapter.n} lang={detected_lang} original_lang ref_paragraph_text="" ref_label="" portrait_registry preserve_paragraph_breaks={book_data.preserveParagraphBreaks?[detected_lang] or false} citations={canon_citations} text_is_original /> -}}
+                                {%- endif %}{% endfor %}{% endif -%}
+                            {%- endif -%}
+                            {%- if grouped and (loop.last or loop.index % 24 == 0) %}</div>{% endif -%}
+                            {%- endfor -%}
+                        {%- endif -%}
+                    </div>
+                </section>
+                {% endfor %}
+            </div>
+
+            {% if book_slug == "genesis-woh" %}
+                {% include "partials/library-glossary.html" %}
+            {% endif %}
+
+            <!-- Related Books -->
+            {% if current_book_entry %}
+            {% set_global related_books = [] %}
+            {% for entry in catalog.books %}
+                {% if entry.slug != book_slug and entry.status == "complete" %}
+                    {% if entry.tradition == current_book_entry.tradition or entry.collection == current_book_entry.collection %}
+                        {% set_global related_books = [...related_books, entry] %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if related_books | length > 0 %}
+            <section class="library-book__related" role="complementary" aria-label="{{ L["Related books"] or "Related books" }}">
+                <h2 class="library-book__section-title">{{ trans(key="libraryRelatedBooks", lang=detected_lang) }}</h2>
+                <ul class="library-book__link-list">
+                    {% for related in related_books[:6] %}
+                    {% set related_book_data = load_data(path="data/library/" ~ related.slug ~ ".json", required=false) %}
+                    {% set related_title = false %}
+                    {% if related_book_data and related_book_data.titles and related_book_data.titles?[detected_lang] %}
+                        {% set related_title = related_book_data.titles?[detected_lang] %}
+                    {% elif related_book_data and related_book_data.titles and related_book_data.titles?["en"] %}
+                        {% set related_title = related_book_data.titles?["en"] %}
+                    {% else %}
+                        {% set related_title = related.slug | replace(from="-", to=" ") | title %}
+                    {% endif %}
+                    <li class="library-book__link-item">
+                        <a href="{{ <i18n_url.content path={'library/' ~ related.slug} lang={detected_lang} /> | safe }}" class="library-book__link">{{ related_title }}</a>
+                        <span class="library-book__link-meta">
+                            {% if related.code %}{{ related.code }}{% endif %}
+                            {% if related.chapters %} · {{ related.chapters }} ch{% endif %}
+                        </span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+            {% endif %}
+
+            {# Editorial history — production notes (pipeline, glossary
+               versions, sign-off logistics) kept for transparency but
+               collapsed at the foot of the page, out of the reader's way. #}
+            {% if reader_status and page?.extra?.editorial_history %}
+            <section class="library-book__provenance-section library-book__history" aria-label="{{ L["Editorial history"] or "Editorial history" }}">
+                <details class="library-book__provenance-details">
+                    <summary>Editorial history</summary>
+                    {{ page?.extra?.editorial_history | markdown | safe }}
+                </details>
+            </section>
+            {% endif %}
+
+            {# Edit footer — history + edit-on-GitHub CTA, matching wiki-page. #}
+            {% set file = book_slug ~ ".json" %}
+            {% if book_meta %}{% set file = book_slug ~ "/_meta.json" %}{% endif %}
+            {% set edit_url = "https://github.com/wheelofheaven/data-library/edit/main/" ~ file %}
+            {% set history_url = "https://github.com/wheelofheaven/data-library/commits/main/" ~ file %}
+            <div class="library-book__edit-footer">
+                <a class="library-book__history-link"
+                   href="{{ history_url | safe }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="{{ L["View edit history on GitHub"] or "View edit history on GitHub" }}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 3v5h5"></path>
+                        <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                    </svg>
+                    <span>{{ trans(key="pageViewHistory", lang=detected_lang) }}</span>
+                </a>
+                <a class="library-book__edit-btn"
+                   href="{{ edit_url | safe }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="{{ L["Edit this book's source on GitHub"] or "Edit this book's source on GitHub" }}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>{{ trans(key="pageEditSource", lang=detected_lang) }}</span>
+                </a>
+            </div>
+        </article>
+    </div>
+</div>
+
+<div class="library-search-bar" id="library-search-bar" role="group" aria-label="{{ trans(key="libraryFind", lang=detected_lang) }}" hidden>
+    <span class="library-search__count" role="status"></span>
+    <button type="button" data-find="prev" aria-label="{{ trans(key="libraryFindPrev", lang=detected_lang) }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+    <button type="button" data-find="next" aria-label="{{ trans(key="libraryFindNext", lang=detected_lang) }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button type="button" data-find="clear" aria-label="{{ trans(key="filterClear", lang=detected_lang) }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+</div>
+
+<template id="library-resume">
+    <div class="library-book__resume">
+        <span role="status">{{ copy.resumed }}</span>
+        <button type="button" data-restart>{{ trans(key="backToTop", lang=detected_lang) }}</button>
+        <button type="button" data-dismiss aria-label="{{ L["Close"] or "Close" }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#book-close-icon"/></svg>
+        </button>
+    </div>
+</template>
+
+{# Only interactive chrome is cloned. All notes and witnesses are in the
+   HTML and remain available if scripts are blocked. #}
+<template id="library-note-header">
+    <header class="library-book__commentary-popover-header">
+        <div class="library-book__commentary-popover-heading">
+            <span class="library-book__commentary-popover-title">{{ L["Verse notes"] or "Verse notes" }}</span>
+            <span class="library-book__commentary-popover-ref"></span>
+        </div>
+        <button class="library-book__commentary-popover-close" type="button" data-passage-action="close-notes" aria-label="{{ L["Close notes"] or "Close notes" }}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#book-close-icon"/></svg>
+        </button>
+    </header>
+</template>
+
+<template id="library-para-actions">
+    {# Play from here — only revealed once listen-button.js confirms a
+       prerecorded audio play exists for this book + language (CSS keyed
+       on body.woh-audio-available). Starts/seeks the player to this
+       paragraph. #}
+    <button class="library-book__para-listen-btn" type="button" data-passage-action="listen" title="{{ L["Play from here"] or "Play from here" }}" aria-label="{{ L["Play the audio from this paragraph"] or "Play the audio from this paragraph" }}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+        </svg>
+    </button>
+    <button class="library-book__share-btn" type="button" data-passage-action="share" title="{{ L["Share this paragraph"] or "Share this paragraph" }}" aria-label="{{ L["Share this paragraph"] or "Share this paragraph" }}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16,6 12,2 8,6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+    </button>
+    {# Notes — opens the official WoH commentary (and any community
+       notes) for this paragraph. Secondary trigger: it only shows
+       once the paragraph is selected. The primary, always-visible
+       trigger is the bracketed `.library-book__commentary-link`
+       marker at the end of the translated line. #}
+    <button class="library-book__para-commentary-btn" type="button" data-passage-action="notes" title="{{ L["Open notes"] or "Open notes" }}" aria-label="{{ L["Open notes"] or "Open notes" }}" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+    <button class="library-book__para-close-btn" type="button" data-passage-action="close" title="{{ L["Close"] or "Close" }}" aria-label="{{ L["Close paragraph actions"] or "Close paragraph actions" }}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+</template>
+
+<noscript><style>
+    .library-book :is(.library-book__reading-section,.library-book__settings,.library-book__commentary-link,.library-book__commentary-popover-close,.library-book__agent-btn[data-book-json]) { display:none }
+    .library-book .library-book__commentary-popover { display:block; position:static; visibility:visible; opacity:1; transform:none }
+    .library-book .library-book__commentary-popover::before { content:attr(aria-label); display:block; margin-block-end:.5rem; font-weight:500 }
+    .library-book .library-book__para-original, .library-book .library-book__para-reference { display:block }
+    @media screen {
+        .library-book__paragraph:is(:target,:has(:target)) { background:var(--reader-action); outline:2px solid var(--focus); outline-offset:2px }
+    }
+</style></noscript>
+{#- For the notes, bookmark and connection tools (static/js/library-labels.js). -#}
+{% if detected_lang != "en" and L %}
+<script>window.__readerLabels = {{ L | json_encode | safe }};</script>
+{% endif %}
+
+{% else %}
+    {% include "partials/library-edition-note.html" %}
+{% endif %}
+
+{% endblock content %}
+
+{# Breadcrumbs render in the footer's brand column, under the description
+   (base.html `trail` block → partials/footer.html) — on phones the top of a
+   page belongs to the title. #}
