@@ -81,9 +81,12 @@
         {{- chunks | first | safe -}}
         {%- for chunk in chunks[1:] -%}
             {%- set target = chunk | split(pat='"') | first -%}
-            {%- set key = target | trim_end(pat="/") -%}
+            {#- A heading identifier can change between translations. Keep
+                explicit fragments in their source edition and identify its
+                language even when the URL carries a verse or a query. -#}
+            {%- set key = target | split(pat="#") | first | split(pat="?") | first | trim_end(pat="/") -%}
             {%- set editions = _routes?[key] or [] -%}
-            {%- if lang in editions -%}
+            {%- if lang in editions and "#" not in target and "?" not in target -%}
                 <a href="/{{ lang }}/{{ chunk | safe }}
             {%- elif "en" in editions -%}
                 <a hreflang="en" href="/{{ chunk | safe }}

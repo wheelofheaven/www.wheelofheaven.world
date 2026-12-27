@@ -515,6 +515,27 @@ export default function readerTests(test) {
         await visible('html[lang="'+code+'"] main h1');
     },{when:(_,theme)=>theme==='light'});
 
+    test('citation-route',async({page,site,visit,assert,one,click,visible,width,check,frame})=>{
+        // This work has one English reader. The source citation must
+        // survive both the change of language and passage selection.
+        const locale=width<=600?'he':'ja';
+        await visit('/'+locale+'/wiki/menorah/');
+        const verse='/library/zechariah-woh/#c4p10';
+        const link='.reading__prose a[href="'+verse+'"]';
+        assert.equal(await one(link).getAttribute('hreflang'),'en');
+        await click(link);
+        await page.waitForURL(site+verse);
+        const target='html[lang="en"] #c4p10.library-book__paragraph--selected';
+        await visible(target);
+        await page.evaluate(()=>document.fonts.ready);
+        await frame();
+        assert.equal(await one(target).getAttribute('data-ref-id'),'ZEC-WOH-4:10');
+        const line=await one(target+' .library-book__para-translation').boundingBox();
+        const mast=await one('.mast').boundingBox();
+        assert(line.y+line.height>mast.y+mast.height && line.y<page.viewportSize().height);
+        await check('passage');
+    },{when:(_,theme)=>theme==='light'});
+
     test('book-print',async ({visit,page,one,visible,hidden,frame,assert})=>{
         await visit('/library/genesis-woh/#c48p8');
         const row='#c48p8.library-book__paragraph--selected';

@@ -18,6 +18,7 @@ for(const lang of locales) {
     for(const group of ['', 'news/','articles/']) for(const flavor of ['rss','atom']){
         entries.push({route:base+group+flavor+'.xml',kind:'feed',type:'xml'});
     }
+    entries.push({route:base+'wiki/zechariah/',kind:'formerArticle',to:'/library/zechariah-woh/'});
     entries.push({route:base+'index.xml',kind:'legacy',to:base+'rss.xml'});
     entries.push({route:base+'search-index/',kind:'search',type:'application/json',robots:'noindex'});
     entries.push({route:base+'site.webmanifest',kind:'app',type:'application/manifest+json'});

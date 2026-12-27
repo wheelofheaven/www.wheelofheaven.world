@@ -128,7 +128,7 @@
 /wiki/tree-of-knowledge/             /wiki/tree-of-the-knowledge-of-good-and-evil/       301
 /wiki/elohimian-home-planet/         /wiki/elohim-home-planet/            301
 /wiki/shinto/                        /wiki/comparative-mythology/         301
-/wiki/zechariah/                     /wiki/list-of-prophets-and-religions/       301
+/wiki/zechariah/                     /library/zechariah-woh/                     301
 /wiki/tldr/                          /wiki/                               301
 
 # =============================================================================
@@ -209,7 +209,7 @@
 /:lang/wiki/tree-of-knowledge/       /:lang/wiki/tree-of-the-knowledge-of-good-and-evil/ 301
 /:lang/wiki/elohimian-home-planet/   /:lang/wiki/elohim-home-planet/      301
 /:lang/wiki/shinto/                  /:lang/wiki/comparative-mythology/   301
-/:lang/wiki/zechariah/               /:lang/wiki/list-of-prophets-and-religions/ 301
+/:lang/wiki/zechariah/               /library/zechariah-woh/                     301
 /:lang/wiki/tldr/                    /:lang/wiki/                         301
 
 # NOTE: no /:lang/contact/ → /contact/ rule. Localized contact pages exist
