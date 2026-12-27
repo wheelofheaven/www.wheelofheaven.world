@@ -270,7 +270,7 @@ exclude = ["/articles/the-forty-chairs/"]
 [christianity]
 name = "Christianity"
 kind = "tradition"
-description = "The New Testament and the Christian tradition, read through the canon's account of Jesus as a messenger."
+description = "The New Testament and the Christian tradition, read alongside the Messages' account of Jesus as a messenger."
 page = "jesus"
 match = ["christianity", "christian texts", "early christianity", "christian tradition", "new testament", "jesus", "gospel", "gospels", "early christianity", "catholic church", "apostle"]
 exclude = ["/wiki/abraham/", "/wiki/muhammad/", "/wiki/nabataeans/", "/wiki/jean-sendy/", "/wiki/hanafiyya/", "/articles/the-forty-chairs/", "/articles/sendy-and-the-raelian-messages/"]
