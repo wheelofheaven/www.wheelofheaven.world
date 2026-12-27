@@ -1,0 +1,54 @@
+{
+  "atrahasis-woh": {
+    "path": "wiki/atrahasis",
+    "title": "Atra-ḫasīs"
+  },
+  "enuma-elish-woh": {
+    "path": "wiki/enuma-elish",
+    "title": "Enūma eliš"
+  },
+  "gilgamesh-woh": {
+    "path": "wiki/epic-of-gilgamesh",
+    "title": "Epic of Gilgamesh"
+  },
+  "berossus-woh": {
+    "path": "wiki/berossus",
+    "title": "Berossus"
+  },
+  "book-of-enoch-woh": {
+    "path": "wiki/book-of-enoch",
+    "title": "Book of Enoch"
+  },
+  "jubilees-woh": {
+    "path": "wiki/book-of-jubilees",
+    "title": "Book of Jubilees"
+  },
+  "genesis-woh": {
+    "path": "wiki/genesis",
+    "title": "Genesis"
+  },
+  "sumerian-king-list-woh": {
+    "path": "wiki/sumerian-king-list",
+    "title": "Sumerian King List"
+  },
+  "shiur-qomah-woh": {
+    "path": "wiki/shiur-qomah",
+    "title": "Shi'ur Qomah"
+  },
+  "song-of-emergence-woh": {
+    "path": "wiki/kumarbi-cycle",
+    "title": "Kumarbi Cycle"
+  },
+  "song-of-silver-woh": {
+    "path": "wiki/kumarbi-cycle",
+    "title": "Kumarbi Cycle"
+  },
+  "song-of-hedammu-woh": {
+    "path": "wiki/kumarbi-cycle",
+    "title": "Kumarbi Cycle"
+  },
+  "song-of-ullikummi-woh": {
+    "path": "wiki/kumarbi-cycle",
+    "title": "Kumarbi Cycle"
+  }
+}

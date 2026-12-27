@@ -142,7 +142,8 @@
     "Original": "Original",
     "Source": "Quelle",
     "Available as a {license} dataset on": "Als {license}-Datensatz verfügbar auf",
-    "People": "Personen"
+    "People": "Personen",
+    "About this work": "Über dieses Werk"
   },
   "fr": {
     "Bookmark": "Marque-page",
@@ -287,7 +288,8 @@
     "Original": "Original",
     "Source": "Source",
     "Available as a {license} dataset on": "Disponible comme jeu de données {license} sur",
-    "People": "Personnages"
+    "People": "Personnages",
+    "About this work": "À propos de cette œuvre"
   },
   "es": {
     "Bookmark": "Marcador",
@@ -432,7 +434,8 @@
     "Original": "Original",
     "Source": "Fuente",
     "Available as a {license} dataset on": "Disponible como conjunto de datos {license} en",
-    "People": "Personas"
+    "People": "Personas",
+    "About this work": "Sobre esta obra"
   },
   "ru": {
     "Bookmark": "Закладка",
@@ -577,7 +580,8 @@
     "Original": "Оригинал",
     "Source": "Источник",
     "Available as a {license} dataset on": "Доступно как набор данных {license} на",
-    "People": "Лица"
+    "People": "Лица",
+    "About this work": "Об этом произведении"
   },
   "ja": {
     "Bookmark": "ブックマーク",
@@ -722,7 +726,8 @@
     "Original": "原文",
     "Source": "出典",
     "Available as a {license} dataset on": "{license} データセットとして公開中：",
-    "People": "人物"
+    "People": "人物",
+    "About this work": "この作品について"
   },
   "zh": {
     "Bookmark": "书签",
@@ -867,7 +872,8 @@
     "Original": "原文",
     "Source": "来源",
     "Available as a {license} dataset on": "以 {license} 数据集发布于",
-    "People": "人物"
+    "People": "人物",
+    "About this work": "关于这部作品"
   },
   "zh-Hant": {
     "Bookmark": "書籤",
@@ -1012,7 +1018,8 @@
     "Original": "原文",
     "Source": "來源",
     "Available as a {license} dataset on": "以 {license} 資料集發布於",
-    "People": "人物"
+    "People": "人物",
+    "About this work": "關於這部作品"
   },
   "ko": {
     "Bookmark": "책갈피",
@@ -1157,7 +1164,8 @@
     "Original": "원문",
     "Source": "출처",
     "Available as a {license} dataset on": "{license} 데이터셋으로 제공:",
-    "People": "인물"
+    "People": "인물",
+    "About this work": "이 작품에 대하여"
   },
   "he": {
     "Bookmark": "סימנייה",
@@ -1302,6 +1310,7 @@
     "Original": "מקור",
     "Source": "מקור הנתונים",
     "Available as a {license} dataset on": "זמין כמערך נתונים ברישיון {license} ב-",
-    "People": "דמויות"
+    "People": "דמויות",
+    "About this work": "על החיבור"
   }
 }

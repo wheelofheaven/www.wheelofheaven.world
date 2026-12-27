@@ -1696,6 +1696,32 @@
         "description": "Genetic engineering is the deliberate modification of an organism's genetic material — usually its DNA — to add, alter, or transfer specific traits. It emerged "
       }
     ],
+    "wiki/atrahasis": [
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
+        "path": "/wiki/book-of-enoch/",
+        "title": "Book of Enoch",
+        "category": "Texts & Sources",
+        "description": "The Book of Enoch, or 1 Enoch, is an ancient Jewish collection of five works on the Watchers, heaven, the calendar and judgment, kept whole only in Ge'ez."
+      },
+      {
+        "path": "/wiki/book-of-jubilees/",
+        "title": "Book of Jubilees",
+        "category": "Texts & Sources",
+        "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
+      },
+      {
+        "path": "/wiki/dead-sea-scrolls/",
+        "title": "Dead Sea Scrolls",
+        "category": "Texts & Sources",
+        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
+      }
+    ],
     "wiki/babel": [
       {
         "path": "/wiki/adamite-struggle/",
@@ -1720,6 +1746,32 @@
         "title": "Confusion of tongues",
         "category": "Events & Narratives",
         "description": "Confusion of tongues — the post-flood dispersion-of-languages event narrated in Genesis 11. In the corpus the full entry consolidates this under Babel."
+      }
+    ],
+    "wiki/berossus": [
+      {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/book-of-enoch/",
+        "title": "Book of Enoch",
+        "category": "Texts & Sources",
+        "description": "The Book of Enoch, or 1 Enoch, is an ancient Jewish collection of five works on the Watchers, heaven, the calendar and judgment, kept whole only in Ge'ez."
+      },
+      {
+        "path": "/wiki/book-of-jubilees/",
+        "title": "Book of Jubilees",
+        "category": "Texts & Sources",
+        "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
+      },
+      {
+        "path": "/wiki/dead-sea-scrolls/",
+        "title": "Dead Sea Scrolls",
+        "category": "Texts & Sources",
+        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
       }
     ],
     "wiki/bible": [
@@ -1776,6 +1828,18 @@
     ],
     "wiki/book-of-enoch": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-jubilees/",
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
@@ -1786,21 +1850,21 @@
         "title": "Dead Sea Scrolls",
         "category": "Texts & Sources",
         "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
-      },
-      {
-        "path": "/wiki/hamlets-mill/",
-        "title": "Hamlet's Mill",
-        "category": "Texts & Sources",
-        "description": "Hamlet's Mill: An Essay on Myth and the Frame of Time (originally subtitled An Essay Investigating the Origins of Human Knowledge and Its Transmission Through M"
       }
     ],
     "wiki/book-of-jubilees": [
+      {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
       {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
@@ -1812,18 +1876,6 @@
         "title": "Dead Sea Scrolls",
         "category": "Texts & Sources",
         "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
-      },
-      {
-        "path": "/wiki/hamlets-mill/",
-        "title": "Hamlet's Mill",
-        "category": "Texts & Sources",
-        "description": "Hamlet's Mill: An Essay on Myth and the Frame of Time (originally subtitled An Essay Investigating the Origins of Human Knowledge and Its Transmission Through M"
       }
     ],
     "wiki/buddha": [
@@ -2166,6 +2218,18 @@
     ],
     "wiki/dead-sea-scrolls": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -2176,18 +2240,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
-      },
-      {
-        "path": "/wiki/hamlets-mill/",
-        "title": "Hamlet's Mill",
-        "category": "Texts & Sources",
-        "description": "Hamlet's Mill: An Essay on Myth and the Frame of Time (originally subtitled An Essay Investigating the Origins of Human Knowledge and Its Transmission Through M"
       }
     ],
     "wiki/dhorme-bible-translation": [
@@ -2476,6 +2528,58 @@
         "description": "Who were the Adamites? In the Wheel of Heaven framework, they are the original human population engineered by the Elohim in the antediluvian Garden of Eden."
       }
     ],
+    "wiki/enuma-elish": [
+      {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
+        "path": "/wiki/book-of-enoch/",
+        "title": "Book of Enoch",
+        "category": "Texts & Sources",
+        "description": "The Book of Enoch, or 1 Enoch, is an ancient Jewish collection of five works on the Watchers, heaven, the calendar and judgment, kept whole only in Ge'ez."
+      },
+      {
+        "path": "/wiki/book-of-jubilees/",
+        "title": "Book of Jubilees",
+        "category": "Texts & Sources",
+        "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
+      }
+    ],
+    "wiki/epic-of-gilgamesh": [
+      {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
+        "path": "/wiki/book-of-enoch/",
+        "title": "Book of Enoch",
+        "category": "Texts & Sources",
+        "description": "The Book of Enoch, or 1 Enoch, is an ancient Jewish collection of five works on the Watchers, heaven, the calendar and judgment, kept whole only in Ge'ez."
+      },
+      {
+        "path": "/wiki/book-of-jubilees/",
+        "title": "Book of Jubilees",
+        "category": "Texts & Sources",
+        "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
+      }
+    ],
     "wiki/erich-von-daniken": [
       {
         "path": "/wiki/ancient-astronaut-hypothesis/",
@@ -2608,6 +2712,18 @@
     ],
     "wiki/genesis": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -2618,18 +2734,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/hamlets-mill/",
-        "title": "Hamlet's Mill",
-        "category": "Texts & Sources",
-        "description": "Hamlet's Mill: An Essay on Myth and the Frame of Time (originally subtitled An Essay Investigating the Origins of Human Knowledge and Its Transmission Through M"
       }
     ],
     "wiki/genesis-toolbox": [
@@ -2920,6 +3024,18 @@
     ],
     "wiki/hamlets-mill": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -2930,18 +3046,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/hanafiyya": [
@@ -3024,6 +3128,18 @@
     ],
     "wiki/hebrew-bible": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -3034,18 +3150,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/hebrews": [
@@ -3076,6 +3180,18 @@
     ],
     "wiki/hekhalot-literature": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -3086,18 +3202,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/humanitarianism": [
@@ -3336,6 +3440,18 @@
     ],
     "wiki/kabbalah": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -3346,22 +3462,22 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/kumarbi-cycle": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -3372,18 +3488,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/leviathan": [
@@ -3674,6 +3778,18 @@
     ],
     "wiki/masoretic-text": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -3684,18 +3800,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/mass-effect": [
@@ -4766,6 +4870,18 @@
     ],
     "wiki/septuagint": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -4776,18 +4892,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/serpent": [
@@ -4844,6 +4948,18 @@
     ],
     "wiki/shiur-qomah": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -4854,18 +4970,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/sodom-and-gomorrah": [
@@ -4922,6 +5026,18 @@
     ],
     "wiki/sumerian-king-list": [
       {
+        "path": "/wiki/atrahasis/",
+        "title": "Atra-ḫasīs",
+        "category": "Texts & Sources",
+        "description": "Atra-ḫasīs is a Babylonian poem of the 17th century BCE that tells how humans were made to work for the gods, and how one man survived the great Flood."
+      },
+      {
+        "path": "/wiki/berossus/",
+        "title": "Berossus",
+        "category": "Texts & Sources",
+        "description": "Berossus was a Babylonian priest who wrote the Babyloniaca, a Greek history of Babylon, about 280 BCE. It is lost, but its creation and flood stories survive."
+      },
+      {
         "path": "/wiki/book-of-enoch/",
         "title": "Book of Enoch",
         "category": "Texts & Sources",
@@ -4932,18 +5048,6 @@
         "title": "Book of Jubilees",
         "category": "Texts & Sources",
         "description": "The Book of Jubilees retells Genesis as an angel's dictation to Moses on Sinai: its text, manuscripts, 364-day calendar, Watchers, laws and later history."
-      },
-      {
-        "path": "/wiki/dead-sea-scrolls/",
-        "title": "Dead Sea Scrolls",
-        "category": "Texts & Sources",
-        "description": "The Dead Sea Scrolls are ~950 manuscripts found at Qumran (1947–56) — the oldest Hebrew Bible witnesses, and textual support for the plural-Elohim reading."
-      },
-      {
-        "path": "/wiki/genesis/",
-        "title": "Genesis",
-        "category": "Texts & Sources",
-        "description": "Genesis (Hebrew: בְּרֵאשִׁית, B'reshit) is the first book of the Hebrew Bible, opening with two distinct creation narratives followed by the primeval and patria"
       }
     ],
     "wiki/swastika": [
