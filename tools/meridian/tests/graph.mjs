@@ -76,7 +76,7 @@ export default function graphTests(test) {
         assert(links.every(s => s.startsWith('/he/topics/')));
         await check('index');
         await click(topicLink);
-        assert.equal(new URL(page.url()).pathname, '/he/topics/' + topic + '/');
+        await page.waitForURL(url => url.pathname === '/he/topics/' + topic + '/');
         await visible('a[href$="/he/graph/#node=topic:' + topic + '"]');
     }, {scripts:false});
 
