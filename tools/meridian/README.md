@@ -132,6 +132,8 @@ To refresh the installation screenshots after an intentional home page change, r
 
 ## Performance
 
+The [27 December 2026 verification record](verification.md) includes browser coverage, known limits and commands to repeat the 108 Lighthouse runs.
+
 Run Lighthouse alone on an idle machine. Use the same host and build for comparisons. Raw reports include each category, timings, layout shift, blocking time, transferred bytes and failed audit IDs.
 
 ```sh
