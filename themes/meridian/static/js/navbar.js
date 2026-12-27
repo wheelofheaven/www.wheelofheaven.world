@@ -6,6 +6,9 @@ window.WheelOfHeaven = window.WheelOfHeaven || { navbar: {}, search: {}, ui: {} 
     const toggle = mast.querySelector('.mast__toggle');
     const nav = mast.querySelector('.mast__nav');
     const narrow = window.matchMedia('(max-width: 74rem)');
+    const hover = window.matchMedia('(any-hover: hover)');
+    let compact = narrow.matches;
+    let preview, hoverTimer;
     let groups = [...document.querySelectorAll('.m-drop')];
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     function setMenu(open, restore = false) {
@@ -13,27 +16,87 @@ window.WheelOfHeaven = window.WheelOfHeaven || { navbar: {}, search: {}, ui: {} 
         if (!open) groups.forEach(g => { if (nav.contains(g)) g.open = false; });
         if (restore) toggle.focus({preventScroll: true});
     }
+    function cancelHover() {
+        clearTimeout(hoverTimer);
+        preview = null;
+    }
+    function dismissPreview() {
+        if (preview) preview.open = false;
+        cancelHover();
+    }
     function closeOthers(keep) {
+        cancelHover();
         groups.forEach(group => {
             if (group !== keep && group.open) group.open = false;
         });
     }
     const close = () => { closeOthers(null); setMenu(false); };
+    // A resting mouse can preview a disclosure. Click, touch and keyboard
+    // keep their native toggle behavior. A deliberate opening takes priority
+    // over hovering elsewhere, especially when focus is inside the panel.
+    for (const group of mast.querySelectorAll('.m-drop')) {
+        group.addEventListener('pointerenter', event => {
+            if (compact || event.pointerType !== 'mouse' || event.buttons || !hover.matches) return;
+            clearTimeout(hoverTimer);
+            if (group.open || groups.some(g => g.open && g !== preview)) return;
+            hoverTimer = setTimeout(() => {
+                if (!group.matches(':hover')) return;
+                closeOthers(group);
+                preview = group;
+                group.open = true;
+            }, 100);
+        });
+        group.addEventListener('pointerleave', event => {
+            if (event.pointerType !== 'mouse') return;
+            clearTimeout(hoverTimer);
+            // Allow travel across the gap and diagonally to the far column.
+            if (preview) hoverTimer = setTimeout(dismissPreview, 185);
+        });
+        group.addEventListener('pointerdown', () => clearTimeout(hoverTimer));
+    }
+    window.addEventListener('blur', dismissPreview);
     toggle.addEventListener('click', () => {
         closeOthers(null);
         setMenu(!isOpen());
         if (isOpen()) nav.querySelector('a')?.focus({preventScroll: true});
     });
-    // Match both viewport changes and rem-based container changes.
+    // Only the visible part of the notices above the sticky header
+    // consumes panel space. No synchronous layout reads on long books.
+    let noticeHeight = 0, inset = 0;
+    function fitPanels(y) {
+        const next = Math.max(0, Math.ceil(noticeHeight - Math.max(y, 0)));
+        if (next === inset) return;
+        inset = next;
+        mast.style.setProperty('--notice-inset', inset + 'px');
+    }
     if ('ResizeObserver' in window) {
-        // Use the observer's geometry. Reading offsetWidth here forces
-        // layout of the whole document while long books are still parsing.
-        let compact = narrow.matches;
-        new ResizeObserver(([entry]) => {
-            const next = entry.contentRect.width > 0;
-            if (next !== compact) { compact = next; close(); }
-        }).observe(toggle);
-    } else narrow.addEventListener('change', close);
+        const observer = new ResizeObserver(entries => {
+            for (const {target, contentRect} of entries) {
+                if (target === toggle) {
+                    // Text zoom can switch layouts without a viewport resize.
+                    const next = contentRect.width > 0;
+                    if (next !== compact) { compact = next; close(); }
+                } else {
+                    noticeHeight = contentRect.height;
+                    fitPanels(window.scrollY);
+                }
+            }
+        });
+        observer.observe(toggle);
+        const notices = document.querySelector('[data-notification-stack]');
+        if (notices) observer.observe(notices);
+    } else narrow.addEventListener('change', event => {
+        compact = event.matches;
+        close();
+    });
+    // A large notice can leave room for less than one row in landscape.
+    // Only an explicit opening can move it out of the way.
+    mast.addEventListener('click', event => {
+        if (inset && innerHeight - inset < 240 &&
+            event.target.closest('.m-icon[aria-expanded=true], .m-drop:not([open]) > summary')) {
+            window.scrollTo({top: noticeHeight, behavior: 'instant'});
+        }
+    });
     document.addEventListener('click', e => {
         const group = e.target.closest('.m-drop');
         closeOthers(group);
@@ -50,6 +113,13 @@ window.WheelOfHeaven = window.WheelOfHeaven || { navbar: {}, search: {}, ui: {} 
     });
     document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
+        if (preview) {
+            // Hover never moved focus, so leave it with the reader.
+            dismissPreview();
+            e.preventDefault();
+            return;
+        }
+        cancelHover();
         const open = groups.find(group => group.open);
         if (open) {
             open.open = false;
@@ -62,9 +132,16 @@ window.WheelOfHeaven = window.WheelOfHeaven || { navbar: {}, search: {}, ui: {} 
     });
     document.addEventListener('woh:search-open', close);
     window.addEventListener('pageshow', event => { if (event.persisted) close(); });
-    const hairline = () => mast.classList.toggle('mast--scrolled', scrollY > 8);
-    window.addEventListener('pageshow', hairline);
-    window.addEventListener('scroll', hairline, {passive: true});
+    function onScroll() {
+        const y = window.scrollY;
+        if (noticeHeight) fitPanels(y);
+        mast.classList.toggle('mast--scrolled', y > 8);
+        // A little travel in either direction keeps the wordmark from
+        // repeatedly folding and unfolding on small trackpad adjustments.
+        if (y > 88 || y <= 8) mast.classList.toggle('mast--reading', y > 88);
+    }
+    window.addEventListener('pageshow', onScroll);
+    window.addEventListener('scroll', onScroll, {passive: true});
     document.addEventListener('click', event => {
         if (event.target.closest('[data-theme-switch]')) {
             const html = document.documentElement;

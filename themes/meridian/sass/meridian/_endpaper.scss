@@ -105,7 +105,7 @@
   z-index: -1;
 }
 .endpaper .footer__rainbow {
-  background: var(--accent);
+  background: var(--accent-rainbow);
   mask-image: linear-gradient(transparent, rgb(0 0 0 / .32) 50%, rgb(0 0 0 / .85));
 }
 .endpaper .footer__aurora { height: 8.5rem; mask-image: linear-gradient(transparent, black 70%); }

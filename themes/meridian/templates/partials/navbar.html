@@ -2,17 +2,18 @@
     {{ <meridian.brand lang={detected_lang} /> }}
     <button type="button" disabled class="m-icon mast__toggle" aria-controls="mast-nav" aria-expanded="false" aria-label="{{ trans(key='navbarToggleMobile', lang=detected_lang) }}">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
-            <path d="M2 8h20M2 16h20"/><path d="m4 4 16 16M4 20 20 4"/>
+            <path d="M2 8h20"/><path d="M2 16h20"/>
         </svg>
     </button>
     <nav class="mast__nav" id="mast-nav" aria-label="{{ trans(key='navbarMainNav', lang=detected_lang) }}">
-        <a class="mast__start mast__phone" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}">{{ trans(key="startHereLink", lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
-        <a href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}"{% if group == "library" %} aria-current="{% if route == group %}page{% else %}true{% endif %}"{% endif %}>{{ trans(key="navbarLibrary", lang=detected_lang) }}</a>
-        <a href="{{ get_url(path='articles',lang=detected_lang,trailing_slash=true) }}"{% if group in ["news", "articles"] %} aria-current="{% if route == 'articles' %}page{% else %}true{% endif %}"{% endif %}>{{ _ui.writing }}</a>
+        <a class="mast__start mast__phone mast__pill" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}"{% if route == "start" %} aria-current="page"{% endif %}>{{ trans(key="startHereLink", lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
+        <a class="mast__pill" href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}"{% if group == "library" %} aria-current="{% if route == group %}page{% else %}true{% endif %}"{% endif %}>{{ trans(key="navbarLibrary", lang=detected_lang) }}</a>
+        <a class="mast__pill" href="{{ get_url(path='articles',lang=detected_lang,trailing_slash=true) }}"{% if group in ["news", "articles"] %} aria-current="{% if route == 'articles' %}page{% else %}true{% endif %}"{% endif %}>{{ _ui.writing }}</a>
         <details class="m-drop mast__explore">
-            <summary{% if group in ["timeline","map","graph","gallery","topics","read","sources","sheets","ref","datasets","listen","wiki"] %} class="is-current"{% endif %}>{{ trans(key="navbarGroupExplore", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+            <summary class="mast__pill"{% if group in ["timeline","map","graph","gallery","topics","read","sources","sheets","ref","datasets","listen","wiki"] %} aria-current="true"{% endif %}>{{ trans(key="navbarGroupExplore", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
             <div class="m-popup mast__atlas">
                 <div>
+                    {{ <meridian.link path="read" suffix="#index" text={_ui.directory} lang={detected_lang} /> }}
                     {{ <meridian.link path="timeline" text={trans(key="navbarTimeline", lang=detected_lang)} lang={detected_lang} here={route} /> }}
                     {{ <meridian.link path="timeline/chronology" text={trans(key="navbarObservatory", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["timeline/chronology"]} here={route} /> }}
                     {{ <meridian.link path="map" text={trans(key="navbarMap", lang=detected_lang)} lang={detected_lang} here={route} /> }}
@@ -22,7 +23,6 @@
                     {{ <meridian.link path="gallery" text={trans(key="footerGallery", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["gallery"]} here={route} /> }}
                 </div>
                 <div>
-                    {{ <meridian.link path="read" suffix="#index" text={_ui.directory} lang={detected_lang} /> }}
                     {{ <meridian.link path="read" text={trans(key="navbarRead", lang=detected_lang)} lang={detected_lang} here={route} /> }}
                     {{ <meridian.link path="listen" text={trans(key="navbarListen", lang=detected_lang)} lang={detected_lang} here={route} /> }}
                     {{ <meridian.link path="ref" text={_ui.passage} lang={detected_lang} english={detected_lang not in _routes["ref"]} here={route} /> }}
@@ -35,7 +35,7 @@
             </div>
         </details>
         <details class="m-drop">
-            <summary{% if group in ["about","method","author","contributors","faq","press","contact","forums","contributing"] %} class="is-current"{% endif %}>{{ trans(key="navbarAbout", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+            <summary class="mast__pill"{% if group in ["about","method","author","contributors","faq","press","contact","forums","contributing"] %} aria-current="true"{% endif %}>{{ trans(key="navbarAbout", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
             <div class="m-popup">
                 {{ <meridian.link path="about" text={_ui.project} lang={detected_lang} here={route} /> }}
                 {{ <meridian.link path="method" text={trans(key="navbarMethod", lang=detected_lang)} lang={detected_lang} here={route} /> }}
@@ -63,7 +63,7 @@
         </button>
         {{ <meridian.theme lang={detected_lang} /> }}
         {{ <meridian.languages path={route} available={_equiv} lang={detected_lang} /> }}
-        <a class="m-button mast__desktop" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}">{{ _ui.start }}{{ <meridian.arrow /> }}</a>
+        <a class="m-button mast__pill mast__desktop" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}"{% if route == "start" %} aria-current="page"{% endif %}>{{ _ui.start }}{{ <meridian.arrow /> }}</a>
     </div>
 </div>
 <div class="navbar__search">

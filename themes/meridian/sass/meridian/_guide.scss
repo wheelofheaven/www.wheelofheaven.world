@@ -113,7 +113,7 @@
         inset-inline-start: 0;
         inset-block: .38rem;
         width: 3px;
-        background: linear-gradient(#f6bdce, #cfbaf0, #90dbf4, #98f5e1);
+        background: var(--accent-vertical);
       }
     }
   }

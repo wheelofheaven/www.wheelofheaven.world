@@ -17,7 +17,7 @@ $_fab-mono: var(--meta);
         overflow-y: auto;
         overscroll-behavior: contain;
         width: min(20rem, 100% - var(--gutter) * 2);
-        max-height: calc(100dvh - var(--mast-height) - 1rem);
+        max-height: calc(var(--mast-room) - 1rem);
         background-color: var(--panel);
         padding: .7rem;
         border: 1px solid var(--rule);

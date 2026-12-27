@@ -96,6 +96,10 @@ export async function openPage(browser, {width=1440, height=940, theme='light', 
             // A no-script page may never service a window timer or an
             // asynchronous decode() in Firefox. Use a browser load event.
             await page.waitForLoadState('load',{timeout:15000});
+            // In Firefox a no-script gallery can still be fetching
+            // thumbnails at load. Let those requests finish before the
+            // next visit cancels them. Errors still reach requestfailed.
+            if (engine === 'firefox') await page.waitForLoadState('networkidle',{timeout:15000});
             return;
         }
         if (engine === 'webkit' || engine === 'firefox') {

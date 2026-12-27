@@ -1,4 +1,4 @@
-import {engine,locales,prefix} from '../context.mjs';
+import {engine,locales,prefix,useTouch} from '../context.mjs';
 
 export default function shell(test) {
     test('brief',async({page,width,theme,visit,visible,one,assert,frame,press,check})=>{
@@ -113,6 +113,59 @@ export default function shell(test) {
         await frame();
         assert(await film.evaluate(video=>video.paused));
         await check('paused');
+    },{motion:'no-preference'});
+
+    test('bifrost-motion',async({page,visit,one,assert,frame,check})=>{
+        await visit('/wiki/elohim/');
+        const dash=one('.reading__dash');
+        const trigger=await one('.mast__toggle').isVisible()?'.mast__toggle':'.mast__explore summary';
+        const strip=async()=>page.evaluate(selector=>{
+            const edge=getComputedStyle(document.querySelector(selector),'::before');
+            const title=getComputedStyle(document.querySelector('.reading__dash'));
+            const progress=getComputedStyle(document.querySelector('.reading-progress__bar'));
+            return [edge.backgroundImage,title.backgroundImage,progress.backgroundImage];
+        },trigger);
+        const images=await strip();
+        assert.match(images[0],/\/images\/meridian\/bifrost\.svg/);
+        assert(images.every(image=>image===images[0]),'Header, title and progress must share the same band');
+        const {footer,band}=await page.evaluate(async()=>{
+            const source=await fetch('/images/meridian/bifrost.svg');
+            const svg=new DOMParser().parseFromString(await source.text(),'image/svg+xml');
+            return {
+                footer:getComputedStyle(document.documentElement).getPropertyValue('--accent-rainbow').match(/#[0-9a-f]{6}/gi),
+                band:Array.from(svg.querySelectorAll('#band stop'),stop=>stop.getAttribute('stop-color'))
+            };
+        });
+        assert.equal(footer.length,7);
+        assert.deepEqual(band,[...footer,footer[0]],'The moving band must loop through the footer palette');
+        const box=await dash.boundingBox();
+        // CSS still points at the same URL when an SVG is frozen. Sample
+        // the painted rule itself, allowing time for the first decode.
+        const sample=()=>dash.screenshot({timeout:5000});
+        const first=await sample();
+        await page.waitForTimeout(650);
+        assert(!first.equals(await sample()),'Bifrost did not move');
+        assert.deepEqual(await dash.boundingBox(),box);
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await frame();
+        assert((await strip()).every(image=>image.startsWith('linear-gradient(')));
+        const still=await sample();
+        await page.waitForTimeout(350);
+        assert(still.equals(await sample()),'Reduced motion must stop the band');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await frame();
+        assert.deepEqual(await strip(),images);
+        await check('restored');
+        // Scrolling a vertical fragment into view used to freeze the
+        // shared SVG in WebKit, even on the horizontal rules.
+        if(trigger==='.mast__toggle') return;
+        await visit('/library/genesis-woh/');
+        const mark=one('.lens-mark:visible');
+        await mark.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        assert.match(await mark.evaluate(el=>getComputedStyle(el).backgroundImage),/bifrost\.svg#vertical/);
+        const top=await mark.screenshot({timeout:5000});
+        await page.waitForTimeout(650);
+        assert(!top.equals(await mark.screenshot({timeout:5000})),'Vertical Bifrost marker did not move');
     },{motion:'no-preference'});
 
     test('footer-motion',async({page,visit,one,assert,visible,hidden,frame,check})=>{
@@ -275,6 +328,11 @@ export default function shell(test) {
         await check('matches');
         await press('Escape');
         await visit('/wiki/');
+        const trigger = await one('.mast__toggle').isVisible() ? '.mast__toggle' : '.mast__explore summary';
+        assert(await one(trigger).evaluate(el=>{
+            const edge = getComputedStyle(el,'::before');
+            return edge.backgroundImage==='none' && edge.borderTopStyle==='solid' && edge.opacity==='1';
+        }),'Header needs a visible system border in forced colors');
         for (const view of ['list','grid']) {
             const control='[data-layout-choice="'+view+'"]';
             if (view==='grid') await click(control);
@@ -353,6 +411,209 @@ export default function shell(test) {
         await hidden(button);
         await hidden('.mast--scrolled');
     },{when:width=>width>=1280});
+
+    test('mast-height',async ({page,theme,visit,one,assert,press,click,frame,visible,check})=>{
+        // At large type the translation notice can take up half the
+        // viewport. Scroll each panel itself, never the document behind it.
+        await visit((theme==='light'?'/de':'/he')+'/wiki/elohim/');
+        await visible('.notification-card--translation');
+        const atEnd=async selector=>{
+            await visible(selector);
+            await one(selector).evaluate(el=>{el.scrollTop=el.scrollHeight;});
+            await frame();
+            const last=await one(selector).evaluate(el=>{
+                const node=[...el.querySelectorAll('a,button')].filter(n=>n.getClientRects().length).at(-1);
+                const box=node.getBoundingClientRect();
+                const point=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);
+                return {bottom:box.bottom, height:innerHeight, hit:node.contains(point)};
+            });
+            assert(last.hit && last.bottom<=last.height+1,selector+' '+JSON.stringify(last));
+            await check(selector.split(' ').at(-1).slice(1));
+        };
+        await click('.mast .m-languages summary');
+        await atEnd('.mast .m-languages__options');
+        await press('Escape');
+        await click('#readerFabToggle');
+        await atEnd('#readerFabPanel');
+        await press('Escape');
+        await click('.mast__toggle');
+        await click('.mast__explore summary');
+        await atEnd('#mast-nav');
+        await press('Escape');
+        await press('Escape');
+        await page.evaluate(()=>scrollTo({top:600,behavior:'instant'}));
+        await frame();
+        await click('.mast__toggle');
+        await frame();
+        assert((await one('#mast-nav').boundingBox()).height>page.viewportSize().height-115);
+    },{height:568,zoom:2,when:width=>width<=600});
+
+    test('mast-brand',async ({page,width,theme,visit,one,assert,frame,check})=>{
+        const lang=theme==='light'?'en':'he';
+        await visit(prefix(lang)+'/wiki/elohim/');
+        const brand='.mast .m-brand';
+        const wordmark=brand+' img + img';
+        const wheel=brand+' img:first-child';
+        const center=async selector=>{
+            const {x,width:w}=await one(selector).boundingBox();
+            return x+w/2;
+        };
+        const scroll=top=>page.evaluate(y=>scrollTo({top:y,behavior:'instant'}),top);
+        const lettering=opacity=>page.waitForFunction(({selector,opacity})=>
+            getComputedStyle(document.querySelector(selector)).opacity===opacity,
+            {selector:wordmark,opacity});
+        const markX=await center(wheel);
+        const toolsX=await center('.mast__tools');
+        const homeX=await center(brand);
+        if (width>352) assert((await one(wordmark).boundingBox()).width>45);
+        if (width>=1400) assert(Math.abs(homeX-width/2)<1);
+        await scroll(425);
+        await lettering('0');
+        await frame();
+        const stop=width>=1400?homeX:markX;
+        assert(Math.abs(await center(wheel)-stop)<1,'Wheel moved away from its resting point');
+        assert.equal(await center('.mast__tools'),toolsX);
+        assert.equal(await center(brand),homeX);
+        await check('scrolled');
+        await scroll(36);
+        await frame();
+        assert(await one('.mast').evaluate(el=>el.classList.contains('mast--reading')));
+        await scroll(0);
+        await lettering('1');
+        assert(Math.abs(await center(wheel)-markX)<1);
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await scroll(425);
+        await frame();
+        assert.equal(await one(wordmark).evaluate(el=>getComputedStyle(el).opacity),'1');
+        assert.equal(await center(wheel),markX);
+    },{motion:'no-preference'});
+
+    test('mast-motion',async ({page,visit,one,assert,focused,press,click,frame,check,visible})=>{
+        await visit('/wiki/elohim/');
+        const mobile=await one('.mast__toggle').isVisible();
+        const explore='.mast__explore summary';
+        const about='.mast__explore + .m-drop summary';
+        const duration=(selector,pseudo)=>one(selector).evaluate((el,p)=>
+            parseFloat(getComputedStyle(el,p).transitionDuration),pseudo);
+        const button=mobile?'.mast__toggle':explore;
+        assert.equal(await one(explore).getAttribute('aria-current'),'true');
+        assert(await one(explore).evaluate(el=>parseFloat(getComputedStyle(el).fontWeight)>=600),
+            'The current section needs a cue independent of its stroke color');
+        assert(await duration(button,'::before')>0);
+        if (mobile) await click(button);
+        await one(explore).focus();
+        // Native focus must work on the first frame of entry.
+        await press('Enter');
+        await press('Tab');
+        await focused('.mast__atlas a[href$="/read/#index"]');
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mast__atlas')).opacity==='1');
+        // Do not wait for the fade. A closing panel must stop taking focus
+        // as soon as Escape returns the reader to its summary.
+        await press('Escape');
+        await press('Tab');
+        await focused(about);
+        if (mobile) {
+            await press('Escape');
+            await press('Tab');
+            await focused('.mast__tools button:visible');
+        }
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await frame();
+        assert.equal(await duration(button,'::before'),0);
+        assert.equal(await duration('.mast__explore .m-chevron'),0);
+        if (mobile) await click(button);
+        await one(explore).focus();
+        await press('Enter');
+        await visible('.mast__atlas a');
+        assert.equal(await duration('.mast__atlas'),0);
+        // The face must reveal the same viewport gradient on every side.
+        // An inline rule under the label would miss the upper and side edges.
+        for (const selector of [explore,mobile?button:'.mast .m-button']) {
+            assert(await one(selector).evaluate(el=>{
+                const stroke=getComputedStyle(el,'::before');
+                const face=getComputedStyle(el,'::after');
+                return stroke.backgroundAttachment==='fixed' &&
+                    stroke.backgroundImage.includes('linear-gradient') &&
+                    Math.abs(parseFloat(stroke.backgroundSize)-innerWidth)<1 &&
+                    ['left','right','top','bottom'].every(side=>parseFloat(stroke[side])<parseFloat(face[side]));
+            }),'Missing full Bifrost outline on '+selector);
+        }
+        assert.equal(await one(explore).evaluate(el=>getComputedStyle(el,'::before').opacity),'1');
+        await check('reduced');
+    },{motion:'no-preference'});
+
+    test('mast-panels',async ({visit,one,assert,press,visible,check})=>{
+        const about='.mast__explore + .m-drop';
+        for (const lang of locales) {
+            await visit(prefix(lang)+'/wiki/elohim/');
+            const mark=await one('.mast .m-brand img + img').boundingBox();
+            assert(mark.width>=120,'Compressed desktop wordmark in '+lang);
+            for (const panel of ['.mast__explore',about,'.mast .m-languages']) {
+                await one(panel+' summary').focus();
+                await press('Enter');
+                await visible(panel+'[open] .m-popup');
+                const box=await one(panel+' .m-popup').evaluate(el=>{
+                    const {width,left,right}=el.getBoundingClientRect();
+                    const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                    const links=[...el.querySelectorAll('a')];
+                    return {width:width/rem,left,right:innerWidth-right,overflow:el.scrollWidth-el.clientWidth,
+                        targets:links.every(a=>a.getBoundingClientRect().height>=44),
+                        wrapped:links.filter(a=>a.offsetHeight>45).map(a=>a.textContent.trim())};
+                });
+                const label=lang+' '+panel+' '+JSON.stringify(box);
+                assert(box.width>=13.99 && box.left>=0 && box.right>=0 && box.overflow<=1 && box.targets,label);
+                // The single-column About panel should fit its longest label.
+                if (panel===about) assert.equal(box.wrapped.length,0,label);
+                await press('Escape');
+            }
+        }
+        await check('dismissed');
+    },{when:(width,theme)=>width>1184 && theme==='light'});
+
+    test('mast-hover',async ({page,visit,one,assert,focused,press,check,visible,hidden})=>{
+        await visit('/he/wiki/elohim/');
+        const explore='.mast__explore summary';
+        const about='.mast__explore + .m-drop summary';
+        const open='.mast .m-drop[open]';
+        const link='.mast__atlas a[href$="/read/"]';
+        const here='.mast .m-brand';
+        await one(here).focus();
+        // Locator.hover() can scroll the edition banner out of view.
+        // Move directly to the rendered coordinates to detect any shift.
+        const hover=async selector=>{
+            const {x,y,width,height}=await one(selector).boundingBox();
+            await page.mouse.move(x+width/2,y+height/2);
+        };
+        const before=await one(explore).boundingBox();
+        await hover(explore);
+        await visible('.mast__explore[open]');
+        await hover(link);
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.mast__atlas')).opacity==='1');
+        assert.deepEqual(await one(explore).boundingBox(),before);
+        await focused(here);
+        await check('preview');
+        await hover(about);
+        await visible('.mast__explore + .m-drop[open]');
+        assert.equal(await page.locator(open).count(),1);
+        await press('Escape');
+        await hidden(open);
+        await focused(here);
+        await hover('.mast .m-languages summary');
+        await visible('.mast .m-languages[open]');
+        await page.mouse.move(5,350);
+        await hidden(open);
+        // Moving the pointer must never close a menu opened by keyboard
+        // or steal focus from a link inside it.
+        await one(explore).focus();
+        await press('Enter');
+        await press('Tab');
+        await hover(about);
+        await check('keyboard');
+        await focused('.mast__atlas a');
+        assert(await one('.mast__explore').evaluate(el=>el.open));
+        await press('Escape');
+        await focused(explore);
+    },{motion:'no-preference',when:width=>width>1184 && !useTouch(width)});
 
     test('mast-resize', async ({page,assert,width,one,visit,visible,hidden,click,check,frame})=>{
         await visit('/timeline/chronology/');

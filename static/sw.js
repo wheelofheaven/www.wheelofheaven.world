@@ -36,7 +36,7 @@ self.addEventListener('install', event => {
     // documents remember their own versioned CSS, scripts and local images.
     event.waitUntil((async () => {
         const files = ['/main.css','/documents.css','/guide.css','/front.css',
-            '/brand/logomark.svg','/brand/wordmark.svg','/site.webmanifest',
+            '/brand/logomark.svg','/brand/wordmark.svg','/images/meridian/bifrost.svg','/site.webmanifest',
             '/js/dist/navigation.bundle.js','/js/dist/core.bundle.js','/js/dist/documents.bundle.js','/js/meridian-offline.js',
             '/fonts/vendor/firmament-sans/0.1/FirmamentSans-Regular.woff2'];
         await Promise.allSettled(files.map(async key => store(STATIC, key, await fetch(key,{cache:'reload'}))));

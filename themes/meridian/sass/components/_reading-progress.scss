@@ -22,14 +22,8 @@
         transform: scaleX(0);
         transform-origin: left;
         [dir=rtl] & { transform-origin: right; }
-        background: linear-gradient(
-            90deg,
-            var(--color-accent-primary),
-            var(--color-accent-secondary, var(--color-accent-primary))
-        );
-        border-radius: 0 2px 2px 0;
+        background: var(--accent);
         transition: transform 0.1s linear;
-        box-shadow: 0 0 8px rgba(var(--color-accent-primary-rgb, 255, 200, 87), 0.5);
     }
 }
 

@@ -17,7 +17,7 @@
     width: 3px;
     height: 0.95em;
     border-radius: 2px;
-    @include grammar.grammar-rainbow(180deg);
+    background: var(--accent-vertical);
 }
 
 // Pill link: header action and chapter-head link on the book page.
@@ -156,7 +156,7 @@
             inset-block: 0;
             inset-inline-start: 0;
             width: 3px;
-            @include grammar.grammar-rainbow(180deg);
+            background: var(--accent-vertical);
         }
 
         &:hover,

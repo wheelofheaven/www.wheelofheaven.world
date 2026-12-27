@@ -112,8 +112,7 @@
 
             // Saved state (applied by pwa.js). The download icon stays
             // put — we signal "available offline" with a rainbow stroke
-            // ring drawn over the default border via the navbar's
-            // gradient-ring mask trick. No background fill, so the
+            // ring drawn over the default border. No background fill, so the
             // button still reads as part of the share row.
             &.is-saved {
                 border-color: transparent;
@@ -126,16 +125,7 @@
                     inset: 0;
                     border-radius: inherit;
                     padding: 1.5px;
-                    background: linear-gradient(
-                        135deg,
-                        #f38ba8 0%,
-                        #fab387 18%,
-                        #f9e2af 36%,
-                        #a6e3a1 54%,
-                        #74c7ec 72%,
-                        #b4befe 90%,
-                        #cba6f7 100%
-                    );
+                    background: var(--accent);
                     -webkit-mask:
                         linear-gradient(#000 0 0) content-box,
                         linear-gradient(#000 0 0);
@@ -145,7 +135,6 @@
                         linear-gradient(#000 0 0);
                     mask-composite: exclude;
                     pointer-events: none;
-                    animation: social-share-rainbow-rotate 6s linear infinite;
                 }
 
                 &:hover {
@@ -177,13 +166,6 @@
     .social-share {
         display: none !important;
     }
-}
-
-// Subtle hue rotation on the saved-offline rainbow stroke so the ring
-// reads as alive without being distracting.
-@keyframes social-share-rainbow-rotate {
-    from { filter: hue-rotate(0deg); }
-    to   { filter: hue-rotate(360deg); }
 }
 
 .social-share__url {

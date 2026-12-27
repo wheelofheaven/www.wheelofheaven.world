@@ -66,6 +66,18 @@ try {
         assert.equal(await page.locator('main h1').innerText(),firstHeading);
         await openOffline(second);
         assert.equal(await page.locator('main h1').innerText(),secondHeading);
+        // Installation happened with reduced motion. The shared band
+        // should also be available if a reader enables it while offline.
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        assert(await page.locator('.reading__dash').evaluate(async el=>{
+            const url=getComputedStyle(el).backgroundImage.match(/^url\("(.+)"\)$/)?.[1];
+            if (!url?.endsWith('/images/meridian/bifrost.svg')) return false;
+            const image=new Image();
+            image.src=url;
+            await image.decode();
+            return image.complete;
+        }),'Missing Bifrost band offline');
+        await page.emulateMedia({reducedMotion:'reduce'});
         await openOffline(missing);
         const list = page.locator('[data-offline-list]');
         await list.locator('ul[aria-busy=false]').waitFor();

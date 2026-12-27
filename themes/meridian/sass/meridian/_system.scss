@@ -18,7 +18,9 @@
   --band: #f3f1e6;
   --focus: #215b9d;
   --signal: #264b71;
-  --accent: linear-gradient(90deg, #fde4cf, #f1c0e8, #cfbaf0, #a3c4f3, #90dbf4, #98f5e1, #b9fbc0);
+  --bifrost-stops: #fde4cf, #f1c0e8, #cfbaf0, #a3c4f3, #90dbf4, #98f5e1, #b9fbc0;
+  --accent: var(--accent-rainbow);
+  --accent-vertical: linear-gradient(180deg, var(--bifrost-stops));
   --gutter: min(7vw, clamp(1.25rem, 5.6vw, 6.25rem));
   --gap: clamp(1.25rem, 2.8vw, 3.375rem);
   --frame: min(84rem, 100% - 2 * var(--gutter));
@@ -76,7 +78,18 @@
   --color-border-strong: var(--soft);
   --color-input-border: var(--soft);
   --color-hover: color-mix(in srgb, var(--ink) 6%, transparent);
-  --accent-rainbow: var(--accent);
+  // Keep the footer's static base and its WebGL palette available in all modes.
+  --accent-rainbow: linear-gradient(90deg, var(--bifrost-stops));
+}
+// One shared image keeps a page of fine rules in step without animating
+// style properties on every link in a long book.
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root {
+    --accent: url("/images/meridian/bifrost.svg");
+    --accent-vertical: url("/images/meridian/bifrost.svg#vertical");
+    // The footer shader advances one cycle in 5rem × 1.8 / .21.
+    --bifrost-width: min(100vw, 42.86rem);
+  }
 }
 @media (max-width: 48rem) {
   :root { --mast-height: min(4.25rem, 86px); }
@@ -120,16 +133,18 @@ a:hover .m-arrow { translate: 3px; }
 .m-chevron { width: .86em; height: .86em; }
 details[open] > summary .m-chevron { transform: rotate(180deg); }
 .m-brand {
+  --brand-gap: .72rem;
+  --wordmark-size: 11.25rem;
   display: flex;
   align-items: center;
-  gap: .72rem;
+  gap: var(--brand-gap);
   direction: ltr;
   width: fit-content;
   flex: none;
   background: none;
 }
 .m-brand img { display: block; width: 2.55rem; height: auto; }
-.m-brand img + img { width: 11.25rem; }
+.m-brand img + img { width: var(--wordmark-size); }
 [data-theme=dark] .m-brand img { filter: invert(1); }
 .m-button {
   display: inline-flex;

@@ -15,29 +15,13 @@ $grammar-pages: ":is(.article, .wiki, .timeline-page, .dispatch, .library-book, 
 $grammar-content: ":is(.article__content, .wiki__content, .timeline-page__content, .dispatch__content, .library-book__content, .about__content, .info-page__content, .faq__content, .source-page__content, .author__content, .tradition-hub__content, .section-page__content, .dataset__content, .genesis__intro)";
 
 // ---- Tokens -------------------------------------------------------------
-// The pastel 300 band the navbar and footer already hand-write.
-$grammar-rainbow: (
-    c.$pink-300 0%,
-    c.$lavender-300 14%,
-    c.$mauve-300 28%,
-    c.$blue-300 42%,
-    c.$cyan-300 56%,
-    c.$mint-300 70%,
-    c.$green-300 84%,
-    c.$pink-300 100%
-);
-
-@mixin grammar-rainbow($angle: 90deg) {
-    background: linear-gradient($angle, $grammar-rainbow);
-}
-
 @mixin grammar-rainbow-dash {
     content: "";
     display: block;
     width: 5rem;
     height: 4px;
     border-radius: 2px;
-    @include grammar-rainbow;
+    background: var(--accent);
 }
 
 // Reading sizes are set through --grammar-body-size and --grammar-lede-size
@@ -54,7 +38,7 @@ $grammar-rainbow: (
     color: var(--color-text);
     text-decoration: none;
     padding-bottom: 0.1em;
-    background-image: var(--accent-rainbow);
+    background-image: var(--accent);
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 100% 2px;
@@ -67,7 +51,7 @@ $grammar-rainbow: (
 
 // The accent as a rule on one edge of a box (the box sets the width).
 @mixin grammar-rainbow-rule {
-    border-image: var(--accent-rainbow) 1;
+    border-image: var(--accent) 1;
 }
 
 // Index headline: the display face at weight 500, set tight.
@@ -242,7 +226,7 @@ $grammar-rainbow: (
     font-weight: 500;
     background: transparent;
     border-left-color: transparent;
-    border-image: linear-gradient(180deg, $grammar-rainbow) 1;
+    border-image: var(--accent-vertical) 1;
     border-image-width: 0 0 0 2px;
 
     &:hover {
@@ -288,13 +272,6 @@ $grammar-rainbow: (
             --grammar-prism-b: #{c.$cyan-300};
             --grammar-prism-c: #{c.$pink-300};
         }
-    }
-
-    // Reading progress: the band, edge to edge, no glow.
-    .reading-progress__bar {
-        @include grammar-rainbow;
-        border-radius: 0;
-        box-shadow: none;
     }
 
     #{$pages} {

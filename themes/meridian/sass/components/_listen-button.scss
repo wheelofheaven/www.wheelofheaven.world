@@ -2,7 +2,6 @@
 // Text-to-Speech with SoundCloud-style bottom bar
 
 @use "../abstracts/variables" as vars;
-@use "../abstracts/colors" as c;
 
 // Trigger button (inline on page)
 .listen-trigger {
@@ -446,30 +445,13 @@
         overflow: hidden;
         border: 3px solid transparent;
         border-radius: 0.75rem;
-        // Two-layer paint: opaque inner fill on the padding box, flowing
-        // rainbow on the border box. Animating the border layer's position
-        // makes the spectrum drift around the frame.
+        // The padding box covers the center of the shared Bifrost band.
         background:
             linear-gradient(var(--color-navbar-bg), var(--color-navbar-bg)) padding-box,
-            linear-gradient(90deg,
-                #{c.$yellow-500}, #{c.$pink-500}, #{c.$lavender-500},
-                #{c.$mauve-500}, #{c.$blue-500}, #{c.$cyan-500},
-                #{c.$teal-500}, #{c.$mint-500}, #{c.$green-500},
-                #{c.$yellow-500}) border-box;
-        background-size: auto, 200% 100%;
-        animation: audio-cinematic-flow 5s linear infinite;
+            var(--accent) border-box;
 
         &[hidden] { display: none; }
 
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
-        }
-
-        // Sharpen the invitation on hover/focus — quicker drift + a lift.
-        &:hover,
-        &:focus-visible {
-            animation-duration: 2.5s;
-        }
         &:hover .audio-player__cinematic-hint,
         &:focus-visible .audio-player__cinematic-hint {
             background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 65%);
@@ -774,13 +756,6 @@ body:has(.audio-player--expanded) {
     to {
         transform: rotate(360deg);
     }
-}
-
-// Drift the rainbow frame around the cinematic preview. Moving the 200%-wide
-// border-box gradient by its full width loops seamlessly (yellow → … → yellow).
-@keyframes audio-cinematic-flow {
-    0%   { background-position: 0 0, 0% 50%; }
-    100% { background-position: 0 0, 200% 50%; }
 }
 
 // Hide on print

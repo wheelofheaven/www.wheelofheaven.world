@@ -304,7 +304,7 @@
                 inset-inline-start: 0;
                 inset-block: .38rem;
                 width: 3px;
-                background: linear-gradient(#f6bdce, #cfbaf0, #90dbf4, #98f5e1);
+                background: var(--accent-vertical);
             }
         }
     }
@@ -329,11 +329,6 @@
             dd { margin-block-start: .25rem; font-size: 1.13rem; text-align: start; }
         }
     }
-}
-
-body[data-layout=reading] .reading-progress__bar {
-    background: var(--accent);
-    box-shadow: none;
 }
 
 // Text and apparatus. Limit typography rules to prose, retaining each

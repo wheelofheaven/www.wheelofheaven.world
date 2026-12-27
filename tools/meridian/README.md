@@ -111,14 +111,31 @@ When repeating a full survey after a change that leaves the source records untou
 
 By default the survey uses representative routes per available layout and language. `AXE=0` limits it to rendering, language, network, console and overflow checks. `SHOTS=1` saves viewport screenshots. `SHOTS=full` captures full pages in the survey. Use `RUN` to name diagnostic files under ignored `tools/meridian/reports/`. `GROUPS=navigation,preferences,search,saved` limits the journeys to selected cases. `ALL_EDITION_TESTS=1` expands Observatory coverage. `ZOOM=2` doubles the root text size. `SPACING=1` increases line height, paragraph spacing, letter spacing and word spacing together. Manual reviews should also include browser zoom and a real screen reader.
 
+Use `GROUPS=mast-brand,mast-hover,mast-motion,mast-resize,mast-panels,mast-height,navigation,touch-navigation`
+with `WIDTHS=390,1280,1440 THEMES=light,dark AXE=1` for the header.
+The brand check scrolls in both directions and verifies that the home
+link and tools keep their positions. The hover check needs a mouse and
+a desktop width. The motion check tabs into an opening menu and past a
+closing one before switching to reduced motion. It verifies that the
+viewport-wide Bifrost gradient surrounds the buttons on all four sides.
+Use `GROUPS=forced-colors` in Chromium to check the solid replacement
+border with system colors. The panel check opens all
+three desktop disclosures in every edition. The height check reaches the
+final control on short screens with double-size text and a translation
+notice. The survey checks for overlap in both reading directions.
+
 The `mast-resize` journey changes both the viewport and the root font size
 while the menu is open. The `back-to-top` journey checks that the desktop
 button stays clear of the footer and restores keyboard focus. Use a wide
 starting viewport such as `WIDTHS=1440` for both checks.
 
-`GROUPS=sky-still,sky-motion,footer-motion` checks the decorative film
-and the footer’s WebGL animation, including changes to the system’s
-motion settings after the page opens. Film playback is muted.
+`GROUPS=sky-still,sky-motion,bifrost-motion,footer-motion` checks the
+decorative film, Bifrost rules and footer lights. The Bifrost check
+compares the palette with the footer and samples painted frames of a
+title rule and a vertical marker in the book reader. Changing the system
+motion preference should switch the navigation, title and reading
+progress together. The offline test enables motion after disconnecting.
+Film playback is muted.
 
 `GROUPS=book-print,print-noscript,print-return` checks the ink, edition
 credits and full source text on paper. Use `THEMES=light,dark` to include

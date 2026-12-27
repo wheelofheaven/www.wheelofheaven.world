@@ -173,8 +173,12 @@ async function worker(){
                 const nav = document.querySelector('.mast__inner');
                 const mastOverflow = nav.scrollWidth - nav.clientWidth;
                 const logoBox = logo.getBoundingClientRect();
-                const tools = document.querySelector('.mast__tools').getBoundingClientRect();
-                const navOverlap = document.dir==='rtl' ? tools.right > logoBox.left+1 : logoBox.right > tools.left+1;
+                // The section links can sit on either side of the wordmark.
+                // Check every visible group, including the compact toggle.
+                const boxes = [...nav.children].filter(visible).map(el=>el.getBoundingClientRect());
+                const navOverlap = boxes.some((a,i)=>boxes.slice(i+1).some(b=>
+                    Math.min(a.right,b.right)>Math.max(a.left,b.left)+1 &&
+                    Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1));
                 return {
                     lang:document.documentElement.lang,dir:document.dir,title:title?.textContent.trim().slice(0,120),
                     titleOK, x:Math.round(titleBox?.x), y:Math.round(titleBox?.y),logo: Math.round(logo?.getBoundingClientRect().x),

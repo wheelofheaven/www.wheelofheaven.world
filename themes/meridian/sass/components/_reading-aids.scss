@@ -38,7 +38,7 @@
         height: 6px;
         border-radius: 3px;
         overflow: hidden;
-        @include grammar.grammar-rainbow;
+        background: var(--accent);
     }
 
     // Each segment is a window on the bar's gradient; the gap between
@@ -266,7 +266,7 @@
             border-color: transparent;
             background:
                 linear-gradient(var(--color-background), var(--color-background)) padding-box,
-                var(--accent-rainbow) border-box;
+                var(--accent) border-box;
             color: var(--color-text);
         }
     }
