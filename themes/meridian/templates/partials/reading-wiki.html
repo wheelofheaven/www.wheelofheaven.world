@@ -1,0 +1,38 @@
+{% if page.extra.image %}
+{% set portrait = page.extra.image %}
+{% if portrait is not starting_with(pat="http") %}{% set portrait = get_url(path=portrait) %}{% endif %}
+<figure class="wiki__portrait"{% if page.extra.portrait_id %} data-portrait-id="{{ page.extra.portrait_id }}"{% endif %}>
+    <picture>
+        {% if page.extra.image_avif %}
+        {% set avif = page.extra.image_avif %}
+        {% if avif is not starting_with(pat="http") %}{% set avif = get_url(path=avif) %}{% endif %}
+        <source srcset="{{ avif | escape_xml | safe }}" type="image/avif">
+        {% endif %}
+        <img class="wiki__portrait-image" src="{{ portrait | escape_xml | safe }}" alt="{{ page.extra.image_alt or page.title }}" width="400" height="500" loading="lazy" decoding="async">
+    </picture>
+    {% if page.extra.image_caption %}
+    <figcaption class="wiki__portrait-caption">{{ page.extra.image_caption }}</figcaption>
+    {% endif %}
+</figure>
+{% endif %}
+{% if page.extra.infobox %}
+<details class="wiki__infobox">
+    <summary>{{ trans(key="wikiAtAGlance", lang=detected_lang) }} {{ <meridian.chevron /> }}</summary>
+    <dl class="reading__facts">
+        {% for row in page.extra.infobox.rows %}
+        <div>
+            <dt>{{ row[0] }}</dt>
+            <dd>{{ row[1] | markdown(inline=true) | safe }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
+</details>
+{% endif %}
+{% if page.extra.alternative_names %}
+<details class="reading__aliases">
+    <summary>{{ trans(key="wikiAlsoKnownAs", lang=detected_lang) | trim_end(pat=":") | trim }} {{ <meridian.chevron /> }}</summary>
+    <ul>
+        {% for name in page.extra.alternative_names %}<li><bdi>{{ name | markdown(inline=true) | safe }}</bdi></li>{% endfor %}
+    </ul>
+</details>
+{% endif %}

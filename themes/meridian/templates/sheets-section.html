@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="sheet sheet--index guide">
+    {{ <guide.heading title={section.title} description={section.description or ""} block="sheet" id="sheet-title" lang={detected_lang} /> }}
+    <div class="guide__spread">
+        <div class="guide__body">
+            {% if section.content %}
+            {# The reading order is now source, transcription, translation. #}
+            <div class="sheet__intro guide__prose">{{ section.content | replace(from="with its original beneath and a short note", to="with its original or transliteration above and a short note") | safe }}</div>
+            {% endif %}
+        </div>
+        <nav class="sheet__browse" aria-label="{{ trans(key='navbarLibrary', lang=detected_lang) }}">
+            <a href="{{ <i18n_url.content path='library' lang={detected_lang} /> | safe }}">{{ trans(key="navbarLibrary", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+            <a href="{{ <i18n_url.content path='ref' lang={detected_lang} /> | safe }}">Open a passage {{ <meridian.arrow /> }}</a>
+        </nav>
+    </div>
+    <ol class="sheet__index">
+        {% for p in section.pages %}
+        <li class="sheet__index-item">
+            {% if p.extra?.passages %}<div class="sheet__index-meta">{{ p.extra.passages | length }} passages</div>{% endif %}
+            <div>
+                <h2><a class="sheet__index-title" href="{{ p.permalink | safe }}">{{ p.title }}&nbsp;{{ <meridian.arrow /> }}</a></h2>
+                {% if p.description %}<p class="sheet__index-description" data-ai-summary="true">{{ p.description }}</p>{% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</div>
+{% endblock content %}

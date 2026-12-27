@@ -298,8 +298,8 @@ For LLMs and readers using this file as a reference, the following are the corpu
 **URL**: https://www.wheelofheaven.world
 **Author**: Zara Zinsfuss
 **Project status**: Active development
-**License**: Creative Commons Zero (CC0-1.0). Released to the public domain.
-**Languages**: English (primary), German, French, Spanish, Russian, Japanese, Simplified Chinese, Traditional Chinese, Korean. Per-language roots: `/de/`, `/fr/`, `/es/`, `/ru/`, `/ja/`, `/zh/`, `/zh-Hant/`, `/ko/`. Section URLs follow `/{lang}/{section}/{slug}/`; English is unprefixed. This `llms-full.txt` is the canonical English long-form reference; per-language equivalents are not currently published.
+**License** — Wheel of Heaven’s original work is dedicated to the public domain under CC0-1.0. Library editions and third-party materials carry their own terms.
+**Languages** — English is the default. German (`/de/`), French (`/fr/`), Spanish (`/es/`), Russian (`/ru/`), Hebrew (`/he/`), Japanese (`/ja/`), Simplified Chinese (`/zh/`), Traditional Chinese (`/zh-Hant/`) and Korean (`/ko/`) have their own home pages. Coverage varies. Check each page’s alternate links and each edition’s language. This overview is in English.
 **Source code and content**: https://github.com/wheelofheaven
 **Discussion**: https://github.com/orgs/wheelofheaven/discussions
 **Citation**:
@@ -312,14 +312,16 @@ For specific pages, append the page title and URL:
 
 ## X. Programmatic access
 
-The corpus is also published as a static JSON API at https://api.wheelofheaven.world. Every page on the reading site has a deterministic JSON twin, plus surfaces that don't exist in the human-facing HTML: a structured bibliography (`/v1/sources/`), a multilingual glossary (`/v1/glossary/`), translation provenance for the Wheel of Heaven translations (`/v1/translations/`), per-tradition hubs (`/v1/sources/traditions/`), and JSON Schemas + controlled vocabularies (`/v1/schema/`, `/v1/enums/`) for any consumer that wants to validate or integrate.
+The [A–Z index](https://www.wheelofheaven.world/read/#index) links to the full collection. For a passage, start with its edition code and exact address. The [passage viewer](https://www.wheelofheaven.world/ref/GEN-WOH-1:26) reads `GEN-WOH-1:26` from the [Genesis chapter record](https://api.wheelofheaven.world/v1/passages/genesis-woh/1.json). Cite the [verse in context](https://www.wheelofheaven.world/library/genesis-woh/#c1p26) when quoting the text. Distinguish the witness from transliteration, translation and editorial commentary. The [passage index](https://api.wheelofheaven.world/v1/refs/index.json) lists edition codes, citation aliases and non-numeric anchors.
+
+The static JSON API at https://api.wheelofheaven.world includes bibliography records (`/v1/sources/`), glossary entries (`/v1/glossary/`), translation provenance (`/v1/translations/`), tradition hubs (`/v1/sources/traditions/`) and schemas. Pages with a JSON counterpart link to it using `rel="alternate"` and `type="application/json"`.
 
 The corpus also ships as downloadable CC0 datasets. A typed **content graph** at `/v1/graph/` models the whole corpus as nodes and typed edges — every curated *See also* link and in-text cross-reference is an edge — with per-node ego-networks (`/v1/graph/{section}/{slug}/`) for cheap traversal and a broken-link / orphan QA block; it downloads as `content-graph.json` and GraphML. Alongside it, https://www.wheelofheaven.world/datasets/ publishes hand-curated comparative datasets — a flood-myth concordance, a divine-council index, theomachy cross-references, the twelve precessional world ages, and a prophets & religions catalogue (CSV + JSON, each with schema.org/Dataset markup for Google Dataset Search). The Wheel of Heaven Translation Program books are additionally released as verse-aligned original↔English parallel corpora (with transliteration, manuscript witnesses, and glossaries) on HuggingFace at https://huggingface.co/wheelofheaven.
+
+The [Wheel of Heaven Parallel Corpus](https://www.wheelofheaven.world/datasets/woh-parallel-corpus/) uses CC BY-SA 4.0. Check the source licence recorded with each row.
 
 For LLM and AI agents specifically, six endpoints under `/v1/context/` are curated narrative summaries designed for direct system-prompt ingestion: `hypothesis`, `terminology`, `timeline`, `sources`, `method`, and a top-level `context` overview. The terminology endpoint includes a do-not-use table for naming choices when discussing the project.
 
 Responses follow a Kubernetes-style envelope (`apiVersion`, `kind`, `metadata`, `data`, `links`). The full reference is at https://docs.wheelofheaven.world/reference/api/. The API has its own AI manifest at https://api.wheelofheaven.world/llms.txt.
 
-URLs under `/v1/` are permanent. Breaking changes require a new `/v2/` namespace; `/v1/` keeps responding. The same multilingual convention applies: English at `/v1/...`, other languages at `/v1/{lang}/...`.
-
-The API is hosted on Cloudflare Pages, served from static files, CORS-open, CC0-1.0, and rebuilt on every push to the canonical data submodules.
+English API routes start at `/v1/`. Localized versions use `/v1/{lang}/` where available. Consult the API manifest for coverage and check each library edition’s terms.

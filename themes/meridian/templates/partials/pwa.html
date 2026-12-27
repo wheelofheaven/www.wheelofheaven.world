@@ -1,0 +1,35 @@
+<!-- PWA and Favicon -->
+{% set app_path = "site.webmanifest" %}
+{% if detected_lang != "en" %}{% set_global app_path = detected_lang ~ "/" ~ app_path %}{% endif %}
+<link rel="manifest" href="{{ get_url(path=app_path) }}">
+<link rel="icon" type="image/svg+xml" href="{{ get_url(path="brand/favicon.svg") }}">
+<link rel="icon" type="image/x-icon" href="{{ get_url(path="brand/favicon.ico") }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path="brand/favicon-32x32.png") }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path="brand/favicon-16x16.png") }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path="brand/apple-touch-icon.png") }}">
+
+<!-- PWA Meta Tags -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1f22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wheel of Heaven">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Wheel of Heaven">
+<meta name="msapplication-TileColor" content="#1b1f22">
+<meta name="msapplication-config" content="{{ get_url(path="browserconfig.xml") }}">
+
+<!-- i18n bridge for the PWA install banner (built in JS, see pwa.js). -->
+<script>
+    window.WOHPwaStrings = {
+        offline: {{ trans(key="youreOffline", lang=detected_lang) | json_encode() | safe }},
+        online: {{ trans(key="backOnline",lang=detected_lang) | json_encode() | safe }},
+        unavailable: {{ _ui.offlineUnavailable | json_encode() | safe }},
+        install: {
+            title: {{ trans(key="installAppTitle", lang=detected_lang) | json_encode() | safe }},
+            description: {{ trans(key="installAppDescription", lang=detected_lang) | json_encode() | safe }},
+            install: {{ trans(key="installApp", lang=detected_lang) | json_encode() | safe }},
+            dismiss: {{ trans(key="installAppDismiss", lang=detected_lang) | json_encode() | safe }}
+        }
+    };
+</script>

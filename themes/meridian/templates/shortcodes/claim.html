@@ -1,0 +1,30 @@
+{#- Inline claim marker — the epistemic label on ONE assertion, not on a page.
+
+    A page argues many things at once: a philological fact, a canon premise,
+    a reading, a synthesis. A single page-level pill had to pick one of them
+    and mislabelled the rest, so the label now travels with the sentence it
+    describes (core RFC 0001: "public badges mix … axes"; claim records carry
+    `public_label` per claim, not per page).
+
+    Usage (body = the assertion, inline markdown allowed):
+
+        The Hebrew word is {% <claim type="direct"> %}plural in form{% </claim> %},
+        and {% <claim type="framework" id="woh-claim-0001"> %}the Elohim
+        created life on Earth{% </claim> %}.
+
+    type  direct | framework | inferred | speculative   (required)
+    id    optional core claim record, e.g. "woh-claim-0073" — links the note
+          to the record that controls the label.
+
+    Renders the assertion with a hairline underline in the label colour and a
+    small dot marker after it; tapping the dot opens one shared note
+    (static/js/claim-notes.js) with the label, what it means, and links to
+    the method page and the record. Without JS the label is still announced
+    (visually-hidden text) and the dot carries a title.
+
+    The markup itself lives in macros/claim.html (claim.inline), shared with the
+    Genesis reader. -#}
+{% component claim(type, id="") -%}
+{%- set lang = <page_lang /> -%}
+{{ <claim.inline type text={body | markdown(inline=true)} lang id /> }}
+{%- endcomponent claim %}

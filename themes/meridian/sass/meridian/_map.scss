@@ -1,0 +1,89 @@
+// The heading, link to the text index and controls form a single strip. The
+// drawing scrolls underneath it. Nothing covers a label or a keyboard target.
+@media screen {
+  .map-page {
+    --map-top-gap: var(--map-frame);
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--mast-height));
+    min-height: 16rem;
+    border-block-end: 1px solid var(--rule);
+  }
+  .map-hero {
+    position: relative;
+    width: var(--frame);
+    height: auto;
+    overflow: visible;
+    margin: 0 auto;
+    padding-block: .65rem;
+    clip: auto;
+    border-block: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem var(--gap);
+    &__title {
+      font: 500 clamp(1.35rem,2.5vw,2.25rem)/1.12 var(--type);
+      letter-spacing: var(--display-track);
+      margin: 0;
+      margin-inline-end: auto;
+      overflow-wrap: anywhere;
+    }
+  }
+  .map-shell { min-height: 0; flex: 1; }
+  .map-stage:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+  .map-zoom-controls {
+    position: static;
+    &__group { box-shadow: none; border-color: var(--rule); background: none; border-radius: .5rem; }
+    &__button { width: 2.8rem; height: 2.7rem; }
+  }
+  html:not(.js) .map-canvas { width: 100%; min-width: 0; }
+  html:not(.js) .map-zoom-controls :is(button, .map-zoom-controls__group:last-child) { display: none; }
+  @media (max-width:47.5rem) {
+    .map-canvas { width: calc(clamp(30rem,158vw,48rem) * var(--map-zoom)); min-width: 0; }
+    .map-hero { column-gap: .6rem; }
+    .map-zoom-controls { margin-inline-start: auto; gap: .3rem; }
+  }
+  @media (max-width:37rem) {
+    .map-hero { padding-block: .8rem; }
+    .map-hero__title { font-size: 1.38rem; }
+    .map-zoom-controls { width: 100%; justify-content: space-between; }
+    .map-zoom-controls__group { flex: 1; }
+    .map-zoom-controls__button { flex: 1; }
+  }
+  @media (max-height:31rem) {
+    .map-hero { padding-block: .25rem; }
+    .map-hero__title { font-size: 1.05rem; }
+    .map-zoom-controls { width: auto; }
+    .map-zoom-controls__button { width: 2.5rem; height: 2.5rem; }
+  }
+}
+
+.map-index-link, .map-index a {
+  color: var(--ink);
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+}
+.map-index-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.65rem;
+  font: 500 1.12rem/1.25 var(--type);
+}
+.map-index {
+  &__columns {
+    columns: 4 15rem;
+    column-gap: var(--gap);
+    margin-block: 3.5rem 2rem;
+    > div {
+      padding-block: 1.35rem 2.4rem;
+      border-top: 1px solid var(--rule);
+      break-inside: avoid-column;
+    }
+  }
+  h3 { color: var(--ink); font: 500 1.58rem/1.2 var(--type); margin: 0 0 .8rem; letter-spacing: -.018em; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: inline-block; color: var(--soft); font-size: 1.1rem; padding-block: .25rem; }
+}
+@media print { .map-hero, .map-index-link { display: none; } }

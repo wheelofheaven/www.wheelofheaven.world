@@ -1,0 +1,218 @@
+{# The two archives share one chronology. A dispatch is filed by publication
+   date. The event itself may have taken place much earlier. #}
+{% set labels = load_data(path="data/meridian-reading.json") %}
+{% set strings = labels[detected_lang] or labels.en %}
+{% set prefix = "" %}
+{% if detected_lang != config.default_language %}{% set prefix = detected_lang ~ "/" %}{% endif %}
+{% set dispatches = get_section(path=prefix ~ "news/_index.md", lang=config.default_language) %}
+{% set essays = get_section(path=prefix ~ "articles/_index.md", lang=config.default_language) %}
+{% set articles = essays.pages %}
+{% set news = dispatches.pages %}
+
+{# Render every published piece once. The untranslated remainder is explicitly
+   identified and linked to the English original, never a guessed locale URL. #}
+{% if prefix %}
+    {% set article_slugs = [p.slug for p in articles] %}
+    {% set news_slugs = [p.slug for p in news] %}
+    {% set original_essays = get_section(path="articles/_index.md", lang=config.default_language) %}
+    {% set original_dispatches = get_section(path="news/_index.md", lang=config.default_language) %}
+    {% set other_essays = [p for p in original_essays.pages if p.slug not in article_slugs] %}
+    {% set other_news = [p for p in original_dispatches.pages if p.slug not in news_slugs] %}
+    {% set articles = [...articles, ...other_essays] %}
+    {% set news = [...news, ...other_news] %}
+{% endif %}
+
+{% set entries = [...articles, ...news] | sort(attribute="date") | reverse %}
+{% set lead = essays.pages | first %}
+{% set title = strings.writing %}
+{% set description = strings.intro %}
+{% if newsroom %}
+    {% set entries = news | sort(attribute="date") | reverse %}
+    {% set lead = dispatches.pages | first %}
+    {% set title = section.title %}
+    {% set description = section.description %}
+    {% if paginator and paginator.number_pagers > 1 %}
+        {% set entries = paginator.pages %}
+        {% set lead = entries | first %}
+    {% endif %}
+{% endif %}
+{% set categories = [p.extra.category for p in articles if p.extra.category] | unique | sort %}
+{% set years = [p.date | date(format="%Y") for p in entries if p.date] | unique %}
+{% set dispatch_slugs = [p.slug for p in news] %}
+{% set count = entries | length %}
+
+<div class="writing{% if newsroom %} writing--news{% endif %}" data-writing>
+    <header class="writing__header">
+        <h1 class="writing__title">{{ title }}</h1>
+        <p class="writing__intro" data-ai-summary="true">{{ description }}</p>
+    </header>
+
+    <section class="writing__resume" aria-labelledby="writing-resume" data-resume hidden>
+        <h2 id="writing-resume">{{ trans(key="continueLanding", lang=detected_lang) }}</h2>
+        <ul></ul>
+        <template>
+            <li>
+                <a><bdi></bdi> <span></span></a>
+                <button type="button" class="m-icon" aria-label="{{ trans(key='continueRemove', lang=detected_lang) }}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 14 14M19 5 5 19"></path></svg>
+                </button>
+            </li>
+        </template>
+    </section>
+
+    {% if lead %}
+    <section class="writing__lead" aria-labelledby="writing-feature" data-lead>
+        <div class="writing__legend">
+            <span class="writing__label">{% if newsroom %}{{ trans(key="dispatchLeadKicker", lang=detected_lang) }}{% else %}{{ strings.featured }}{% endif %}</span>
+            {% if lead.date %}
+            <time datetime="{{ lead.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={lead.date} lang={detected_lang} /> }}</time>
+            {% endif %}
+        </div>
+        <div class="writing__story">
+            <h2 id="writing-feature"><a href="{{ lead.permalink | escape_xml | safe }}">{{ lead.title }}&nbsp;{{ <writing.arrow /> }}</a></h2>
+            {% set teaser = lead.extra.card_summary or lead.description or lead.extra.summary %}
+            {% if teaser %}<p>{{ teaser | markdown(inline=true) | safe }}</p>{% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="writing__archive" aria-label="{{ title }}">
+        <div class="writing__controls">
+            <div class="writing__filters">
+                <label class="writing__search">
+                    <svg aria-hidden="true" fill="none" width="22" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24">
+                        <circle cx="10.5" cy="10.5" r="7.5"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                    <input type="search" autocomplete="off" data-writing-search placeholder="{{ strings.search }}" aria-label="{{ strings.search }}" aria-controls="writing-list">
+                </label>
+                {% if not newsroom %}
+                <select name="kind" aria-label="{{ strings.formats }}" aria-controls="writing-list">
+                    <option value="">{{ strings.formats }}</option>
+                    <option value="articles">{{ trans(key="topicSectionArticles", lang=detected_lang) }}</option>
+                    <option value="explainer">{{ trans(key="articleChipLabel", lang=detected_lang) }}</option>
+                    <option value="comparison">{{ trans(key="articleChipComparison", lang=detected_lang) }}</option>
+                    <option value="news">{{ trans(key="topicSectionNews", lang=detected_lang) }}</option>
+                </select>
+                {% if categories %}
+                <select name="category" aria-label="{{ trans(key='articlesFiledUnder', lang=detected_lang) }}" aria-controls="writing-list">
+                    <option value="">{{ trans(key="wikiFilterAllTopics", lang=detected_lang) }}</option>
+                    {% for cat in categories %}
+                    {% set matching = [p for p in articles if p.extra.category == cat] %}
+                    <option value="{{ cat }}">{{ <category.name cat lang={detected_lang} /> }} ({{ matching | length }})</option>
+                    {% endfor %}
+                </select>
+                {% endif %}
+                {% endif %}
+                {% if years | length > 1 %}
+                <select name="year" aria-label="{{ strings.year }}" aria-controls="writing-list">
+                    <option value="">{{ strings.year }}</option>
+                    {% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
+                </select>
+                {% endif %}
+                <select name="sort" aria-label="{{ trans(key='sourcesSort', lang=detected_lang) }}" aria-controls="writing-list">
+                    <option value="">{{ trans(key="sourcesSortNewest", lang=detected_lang) }}</option>
+                    <option value="old">{{ trans(key="sourcesSortOldest", lang=detected_lang) }}</option>
+                    <option value="az">{{ trans(key="resourcesSortAZ", lang=detected_lang) }}</option>
+                </select>
+            </div>
+            <div class="writing__status">
+                <span role="status" aria-atomic="true">{{ strings.results }} <bdi><span data-count>{{ count }}</span> / {{ count }}</bdi></span>
+                <button type="button" data-reset hidden>{{ trans(key="searchFilterClearAll", lang=detected_lang) }}</button>
+                <label class="writing__expand">
+                    <input type="checkbox" aria-controls="writing-list" data-summaries>
+                    {{ trans(key="summaryLabel", lang=detected_lang) }}
+                </label>
+            </div>
+        </div>
+        <div id="writing-list" class="writing__list">
+            {% for item in entries %}
+            {% set is_news = item.slug in dispatch_slugs and item.path is containing(pat="/news/") %}
+            {% set en_only = prefix and (item.path is starting_with(pat="/articles/") or item.path is starting_with(pat="/news/")) %}
+            {% set kind = "articles" %}{% if is_news %}{% set kind = "news" %}{% endif %}
+            {% set format = item.extra.article_type or "explainer" %}{% if is_news %}{% set format = "" %}{% endif %}
+            <div class="writing__entry" data-kind="{{ kind }}" data-path="/{{ kind }}/{{ item.slug }}/" data-type="{{ format }}" data-category="{{ item.extra.category or '' }}" data-year="{{ item.date | date(format='%Y') }}">
+                <a class="writing__row" href="{{ item.permalink | escape_xml | safe }}"{% if en_only %} hreflang="en"{% endif %}>
+                    <time datetime="{{ item.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={item.date} lang={detected_lang} /> }}</time>
+                    <span class="writing__label">
+                        {% if is_news %}{{ trans(key="dispatchChipLabel", lang=detected_lang) }}
+                        {% elif format == "comparison" %}{{ trans(key="articleChipComparison", lang=detected_lang) }}
+                        {% else %}{{ trans(key="sourcesMedium-article", lang=detected_lang) }}{% endif %}
+                    </span>
+                    <span class="writing__name">
+                        <bdi{% if en_only %} lang="en" dir="ltr"{% endif %}>{{ item.title }}</bdi>
+                        {% if en_only %}<small>{{ trans(key="translationStatusEnOnly", lang=detected_lang) }}</small>{% endif %}
+                    </span>
+                    {{ <writing.arrow /> }}
+                </a>
+                <div class="writing__summary">
+                    {% set text = item.extra.card_summary or item.description or item.extra.summary %}
+                    {% if text %}<p{% if en_only %} lang="en" dir="ltr"{% endif %}>{{ text | markdown(inline=true) | safe }}</p>{% endif %}
+                    <div class="writing__details">
+                        {% if item.extra.category %}
+                        <span>{{ <category.name cat={item.extra.category} lang={detected_lang} /> }}</span>
+                        {% endif %}
+                        {% if is_news and item.extra.event_date %}
+                        <span>{{ trans(key="dispatchEvent", lang=detected_lang) | trim_end(pat=":") | trim }} <time datetime="{{ item.extra.event_date | date(format='%Y-%m-%d') }}">{{ <dates.day value={item.extra.event_date} lang={detected_lang} /> }}</time></span>
+                        {% endif %}
+                        {% if item.reading_time %}<span>{{ item.reading_time }} {{ trans(key="readingTimeUnit", lang=detected_lang) }}</span>{% endif %}
+                    </div>
+                    {% if is_news %}
+                    {{ <dispatch.attribution page={item} lang={detected_lang} /> }}
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="writing__empty" data-empty hidden>{{ trans(key="searchEmptyTitle", lang=detected_lang) }}</p>
+        {% if paginator and paginator.number_pagers > 1 %}
+        <nav class="writing__links" aria-label="{{ trans(key='newsroomPaginationLabel', lang=detected_lang) }}">
+            {% if paginator.previous %}<a href="{{ paginator.previous | escape_xml | safe }}" rel="prev">{{ trans(key="paginationPrev", lang=detected_lang) }}</a>{% endif %}
+            <span>{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
+            {% if paginator.next %}<a href="{{ paginator.next | escape_xml | safe }}" rel="next">{{ trans(key="paginationNext", lang=detected_lang) }}</a>{% endif %}
+        </nav>
+        {% endif %}
+    </section>
+
+    {% if newsroom %}
+    {# Surface the sources and entries mentioned across recent dispatches
+       without requiring a reader to inspect each synopsis. #}
+    {% set canon_urls = [] %}
+    {% set canon = [] %}
+    {% for dispatch in dispatches.pages[:8] %}
+        {% for item in dispatch.extra.canon_links or [] %}
+            {% set destination = item.path or item.url or "" %}
+            {% if destination and destination not in canon_urls %}
+                {% set_global canon_urls = [...canon_urls, destination] %}
+                {% set_global canon = [...canon, item] %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+    {% if canon %}
+    <section class="writing__canon" aria-labelledby="writing-recent">
+        <h2 id="writing-recent">{{ trans(key="newsroomCanonRecent", lang=detected_lang) }}</h2>
+        <ul>
+            {% for item in canon[:8] %}
+            <li>
+                {% if item.path %}
+                <a href="{{ <i18n_url.content path={item.path} lang={detected_lang} /> | safe }}">{{ item.title }}</a>
+                {% else %}
+                <a href="{{ item.url | escape_xml | safe }}">{{ item.title }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    {% endif %}
+    <footer class="writing__links">
+        {% if newsroom %}
+        <a href="{{ get_url(path='articles/', lang=detected_lang, trailing_slash=true) }}">{{ strings.writing }} {{ <writing.arrow /> }}</a>
+        {% else %}
+        <a href="{{ get_url(path='news/', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="navbarNews", lang=detected_lang) }} {{ <writing.arrow /> }}</a>
+        <a href="{{ get_url(path='articles/atom.xml', lang=detected_lang) }}" type="application/atom+xml" title="{{ trans(key='articlesSubscribeText', lang=detected_lang) }}">{{ trans(key="articlesAtomLabel", lang=detected_lang) }}</a>
+        {% endif %}
+        <a href="{{ get_url(path='news/atom.xml', lang=detected_lang) }}" type="application/atom+xml" title="{{ trans(key='newsroomSubscribeText', lang=detected_lang) }}">{{ trans(key="newsroomAtomLabel", lang=detected_lang) }}</a>
+    </footer>
+</div>
+<script defer src="{{ get_url(path='js/meridian-writing.js', cachebust=true) | safe }}"></script>

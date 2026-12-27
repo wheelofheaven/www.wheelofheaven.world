@@ -1,0 +1,61 @@
+<section class="wheel" id="wheel" aria-labelledby="chronology-title">
+    <div class="chronology__frame">
+        <header class="wheel__header">
+            <h1 id="chronology-title" class="wheel__title">{{ page.title }}</h1>
+            <p data-ai-summary="true">{{ instrument.lead[0] }}<a href="{{ get_url(path='wiki/precession/', lang=detected_lang, trailing_slash=true) }}">{{ instrument.lead[1] }}</a>{{ instrument.lead[2] }}<a href="{{ get_url(path='timeline/', lang=detected_lang, trailing_slash=true) }}">{{ instrument.lead[3] }}</a>{{ instrument.lead[4] }}</p>
+        </header>
+        <fieldset id="guide" class="wheel__views" hidden>
+            <legend>{{ instrument.chooseView }}</legend>
+            {% for label in instrument.views %}
+            <label>
+                <input type="radio" name="wheel-view" value="{{ loop.index0 }}" {% if loop.first %}checked{% endif %}
+                       aria-label="{{ instrument.compact[loop.index0] }} · {{ label }}">
+                <span class="wheel__long">{{ label }}</span>
+                <span class="wheel__short">{{ instrument.compact[loop.index0] }}</span>
+            </label>
+            {% endfor %}
+        </fieldset>
+    </div>
+    <div class="wheel__body">
+        <svg class="wheel__still" viewBox="-150 -160 300 320" role="img" aria-label="{{ instrument.axis }}">
+            <ellipse cy="-119" rx="52" ry="20" fill="none" stroke="var(--sky-axis)" />
+            <path d="M-52 -119 L0 0 52 -119" fill="var(--sky-axis)" fill-opacity=".12" stroke="var(--sky-axis)" />
+            <circle r="74" fill="var(--color-background-secondary)" stroke="var(--sky-grid)" />
+            <path d="M0 -150 V150" stroke="var(--sky-grid)" stroke-dasharray="4 3" />
+            <path d="M-52 -119 L52 119" stroke="var(--sky-axis)" stroke-width="2" />
+            <text x="-63" y="-125" fill="var(--sky-axis)">N</text>
+        </svg>
+        {% set embedded = false %}
+        {% include "partials/wheel-player.html" %}
+        <div class="wheel__story chronology__frame">
+            <div class="wheel__copy" aria-live="polite" aria-atomic="true">
+                {% for heading in instrument.titles %}
+                <article>
+                    <small><bdi dir="ltr">0{{ loop.index }} / 05</bdi> · {% if loop.last %}{{ instrument.model }}{% else %}{{ instrument.views[loop.index0] }}{% endif %}</small>
+                    <h2>{{ heading }}</h2>
+                    {% if loop.last %}
+                    <p>{{ instrument.ages[0] }}<a href="{{ get_url(path='wiki/great-year/', lang=detected_lang, trailing_slash=true) }}">{{ instrument.ages[1] }}</a>{{ instrument.ages[2] }}</p>
+                    {% else %}
+                    {% set steps = [instrument.spin, instrument.precession, instrument.sky, instrument.horizon] %}
+                    <p>{{ steps[loop.index0] }}</p>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </div>
+            <div class="wheel__nav" hidden>
+                <button type="button" data-prev aria-label="{{ instrument.previous }}">{% if detected_lang == "he" %}→{% else %}←{% endif %} {{ instrument.back }}</button>
+                <button type="button" data-next>{{ instrument.next }}</button>
+            </div>
+        </div>
+    </div>
+    <div class="chronology__frame">
+        <div class="wheel__links">
+            <a href="#age-list" data-explore>{{ instrument.explore }} ↓</a>
+            <details>
+                <summary>{{ instrument.sources }}</summary>
+                <p>{{ instrument.scale }}</p>
+                <p><a href="https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/" hreflang="en"><bdi lang="en">NASA</bdi> · {{ instrument.references[0] }}</a> · <a href="https://aa.usno.navy.mil/faq/asa_glossary" hreflang="en"><bdi lang="en">US Naval Observatory</bdi> · {{ instrument.references[1] }}</a> · <a href="https://github.com/ofrohn/d3-celestial" hreflang="en"><bdi lang="en">D3 Celestial</bdi> · {{ instrument.references[2] }}</a> · <a href="https://www.naturalearthdata.com/" hreflang="en"><bdi lang="en">Natural Earth</bdi> · {{ instrument.references[3] }}</a></p>
+            </details>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,109 @@
+{
+  "name": "Wheel of Heaven",
+  "short_name": "Wheel",
+  "description": "獨立研究地球生命由類人母文明設計的假說及人類未來的可能性，公開原始資料、證據和方法，讓讀者檢驗、質疑並繼續研究。",
+  "version": "1.0.0",
+  "start_url": "/zh-Hant/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "news",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-wide-zh-Hant.jpg",
+      "sizes": "1280x920",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Wheel of Heaven · 如果《創世記》中的眾神是一個文明呢？"
+    },
+    {
+      "src": "/images/screenshot-narrow-zh-Hant.jpg",
+      "sizes": "412x900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Wheel of Heaven · 如果《創世記》中的眾神是一個文明呢？"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "圖書館",
+      "url": "/zh-Hant/library/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "文章",
+      "url": "/zh-Hant/articles/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "百科",
+      "url": "/zh-Hant/wiki/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "從這裡開始",
+      "url": "/zh-Hant/start/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

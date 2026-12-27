@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set catalog = load_data(path="data/library/catalog.json") %}
+{% set recordings = load_data(path="data/audioplays.json") %}
+{% set labels = load_data(path="themes/meridian/data/meridian-library.json") %}
+{% set copy = labels[detected_lang] %}
+{% set book_map = load_data(path="data/meridian-editions.json") %}
+{% set books = [it for it in catalog.books if it.status == "complete" or it.status == "partial"] %}
+{% set plans = [it for it in catalog.books if it.status == "planned"] | sort(attribute="slug") %}
+{% set selected = [it for it in books if it.featuredOrder] | sort(attribute="featuredOrder") %}
+{% set total_chapters = 0 %}
+{% set total_paragraphs = 0 %}
+{% set languages = [] %}
+{% set traditions = [] %}
+{% for entry in books %}
+    {% set_global total_chapters = total_chapters + entry.chapters %}
+    {% set_global total_paragraphs = total_paragraphs + entry.paragraphs %}
+    {% if entry.tradition not in traditions %}{% set_global traditions = [...traditions, entry.tradition] %}{% endif %}
+    {% for code in entry.availableLangs %}
+        {% if code not in languages %}{% set_global languages = [...languages, code] %}{% endif %}
+    {% endfor %}
+{% endfor %}
+
+<div class="catalogue" data-catalogue>
+    <header class="catalogue__intro">
+        <h1 class="catalogue__title">{{ section.title }}</h1>
+        <p data-ai-summary="true" data-speakable="true">{{ copy.intro }}</p>
+    </header>
+
+    {% if selected %}
+    <section class="catalogue__selection" id="library-featured" aria-labelledby="library-featured-heading">
+        <div class="catalogue__heading">
+            <h2 id="library-featured-heading">{{ copy.featured }}</h2>
+            <a class="catalogue__action" href="{{ <i18n_url.content path="datasets/woh-parallel-corpus" lang={detected_lang} /> | safe }}">
+                {{ trans(key="libraryDatasetsTitle", lang=detected_lang) }}
+                <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+            </a>
+        </div>
+        <div class="catalogue__shelves">
+        {% for entry in selected %}
+            {% set meta = load_data(path="data/library/" ~ entry.slug ~ "/_meta.json", required=false) %}
+            {% if not meta %}{% set meta = load_data(path="data/library/" ~ entry.slug ~ ".json", required=false) %}{% endif %}
+            {% if meta %}
+            {% set tradition = [it for it in catalog.traditions if it.id == entry.tradition] | first %}
+            {% set lens_data = load_data(path="data/library/" ~ entry.slug ~ "/lenses/_lenses.json", required=false) %}
+            {% set chapters = [it.chapter for it in (lens_data?.chapters or []) if it.status == "stable"] | sort %}
+            <a class="catalogue__pick" {% if chapters %}id="library-lenses" href="{{ <i18n_url.content path={"library/" ~ entry.slug ~ "/lenses/" ~ (chapters | first)} lang={detected_lang} /> | safe }}"{% else %}href="{{ <i18n_url.content path={"library/" ~ entry.slug} lang={detected_lang} /> | safe }}"{% endif %}>
+                <h3{% if chapters %} id="library-lenses-heading"{% endif %}>
+                    <span{{ <fallback.attrs map={meta.titles or false} lang={detected_lang} /> }}>{{ <library.get_book_title book_data={meta} lang={detected_lang} /> }}</span>
+                    <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+                </h3>
+                {% set original = <library.lang_name code={entry.originalLang} lang={detected_lang} /> | trim %}
+                <p>{{ copy.originalLanguage | replace(from="{language}", to=original) }} ·
+                    {% if chapters %}{{ trans(key="libraryLensesBadge", lang=detected_lang) }} <bdi dir="ltr">{{ chapters | first }}–{{ chapters | last }}</bdi>{% if detected_lang != "en" %} · {{ copy.english }}{% endif %}
+                    {% else %}{{ tradition.name?[detected_lang] or tradition.name.en }}{% endif %}
+                </p>
+            </a>
+            {% endif %}
+        {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {# Every published work and its edition information is available as HTML.
+       The script only filters, groups or rearranges those same links. #}
+    <section class="catalogue__archive" id="catalogue" aria-labelledby="catalogue-title" data-show-more="{{ trans(key='searchShowMore', lang=detected_lang) }}">
+        <h2 id="catalogue-title" class="visually-hidden">{{ copy.catalogue }}</h2>
+        <div class="catalogue__controls" role="search" aria-label="{{ copy.catalogue }}">
+            <label class="catalogue__find">
+                <span aria-hidden="true">{% include "partials/icons/feather-search.html" %}</span>
+                <input type="search" id="library-search" placeholder="{{ copy.search }}" aria-label="{{ copy.search }}" aria-describedby="catalogue-hint" autocomplete="off" spellcheck="false">
+            </label>
+            <select id="library-tradition-filter" aria-label="{{ trans(key='libraryTradition', lang=detected_lang) | trim_end(pat=':') }}">
+                <option value="">{{ trans(key="libraryFilterAllTraditions", lang=detected_lang) }}</option>
+                {% for family in catalog.groups %}
+                <optgroup label="{{ family.name?[detected_lang] or family.name.en }}">
+                    {% for t in [it for it in catalog.traditions if it.group == family.id] %}
+                    {% if t.id in traditions %}
+                    <option value="{{ t.id }}">{{ t.name?[detected_lang] or t.name.en }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </optgroup>
+                {% endfor %}
+            </select>
+            <select id="library-status-filter" aria-label="{{ copy.status }}">
+                <option value="">{{ copy.allEditions }}</option>
+                <option value="complete">{{ copy.complete }}</option>
+                <option value="partial">{{ copy.partial }}</option>
+            </select>
+            <select id="library-sort" aria-label="{{ copy.sort }}">
+                <option value="">{{ copy.order }}</option>
+                <option value="az">{{ copy.az }}</option>
+                <option value="za">{{ copy.za }}</option>
+                <option value="group">{{ trans(key="libraryTraditionRailTitle", lang=detected_lang) }}</option>
+            </select>
+            <span class="visually-hidden" id="catalogue-hint">{{ copy.hint }}</span>
+        </div>
+        <div class="catalogue__display">
+            <span class="catalogue__status" id="library-count" role="status" aria-atomic="true"><bdi>{{ books | length }}</bdi> {{ trans(key="libraryCountSuffix", lang=detected_lang) }}</span>
+            <div class="catalogue__options">
+                <label><input type="checkbox" id="library-curation-toggle">{{ trans(key="libraryCurationLabel", lang=detected_lang) }}</label>
+                <label><input type="checkbox" id="library-audioplay-toggle"><span>{{ trans(key="libraryAudioPlayFilterLabel", lang=detected_lang) }} · <bdi lang="{{ detected_lang }}">{{ <meridian.locale code={detected_lang} /> }}</bdi></span></label>
+                <button type="button" id="random-book-btn">{{ trans(key="filterRandom", lang=detected_lang) }}</button>
+                <button type="button" class="catalogue__icon" id="library-grid" title="{{ trans(key='resourcesGridView', lang=detected_lang) }}" aria-label="{{ trans(key='resourcesGridView', lang=detected_lang) }}" aria-pressed="false">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h6v6H2ZM12 2h6v6h-6ZM2 12h6v6H2ZM12 12h6v6h-6Z"/></svg>
+                </button>
+                <button type="button" class="catalogue__icon" id="library-list" title="{{ trans(key='resourcesListView', lang=detected_lang) }}" aria-label="{{ trans(key='resourcesListView', lang=detected_lang) }}" aria-pressed="true">
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="catalogue__filtered">
+            <button type="button" id="library-expand-toggle" hidden data-open="{{ trans(key='faqExpandAll', lang=detected_lang) }}" data-close="{{ trans(key='faqCollapseAll', lang=detected_lang) }}">{{ trans(key="faqExpandAll", lang=detected_lang) }}</button>
+            <button type="button" data-clear-all hidden>{{ copy.clear }}</button>
+            <a id="library-audio-languages" href="{{ get_url(path='listen', lang=detected_lang, trailing_slash=true) }}" hidden>{{ trans(key="navbarListen", lang=detected_lang) }} · {{ trans(key="libraryLanguages", lang=detected_lang) | trim_end(pat=":") }}</a>
+        </div>
+
+        <details class="catalogue__families">
+            <summary id="library-tradition-rail-heading">{{ trans(key="libraryTraditionRailTitle", lang=detected_lang) }} <bdi>{{ traditions | length }}</bdi></summary>
+            {% for family in catalog.groups %}
+            <div class="catalogue__family">
+                <h3>{{ family.name?[detected_lang] or family.name.en }}</h3>
+                <ul role="list">
+                {% for t in [it for it in catalog.traditions if it.group == family.id] %}
+                    {% if t.id in traditions %}
+                    <li><a href="#tradition-{{ t.id }}" data-collection="{{ t.id }}">
+                        <span class="catalogue__glyph" aria-hidden="true">{{ <section_icons.tradition slug={t.id} /> }}</span>
+                        <span>{{ t.name?[detected_lang] or t.name.en }}</span>
+                        <bdi>{{ [it for it in books if it.tradition == t.id] | length }}</bdi>
+                    </a></li>
+                    {% endif %}
+                {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+            <p class="catalogue__credit">{{ trans(key="libraryIconCredit", lang=detected_lang) | safe }}</p>
+        </details>
+
+        <div id="library-books" data-view="list">
+            <div class="catalogue__list" id="library-rows">
+            {% set_global seen = [] %}
+            {% for entry in books %}
+                {% set meta = load_data(path="data/library/" ~ entry.slug ~ "/_meta.json", required=false) %}
+                {% if not meta %}{% set meta = load_data(path="data/library/" ~ entry.slug ~ ".json", required=false) %}{% endif %}
+                {% if meta %}
+                    {% set tradition = [it for it in catalog.traditions if it.id == entry.tradition] | first %}
+                    {% set title = <library.get_book_title book_data={meta} lang={detected_lang} /> | trim %}
+                    {% set edition = <library.get_book_short_version_title book_data={meta} lang={detected_lang} /> | trim %}
+                    {% set href = <i18n_url.content path={"library/" ~ entry.slug} lang={detected_lang} /> %}
+                    {% set key = "library/" ~ entry.slug %}
+                    {# Match the published recordings in Listen, including holds.
+                       A translation of the text can exist without local audio. #}
+                    {% set recording = [it for it in recordings.books if it.slug == entry.slug] | first %}
+                    {% set_global audio_languages = [] %}
+                    {% for code in recording?.languages or [] %}
+                        {% if code in (_routes?[key] or []) and not meta?.audioHold?[code] %}
+                            {% set_global audio_languages = [...audio_languages, code] %}
+                        {% endif %}
+                    {% endfor %}
+                    {% set english = detected_lang != "en" and detected_lang not in (_routes?[key] or []) %}
+                    {% set reading = book_map[entry.slug].readings?[detected_lang] or book_map[entry.slug].readings.en %}
+                    {% set credit = book_map[entry.slug].credits?[detected_lang] or book_map[entry.slug].credits?.en %}
+                    {% if credit?.name %}{% set edition = credit.name %}{% endif %}
+                    {% set text_languages = <library.coverage reading={reading} lang={detected_lang} label={copy.text} /> | trim %}
+                    {% set blurb = <library.get_book_blurb book_data={meta} lang={detected_lang} /> | trim %}
+                    {% if credit and detected_lang != meta.primaryLang and detected_lang in reading %}
+                        {% set blurb = meta.subtitles?[detected_lang] or "" %}
+                    {% endif %}
+                    {% set pages = [it for it in section.pages if it.slug == entry.slug] %}
+                    {% if pages and pages[0].extra?.review_status and pages[0].description %}{% set blurb = pages[0].description %}{% endif %}
+                    <a class="catalogue__book" href="{{ href | safe }}"
+                       {% if english %}hreflang="en"{% endif %}
+                       {% if entry.tradition not in seen %}id="tradition-{{ entry.tradition }}"{% set_global seen = [...seen, entry.tradition] %}{% endif %}
+                       data-book="{{ entry.slug }}" data-tradition="{{ entry.tradition }}" data-status="{{ entry.status }}"
+                       data-search="{% if pages and pages[0].title != title %}{{ pages[0].title }} {% endif %}{{ credit?.name or '' }} {{ text_languages | striptags }} {{ entry.originalTitle or '' }} {{ meta.titles?.en or '' }} {{ entry.author or '' }} {{ (entry.tags or []) | join(sep=' ') }}"
+                       {% if entry.wohCurated %}data-preferred{% endif %}{% if audio_languages %} data-audio-langs="{{ audio_languages | join(sep=',') }}"{% if detected_lang in audio_languages %} data-audioplay{% endif %}{% endif %}>
+                        <span class="catalogue__name">
+                            <bdi class="catalogue__work"{{ <fallback.attrs map={meta.titles or false} lang={detected_lang} /> }}>{{ title }}</bdi>
+                            <small>
+                                {% if entry.wohCurated %}Wheel of Heaven · {% endif %}<bdi>{{ entry.code }}</bdi>{% if edition and not entry.translationProgram %} · <bdi>{{ edition }}</bdi>{% endif %}
+                                {% if english %} · {{ copy.english }}{% elif text_languages %} · {{ text_languages | safe }}{% endif %}
+                                {% if audio_languages %} · {{ trans(key="libraryAudioPlayFilterLabel", lang=detected_lang) }}
+                                    {% if detected_lang in audio_languages %}<bdi lang="{{ detected_lang }}">{{ <meridian.locale code={detected_lang} /> }}</bdi>
+                                    {% else %}{% for code in audio_languages %}{% if not loop.first %} · {% endif %}<bdi lang="{{ code }}">{{ <meridian.locale code={code} /> }}</bdi>{% endfor %}{% endif %}
+                                {% endif %}
+                            </small>
+                        </span>
+                        <span class="catalogue__tradition">{{ tradition.name?[detected_lang] or tradition.name.en }}</span>
+                        <span class="catalogue__language" title="{{ trans(key='libraryOriginalLanguage', lang=detected_lang) | trim_end(pat=':') }}">
+                            <span class="visually-hidden">{{ trans(key="libraryOriginalLanguage", lang=detected_lang) }} </span>
+                            {{ <library.lang_name code={entry.originalLang} lang={detected_lang} /> }}{% if entry.secondOriginalLang %} · {{ <library.lang_name code={entry.secondOriginalLang} lang={detected_lang} /> }}{% endif %}
+                        </span>
+                        <span class="catalogue__status">{{ copy[entry.status] }}</span>
+                        <span class="catalogue__arrow" aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+                        <span class="catalogue__extra">
+                            {% if blurb %}<span class="catalogue__blurb"{{ <fallback.attrs map={meta.descriptions or false} lang={detected_lang} instead={meta.subtitles or false} /> }}>{{ blurb | markdown(inline=true) | striptags | safe }}</span>{% endif %}
+                            <small><bdi>{{ entry.chapters }}</bdi> {{ trans(key="libraryChAbbrev", lang=detected_lang) }} · <bdi>{{ entry.paragraphs }}</bdi> ¶{% if credit?.year or entry.publicationYear %} · <bdi>{{ credit?.year or entry.publicationYear }}</bdi>{% endif %}</small>
+                            {% if entry.availableLangs %}<small>{{ trans(key="libraryLanguages", lang=detected_lang) | trim_end(pat=":") }} <bdi>{{ entry.availableLangs | join(sep=" · ") | upper }}</bdi></small>{% endif %}
+                        </span>
+                    </a>
+                {% endif %}
+            {% endfor %}
+            </div>
+            <div id="library-by-tradition" hidden></div>
+        </div>
+        <div class="catalogue__more">
+            <button type="button" id="library-more" aria-controls="library-rows" hidden></button>
+            <button type="button" id="library-all" aria-controls="library-rows" hidden>{{ copy.showAll }}</button>
+        </div>
+        <div class="catalogue__empty" id="library-no-results" hidden>
+            <h3>{{ trans(key="libraryNoResultsTitle", lang=detected_lang) }}</h3>
+            <p>{{ trans(key="libraryNoResultsMessage", lang=detected_lang) }}</p>
+            <button type="button" data-clear-all>{{ copy.clear }}</button>
+            <button type="button" data-filter-site>{{ trans(key="navbarSearchSite", lang=detected_lang) }}</button>
+        </div>
+    </section>
+
+    <div class="catalogue__resources" id="library-datasets">
+        <a href="{{ <i18n_url.content path="sheets" lang={detected_lang} /> | safe }}">{{ trans(key="librarySourceSheets", lang=detected_lang) }} <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span></a>
+        <a href="{{ <i18n_url.content path="sources" lang={detected_lang} /> | safe }}">{{ trans(key="navbarSources", lang=detected_lang) }} <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span></a>
+        <a id="library-datasets-heading" href="{{ <i18n_url.content path="datasets" lang={detected_lang} /> | safe }}">{{ trans(key="navbarDatasets", lang=detected_lang) }} <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span></a>
+        <a href="{{ <i18n_url.content path="listen" lang={detected_lang} /> | safe }}">{{ trans(key="navbarListen", lang=detected_lang) }} <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span></a>
+    </div>
+    {% if plans %}
+    <details class="catalogue__disclosure" id="tradition-coming-soon">
+        <summary>{{ trans(key="libraryComingSoon", lang=detected_lang) }} <bdi>{{ plans | length }}</bdi></summary>
+        <ul class="catalogue__plans" role="list">
+        {% for entry in plans %}
+            {% set tradition = [it for it in catalog.traditions if it.id == entry.tradition] | first %}
+            {% set key = "library/" ~ entry.slug %}
+            <li>
+                {% if _routes?[key] %}
+                    <a href="{{ <i18n_url.content path={key} lang={detected_lang} /> | safe }}"><bdi>{{ entry.originalTitle }}</bdi></a>
+                {% else %}
+                    <bdi>{{ entry.originalTitle }}</bdi>
+                {% endif %}
+                <small>{{ tradition.name?[detected_lang] or tradition.name.en }}</small>
+            </li>
+        {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+    <details class="catalogue__disclosure">
+        <summary>{{ trans(key="libraryFooterAboutTitle", lang=detected_lang) }}</summary>
+        <div class="catalogue__about">
+            <p>{{ section.description }}</p>
+            <dl>
+                <div><dt>{{ trans(key="libraryStatTexts", lang=detected_lang) }}</dt><dd>{{ books | length }}</dd></div>
+                <div><dt>{{ trans(key="libraryStatLanguages", lang=detected_lang) }}</dt><dd>{{ languages | length }}</dd></div>
+                <div><dt>{{ trans(key="libraryStatChapters", lang=detected_lang) }}</dt><dd>{{ total_chapters }}</dd></div>
+                <div><dt>{{ trans(key="libraryStatParagraphs", lang=detected_lang) }}</dt><dd>{{ total_paragraphs }}</dd></div>
+            </dl>
+            <h3>{{ trans(key="libraryReferenceFormatHeading", lang=detected_lang) }}</h3>
+            <p>{{ trans(key="libraryReferenceFormatBody", lang=detected_lang) | safe }}</p>
+            <h3><a href="{{ <i18n_url.content path="datasets/woh-parallel-corpus" lang={detected_lang} /> | safe }}">{{ trans(key="libraryDatasetsName", lang=detected_lang) }}</a></h3>
+            <p>{{ trans(key="libraryDatasetsLede", lang=detected_lang) }}</p>
+            <p><a href="https://docs.wheelofheaven.world/contributing/content/source-text-translation/">{{ trans(key="libraryWoHTranslationProgramTitle", lang=detected_lang) }}</a> · <a href="https://huggingface.co/wheelofheaven" rel="external">Hugging Face</a> · <a href="https://www.kaggle.com/zarazinsfuss" rel="external">Kaggle</a></p>
+        </div>
+    </details>
+</div>
+<noscript><style>.catalogue :is(.catalogue__controls,.catalogue__options) { display: none }</style></noscript>
+<script src="{{ get_url(path='js/section-filter.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='js/library-catalogue.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

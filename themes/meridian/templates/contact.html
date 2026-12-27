@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="contact-page guide" aria-labelledby="contact-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} block="contact-hero" id="contact-title" lang={detected_lang} /> }}
+    <section class="contact-section contact-support" aria-labelledby="support-title">
+        <h2 id="support-title">{{ trans(key="contactSupportTitle", lang=detected_lang) }}</h2>
+        <div class="contact-support__content">
+            <p>{{ trans(key="contactSupportDescription", lang=detected_lang) }}</p>
+            <ul>
+                {% for label in ["contactSupportFeatureTransparent", "contactSupportFeatureCommunity", "contactSupportFeatureTaxDeductible"] %}
+                <li>{{ trans(key=label, lang=detected_lang) }}</li>
+                {% endfor %}
+            </ul>
+            <a class="m-button" href="https://opencollective.com/wheelofheaven" target="_blank" rel="noopener noreferrer">
+                {{ trans(key="contactOpenCollectiveBtn", lang=detected_lang) }} {{ <meridian.arrow /> }}
+            </a>
+        </div>
+    </section>
+    <section class="contact-section" aria-labelledby="github-title">
+        <header>
+            <h2 id="github-title">GitHub</h2>
+            <p>{{ trans(key="contactGithubDescription", lang=detected_lang) }}</p>
+        </header>
+        <div class="contact-links">
+            {{ <guide.contact url="https://github.com/wheelofheaven" title={trans(key="contactGithubOrgTitle", lang=detected_lang)} description={trans(key="contactGithubOrgDesc", lang=detected_lang)} /> }}
+            {{ <guide.contact url="https://github.com/wheelofheaven/www.wheelofheaven.world" title={trans(key="contactGithubSourceTitle", lang=detected_lang)} description={trans(key="contactGithubSourceDesc", lang=detected_lang)} /> }}
+            {{ <guide.contact url="https://github.com/orgs/wheelofheaven/discussions" title={trans(key="contactGithubDiscussionsTitle", lang=detected_lang)} description={trans(key="contactGithubDiscussionsDesc", lang=detected_lang)} /> }}
+            {{ <guide.contact url="https://github.com/wheelofheaven/www.wheelofheaven.world/issues" title={trans(key="contactGithubIssuesTitle", lang=detected_lang)} description={trans(key="contactGithubIssuesDesc", lang=detected_lang)} /> }}
+        </div>
+    </section>
+    <section class="contact-section" aria-labelledby="social-title">
+        <header>
+            <h2 id="social-title">{{ trans(key="contactSocialTitle", lang=detected_lang) }}</h2>
+            <p>{{ trans(key="contactSocialDescription", lang=detected_lang) }}</p>
+        </header>
+        <div class="contact-links">
+            {{ <guide.contact url="https://x.com/wheelofheaven" title="X (Twitter)" description="@wheelofheaven" /> }}
+            {{ <guide.contact url="https://t.me/wheelofheaven" title="Telegram" description={trans(key="contactTelegramDesc", lang=detected_lang)} /> }}
+            {{ <guide.contact url={trans(key="youtubeChannelUrl", lang=detected_lang)} title="YouTube" description={trans(key="contactYoutubeDesc", lang=detected_lang)} /> }}
+        </div>
+    </section>
+</article>
+{% endblock content %}

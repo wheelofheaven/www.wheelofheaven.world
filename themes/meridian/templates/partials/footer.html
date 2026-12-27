@@ -1,0 +1,101 @@
+<footer class="footer endpaper" id="footer" tabindex="-1">
+    <div class="m-frame endpaper__inner">
+        {% if not _is_landing %}{% include "partials/page-trail.html" %}{% endif %}
+        <div class="endpaper__grid">
+            <div class="endpaper__identity">
+                {{ <meridian.brand lang={detected_lang} /> }}
+                <p>{{ _ui.tagline }}</p>
+                <div class="endpaper__prefs">
+                    {{ <meridian.languages path={route} available={_equiv} lang={detected_lang} full={true} /> }}
+                    {{ <meridian.theme lang={detected_lang} /> }}
+                </div>
+            </div>
+            <details open class="endpaper__shelf">
+                <summary>{{ trans(key="navbarRead",lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+                <div>
+                    {{ <meridian.link path="start" text={_ui.start} lang={detected_lang} /> }}
+                    {{ <meridian.link path="library" text={trans(key="navbarLibrary",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="articles" text={_ui.writing} lang={detected_lang} /> }}
+                    {{ <meridian.link path="news" text={trans(key="navbarNews",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="listen" text={trans(key="navbarListen",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="read" text={trans(key="readingPathsLabel",lang=detected_lang)} lang={detected_lang} /> }}
+                    <button type="button" data-shortcuts hidden aria-haspopup="dialog" aria-controls="keyboardShortcutsModal">{{ trans(key="keyboardShortcuts",lang=detected_lang) }}</button>
+                    <button type="button" data-toggle-reading-list>{{ trans(key="readingList", lang=detected_lang) }}</button>
+                    {{ <meridian.link path="offline" text={trans(key="offlineCachedTitle",lang=detected_lang)} lang={detected_lang} /> }}
+                </div>
+            </details>
+            <details open class="endpaper__shelf">
+                <summary>{{ trans(key="navbarGroupExplore",lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+                <div>
+                    {{ <meridian.link path="timeline" text={trans(key="navbarTimeline",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="timeline/chronology" text={trans(key="navbarObservatory",lang=detected_lang)} english={detected_lang not in _routes["timeline/chronology"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="map" text={trans(key="navbarMap",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="graph" text={trans(key="navbarGraph",lang=detected_lang)} english={detected_lang not in _routes["graph"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="wiki" text={trans(key="navbarWiki",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="topics" text={trans(key="navbarTopics",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="gallery" text={trans(key="footerGallery",lang=detected_lang)} english={detected_lang not in _routes["gallery"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="library/genesis-woh/lenses" text={trans(key="navbarReadLenses",lang=detected_lang)} english={detected_lang not in _routes["library/genesis-woh/lenses"]} lang={detected_lang} /> }}
+                </div>
+            </details>
+            <details open class="endpaper__shelf">
+                <summary>{{ trans(key="navbarGroupReference", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+                <div>
+                    {{ <meridian.link path="read" suffix="#index" text={_ui.directory} lang={detected_lang} /> }}
+                    {{ <meridian.link path="sources" text={trans(key="navbarSources",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="sources/tradition" text={trans(key="topicsKindTraditions",lang=detected_lang)} english={detected_lang not in _routes["sources/tradition"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="sheets" text={trans(key="librarySourceSheets",lang=detected_lang)} english={detected_lang not in _routes["sheets"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="ref" text={_ui.passage} english={detected_lang not in _routes["ref"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="datasets" text={trans(key="navbarDatasets",lang=detected_lang)} english={detected_lang not in _routes["datasets"]} lang={detected_lang} /> }}
+                    {{ <meridian.link path="wiki/elohim" text={trans(key="footerHypothesis",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="wiki/precession" text={trans(key="footerPrecession",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="timeline/preamble" text={trans(key="footerPreamble",lang=detected_lang)} lang={detected_lang} /> }}
+                </div>
+            </details>
+            <details open class="endpaper__shelf">
+                <summary>{{ _ui.project }}{{ <meridian.chevron /> }}</summary>
+                <div>
+                    {{ <meridian.link path="about" text={trans(key="navbarAbout",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="method" text={trans(key="navbarMethod",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="faq" text={trans(key="navbarFAQ",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="contributors" text={trans(key="footerContributors",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="contributing" text={trans(key="footerContributing",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="forums" text={trans(key="navbarForums",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="press" text={trans(key="footerPressKit",lang=detected_lang)} lang={detected_lang} /> }}
+                    {{ <meridian.link path="contact" text={trans(key="footerContact",lang=detected_lang)} lang={detected_lang} /> }}
+                </div>
+            </details>
+        </div>
+        <div class="endpaper__links">
+            <div dir="ltr">
+                <a href="{{ get_url(path="rss.xml",lang=detected_lang) }}" type="application/rss+xml">{{ trans(key="footerRssFeed",lang=detected_lang) }}</a>
+                <a href="{{ trans(key='youtubeChannelUrl',lang=detected_lang) }}">YouTube</a>
+                <a href="https://t.me/wheelofheaven">Telegram</a>
+                <a href="https://x.com/wheelofheaven">X</a>
+                <a href="https://github.com/wheelofheaven">GitHub</a>
+                <a href="https://huggingface.co/wheelofheaven">Hugging Face</a>
+                <a href="https://opencollective.com/wheelofheaven">Open Collective</a>
+            </div>
+            <details class="m-drop endpaper__more">
+                <summary>{{ trans(key="footerDevelopment", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+                <div class="m-popup">
+                    <a href="https://docs.wheelofheaven.world/">{{ trans(key="navbarDocs",lang=detected_lang) }}</a>
+                    <a href="https://api.wheelofheaven.world/">API</a>
+                    <a href="https://github.com/wheelofheaven/www.wheelofheaven.world">{{ trans(key="footerSourceCode",lang=detected_lang) }}</a>
+                    <a href="https://github.com/wheelofheaven/www.wheelofheaven.world/issues">{{ trans(key="footerReportIssue",lang=detected_lang) }}</a>
+                    <a href="https://github.com/orgs/wheelofheaven/discussions">{{ trans(key="footerGithubDiscussion",lang=detected_lang) }}</a>
+                    <a href="{{ get_url(path='press/wheel-of-heaven-brand.zip') }}" download>{{ trans(key="footerBrandAssets",lang=detected_lang) }}</a>
+                </div>
+            </details>
+            <a class="endpaper__up" href="#top">{{ trans(key="backToTop",lang=detected_lang) }}<span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="endpaper__legal">
+            <p>{{ _ui.rights | split(pat="{cc}") | first }}<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license" dir="ltr">CC0</a>{{ _ui.rights | split(pat="{cc}") | last }}</p>
+            <div>
+                {{ <meridian.link path="code-of-conduct" text={trans(key="footerCodeOfConduct",lang=detected_lang)} lang={detected_lang} /> }}
+                {{ <meridian.link path="privacy-policy" text={trans(key="footerPrivacyPolicy",lang=detected_lang)} lang={detected_lang} /> }}
+                {{ <meridian.link path="cookie-policy" text={trans(key="footerCookiePolicy",lang=detected_lang)} lang={detected_lang} /> }}
+            </div>
+        </div>
+    </div>
+    <div class="footer__rainbow" aria-hidden="true"></div>
+</footer>

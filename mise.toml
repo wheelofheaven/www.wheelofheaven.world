@@ -13,7 +13,13 @@ node = "22"
 
 [tasks.bundle]
 description = "Bundle JS files with esbuild"
-run = "cd themes/bifrost && npm install --silent && npm run bundle"
+run = """
+cd themes/meridian
+if [ ! -x node_modules/.bin/esbuild ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+    npm ci --no-fund --no-audit
+fi
+npm run bundle
+"""
 
 [tasks.sources]
 description = "Rebuild source manifests and generated source detail pages"
@@ -24,8 +30,8 @@ description = "Rebuild data/relatedness.json (precomputed geometry for the wiki 
 run = "python3 scripts/build_relatedness_layout.py"
 
 [tasks.translations]
-description = "Rebuild data/translations.json (canonical-path -> [languages] manifest for hreflang)"
-run = "python3 scripts/build_translations_manifest.py"
+description = "Rebuild language routes, the directory, editions and install metadata"
+run = "python3 scripts/build_translations_manifest.py && python3 scripts/build_meridian_directory.py && python3 scripts/build_meridian_editions.py && python3 scripts/build_meridian_manifests.py"
 
 [tasks.related]
 description = "Rebuild data/related/*.json (precomputed Read-next cards for wiki and article pages)"
@@ -44,22 +50,33 @@ description = "Regenerate content/library/genesis-woh/lenses/1..50.md (Genesis f
 run = "python3 scripts/build_genesis_pages.py"
 
 [tasks.graph]
-description = "Rebuild static/graph/graph.json (the /graph/ knowledge graph) from content, topics, sources and ../core"
+description = "Rebuild the knowledge graph using the core checkout in WOH_CORE_DIR or ../core"
 run = "python3 scripts/build_graph.py"
 
+# A regular build uses the pinned publications. In particular it must not
+# rewrite source/topic stubs in the content submodule or silently drop claim
+# nodes when the companion core repository is absent.
 [tasks.build]
-description = "Compile site statically with Zola"
-depends = ["bundle", "sources", "translations", "relatedness", "related", "graph"]
-run = "zola build"
+description = "Compile the full site from the pinned corpus"
+depends = ["bundle", "translations"]
+run = 'RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-4}" zola build'
 
-[tasks.purgecss]
-description = "Remove unused CSS from built files"
-depends = ["build"]
-run = "cd themes/bifrost && npm run purgecss"
+[tasks.refresh]
+description = "Regenerate editorial derivative data, including the content submodule"
+run = """
+set -e
+python3 scripts/build_graph.py --check-core
+python3 scripts/build_sources.py
+python3 scripts/build_graph.py
+python3 scripts/build_relatedness_layout.py
+python3 scripts/build_related.py
+mise run translations
+"""
 
 [tasks.build-prod]
-description = "Production build with CSS purging"
-run = "mise run build && mise run purgecss"
+description = "Build once with route-specific CSS and validate the published references"
+depends = ["build"]
+run = "python3 scripts/validate_source_references.py"
 
 [tasks.serve]
 description = "Run dev server against the full site — all 10 locales, ~9s per rebuild"
@@ -137,7 +154,7 @@ description = "Check the current production sitemap and all its destinations; wr
 run = "python3 scripts/audit_sitemap.py --output /tmp/woh-sitemap-audit.json"
 
 [tasks.css]
-description = "SCSS-only loop (~1s): static-serves the last dev build and recompiles main.css on save"
+description = "SCSS-only loop (~1s): static-serves the last dev build and recompiles theme stylesheets on save"
 depends = ["dev-config"]
 run = """
 out=${WOH_PREVIEW_DIR:-public-dev}
@@ -148,19 +165,47 @@ fi
 port=${ZOLA_PORT:-1111}
 while lsof -Pi :$port -sTCP:LISTEN -t >/dev/null 2>&1; do port=$((port + 1)); done
 echo "Preview on http://127.0.0.1:$port — CSS reloads on save, HTML is frozen at the last build"
-python3 -m http.server "$port" -d "$out" >/dev/null 2>&1 &
+out=$(cd "$out" && pwd)
+python3 -m http.server "$port" --bind 127.0.0.1 -d "$out" >/dev/null 2>&1 &
 trap 'kill %1 2>/dev/null' EXIT INT TERM
-cd themes/bifrost
+cd themes/meridian
 npx --yes sass@1 --watch --no-source-map --quiet --quiet-deps --load-path=sass \
-    sass/main.scss "$OLDPWD/$out/main.css"
+    "sass:$out"
 """
 raw = true
 
 [tasks.check]
-description = "Rebuild source artifacts and run diagnostics"
-depends = ["sources"]
+description = "Validate the pinned references and check local and external links"
 run = "python3 scripts/validate_source_references.py && zola check"
+
+[tasks.check-meridian]
+description = "Check source references, local links and reader scripts"
+depends = ["bundle", "translations"]
+run = """
+python3 scripts/validate_source_references.py
+RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-4}" zola check --skip-external-links
+python3 scripts/test_meridian_feeds.py
+python3 scripts/test_meridian_refresh.py
+python3 scripts/test_meridian_preview.py
+node --test scripts/service-worker.test.cjs themes/meridian/scripts/*.test.js
+"""
 
 [tasks.clean]
 description = "Wipe public directory"
 run = "rm -rf public || true"
+
+[tasks.meridian]
+description = "Build the entire Meridian preview from the pinned site and data"
+depends = ["bundle", "translations"]
+run = "python3 scripts/build_preview.py"
+
+[tasks.preview-meridian]
+description = "Serve the last full build on loopback, with cloud redirects and headers"
+run = "python3 scripts/preview_meridian.py"
+
+[tasks.review-meridian]
+description = "Build and serve the local tour alongside preview-meridian"
+run = """
+node tools/meridian/review.mjs
+python3 -m http.server 18349 --bind 127.0.0.1 --directory tools/meridian/reports/review
+"""

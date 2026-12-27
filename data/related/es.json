@@ -1134,6 +1134,28 @@
         "description": "La primera era del Gran Año, cuando los científicos Elohim llegaron a una Tierra sin forma y cubierta de agua, la inspeccionaron desde la órbita y sentaron las "
       }
     ],
+    "es/timeline/chronology": [
+      {
+        "path": "/es/timeline/age-of-aquarius/",
+        "title": "Era de Acuario",
+        "description": "La duodécima y actual era del Gran Año — la era de la revelación, en la que el contenido acumulado de todas las eras anteriores se vuelve legible para una human"
+      },
+      {
+        "path": "/es/timeline/age-of-aries/",
+        "title": "Era de Aries",
+        "description": "La décima era del Gran Año — Moisés, el Éxodo, la Ley en el Sinaí, los cuernos del profeta de la era del carnero, la conquista de Canaán, la tradición profética"
+      },
+      {
+        "path": "/es/timeline/age-of-cancer/",
+        "title": "Era de Cáncer",
+        "description": "La séptima era del Gran Año — el Día de Descanso y sus consecuencias. La expulsión del Edén, Caín y Abel, los creadores exiliados que se unen a mujeres humanas,"
+      },
+      {
+        "path": "/es/timeline/age-of-capricorn/",
+        "title": "Era de Capricornio",
+        "description": "La primera era del Gran Año, cuando los científicos Elohim llegaron a una Tierra sin forma y cubierta de agua, la inspeccionaron desde la órbita y sentaron las "
+      }
+    ],
     "es/timeline/in-the-beginning": [
       {
         "path": "/es/timeline/age-of-aquarius/",

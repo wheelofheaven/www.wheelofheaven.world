@@ -1134,6 +1134,28 @@
         "description": "La première ère de la Grande Année, lorsque les scientifiques Élohim arrivèrent à une Terre informe et couverte d'eau, l'examinèrent depuis l'orbite et posèrent"
       }
     ],
+    "fr/timeline/chronology": [
+      {
+        "path": "/fr/timeline/age-of-aquarius/",
+        "title": "Ère du Verseau",
+        "description": "Le douzième et actuel âge de la Grande Année — l'âge de la révélation, durant lequel le contenu accumulé de tous les âges précédents devient lisible pour une hu"
+      },
+      {
+        "path": "/fr/timeline/age-of-aries/",
+        "title": "Ère du Bélier",
+        "description": "La dixième ère de la Grande Année — Moïse, l'Exode, la Loi au Sinaï, les cornes du prophète de l'âge du bélier, la conquête de Canaan, la tradition prophétique,"
+      },
+      {
+        "path": "/fr/timeline/age-of-cancer/",
+        "title": "Ère du Cancer",
+        "description": "Le septième âge de la Grande Année — le Jour de Repos et ses conséquences. L'expulsion d'Éden, Caïn et Abel, les créateurs exilés s'unissant aux femmes humaines"
+      },
+      {
+        "path": "/fr/timeline/age-of-capricorn/",
+        "title": "Ère du Capricorne",
+        "description": "La première ère de la Grande Année, lorsque les scientifiques Élohim arrivèrent à une Terre informe et couverte d'eau, l'examinèrent depuis l'orbite et posèrent"
+      }
+    ],
     "fr/timeline/in-the-beginning": [
       {
         "path": "/fr/timeline/age-of-aquarius/",

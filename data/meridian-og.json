@@ -1,0 +1,120 @@
+{
+  "section/gallery": [
+    "de",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "section/graph": [
+    "de",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "library/zephaniah": [
+    "de",
+    "es",
+    "fr",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "section/ref": [
+    "de",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "sources/directed-panspermia": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "sources/life-itself-its-origin-and-nature": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "sources/lifecloud-the-origin-of-life-in-the-universe": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "timeline/age-of-cancer": [
+    "he",
+    "ko",
+    "zh-Hant"
+  ],
+  "timeline/age-of-capricorn": [
+    "he",
+    "ko",
+    "zh-Hant"
+  ],
+  "timeline/age-of-gemini": [
+    "he",
+    "ko",
+    "zh-Hant"
+  ],
+  "timeline/age-of-sagittarius": [
+    "he",
+    "ko",
+    "zh-Hant"
+  ],
+  "timeline/age-of-scorpio": [
+    "he",
+    "ko",
+    "zh-Hant"
+  ],
+  "timeline/chronology": [
+    "de",
+    "es",
+    "fr",
+    "he",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "zh-Hant"
+  ],
+  "timeline/in-the-beginning": [
+    "he"
+  ]
+}

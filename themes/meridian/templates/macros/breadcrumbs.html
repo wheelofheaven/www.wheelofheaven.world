@@ -1,0 +1,24 @@
+{% component breadcrumbs.trail(title, labels, urls, icon, lang="en", english=false) %}
+<nav class="breadcrumbs" aria-label="{{ trans(key='breadcrumbLabel', lang=lang) }}">
+    <ol class="breadcrumbs__list">
+        {% for label in labels %}
+        <li class="breadcrumbs__item">
+            <a href="{{ urls | nth(n=loop.index0) | escape_xml | safe }}" class="breadcrumbs__link{% if loop.first %} breadcrumbs__link--home{% endif %}">
+                {% if loop.first %}
+                {% include "partials/brand/logomark.html" %}
+                <span class="visually-hidden">{{ label }}</span>
+                {% else %}
+                {% if loop.index == 2 and icon in ["wiki", "articles", "news", "library", "sources", "timeline"] %}
+                <span aria-hidden="true" class="breadcrumbs__section-icon">{% set slug = icon %}{% include "partials/section-icon.html" %}</span>
+                {% endif %}
+                <span>{{ label }}</span>
+                {% endif %}
+            </a>
+        </li>
+        {% endfor %}
+        <li class="breadcrumbs__item">
+            <span class="breadcrumbs__current" aria-current="page"{% if english %} lang="en" dir="ltr"{% endif %}>{{ title }}</span>
+        </li>
+    </ol>
+</nav>
+{% endcomponent breadcrumbs.trail %}

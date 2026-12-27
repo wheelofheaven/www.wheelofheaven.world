@@ -1,0 +1,5 @@
+<script src="{{ get_url(path='js/dist/core.bundle.js', cachebust=true) | safe }}" data-webmcp-src="{{ get_url(path='js/dist/webmcp.bundle.js', cachebust=true) | safe }}" defer></script>
+{% if _prose %}
+<script src="{{ get_url(path='js/dist/documents.bundle.js', cachebust=true) | safe }}" defer></script>
+{% endif %}
+{% if _reader_tools %}<script src="{{ get_url(path='js/dist/reader-tools.bundle.js', cachebust=true) | safe }}" defer></script>{% endif %}

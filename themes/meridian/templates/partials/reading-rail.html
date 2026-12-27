@@ -1,0 +1,173 @@
+{# Only include end sections that will have a destination. An untranslated
+   or uncategorized page may have no related articles in the graph. #}
+{% set end_sections = [] %}
+{% if kind != "timeline-page" %}
+    {% if page.extra.canon_links %}
+        {% set end_sections = [...end_sections, ["see-also-heading", trans(key="dispatchCanonTouched", lang=detected_lang)]] %}
+    {% elif page.extra.see_also %}
+        {% set end_sections = [...end_sections, ["see-also-heading", trans(key="sectionSeeAlso", lang=detected_lang)]] %}
+    {% endif %}
+    {% if page.extra.external_links %}
+        {% set end_sections = [...end_sections, ["external-links-heading", trans(key="sectionExternalLinks", lang=detected_lang)]] %}
+    {% endif %}
+{% endif %}
+{% if page.extra.footnotes %}
+    {% set end_sections = [...end_sections, ["notes", trans(key="sectionFootnotes", lang=detected_lang)]] %}
+{% endif %}
+{% if page.extra.references or page.extra.sources %}
+    {% set end_sections = [...end_sections, [ref_heading, ref_label]] %}
+{% endif %}
+{% if kind == "timeline-page" %}
+    {% if neighbors %}{% set end_sections = [...end_sections, ["read-next-title", trans(key="readNext", lang=detected_lang)]] %}{% endif %}
+    {% if also_pages %}{% set end_sections = [...end_sections, ["read-also-title", trans(key="readAlso", lang=detected_lang)]] %}{% endif %}
+{% elif kind in ["wiki", "article"] %}
+    {% set key = page.path | trim_start(pat="/") | trim_end(pat="/") %}
+    {% set graph = load_data(path="data/related/" ~ detected_lang ~ ".json", required=false) %}
+    {% if graph?.pages?[key] %}
+        {% set end_sections = [...end_sections, ["related-content-title", trans(key="readNext", lang=detected_lang)]] %}
+    {% endif %}
+{% endif %}
+
+<aside class="{{ kind }}__sidebar reading__rail" aria-label="{{ trans(key='readerDetails', lang=detected_lang) }}">
+    {% if page.toc or end_sections %}
+    <details class="{{ kind }}__toc reading__contents" name="reading-panel" data-toc-compact="meridian">
+        <summary id="toc-heading" class="{{ kind }}__toc-title">
+            <span class="reading__name">{{ trans(key="tocContents", lang=detected_lang) }}</span>
+            <span class="reading__where" dir="auto" aria-hidden="true"></span>
+            {{ <meridian.chevron /> }}
+        </summary>
+        <nav class="{{ kind }}__toc-nav" aria-label="{{ trans(key='tocContents', lang=detected_lang) }}">
+            <ol class="reading__chapters">
+                {% for chapter in page.toc %}
+                <li>
+                    <a href="#{{ chapter.id }}" class="{{ kind }}__toc-link"{% if english_body %} lang="en" dir="ltr"{% endif %}>{{ chapter.title }}</a>
+                    {% if chapter.children %}
+                    <ol>
+                        {% for sub in chapter.children %}
+                        <li>
+                            <a href="#{{ sub.id }}" class="{{ kind }}__toc-link"{% if english_body %} lang="en" dir="ltr"{% endif %}>{{ sub.title }}</a>
+                            {% if sub.children %}
+                            <ol>
+                                {% for item in sub.children %}
+                                <li><a href="#{{ item.id }}" class="{{ kind }}__toc-link"{% if english_body %} lang="en" dir="ltr"{% endif %}>{{ item.title }}</a></li>
+                                {% endfor %}
+                            </ol>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ol>
+                    {% endif %}
+                </li>
+                {% endfor %}
+                {% for section in end_sections %}
+                <li class="reading__backmatter">
+                    <a href="#{{ section[0] }}" class="{{ kind }}__toc-link">{{ section[1] }}</a>
+                </li>
+                {% endfor %}
+            </ol>
+        </nav>
+    </details>
+    {% endif %}
+
+    <details class="reading__meta" name="reading-panel">
+        <summary>
+            <span>{{ trans(key="readerDetails", lang=detected_lang) }}</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v6M12 7v2"></path>
+            </svg>
+            {{ <meridian.chevron /> }}
+        </summary>
+        <div class="reading__tools">
+            {% if kind == "wiki" %}
+            {% include "partials/reading-wiki.html" %}
+            {% elif kind == "timeline-page" and observatory_url %}
+            {% set ages_i18n = load_data(path="data/ages.i18n.json") %}
+            {% set ages_strings = ages_i18n[detected_lang] or ages_i18n.en %}
+            {% set age_event = ages_strings[page.slug]?.event or age_data.event %}
+            <a class="timeline-page__earth-link" href="{{ observatory_url }}" aria-labelledby="age-caption">
+                <figure class="timeline-page__earth-figure">
+                    <img src="{{ age_data.earth_texture | escape_xml | safe }}" alt="" width="512" height="512" loading="lazy" decoding="async">
+                    <figcaption id="age-caption">
+                        <span class="m-label">{{ browse_label }}</span>
+                        <strong>{{ page.title }}</strong>
+                        {% if age_event %}<span>{{ age_event }}</span>{% endif %}
+                    </figcaption>
+                </figure>
+            </a>
+            {% endif %}
+            <dl class="reading__facts">
+                {% if kind == "article" %}
+                <div>
+                    <dt>{{ words.author }}</dt>
+                    <dd><a href="{{ <i18n_url.content path={'author/' ~ (page.extra.author_slug or 'zara-zinsfuss')} lang={detected_lang} /> | safe }}" rel="author">{{ page.extra.author or "Zara Zinsfuss" }}</a></dd>
+                </div>
+                {% endif %}
+                {% if kind == "dispatch" and page.extra.event_date %}
+                <div>
+                    <dt>{{ trans(key="dispatchEvent", lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd><time datetime="{{ page.extra.event_date | date(format='%Y-%m-%d') }}">{{ <dates.day value={page.extra.event_date} lang={detected_lang} /> }}</time></dd>
+                </div>
+                {% endif %}
+                {% if page.date %}
+                {% set date_label = "pagePublished" %}
+                {% if kind in ["wiki", "timeline-page"] %}{% set date_label = "pageLastUpdated" %}{% endif %}
+                <div>
+                    <dt>{{ trans(key=date_label, lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd><time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={page.date} lang={detected_lang} /> }}</time></dd>
+                </div>
+                {% endif %}
+                {% if page.reading_time %}
+                <div>
+                    <dt>{{ trans(key="pageReadingTime", lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd>{{ page.reading_time }} {{ trans(key="readingTimeUnit", lang=detected_lang) }}</dd>
+                </div>
+                {% endif %}
+                {% if kind in ["article", "dispatch"] %}
+                <div>
+                    <dt>{{ words.format }}</dt>
+                    <dd>
+                        {% if kind == "article" %}
+                        {{ <article.chip type={page.extra.article_type or "explainer"} lang={detected_lang} /> }}
+                        {% else %}
+                        <a href="{{ get_url(path='news/', lang=detected_lang, trailing_slash=true) }}">{{ <dispatch.chip event_type={page.extra.event_type or ""} lang={detected_lang} /> }}</a>
+                        {% endif %}
+                    </dd>
+                </div>
+                {% endif %}
+                {% if kind == "timeline-page" %}
+                <div>
+                    <dt>{{ trans(key="pagePartOfSeries", lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd><a href="{{ get_url(path='timeline/', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="timelineGreatYear", lang=detected_lang) }}</a></dd>
+                </div>
+                {% elif page.extra.category %}
+                <div>
+                    <dt>{{ trans(key="articlesFiledUnder", lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd>
+                        {% if kind == "wiki" %}
+                        <a href="{{ get_url(path='wiki/', lang=detected_lang, trailing_slash=true) }}#category-{{ page.extra.category | slugify | escape_xml | safe }}">{{ <category.name cat={page.extra.category} lang={detected_lang} /> }}</a>
+                        {% else %}
+                        <a href="{{ get_url(path='articles/', lang=detected_lang, trailing_slash=true) }}?category={{ page.extra.category | urlencode }}">{{ <category.name cat={page.extra.category} lang={detected_lang} /> }}</a>
+                        {% endif %}
+                    </dd>
+                </div>
+                {% endif %}
+                {% if detected_lang != "en" and page.extra.translation_status %}
+                <div>
+                    <dt>{{ trans(key="translationStatusLabel", lang=detected_lang) | trim_end(pat=":") | trim }}</dt>
+                    <dd>{{ <translation_badge.render status={page.extra.translation_status} lang={detected_lang} updated={page.extra.translation_updated or ""} source={page.extra.source_updated or ""} stale={page.extra.translation_stale or false} sync={page.extra.translation_sync | default(value=100)} /> }}</dd>
+                </div>
+                {% endif %}
+            </dl>
+            {% if kind in ["wiki", "timeline-page"] %}
+            {{ <topics.chips path={page.path} lang={detected_lang} block="reading" /> }}
+            {% endif %}
+            {% include "partials/social-share.html" %}
+            <div class="reading__resume" data-reading-resume hidden>
+                <span class="m-label">{{ trans(key="continueInProgress", lang=detected_lang) }}</span>
+                <a></a>
+                <button type="button">{{ trans(key="continueRemove", lang=detected_lang) }}</button>
+            </div>
+        </div>
+    </details>
+</aside>

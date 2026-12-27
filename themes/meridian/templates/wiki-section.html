@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+{# Fill each index with the local edition first, then only missing titles.
+   The published permalink is authoritative even on a translated page. #}
+{% set entries = section.pages %}
+{% set local_slugs = [p.slug for p in entries] %}
+{% if detected_lang != "en" %}
+    {% set original = get_section(path="wiki/_index.md", lang=config.default_language) %}
+    {% set missing = [p for p in original.pages if p.slug not in local_slugs] %}
+    {% set entries = [...entries, ...missing] | sort(attribute="title") %}
+{% endif %}
+{% set featured = [p for p in entries if p.extra.featured_order] | sort(attribute="extra.featured_order") %}
+{% set categories = [p.extra.category for p in entries if p.extra.category] | unique | sort %}
+{# Use the same language-specific order as Read's A–Z, even without scripts.
+   A legacy one-character fragment can still point to a member of a group. #}
+{% set directory = load_data(path="data/meridian-directory.json") %}
+{% set alphabet = directory.wiki[detected_lang] %}
+{% set words = 0 %}
+{% for p in entries %}
+    {% set_global words = words + p.word_count %}
+{% endfor %}
+<div class="m-frame lexicon">
+    <div class="lexicon__top">
+        <header class="m-intro">
+            <h1>{{ section.title }}</h1>
+            <p data-ai-summary="true">{{ section.description }}</p>
+        </header>
+        {% if featured %}
+        <section class="lexicon__featured" id="wiki-featured" aria-labelledby="wiki-featured-heading">
+            <h2 class="m-label" id="wiki-featured-heading">{{ trans(key="wikiFeaturedTitle",lang=detected_lang) }}</h2>
+            <div>
+                {% for p in featured %}
+                    <a href="{{ p.permalink | safe }}"{% if p.slug not in local_slugs %} hreflang="en"{% endif %}>
+                        <bdi{% if p.slug not in local_slugs %} lang="en"{% endif %}>{{ p.title }}{% if p.slug not in local_slugs %} <small>EN</small>{% elif p.extra?.translation_status == "metadata_only" and p.content %} <small data-body-lang="en">{{ _ui.englishBody }}</small>{% endif %}</bdi>
+                        {{ <meridian.arrow /> }}
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    {% if entries %}
+    <div class="lexicon__filter js-only" role="search" aria-label="{{ section.title }}" id="wiki-filter">
+        <label class="m-find">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M15 15l6.5 6.5"/></svg>
+            <input type="search" id="wiki-search" placeholder="{{ trans(key='wikiSearchPlaceholder',lang=detected_lang) }}" aria-label="{{ trans(key='wikiSearchPlaceholder',lang=detected_lang) }}" autocomplete="off" spellcheck="false" aria-controls="wiki-articles">
+        </label>
+        <select class="m-select" id="wiki-group-by" aria-label="{{ trans(key='wikiFilterGroupBy',lang=detected_lang) }}" aria-controls="wiki-articles">
+            <option value="alpha">{{ trans(key="wikiFilterGroupAlpha",lang=detected_lang) }}</option>
+            <option value="topics">{{ trans(key="wikiFilterGroupTopic",lang=detected_lang) }}</option>
+            <option value="date">{{ trans(key="wikiFilterGroupDate",lang=detected_lang) }}</option>
+        </select>
+        <button type="button" class="lexicon__random" id="wiki-random">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.3 5-3.4M14 9c1-1.6 2.7-3 4-3h3m-3-3 3 3-3 3"/></svg>
+            {{ trans(key="filterRandom",lang=detected_lang) }}
+        </button>
+        <div class="lexicon__switch">
+            <button class="m-icon" type="button" aria-label="{{ trans(key='resourcesListView', lang=detected_lang) }}" title="{{ trans(key='resourcesListView', lang=detected_lang) }}" data-layout-choice="list" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+            <button class="m-icon" type="button" aria-label="{{ trans(key='resourcesGridView', lang=detected_lang) }}" title="{{ trans(key='resourcesGridView', lang=detected_lang) }}" data-layout-choice="grid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+        </div>
+    </div>
+    <nav id="wiki-alphabet" class="lexicon__letters m-letters" aria-label="{{ trans(key='wikiFilterGroupAlpha', lang=detected_lang) }}">
+        {{ <meridian.letters alphabet={alphabet.groups} /> }}
+    </nav>
+    <div class="lexicon__body">
+        <div class="lexicon__side">
+            <details open class="lexicon__topics">
+                <summary id="wiki-rail-heading">{{ trans(key="wikiCategoryRailTitle",lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+                <nav aria-label="{{ trans(key='wikiCategoryRailTitle',lang=detected_lang) }}">
+                    <a href="#wiki-articles" class="lexicon__all" aria-current="true">{{ trans(key="wikiFilterAllTopics",lang=detected_lang) }}<small>{{ entries | length }}</small></a>
+                    {% for cat in categories %}
+                        {% set key = cat | slugify %}
+                        {% set pages = [p for p in entries if p.extra.category == cat] %}
+                        <a href="#category-{{ key }}" id="category-{{ key }}" data-topic="{{ key }}"><span>{{ <category.name cat={cat} lang={detected_lang} /> }}</span><small>{{ pages | length }}</small></a>
+                        <noscript><ul>{% for p in pages %}<li><a href="{{ p.permalink | safe }}"{% if p.slug not in local_slugs %} lang="en" hreflang="en"{% endif %}>{{ p.title }}{% if p.slug not in local_slugs %} (EN){% endif %}</a></li>{% endfor %}</ul></noscript>
+                    {% endfor %}
+                </nav>
+            </details>
+        </div>
+        <div class="lexicon__main" data-compact id="wiki-articles" tabindex="-1" data-view="list" data-older="{{ trans(key='wikiOlderEntries',lang=detected_lang) }}">
+            <div class="lexicon__status">
+                <label class="js-only"><input type="checkbox" id="wiki-summaries" aria-controls="wiki-groups"> {{ trans(key="summaryLabel",lang=detected_lang) }}</label>
+                <span id="wiki-count" role="status" aria-atomic="true">{{ entries | length }} {{ trans(key="wikiCountSuffix",lang=detected_lang) }}</span>
+                <button type="button" data-reset hidden>{{ trans(key="filterClear",lang=detected_lang) }}</button>
+            </div>
+            <div id="wiki-groups">
+            {% for group in alphabet.groups %}
+                {% set letter = group[0] %}
+                <section id="letter-{{ letter }}" class="lexicon__group">
+                    <h2 dir="auto">{{ letter }}</h2>
+                    <div>
+                    {%- for slug in group[1] -%}
+                        {%- set p = [entry for entry in entries if entry.slug == slug] | first -%}
+                        {%- if p -%}
+                            {% set foreign = p.slug not in local_slugs %}
+                            {% set label = p.extra.category or "" %}
+                            {% set summary = p.extra.seo_description or p.extra.card_summary or p.description or p.extra.summary %}
+                            <article class="lexicon__entry" data-topic="{{ label | slugify }}" data-pass="{{ p.extra.editorial_pass or '' }}" data-initial="{{ letter }}"{% if alphabet.aliases?[slug] %} id="letter-{{ alphabet.aliases[slug] }}"{% endif %}>
+                                <h3>
+                                    <a class="wiki-section__link" href="{{ p.permalink | safe }}"{% if foreign %} lang="en" hreflang="en"{% endif %}>
+                                        <bdi>{{ p.title }}</bdi>{% if foreign %} <small>EN</small>{% elif p.extra?.translation_status == "metadata_only" and p.content %} <small data-body-lang="en">{{ _ui.englishBody }}</small>{% endif %}
+                                    </a>
+                                </h3>
+                                <span class="lexicon__tag">{{ <category.name cat={label} lang={detected_lang} /> }}</span>
+                                {{ <meridian.arrow /> }}
+                                {% if summary %}
+                                    <p{% if foreign %} lang="en" dir="ltr"{% endif %}>{{ summary | markdown(inline=true) | striptags | truncate(length=245,end="…") | safe }}</p>
+                                {% endif %}
+                                {% if p.extra.alternative_names %}
+                                    <div class="lexicon__names">{{ trans(key="wikiCardAlsoLabel",lang=detected_lang) }} <bdi>{{ p.extra.alternative_names | join(sep=" · ") | markdown(inline=true) | striptags | safe }}</bdi></div>
+                                {% endif %}
+                                {% if p.date %}<time datetime="{{ p.date | date(format='%Y-%m-%d') }}">{{ trans(key="wikiCardUpdated",lang=detected_lang) }} {{ <dates.day value={p.date} lang={detected_lang} /> }}</time>{% endif %}
+                            </article>
+                        {%- endif -%}
+                    {%- endfor -%}
+                    </div>
+                </section>
+            {% endfor %}
+            </div>
+            <div class="lexicon__empty" id="wiki-no-results" hidden>
+                <h2>{{ trans(key="wikiNoResultsTitle",lang=detected_lang) }}</h2>
+                <p>{{ trans(key="wikiNoResultsMessage",lang=detected_lang) }}</p>
+                <button type="button" class="m-button" data-filter-site>{{ trans(key="navbarSearchSite",lang=detected_lang) }}{{ <meridian.arrow /> }}</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="lexicon__about">
+        <div>
+            <h2>{{ trans(key="wikiFooterAboutTitle",lang=detected_lang) }}</h2>
+            <p>{{ entries | length }} {{ trans(key="wikiStatArticles",lang=detected_lang) }} · {{ categories | length }} {{ trans(key="wikiStatTopics",lang=detected_lang) }} · {{ words }} {{ trans(key="wikiStatWords",lang=detected_lang) }}</p>
+        </div>
+        {% set dated = [p for p in entries if p.date] | sort(attribute="date") | reverse %}
+        {% if dated %}
+        <div>
+            <h2>{{ trans(key="wikiRecentlyUpdated",lang=detected_lang) }}</h2>
+            {% for p in dated[:4] %}
+            <a href="{{ p.permalink | safe }}"{% if p.slug not in local_slugs %} hreflang="en"{% endif %}>
+                <bdi{% if p.slug not in local_slugs %} lang="en"{% endif %}>{{ p.title }}{% if p.slug not in local_slugs %} <small>EN</small>{% elif p.extra?.translation_status == "metadata_only" and p.content %} <small data-body-lang="en">{{ _ui.englishBody }}</small>{% endif %}</bdi>
+                <time datetime="{{ p.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={p.date} lang={detected_lang} /> }}</time>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+    {% for sub in section.subsections %}
+        {% set child = get_section(path=sub) %}
+        <a href="{{ child.permalink | safe }}">{{ child.title }}</a>
+    {% endfor %}
+</div>
+{% if entries %}
+<script src="{{ get_url(path='js/section-filter.js',cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='js/meridian-wiki.js',cachebust=true) | safe }}" defer></script>
+{% endif %}
+{% endblock content %}

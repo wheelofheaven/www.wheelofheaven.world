@@ -1,0 +1,26 @@
+{# Snackbar Component Usage: {% include "partials/snackbar.html" %} This creates
+a global snackbar container that can be used to show notifications. Call
+showSnackbar(message, type, duration) from JavaScript to display notifications.
+#}
+
+<div
+    id="snackbar-container"
+    class="snackbar-container"
+    aria-live="polite"
+    aria-atomic="true"
+>
+    <!-- Snackbar notifications will be dynamically inserted here -->
+</div>
+
+<script>window.snackbarTranslations = {
+            copiedToClipboard:
+                {{ trans(key='snackbarCopiedToClipboard', lang=detected_lang) | json_encode | safe }},
+            copyFailed: {{ trans(key='snackbarCopyFailed', lang=detected_lang) | json_encode | safe }},
+            success: {{ trans(key='snackbarSuccess', lang=detected_lang) | json_encode | safe }},
+            error: {{ trans(key='snackbarError', lang=detected_lang) | json_encode | safe }},
+            info: {{ trans(key='snackbarInfo', lang=detected_lang) | json_encode | safe }},
+            warning: {{ trans(key='snackbarWarning', lang=detected_lang) | json_encode | safe }},
+            closeNotification: {{ trans(key='closeNotification', lang=detected_lang) | json_encode | safe }},
+            view: {{ trans(key='snackbarView', lang=detected_lang) | json_encode() | safe }},
+            undo: {{ trans(key='snackbarUndo', lang=detected_lang) | json_encode() | safe }},
+        };</script>

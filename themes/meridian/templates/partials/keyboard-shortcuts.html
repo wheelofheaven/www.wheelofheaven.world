@@ -1,0 +1,98 @@
+{% set in_book = group == "library" and _reader_tools %}
+<!-- Keyboard Shortcuts -->
+<dialog class="keyboard-shortcuts-modal" id="keyboardShortcutsModal" aria-labelledby="shortcutsTitle">
+    <div class="keyboard-shortcuts-modal__content">
+        <header class="keyboard-shortcuts-modal__header">
+            <h2 class="keyboard-shortcuts-modal__title" id="shortcutsTitle">{{ trans(key="keyboardShortcuts", lang=detected_lang) }}</h2>
+            <button class="keyboard-shortcuts-modal__close" aria-label="{{ trans(key='close', lang=detected_lang) }}" type="button" data-close-shortcuts autofocus>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </header>
+        <div class="keyboard-shortcuts-modal__body">
+            <section class="keyboard-shortcuts-modal__section">
+                <h3 class="keyboard-shortcuts-modal__section-title">{{ trans(key="shortcutsNavigation", lang=detected_lang) }}</h3>
+                <ul class="keyboard-shortcuts-modal__list">
+                    <li data-shortcut="next" class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>j</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{% if in_book %}{{ trans(key="shortcutsNextPassage", lang=detected_lang) }}{% else %}{{ trans(key="shortcutsNextArticle", lang=detected_lang) }}{% endif %}</span>
+                    </li>
+                    <li data-shortcut="prev" class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>k</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{% if in_book %}{{ trans(key="shortcutsPrevPassage", lang=detected_lang) }}{% else %}{{ trans(key="shortcutsPrevArticle", lang=detected_lang) }}{% endif %}</span>
+                    </li>
+                    {% if in_book %}
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>n</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsNextChapter", lang=detected_lang) }}</span>
+                    </li>
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>p</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsPrevChapter", lang=detected_lang) }}</span>
+                    </li>
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>o</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsInterlinear", lang=detected_lang) }}</span>
+                    </li>
+                    {% endif %}
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>h</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsHome", lang=detected_lang) }}</span>
+                    </li>
+                </ul>
+            </section>
+            <section class="keyboard-shortcuts-modal__section">
+                <h3 class="keyboard-shortcuts-modal__section-title">{{ trans(key="shortcutsActions", lang=detected_lang) }}</h3>
+                <ul class="keyboard-shortcuts-modal__list">
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>/</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsSearch", lang=detected_lang) }}</span>
+                    </li>
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>Esc</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsClose", lang=detected_lang) }}</span>
+                    </li>
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>?</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsHelp", lang=detected_lang) }}</span>
+                    </li>
+                    <li data-shortcut="save" class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>b</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{% if in_book %}{{ trans(key="shortcutsBookmarkPassage", lang=detected_lang) }}{% else %}{{ trans(key="shortcutsBookmark", lang=detected_lang) }}{% endif %}</span>
+                    </li>
+                    <li class="keyboard-shortcuts-modal__item">
+                        <span class="keyboard-shortcuts-modal__keys">
+                            <kbd>B</kbd>
+                        </span>
+                        <span class="keyboard-shortcuts-modal__desc">{{ trans(key="shortcutsReadingList", lang=detected_lang) }}</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        <div class="keyboard-shortcuts-modal__footer">
+            <label><input type="checkbox" id="single-keys" checked> {{ _ui.singleKeys }}</label>
+        </div>
+    </div>
+</dialog>

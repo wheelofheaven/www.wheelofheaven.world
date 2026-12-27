@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include "partials/schema/person.html" %}
+<article class="author guide" aria-labelledby="author-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} role={page.extra.role or ""} block="author" id="author-title" lang={detected_lang} /> }}
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ trans(key='authorAtAGlance', lang=detected_lang) }}">
+            {{ <guide.portrait profile={page} alt={page.extra.image_alt or page.title} /> }}
+            {% if page.extra.location or page.extra.profession or page.extra.languages_read or page.extra.on_the_corpus %}
+            <details class="author__card" open>
+                <summary>{{ trans(key="authorAtAGlance", lang=detected_lang) }} {{ <meridian.chevron /> }}</summary>
+                <dl class="author__card-list">
+                    {% if page.extra.location %}
+                    <dt>{{ trans(key="authorLocation", lang=detected_lang) }}</dt>
+                    <dd>{{ page.extra.location }}</dd>
+                    {% endif %}
+                    {% if page.extra.profession %}
+                    <dt>{{ trans(key="authorProfession", lang=detected_lang) }}</dt>
+                    <dd>{{ page.extra.profession }}</dd>
+                    {% endif %}
+                    {% if page.extra.languages_read %}
+                    <dt>{{ trans(key="authorLanguages", lang=detected_lang) }}</dt>
+                    <dd>{{ page.extra.languages_read | join(sep=" · ") }}</dd>
+                    {% endif %}
+                    {% if page.extra.on_the_corpus %}
+                    <dt>{{ trans(key="authorOnCorpus", lang=detected_lang) }}</dt>
+                    <dd>{{ page.extra.on_the_corpus }}</dd>
+                    {% endif %}
+                </dl>
+            </details>
+            {% endif %}
+            {% include "partials/guide-outline.html" %}
+        </aside>
+        <div class="guide__body">
+            {% if page.content %}<div class="author__content guide__prose">{{ page.content | safe }}</div>{% endif %}
+            <footer class="author__footer">
+                <p class="author__signature">
+                    — {{ page.title }}<br>
+                    {% if page.extra.signature_location %}{{ page.extra.signature_location }}, {% endif %}{% if page.extra.signature_year %}{{ page.extra.signature_year }}{% endif %}{% if page.extra.signature_year_alt %} <em>({{ page.extra.signature_year_alt }})</em>{% endif %}
+                </p>
+            </footer>
+        </div>
+    </div>
+</article>
+<script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

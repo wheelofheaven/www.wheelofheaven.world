@@ -1,0 +1,161 @@
+{% set detected_lang = "en" %}
+{#- 404.html renders without current_path / current_url; give the partials the 404's own address. -#}
+{% if current_path is not defined %}{% set_global current_path = "/404.html" %}{% endif %}
+{% if current_url is not defined %}{% set_global current_url = config.base_url ~ "/404.html" %}{% endif %}
+{% set _cp = current_path %}{% if _cp is starting_with(pat="/") %}{% set_global _p = _cp %}{% else %}{% set_global _p = "/" ~ _cp %}{% endif %}
+{% if _p is starting_with(pat="/zh-Hant/") %}{% set_global detected_lang = "zh-Hant" %}
+{% elif _p is starting_with(pat="/zh/") %}{% set_global detected_lang = "zh" %}
+{% elif _p is starting_with(pat="/de/") %}{% set_global detected_lang = "de" %}
+{% elif _p is starting_with(pat="/fr/") %}{% set_global detected_lang = "fr" %}
+{% elif _p is starting_with(pat="/es/") %}{% set_global detected_lang = "es" %}
+{% elif _p is starting_with(pat="/ru/") %}{% set_global detected_lang = "ru" %}
+{% elif _p is starting_with(pat="/ja/") %}{% set_global detected_lang = "ja" %}
+{% elif _p is starting_with(pat="/ko/") %}{% set_global detected_lang = "ko" %}
+{% elif _p is starting_with(pat="/he/") %}{% set_global detected_lang = "he" %}
+{% endif %}
+{% set page_dir = "ltr" %}
+{% if detected_lang == "he" %}{% set_global page_dir = "rtl" %}{% endif %}
+{# The URL supplies the publication language, including translated standalone pages. #}
+{% set route = _p | trim_start(pat="/") | trim_end(pat="/") %}
+{% if detected_lang != "en" %}
+    {% if route == detected_lang %}{% set_global route = "" %}
+    {% else %}{% set_global route = route | trim_start(pat=detected_lang ~ "/") %}{% endif %}
+{% endif %}
+{% set group = route | split(pat="/") | first %}
+{% set _is_landing = route == "" %}
+{% set _kind = "guide" %}
+{% if _is_landing %}
+    {% set_global _kind = "front" %}
+{% elif group in ["topics", "datasets"] %}
+    {% set_global _kind = "research" %}
+{% elif route == "wiki" or group in ["sources", "read"] %}
+    {% set_global _kind = "indexes" %}
+    {% if route is starting_with(pat="sources/tradition") %}{% set_global _kind = "stacks" %}{% endif %}
+{% elif group in ["library", "listen"] %}
+    {% set_global _kind = "stacks" %}
+{% elif route in ["articles", "news"] %}
+    {% set_global _kind = "writing" %}
+{% elif route in ["timeline", "timeline/chronology"] %}
+    {% set_global _kind = "ages" %}
+{% elif group in ["articles", "news", "timeline", "wiki"] %}
+    {% set_global _kind = "reading" %}
+{% elif group in ["gallery", "graph", "map"] %}
+    {% set_global _kind = "atlas" %}
+{% endif %}
+{% set _reader_tools = _kind == "reading" or (group == "library" and route != "library" and "/lenses" not in route) %}
+{# Scripts for long-form reading stay off catalogues and interactive displays. #}
+{% set _prose = _kind in ["reading", "guide", "research"] or (group == "library" and route != "library") %}
+{% set _editions = load_data(path="data/meridian.json") %}
+{% set _ui = _editions[detected_lang] %}
+{% set _manifest = load_data(path="data/translations.json") %}
+{% set _routes = _manifest.paths %}
+{# Keep catalogue keys intact. HTML and structured data use registered
+   BCP 47 tags, including the two-letter codes for Pali, Avestan and Latin. #}
+{% set _html_lang_tags = {"pli": "pi", "ave": "ae", "lat": "la"} %}
+{# The document, reader and search share the same published edition records. #}
+{% set _volume = false %}
+{% set _book_audio = false %}
+{% set _record_lang = "" %}
+{% set _record_path = "" %}
+{% set _credit = false %}
+{% if group == "library" and page?.slug %}
+    {% set _book_map = load_data(path="data/meridian-editions.json") %}
+    {% set _volume = _book_map?[page.slug] or false %}
+    {# Offer an explicitly marked English record when the API has no
+       record in this edition. Only the exact match is a document alternate. #}
+    {% if "/lenses" not in route %}
+        {% set _api_inventory = load_data(path="data/meridian-api.json") %}
+        {% set _record_languages = _api_inventory.books?[page.slug] or [] %}
+        {% if detected_lang in _record_languages %}
+            {% set_global _record_lang = detected_lang %}
+        {% elif "en" in _record_languages %}
+            {% set_global _record_lang = "en" %}
+        {% endif %}
+        {% if _record_lang %}
+            {% set_global _record_path = "/library/books/" ~ page.slug ~ "/" %}
+            {% if _record_lang != "en" %}{% set_global _record_path = "/" ~ _record_lang ~ _record_path %}{% endif %}
+        {% endif %}
+    {% endif %}
+    {% set _reading_line = _volume?.readings?[detected_lang] or {} %}
+    {% set _credit = _volume?.credits?[detected_lang] or _volume?.credits?.en or false %}
+    {% set _lib_meta = load_data(path="data/library/" ~ page.slug ~ "/_meta.json", required=false) %}
+    {# The same flag gates player HTML, styles and playback code. #}
+    {% if _volume and page?.extra?.audioplay and not _lib_meta?.audioHold?[detected_lang] %}
+        {% set_global _book_audio = true %}
+    {% endif %}
+    {% set _book_description = page?.description or "" %}
+    {% if detected_lang != "en" and _lib_meta and not page?.extra?.review_status %}
+        {% set _book_title = _lib_meta?.titles?[detected_lang] or page.title %}
+        {% set _book_description = _lib_meta?.descriptions?[detected_lang] or _lib_meta?.subtitles?[detected_lang] or _book_title %}
+        {% if _credit?.name %}
+            {% set _book_description = _book_title ~ " · " ~ _credit.name %}
+            {% if _lib_meta?.subtitles?[detected_lang] %}{% set _book_description = _book_description ~ " · " ~ _lib_meta.subtitles[detected_lang] %}{% endif %}
+        {% endif %}
+    {% endif %}
+    {% set _declared_rights = _lib_meta?.licensing?.output?.spdx or _lib_meta?.version?.license?.spdx or _lib_meta?.versionLicense or "" %}
+    {% if (_credit?.license and _credit.license is starting_with(pat="Public Domain")) or (_volume?.legacyPublicDomain and not _declared_rights) %}
+        {% set_global _declared_rights = "Public Domain" %}
+    {% endif %}
+{% endif %}
+{% set _edition_key = route or "_root" %}
+{% set _equiv = _routes?[_edition_key] or [] %}
+<!doctype html>
+{#- Hoisted: default() in output position double-escapes the URL. -#}
+{%- set woh_api = config.extra.api_base or "https://api.wheelofheaven.world" %}
+<html data-theme="light" id="top" lang="{{ detected_lang }}" dir="{{ page_dir }}" data-woh-api="{{ woh_api | safe }}">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        {# Resolve the persisted theme before any theme-dependent preload or
+           stylesheet is discovered, preventing both a colour-scheme flash
+           and a request for the wrong landing poster. #}
+        {% include "partials/theme-init.html" %}
+        {% include "partials/font-priority.html" %}
+        {% if not _is_landing %}
+        <link rel="dns-prefetch" href="https://assets.wheelofheaven.world">
+        {% endif %}
+        <!-- SEO Meta Tags -->
+        {% include "partials/seo.html" %}
+        <!-- PWA and Favicon -->
+        {% include "partials/pwa.html" %}
+        {% if route == "ref" %}{% include "partials/passage-start.html" %}{% endif %}
+        <!-- Fonts and CSS -->
+        {% include "partials/fonts-css.html" %}
+        <!-- Language Alternates -->
+        {% include "partials/language-alternates.html" %}
+    </head>
+    <body data-layout="{{ _kind }}" data-group="{{ group }}"{% if _p == "/map/" or _p is ending_with(pat="/map/") %} class="map-route"{% endif %}>
+        {% if _prose %}{% include "partials/reading-progress.html" %}{% endif %}
+        {% include "partials/skip-links.html" %}
+        {% include "partials/notification-stack.html" %}
+        {# End the sticky header at the end of the document. On a small
+           screen the expanded footer can fill an entire viewport. #}
+        <div class="m-page">
+            {% include "partials/header.html" %}
+            {# On long editions the menu and search must work while HTML is still arriving. #}
+            {% include "partials/search-i18n.html" %}
+            <script src="{{ get_url(path='js/dist/navigation.bundle.js', cachebust=true) | safe }}" {% if group == "library" %}async{% else %}defer{% endif %} data-search-src="{{ get_url(path='js/dist/search.bundle.js', cachebust=true) | safe }}"></script>
+            {% if route in ["graph", "gallery", "ref", "articles", "news", "library", "sources", "timeline/chronology"] %}
+            <script defer data-route="{{ route }}" src="{{ get_url(path='js/edition-links.js', cachebust=true) | safe }}"></script>
+            {% endif %}
+            <main id="main-content" tabindex="-1" aria-label="{% if page?.title %}{{ page?.title }}{% elif section?.title %}{{ section?.title }}{% else %}{{ config.title }}{% endif %}">{% block content %}{% endblock content %}{% if _prose %}{% include "partials/glossary-tooltip.html" %}{% endif %}</main>
+        </div>
+        {% if not _is_landing %}
+        {% include "partials/totop.html" %}
+        {% if _reader_tools %}{% include "partials/reader-contents.html" %}{% endif %}
+        {% endif %}
+        {% include "partials/footer.html" %}
+        {% include "partials/snackbar.html" %}
+        {% if _prose %}
+        {% include "partials/highlight-share.html" %}
+        {% endif %}
+        {% include "partials/keyboard-shortcuts.html" %}
+        {% include "partials/reading-list.html" %}
+        {% include "partials/scripts.html" %}
+        {# Load KaTeX only on pages that actually contain display math, so the
+           self-hosted JS + fonts stay off every other page. #}
+        {% if page and page?.content and page?.content is containing(pat="$$") %}
+        {% include "partials/katex.html" %}
+        {% endif %}
+    </body>
+</html>

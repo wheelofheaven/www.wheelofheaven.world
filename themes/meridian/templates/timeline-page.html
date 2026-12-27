@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include "partials/schema/event.html" %}
+{% set ages_data = load_data(path="data/ages.json") %}
+{% for age in ages_data %}
+{% if age.link == "/timeline/" ~ page.slug %}
+{% set_global age_data = age %}
+{% set_global observatory_url = get_url(path='timeline/chronology/', lang=detected_lang, trailing_slash=true) ~ "?age=" ~ loop.index0 %}
+{% endif %}
+{% endfor %}
+{% set browse_label = trans(key='timelineGreatYearBrowse', lang=detected_lang) %}
+
+{# Resolve only the next chapters and recommended entries. Loading every
+   rendered wiki page for each age unnecessarily multiplies build time. #}
+{% set prefix = "" %}
+{% if detected_lang != config.default_language %}{% set prefix = detected_lang ~ "/" %}{% endif %}
+{% set neighbors = [] %}
+{% for direction in ["prev_age", "next_age"] %}
+    {% set adjacent = page.extra?[direction]?[0] %}
+    {% if adjacent %}
+    {% set file = adjacent.link | trim_start(pat="/") | trim_end(pat="/") ~ ".md" %}
+    {% set sibling = get_page(path=prefix ~ file, lang=config.default_language, allow_missing=true) or get_page(path=file, lang=config.default_language, allow_missing=true) %}
+    {% if sibling %}{% set_global neighbors = [...neighbors, sibling] %}{% endif %}
+    {% endif %}
+{% endfor %}
+{% set paths = ["wiki/great-year", "wiki/precession", "wiki/zodiac", "wiki/elohim"] %}
+{% if page.extra.see_also %}{% set paths = [item.path for item in page.extra.see_also if item.path] %}{% endif %}
+{% set also_pages = [] %}
+{% for path in paths %}
+    {% set file = path | trim_start(pat="/") | trim_end(pat="/") ~ ".md" %}
+    {% set sibling = get_page(path=prefix ~ file, lang=config.default_language, allow_missing=true) or get_page(path=file, lang=config.default_language, allow_missing=true) %}
+    {% if sibling %}{% set_global also_pages = [...also_pages, sibling] %}{% endif %}
+{% endfor %}
+{% set kind = "timeline-page" %}
+{% include "partials/reading.html" %}
+{% endblock content %}

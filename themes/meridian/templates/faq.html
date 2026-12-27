@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include "partials/schema/faq-page.html" %}
+<article class="faq guide" aria-labelledby="faq-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} block="faq" id="faq-title" lang={detected_lang} updated={page.extra.last_updated or ""} /> }}
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+            {% include "partials/guide-outline.html" %}
+        </aside>
+
+        <div class="guide__body">
+            {% if page.content and not page.extra.faq_groups %}
+            <div class="faq__content guide__prose">{{ page.content | safe }}</div>
+            {% endif %}
+            {% if page.extra.faq_groups %}
+            {# Native disclosures and all answers are available offline. #}
+            <div class="faq__tools js-only" data-faq-tools>
+                <label class="faq__search m-find">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="7.5"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                    <input type="search" data-faq-search placeholder="{{ trans(key='faqSearch', lang=detected_lang) }}" aria-label="{{ trans(key='faqSearch', lang=detected_lang) }}" aria-controls="answers" autocomplete="off" spellcheck="false">
+                </label>
+                <button type="button" class="faq__all" data-faq-all aria-controls="answers" data-label-close="{{ trans(key='faqCollapseAll', lang=detected_lang) }}">{{ trans(key="faqExpandAll", lang=detected_lang) }}</button>
+            </div>
+            <div class="visually-hidden" data-faq-status role="status" aria-atomic="true"
+                 data-one="{{ trans(key='searchResultsForOne', lang=detected_lang) }}"
+                 data-many="{{ trans(key='searchResultsForMany', lang=detected_lang) }}"></div>
+            <p class="faq__none" data-faq-none hidden>{{ trans(key='faqNoMatch', lang=detected_lang) }}</p>
+            <div id="answers">
+                {% for group in page.extra.faq_groups %}
+                <section class="faq__group" aria-labelledby="{{ group.slug }}">
+                    <h2 class="faq__group-title" id="{{ group.slug }}">{{ group.title }}</h2>
+                    {% for item in group.items %}
+                    <details class="faq__item" id="{{ item.slug }}">
+                        <summary class="faq__question"><span>{{ item.question }}</span> {{ <meridian.chevron /> }}</summary>
+                        <div class="faq__answer">
+                            {{ item.answer | markdown | safe }}
+                        </div>
+                    </details>
+                    {% endfor %}
+                </section>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <footer class="faq__footer guide__next">
+                <h2>{{ trans(key="faqFooterTitle", lang=detected_lang) }}</h2>
+                <p>
+                    {{ trans(key="faqFooterIntro", lang=detected_lang) }}
+                    <a href="https://github.com/orgs/wheelofheaven/discussions" target="_blank" rel="noopener noreferrer">{{ trans(key="faqFooterLink", lang=detected_lang) }}</a>
+                    {{ trans(key="faqFooterTail", lang=detected_lang) }}
+                </p>
+            </footer>
+        </div>
+    </div>
+</article>
+<script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

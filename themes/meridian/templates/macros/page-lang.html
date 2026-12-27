@@ -1,0 +1,12 @@
+{# The language of the page being rendered, for components used in Markdown.
+
+       {%- set lang = <page_lang /> -%}
+
+   Translated pages live in directories (content/de/…), which Zola itself
+   counts as English: its own `lang` is right only on the ten home pages.
+   So read the language from the path, as base.html does. #}
+
+{% component page_lang(@page = {}, @section = {}) -%}
+{%- set path = page?.path or section?.path or "/" -%}
+{{ path | regex_replace(pattern=`^(?:/(de|es|fr|he|ja|ko|ru|zh-Hant|zh)/)?.*$`, rep="$1") or "en" }}
+{%- endcomponent page_lang %}

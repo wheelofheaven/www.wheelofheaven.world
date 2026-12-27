@@ -1,0 +1,25 @@
+{# Keep raw source, provenance and edit actions usable without the reading script. #}
+{% set md_url = "https://raw.githubusercontent.com/wheelofheaven/data-content/main/" ~ page.relative_path %}
+<footer class="reading__maintenance">
+    <div class="reading__source">
+        <span class="m-label">{{ trans(key="agentReadAs", lang=detected_lang) | trim_end(pat=":") | trim }}</span>
+        <button type="button" data-action="copy-md" aria-live="polite" aria-atomic="true" data-md-url="{{ md_url | escape_xml | safe }}" hidden
+                data-success="{{ trans(key='snackbarCopiedToClipboard', lang=detected_lang) }}"
+                data-failure="{{ trans(key='snackbarCopyFailed', lang=detected_lang) }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span data-agent-label>{{ trans(key="agentCopyForLLMs", lang=detected_lang) }}</span>
+        </button>
+        <a href="{{ md_url | escape_xml | safe }}" target="_blank" rel="noopener noreferrer">{{ trans(key="agentViewMarkdown", lang=detected_lang) }}</a>
+    </div>
+    <div class="reading__edit">
+        <a href="https://github.com/wheelofheaven/data-content/commits/main/{{ page.relative_path | escape_xml | safe }}" target="_blank" rel="noopener noreferrer">
+            {{ trans(key="pageViewHistory", lang=detected_lang) }}
+        </a>
+        <a href="https://github.com/wheelofheaven/data-content/edit/main/{{ page.relative_path | escape_xml | safe }}" target="_blank" rel="noopener noreferrer">
+            {{ trans(key="pageEditThis", lang=detected_lang) }}
+        </a>
+    </div>
+</footer>

@@ -1,0 +1,69 @@
+{# Use one route list for the reader and for structured data. Zola can
+   include both English and localized roots in a section's ancestors.
+   Only the current edition's home belongs in the navigation. #}
+{% set _bc_home = get_url(path="", lang=detected_lang, trailing_slash=true) %}
+{% set _bc_root = get_url(path="", trailing_slash=true) %}
+{% if not _is_landing and (page?.title or section?.title) %}
+{% set _bc_title = page?.title or section?.title %}
+{% if route == "articles" %}
+    {% set _bc_title = _ui.writing or _bc_title %}
+{% elif route == "sources" %}
+    {% set _bc_title = trans(key="navbarSources", lang=detected_lang) %}
+{% elif _volume %}
+    {% set _bc_title = _lib_meta?.titles?[detected_lang] or _bc_title %}
+{% endif %}
+{% set_global _bc_names = [trans(key="footerHome", lang=detected_lang)] %}
+{% set_global _bc_urls = [_bc_home] %}
+{% set_global _bc_icon = group %}
+{% if route == "ref" or group == "sheets" %}
+    {% set_global _bc_icon = "library" %}
+    {% set_global _bc_names = [..._bc_names, trans(key="navbarLibrary", lang=detected_lang)] %}
+    {% set_global _bc_urls = [..._bc_urls, get_url(path="library", lang=detected_lang, trailing_slash=true)] %}
+{% elif group == "author" %}
+    {% set_global _bc_names = [..._bc_names, trans(key="navbarAbout", lang=detected_lang)] %}
+    {% set_global _bc_urls = [..._bc_urls, get_url(path="about", lang=detected_lang, trailing_slash=true)] %}
+{% endif %}
+{% set _bc_anc = (page?.ancestors or section?.ancestors or []) if not page?.extra?.source_id else [] %}
+{% for _a in _bc_anc %}
+    {% set _s = get_section(path=_a, metadata_only=true, lang=config.default_language) %}
+    {% if _s.title and not _s.transparent and _s.permalink != _bc_root and _s.permalink != current_url and _s.permalink not in _bc_urls %}
+        {% set _bc_label = _s.title %}
+        {% if _s.permalink == get_url(path="wiki", lang=detected_lang, trailing_slash=true) %}
+            {% set _bc_label = trans(key="navbarWiki", lang=detected_lang) %}
+        {% elif _s.permalink == get_url(path="articles", lang=detected_lang, trailing_slash=true) %}
+            {% set _bc_label = _ui.writing or _s.title %}
+        {% elif _s.permalink == get_url(path="sources", lang=detected_lang, trailing_slash=true) %}
+            {% set _bc_label = trans(key="navbarSources", lang=detected_lang) %}
+        {% endif %}
+        {% set_global _bc_names = [..._bc_names, _bc_label] %}
+        {% set_global _bc_urls = [..._bc_urls, _s.permalink] %}
+    {% endif %}
+{% endfor %}
+{# A record points to the public catalogue. Its generated folder has no page. #}
+{% if page?.extra?.source_id and get_url(path="sources", lang=detected_lang, trailing_slash=true) not in _bc_urls %}
+    {% set_global _bc_names = [..._bc_names, trans(key="navbarSources", lang=detected_lang)] %}
+    {% set_global _bc_urls = [..._bc_urls, get_url(path="sources", lang=detected_lang, trailing_slash=true)] %}
+{% endif %}
+{% set _bc_category = page?.extra?.category %}
+{% if _bc_category and (group == "articles" or (group == "wiki" and _bc_category | lower | trim != _bc_title | lower | trim)) %}
+    {% set _bc_filter = get_url(path=group, lang=detected_lang, trailing_slash=true) %}
+    {% if group == "wiki" %}
+        {% set _bc_filter = _bc_filter ~ "#category-" ~ (_bc_category | slugify) %}
+    {% else %}
+        {% set _bc_filter = _bc_filter ~ "?category=" ~ (_bc_category | urlencode) %}
+    {% endif %}
+    {# Keep the plain label for JSON-LD. A rendered component would have
+       already HTML-escaped punctuation such as the ampersand. #}
+    {% set _bc_category_name = _bc_category %}
+    {% if detected_lang != "en" and _bc_category in config.extra.category_names %}
+        {% set _bc_row = config.extra.category_names | get(key=_bc_category) %}
+        {% set _bc_category_name = _bc_row | get(key=detected_lang, default=_bc_category) %}
+    {% endif %}
+    {% set_global _bc_names = [..._bc_names, _bc_category_name] %}
+    {% set_global _bc_urls = [..._bc_urls, _bc_filter] %}
+{% endif %}
+{% include "partials/schema/breadcrumbs.html" %}
+<div class="footer__trail">
+    {{ <breadcrumbs.trail title={_bc_title} labels={_bc_names} urls={_bc_urls} icon={_bc_icon} lang={detected_lang} english={page?.extra?.translation_status == "en_only"} /> }}
+</div>
+{% endif %}

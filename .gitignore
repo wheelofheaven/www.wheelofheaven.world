@@ -24,3 +24,7 @@ __pycache__/
 
 # Dataset mirror packages (scripts/package_graph_dataset.py)
 /dist/
+
+# Isolated, local full-site build
+public-meridian/
+.meridian-preview-*/

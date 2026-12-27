@@ -1,0 +1,77 @@
+// Dark Theme Variables
+
+@use "../abstracts/colors" as colors;
+
+[data-theme="dark"] {
+    // Core colors
+    --color-text: #{colors.$gray-100};
+    --color-text-muted: #{colors.$gray-400};
+    --color-text-subtle: #{colors.$gray-500};
+    --color-background: #{colors.$gray-950};
+    --color-background-secondary: #{colors.$gray-900};
+    --color-background-tertiary: #{colors.$gray-800};
+    // The accent is ink, not a hue: the same colour as the text, so an
+    // accent never reads as "the cyan" or "the purple". What marks an
+    // accent is the rainbow, drawn wherever a line can carry it (link
+    // underlines, rules, borders) through --accent-rainbow.
+    --color-accent-primary: #{colors.$gray-100};
+    // Alias kept for the page styles that ask for a link colour.
+    --color-link: var(--color-accent-primary);
+    --accent-rainbow: linear-gradient(90deg, #{colors.$pink-300}, #{colors.$lavender-300}, #{colors.$mauve-300}, #{colors.$blue-300}, #{colors.$cyan-300}, #{colors.$mint-300}, #{colors.$green-300}, #{colors.$pink-300});
+    --accent-rainbow-wash: linear-gradient(90deg, #{rgba(colors.$pink-300, 0.3)}, #{rgba(colors.$lavender-300, 0.3)}, #{rgba(colors.$mauve-300, 0.3)}, #{rgba(colors.$blue-300, 0.3)}, #{rgba(colors.$cyan-300, 0.3)}, #{rgba(colors.$mint-300, 0.3)}, #{rgba(colors.$green-300, 0.3)}, #{rgba(colors.$pink-300, 0.3)});
+    --color-accent-secondary: #{colors.$blue};
+    --color-hairline: #{colors.$gray-800};
+    --color-hairline-subtle: #{colors.$gray-900};
+
+    // Interactive states
+    --color-hover: rgba(255, 255, 255, 0.1);
+    --color-active: rgba(255, 255, 255, 0.2);
+    --color-focus: #{colors.$gray-100};
+
+    // Notification colors
+    --color-success: #{colors.$green-500};
+    --color-error: #{colors.$soft-pink-600};
+    --color-warning: #{colors.$yellow-500};
+
+    // Component-specific colors
+    --color-landing-backdrop: #0a0a0a;
+    --color-navbar-bg: rgba(27, 31, 34, 0.1);
+    --color-menu-bg: rgba(27, 31, 34, 0.94);
+    --color-badge-bg: #{colors.$gray-100};
+    --color-badge-text: #{colors.$gray-950};
+    --color-footer-bg: #{colors.$gray-950};
+    --color-card-bg: #{colors.$gray-900};
+    --color-border: rgba(255, 255, 255, 0.01);
+    --color-border-strong: rgba(255, 255, 255, 0.02);
+
+    // Input and form colors
+    --color-input-bg: rgba(27, 31, 34, 0.9);
+    --color-input-border: rgba(255, 255, 255, 0.15);
+    --color-placeholder: rgba(255, 255, 255, 0.6);
+
+    // Overlay and glass effects
+    --color-overlay: rgba(0, 0, 0, 0.5);
+    --color-glass-bg: rgba(27, 31, 34, 0.9);
+    --color-glass-border: rgba(255, 255, 255, 0.015);
+
+    // Scrollbar colors
+    --color-scrollbar-track: transparent;
+    --color-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+    --color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="dark"] .card {
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+// See `_init.scss` for the rationale: keep navbar-style glass surfaces
+// legible when the user requests reduced transparency, since the
+// translucent default depends on backdrop-filter actually painting.
+@media (prefers-reduced-transparency: reduce) {
+    [data-theme="dark"] {
+        --color-navbar-bg: #{colors.$gray-900};
+        --color-menu-bg: #{colors.$gray-900};
+    }
+}

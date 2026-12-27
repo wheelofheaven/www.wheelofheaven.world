@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set sheet = load_data(path="data/sheets/" ~ page.slug ~ ".json") %}
+{% set rtl_langs = ["he", "hbo", "arc", "ar", "ara", "arb", "fa", "fas", "syr", "sam", "ave"] %}
+<article class="sheet sheet__article guide" aria-labelledby="sheet-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} block="sheet" id="sheet-title" lang={detected_lang} /> }}
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+            <details class="guide__outline">
+                <summary id="toc-heading">{{ trans(key="onThisPage", lang=detected_lang) }} {{ <meridian.chevron /> }}</summary>
+                <nav aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+                    <ol class="guide__chapters">
+                        {% for item in sheet.passages %}
+                        <li><a href="#p{{ loop.index }}"><span>{{ item.titles?[detected_lang] or item.titles.en or item.book }} <bdi>{{ item.suffix }}</bdi></span></a></li>
+                        {% endfor %}
+                        {% if page.extra.differences %}<li><a href="#sheet-differences">Differences</a></li>{% endif %}
+                    </ol>
+                </nav>
+            </details>
+            <nav class="sheet__browse" aria-label="{{ trans(key='navbarLibrary', lang=detected_lang) }}">
+                <a href="{{ <i18n_url.content path='sheets' lang={detected_lang} /> | safe }}">{{ trans(key="librarySourceSheets", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+                <a href="{{ <i18n_url.content path='library' lang={detected_lang} /> | safe }}">{{ trans(key="navbarLibrary", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+            </nav>
+        </aside>
+        <div class="guide__body">
+            {% if page.content %}<div class="sheet__intro guide__prose">{{ page.content | safe }}</div>{% endif %}
+            <ol class="sheet__passages">
+                {% for item in sheet.passages %}
+                {% set spec = page.extra.passages | nth(n=loop.index0) %}
+                <li class="sheet__passage" id="p{{ loop.index }}">
+                    {% include "partials/sheet-passage.html" %}
+                </li>
+                {% endfor %}
+            </ol>
+            {% if page.extra.differences %}
+            <section class="sheet__closing guide__prose" aria-labelledby="sheet-differences">
+                <h2 class="sheet__heading" id="sheet-differences">Differences</h2>
+                {{ page.extra.differences | markdown | safe }}
+            </section>
+            {% endif %}
+            <footer class="sheet__footer guide__next">
+                <p>A source sheet sets passages side by side so they can be read together. It is a reading aid, not an argument that the texts share an origin. Every passage links to its book and to its <a href="{{ <i18n_url.content path='ref' lang={detected_lang} /> | safe }}">passage page</a>.</p>
+            </footer>
+        </div>
+    </div>
+</article>
+<script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

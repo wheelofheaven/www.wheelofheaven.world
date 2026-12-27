@@ -1,0 +1,45 @@
+{# Simple component for creating links with external indicators #}
+{% component link.smart_link(url, text, title="", class="", target="") %}
+  {% set is_external = false %}
+
+  {# Check if URL starts with http/https and doesn't contain our domain #}
+  {% if url is starting_with(pat="http://") or url is starting_with(pat="https://") %}
+    {% if not (url is containing(pat="beta.wheelofheaven.")) %}
+      {% set_global is_external = true %}
+    {% endif %}
+  {% endif %}
+
+  <a href="{{ url | escape_xml | safe }}"
+     {% if title %}title="{{ title }}"{% endif %}
+     {% if class %}class="{{ class }}"{% endif %}
+     {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+    {{ text }}{% if is_external %}<span class="external-indicator">↗</span>{% endif %}
+  </a>
+{% endcomponent link.smart_link %}
+
+{# Component with i18n support for internal links #}
+{% component link.footer_link(url, text, title="", class="", target="", @detected_lang = "en") %}
+  {% set is_external = false %}
+  {% set final_url = url %}
+
+  {# Check if URL is external #}
+  {% if url is starting_with(pat="http://") or url is starting_with(pat="https://") %}
+    {% if not (url is containing(pat="beta.wheelofheaven.")) %}
+      {% set_global is_external = true %}
+    {% endif %}
+  {% else %}
+    {# Handle internal links with i18n #}
+    {% if detected_lang and detected_lang != "en" %}
+      {% if url is starting_with(pat="/") and not (url is starting_with(pat="/" ~ detected_lang ~ "/")) %}
+        {% set_global final_url = "/" ~ detected_lang ~ url %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+  <a href="{{ final_url | escape_xml | safe }}"
+     {% if title %}title="{{ title }}"{% endif %}
+     {% if class %}class="{{ class }}"{% endif %}
+     {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+    {{ text }}{% if is_external %}<span class="external-indicator">↗</span>{% endif %}
+  </a>
+{% endcomponent link.footer_link %}

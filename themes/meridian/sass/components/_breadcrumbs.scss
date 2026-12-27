@@ -1,0 +1,174 @@
+// Breadcrumbs Component
+//
+// Reusable breadcrumb navigation for hierarchical page structure.
+// Usage: Home > Section > [Category] > Current Page
+
+@use "../base/typography" as typo;
+
+.breadcrumbs {
+    // Page-level chrome, so the inset follows the page frame rather than the
+    // reading column: the steps below match the centred containers'
+    // $spacing-lg / $spacing-sm ramp, so on narrow screens — where the column
+    // fills the frame — the trail shares an edge with the title under it.
+    // Full-width column pages (wiki, timeline) override these with their own
+    // --doc-gutter; see the doc-gutter mixin in abstracts/_mixins.scss.
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+
+    @media (max-width: 999px) {
+        padding: 0.75rem 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+        font-family: typo.$font-family-tech;
+        font-size: 0.8125rem;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &:not(:last-child)::after {
+            content: "/";
+            color: var(--color-text-muted);
+            font-weight: 300;
+            opacity: 0.6;
+        }
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        padding: 0.2rem 0.4rem;
+        border-radius: 0.25rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: var(--color-hover);
+            color: var(--color-text);
+        }
+
+        // Home icon (Wheel of Heaven logomark)
+        &--home {
+            display: flex;
+            align-items: center;
+
+            svg {
+                width: 18px;
+                height: 18px;
+                opacity: 0.8;
+            }
+        }
+    }
+
+    // Section glyph rendered by partials/section-icon.html in front of
+    // the section label (Wiki / Articles / News / Library / Sources /
+    // Timeline). Sized to ~1em so it scales with the surrounding font;
+    // line-height 0 keeps the inline-flex row tight; currentColor lets
+    // the same hover/active colouring on .breadcrumbs__link reach the
+    // SVG without needing duplicate colour rules here.
+    &__section-icon {
+        display: inline-flex;
+        align-items: center;
+        line-height: 0;
+        color: currentColor;
+        opacity: 0.85;
+
+        svg {
+            width: 1em;
+            height: 1em;
+        }
+    }
+
+    &__current {
+        color: var(--color-text);
+        font-weight: 500;
+        padding: 0.2rem 0.4rem;
+        // Truncate long titles on mobile
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        @media (min-width: 768px) {
+            max-width: 400px;
+        }
+    }
+
+    // Schema.org BreadcrumbList support
+    &[itemscope] {
+        // Styles for structured data markup
+    }
+}
+
+// ---- Footer trail -----------------------------------------------------
+//
+// The breadcrumb lives in the footer's brand column, under the site
+// description (base.html `trail` block sets `page_trail`; footer.html prints
+// it) — not above the title, where on a phone the trail plus the claim pill
+// pushed the headline a third of the screen down. "Where am I / go up a
+// level" is answered where a reader finishes, inside the footer they already
+// know, without a strip of its own.
+.footer__trail {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-hairline);
+
+    .breadcrumbs {
+        margin: 0;
+        padding: 0;
+    }
+
+    .breadcrumbs__list {
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+        gap: 0.25rem 0.375rem;
+    }
+
+    .breadcrumbs__item {
+        gap: 0.375rem;
+    }
+
+    .breadcrumbs__link {
+        padding: 0.25rem 0.375rem;
+    }
+
+    .breadcrumbs__item:first-child .breadcrumbs__link {
+        margin-inline-start: -0.375rem;
+    }
+
+    .breadcrumbs__current {
+        max-width: 100%;
+        white-space: normal;
+        padding-inline: 0.375rem 0;
+    }
+
+    // Separator leads each item instead of trailing it, so a wrapped line
+    // never ends on a dangling "/".
+    .breadcrumbs__item:not(:last-child)::after {
+        content: none;
+    }
+
+    .breadcrumbs__item + .breadcrumbs__item::before {
+        content: "/";
+        color: var(--color-text-muted);
+        opacity: 0.6;
+    }
+}

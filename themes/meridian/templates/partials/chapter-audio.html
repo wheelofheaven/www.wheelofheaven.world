@@ -1,0 +1,20 @@
+{# The same audio inventory as Listen. Link the original voice track only.
+   The published book controls chapter availability and numbering. #}
+{% set _audio = load_data(path="data/audioplays.json") %}
+{% for recording in _audio.books %}
+    {% if recording.slug == book_slug and detected_lang in recording.languages %}
+    <noscript>
+        <details class="chapter-audio" id="chapter-audio">
+            <summary>{{ _ui.audioFiles }}</summary>
+            <ul role="list">
+            {% for track in book_chapters %}
+                <li><a href="{{ config.extra.cdn_url | trim_end(pat="/") | safe }}/audio/{{ detected_lang }}/{{ book_slug }}/c{{ track.n }}.opus" type="audio/ogg">
+                    <span>{{ <library.chapter_label book_data chapter={track} lang={detected_lang} /> | trim }}</span>
+                    <small dir="ltr">Opus</small>
+                </a></li>
+            {% endfor %}
+            </ul>
+        </details>
+    </noscript>
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,27 @@
+{# Book "Cite this text" widget (Decision 15, H1.3). Cites the reproduced work
+   (author / title / publication year from the catalog) via the Wheel of Heaven
+   digital edition. Author-first when an author exists; title-first otherwise.
+   Defers rendering to macros/cite.html. #}
+{%- set_global _cb_author = "" -%}
+{%- set_global _cb_year = "n.d." -%}
+{%- if current_book_entry -%}
+{%- set_global _cb_author = current_book_entry.author or "" -%}
+{%- if edition_year %}{% set_global _cb_year = edition_year %}{% endif -%}
+{%- endif -%}
+{#- The citation names the licence the Licensing panel states (out_spdx /
+    out_label, resolved in library-book.html), not a blanket CC0. -#}
+{%- set_global _cb_note = config.title ~ " digital edition, CC0-1.0" -%}
+{%- if out_spdx and out_spdx != "CC0-1.0" %}{% set_global _cb_note = config.title ~ " digital edition, " ~ out_label %}{% endif -%}
+{%- set _cb_title = book_title or page?.title -%}
+{%- if _credit?.name %}{% set _cb_title = _cb_title ~ " (" ~ _credit.name ~ ")" %}{% endif -%}
+{{ <cite.widget lang={detected_lang}
+    label={trans(key="citeThisText", lang=detected_lang)}
+    title={_cb_title}
+    url={page?.permalink}
+    slug={book_slug}
+    year={_cb_year}
+    site={config.title}
+    author={_cb_author}
+    is_book={true}
+    entry_type="book"
+    note={_cb_note} /> }}

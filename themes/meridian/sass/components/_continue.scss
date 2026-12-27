@@ -1,0 +1,87 @@
+// The /read/ collection of open items.
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+
+.continue-module {
+    display: none;
+
+    &--visible {
+        display: block;
+        margin-bottom: v.$spacing-2xl;
+    }
+
+    &__title {
+        margin: 0 0 v.$spacing-md;
+        font-size: v.$font-size-sm;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text-muted);
+    }
+
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: v.$spacing-md;
+        grid-template-columns: 1fr;
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__link {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        height: 100%;
+        padding: v.$spacing-md;
+        text-decoration: none;
+        color: inherit;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-hairline);
+        border-radius: v.$border-radius-md;
+        transition: border-color v.$transition-base ease, box-shadow v.$transition-base ease;
+
+        &:hover {
+            border-color: var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+            .continue-module__item-title {
+                color: var(--color-accent-primary);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    &__section {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-accent-primary);
+    }
+
+    &__item-title {
+        font-size: v.$font-size-base;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--color-text);
+        transition: color v.$transition-base ease;
+    }
+
+    &__meta {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+    }
+}

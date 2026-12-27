@@ -1,0 +1,74 @@
+{#- Records for templates/search-index.html: one per page, plus one per FAQ question. -#}
+{%- component search_index.text(html, length) -%}
+{{ html | striptags | truncate(length=length, end="") | regex_replace(pattern=`\\[[0-9a-z]{1,3}\\]`, rep="") | regex_replace(pattern=`\\s+`, rep=" ") | replace(from="&quot;", to='"') | replace(from="&#39;", to="'") | replace(from="&#x27;", to="'") | replace(from="&#x2F;", to="/") | replace(from="&lt;", to="<") | replace(from="&gt;", to=">") | replace(from="&amp;", to="&") | trim | json_encode | safe }}
+{%- endcomponent search_index.text -%}
+{%- component search_index.record(entry, lang="en") -%}
+{%- if not entry.extra?.noindex and not entry.extra?.source_id and not entry.draft -%}
+{%- set route = entry.path | trim_start(pat="/" ~ lang ~ "/") | trim_start(pat="/") | trim_end(pat="/") -%}
+{%- set title = entry.title or "" -%}
+{%- set summary = entry.description or "" -%}
+{%- set names = entry.extra?.alternative_names or [] -%}
+{#- These indexes have their own visual layouts. Their old Markdown
+    headings do not appear in the DOM and cannot be search destinations. -#}
+{%- set prose = route not in ["articles","news","library","timeline","wiki","datasets","sources"] -%}
+{%- if route == "articles" -%}
+    {%- set labels = load_data(path="data/meridian-reading.json") -%}
+    {%- set names = [title] -%}
+    {%- set title = labels[lang].writing -%}
+    {%- set summary = labels[lang].intro -%}
+{%- elif route == "sources" -%}
+    {%- set labels = load_data(path="data/meridian-sources.json") -%}
+    {%- set title = trans(key="navbarSources", lang=lang) -%}
+    {%- set summary = labels[lang].intro -%}
+{%- elif route == "datasets" -%}
+    {%- set labels = load_data(path="data/meridian-research.json") -%}
+    {%- set summary = labels[lang]?.datasets or labels.en.datasets -%}
+{%- elif route is starting_with(pat="library/") and route | split(pat="/") | length == 2 -%}
+    {%- set book = load_data(path="data/library/" ~ entry.slug ~ "/_meta.json", required=false) or load_data(path="data/library/" ~ entry.slug ~ ".json", required=false) -%}
+    {#- The reader shows its own edition text. Only review introductions
+        and standalone catalogue records display Markdown from the stub. -#}
+    {%- set prose = not book or entry.extra?.review_status -%}
+    {%- set metadata = load_data(path="data/meridian-editions.json") -%}
+    {%- set credit = metadata?[entry.slug]?.credits?[lang] or metadata?[entry.slug]?.credits?.en -%}
+    {%- if book and not prose -%}
+        {#- Keep the short catalogue name searchable alongside the printed edition. -#}
+        {%- if book.titles?[lang] and book.titles[lang] != title and title and title not in names -%}
+            {%- set names = [...names, title] -%}
+        {%- endif -%}
+        {%- set title = book.titles?[lang] or title -%}
+        {%- set summary = book.subtitles?[lang] or book.descriptions?[lang] or summary -%}
+        {%- if credit?.name -%}
+            {%- set names = [...names, credit.name] -%}
+            {%- set summary = credit.name ~ " · " ~ (book.subtitles?[lang] or title) -%}
+        {%- endif -%}
+    {%- endif -%}
+    {%- set catalog = load_data(path="data/library/catalog.json", required=false) -%}
+    {%- if catalog -%}
+        {%- for b in [it for it in catalog.books if it.slug == entry.slug] -%}
+        {%- if b.code %}{% set_global names = [...names, b.code] %}{% endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+{%- endif -%}
+,{"u":{{ entry.path | json_encode | safe }},"t":{{ title | json_encode | safe }}
+{%- if summary %},"d":{{ summary | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | json_encode | safe }}{% endif -%}
+{%- if names %},"a":{{ names | json_encode | safe }}{% endif -%}
+{%- if prose and entry.toc %},"h":[{% for h in entry.toc %}{% if not loop.first %},{% endif %}[{{ h.title | json_encode | safe }},{{ h.id | json_encode | safe }}]{% for c in h.children %},[{{ c.title | json_encode | safe }},{{ c.id | json_encode | safe }}]{% endfor %}{% endfor %}]{% endif -%}
+{%- if lang != "en" and entry.extra?.translation_status == "metadata_only" and entry.content %},"bLang":"en"{% endif -%}
+{%- if prose and entry.content %},"b":{{ <search_index.text html={entry.content} length={1800} /> }}{% endif -%}
+}
+{%- if entry.extra?.faq_groups -%}
+{%- for group in entry.extra?.faq_groups -%}{%- for item in group.items %}
+,{"u":{{ (entry.path ~ "#" ~ item.slug) | json_encode | safe }},"t":{{ item.question | json_encode | safe }},"b":{{ <search_index.text html={item.answer | markdown} length={1200} /> }}}
+{%- endfor -%}{%- endfor -%}
+{%- endif -%}
+{%- endif -%}
+{%- endcomponent search_index.record -%}
+{%- component search_index.walk(path, lang="en", @config) -%}
+{%- set s = get_section(path=path, lang=config.default_language) -%}
+{#- A transparent section contributes its pages to the parent already. -#}
+{%- if not s.transparent -%}
+{{ <search_index.record entry={s} lang /> }}
+{%- for p in s.pages -%}{{ <search_index.record entry={p} lang /> }}{%- endfor -%}
+{%- endif -%}
+{%- for sub in s.subsections -%}{{ <search_index.walk path={sub} lang /> }}{%- endfor -%}
+{%- endcomponent search_index.walk -%}

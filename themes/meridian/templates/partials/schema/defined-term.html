@@ -1,0 +1,58 @@
+<!-- Schema.org DefinedTerm - For Wiki entries -->
+{% set term_set_id = get_url(path="wiki", lang=detected_lang, trailing_slash=true) ~ "#term-set" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  "@id": "{{ current_url | safe }}",
+  "name": {{ page?.title | json_encode | safe }},
+  "description": {{ (page?.description or '') | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | json_encode | safe }},
+  "url": "{{ current_url | safe }}",
+  {% if page?.extra?.alternative_names %}
+  "alternateName": [
+    {% for name in page?.extra?.alternative_names %}
+    {{ name | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | json_encode | safe }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  {% if page?.extra?.same_as %}
+  "sameAs": {{ page?.extra?.same_as | json_encode | safe }},
+  {% endif %}
+  "inDefinedTermSet": {
+    "@type": "DefinedTermSet",
+    "@id": {{ term_set_id | json_encode | safe }},
+    "name": {{ trans(key="navbarWiki", lang=detected_lang) | json_encode | safe }}
+  },
+  {# Some entries carry short names ("aries"), others carry canonical
+     slugs ("age-of-aries") or broad periods with no corresponding page. #}
+  {% set_global _age_urls = [] %}
+  {% for age in page?.extra?.timeline or [] %}
+    {% set _age_path = "timeline/age-of-" ~ (age | trim_start(pat="age-of-")) %}
+    {% if detected_lang in (_routes?[_age_path] or []) %}
+      {% set _age_url = get_url(path=_age_path, lang=detected_lang, trailing_slash=true) %}
+      {% set_global _age_urls = [..._age_urls, _age_url] %}
+    {% endif %}
+  {% endfor %}
+  {% if _age_urls %}
+  "subjectOf": [
+    {% for _age in _age_urls %}
+    {"@type": "WebPage", "url": {{ _age | json_encode | safe }}}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  {% if page?.extra?.see_also %}
+  "relatedLink": [
+    {% for item in page?.extra?.see_also %}
+    {% if item.url %}{{ item.url | json_encode | safe }}{% else %}{% set item_path = item.path | trim_start(pat="/") %}{% set item_href = <i18n_url.content path={item_path} lang={detected_lang} /> %}{{ item_href | json_encode | safe }}{% endif %}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  {% if page?.date %}
+  "datePublished": "{{ page?.date | date(format='%Y-%m-%d') }}",
+  {% endif %}
+  {% if page?.updated %}
+  "dateModified": "{{ page?.updated | date(format='%Y-%m-%d') }}",
+  {% endif %}
+  "inLanguage": {% if detected_lang != "en" and page.extra?.translation_status == "metadata_only" and page.content %}["{{ detected_lang }}", "en"]{% else %}"{{ detected_lang }}"{% endif %}
+}
+</script>

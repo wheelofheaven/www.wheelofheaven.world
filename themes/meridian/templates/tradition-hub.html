@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set catalogue = load_data(path="data/library/catalog.json") %}
+{% set sources = load_data(path="data/sources/by-id.json", required=false) %}
+{% set shelves = {"hebrew": "hebrew-bible", "mesopotamian": "mesopotamian", "islamic": "islamic", "second-temple": "apocrypha"} %}
+{% set shelf = shelves?[page.slug] or "" %}
+{% set tradition = [it for it in catalogue.traditions if it.id == shelf] | first %}
+{% set editions = [it for it in catalogue.books if it.tradition == shelf and it.status in ["complete", "partial"]] %}
+{% set summary = page.extra?.summary or page.description %}
+<article class="tradition-hub" aria-labelledby="page-title">
+    <header class="tradition-hub__intro">
+        <a class="tradition-hub__series" href="{{ <i18n_url.content path="sources/tradition" lang={detected_lang} /> | safe }}">Tradition Hubs</a>
+        <h1 id="page-title">{{ page.title }}</h1>
+        {% if summary %}
+        <p data-ai-summary="true" data-ai-answer="true">{{ summary | markdown(inline=true) | safe }}</p>
+        {% endif %}
+    </header>
+
+    <div class="tradition-hub__layout">
+        <div class="tradition-hub__directory">
+            {% if tradition and editions %}
+            <a class="tradition-hub__shelf" href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}#tradition-{{ shelf }}">
+                <span>{{ trans(key="navbarLibrary", lang=detected_lang) }} · <bdi>{{ editions | length }}</bdi></span>
+                <strong>{{ tradition.name?[detected_lang] or tradition.name.en }} {{ <meridian.arrow /> }}</strong>
+            </a>
+            {% endif %}
+
+            {% if page.toc %}
+            <nav aria-label="In this essay">
+                <details>
+                <summary id="toc-heading">In this essay</summary>
+                <ol>
+                {% for heading in page.toc %}
+                    <li><a href="#{{ heading.id }}">{{ heading.title | striptags | safe }}</a></li>
+                {% endfor %}
+                </ol>
+                </details>
+            </nav>
+            {% endif %}
+        </div>
+        <div class="tradition-hub__content">{{ page.content | safe }}</div>
+        <aside class="tradition-hub__aside" aria-label="Explore this tradition">
+            {% if page.extra?.cited_sources %}
+            <section class="tradition-hub__block">
+                <h2>Cited sources</h2>
+                <ul role="list">
+                {% for slug in page.extra.cited_sources %}
+                    {% set record = sources?.sources?[slug] or false %}
+                    {% set key = "sources/" ~ slug %}
+                    <li>
+                    {% if record and _routes?[key] %}
+                        <a href="{{ <i18n_url.content path={key} lang={detected_lang} /> | safe }}">{{ record.title }}</a>
+                    {% elif record and record?.follow_url %}
+                        <a href="{{ record.follow_url }}" rel="external">{{ record.title }}</a>
+                    {% else %}
+                        {{ record?.title or slug }}
+                    {% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            {% if page.extra?.related_concepts %}
+            <section class="tradition-hub__block">
+                <h2>Related wiki entries</h2>
+                <ul role="list">
+                {% for concept in page.extra.related_concepts %}
+                    {% set key = "wiki/" ~ concept %}
+                    <li>
+                    {% if _routes?[key] %}
+                        <a href="{{ <i18n_url.content path={key} lang={detected_lang} /> | safe }}">{{ concept | replace(from="-", to=" ") | title }}</a>
+                    {% else %}
+                        {{ concept | replace(from="-", to=" ") | title }}
+                    {% endif %}
+                    </li>
+                {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+            {% if page.extra?.motifs %}
+            <section class="tradition-hub__block">
+                <h2>Motifs</h2>
+                <p>{{ page.extra.motifs | join(sep=" · ") | replace(from="_", to=" ") | capitalize }}</p>
+            </section>
+            {% endif %}
+        </aside>
+    </div>
+</article>
+{% endblock content %}

@@ -1,0 +1,71 @@
+<div class="mast__inner m-frame">
+    {{ <meridian.brand lang={detected_lang} /> }}
+    <button type="button" disabled class="m-icon mast__toggle" aria-controls="mast-nav" aria-expanded="false" aria-label="{{ trans(key='navbarToggleMobile', lang=detected_lang) }}">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+            <path d="M2 8h20"/><path d="M2 16h20"/>
+        </svg>
+    </button>
+    <nav class="mast__nav" id="mast-nav" aria-label="{{ trans(key='navbarMainNav', lang=detected_lang) }}">
+        <a class="mast__start mast__phone mast__pill" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}"{% if route == "start" %} aria-current="page"{% endif %}>{{ trans(key="startHereLink", lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
+        <a class="mast__pill" href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}"{% if group == "library" %} aria-current="{% if route == group %}page{% else %}true{% endif %}"{% endif %}>{{ trans(key="navbarLibrary", lang=detected_lang) }}</a>
+        <a class="mast__pill" href="{{ get_url(path='articles',lang=detected_lang,trailing_slash=true) }}"{% if group in ["news", "articles"] %} aria-current="{% if route == 'articles' %}page{% else %}true{% endif %}"{% endif %}>{{ _ui.writing }}</a>
+        <details class="m-drop mast__explore">
+            <summary class="mast__pill"{% if group in ["timeline","map","graph","gallery","topics","read","sources","sheets","ref","datasets","listen","wiki"] %} aria-current="true"{% endif %}>{{ trans(key="navbarGroupExplore", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+            <div class="m-popup mast__atlas">
+                <div>
+                    {{ <meridian.link path="read" suffix="#index" text={_ui.directory} lang={detected_lang} /> }}
+                    {{ <meridian.link path="timeline" text={trans(key="navbarTimeline", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="timeline/chronology" text={trans(key="navbarObservatory", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["timeline/chronology"]} here={route} /> }}
+                    {{ <meridian.link path="map" text={trans(key="navbarMap", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="graph" text={trans(key="navbarGraph", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["graph"]} here={route} /> }}
+                    {{ <meridian.link path="wiki" text={trans(key="navbarWiki", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="topics" text={trans(key="navbarTopics", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="gallery" text={trans(key="footerGallery", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["gallery"]} here={route} /> }}
+                </div>
+                <div>
+                    {{ <meridian.link path="read" text={trans(key="navbarRead", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="listen" text={trans(key="navbarListen", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="ref" text={_ui.passage} lang={detected_lang} english={detected_lang not in _routes["ref"]} here={route} /> }}
+                    {{ <meridian.link path="library/genesis-woh/lenses" text={trans(key="navbarReadLenses", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["library/genesis-woh/lenses"]} here={route} /> }}
+                    {{ <meridian.link path="news" text={trans(key="navbarNews", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="sources" text={trans(key="navbarSources", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                    {{ <meridian.link path="sheets" text={trans(key="librarySourceSheets", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["sheets"]} here={route} /> }}
+                    {{ <meridian.link path="datasets" text={trans(key="navbarDatasets", lang=detected_lang)} lang={detected_lang} english={detected_lang not in _routes["datasets"]} here={route} /> }}
+                </div>
+            </div>
+        </details>
+        <details class="m-drop">
+            <summary class="mast__pill"{% if group in ["about","method","author","contributors","faq","press","contact","forums","contributing"] %} aria-current="true"{% endif %}>{{ trans(key="navbarAbout", lang=detected_lang) }}{{ <meridian.chevron /> }}</summary>
+            <div class="m-popup">
+                {{ <meridian.link path="about" text={_ui.project} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="method" text={trans(key="navbarMethod", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="faq" text={trans(key="navbarFAQ", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="contributors" text={trans(key="footerContributors", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="contributing" text={trans(key="footerContributing", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="forums" text={trans(key="navbarForums", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="press" text={trans(key="footerPress", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+                {{ <meridian.link path="contact" text={trans(key="footerContact", lang=detected_lang)} lang={detected_lang} here={route} /> }}
+            </div>
+        </details>
+        <div class="mast__phone mast__settings">
+            <button type="button" disabled data-toggle-reading-list>{{ trans(key="readingList",lang=detected_lang) }}{{ <meridian.arrow /> }}</button>
+            {{ <meridian.theme lang={detected_lang} /> }}
+        </div>
+    </nav>
+    <div class="mast__tools">
+        {% if _reader_tools %}{% include "partials/reader-fab.html" %}{% endif %}
+        <button type="button" disabled class="m-icon navbar__search-btn" data-search-toggle aria-label="{{ trans(key='navbarSearchSite',lang=detected_lang) }}" aria-haspopup="dialog" title="{{ trans(key='navbarSearch',lang=detected_lang) }} (/)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button type="button" disabled data-toggle-reading-list aria-label="{{ trans(key='openReadingList',lang=detected_lang) }}" title="{{ trans(key='readingList',lang=detected_lang) }}" class="m-icon mast__bookmarks mast__desktop">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg>
+            <span class="nav-badge" aria-hidden="true" data-continue-badge></span>
+        </button>
+        {{ <meridian.theme lang={detected_lang} /> }}
+        {{ <meridian.languages path={route} available={_equiv} lang={detected_lang} /> }}
+        <a class="m-button mast__pill mast__desktop" href="{{ get_url(path='start',lang=detected_lang,trailing_slash=true) }}"{% if route == "start" %} aria-current="page"{% endif %}>{{ _ui.start }}{{ <meridian.arrow /> }}</a>
+    </div>
+</div>
+<div class="navbar__search">
+    <input type="search" class="navbar__search-input" id="site-search-input" tabindex="-1" autocomplete="off" aria-label="{{ trans(key='navbarSearchSite',lang=detected_lang) }}" placeholder="{{ trans(key='navbarSearchPlaceholder',lang=detected_lang) }}">
+</div>

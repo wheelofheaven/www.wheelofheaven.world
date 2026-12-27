@@ -1,0 +1,66 @@
+// Notices take their natural height above the sticky masthead. No JS
+// measurements or offsets are needed when text wraps or a notice closes.
+.notification-card {
+  container: notice / inline-size;
+  overflow-wrap: anywhere;
+  background: var(--band);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-size: .98rem;
+  line-height: 1.25;
+  &__inner {
+    width: var(--frame);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1rem;
+    min-height: 2.8rem;
+  }
+  &__text { margin: 0; padding-block: .65rem; font-size: inherit; line-height: inherit; }
+  &__actions { display: flex; align-items: center; gap: .8rem; }
+  &__icon svg, &__dismiss svg { width: 1.1rem; height: 1.1rem; }
+  &__link, &__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-underline-offset: .16em;
+    text-decoration: underline;
+    color: inherit;
+  }
+  &__link:hover, &__cta:hover { text-decoration: none; }
+  &__dismiss {
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+  }
+  &__dismiss:hover { background: var(--color-hover); }
+  @media (max-width: 40rem) {
+    font-size: .9rem;
+    &__inner { justify-content: space-between; gap: .6rem; }
+    &__icon { display: none; }
+    &__actions { min-width: 35%; gap: .25rem; justify-content: flex-end; }
+  }
+}
+// Container queries use the reader’s chosen text size. Keep the
+// dismissal separate from the link even when browser text is doubled.
+@container notice (max-width: 21rem) {
+  .notification-card {
+    &__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .1rem .55rem;
+      padding-block: .52rem;
+    }
+    &__text { padding: 0; }
+    &__actions { display: contents; }
+    &__icon { display: none; }
+    &__link, &__cta { grid-column: 1; justify-self: start; text-align: start; }
+    &__dismiss { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  }
+}
+html:not(.js) .notification-card__dismiss { display: none; }
+@media print { .notification-stack { display: none; } }

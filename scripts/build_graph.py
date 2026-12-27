@@ -7,7 +7,7 @@ data/graph/topics.json and one generated stub per topic under content/topics/
 
   nodes   every English page in wiki/, articles/, timeline/, news/, library/ and
           datasets/; every topic in data/graph/topics.toml; every core claim record
-          (when the core repository sits beside www, see --core); every source in
+          (set WOH_CORE_DIR or pass --core if it is outside ../core); every source in
           data/sources.json that a page cites.
   links   body links between pages (<wiki>, <library>/<libref> and
           markdown links), see_also, page → topic (topic `match` terms against the
@@ -20,7 +20,7 @@ data/graph/topics.json and one generated stub per topic under content/topics/
 Each node: id, kind, label, url, meta, desc, aliases. Each link: [source, target,
 type]. At the end it runs scripts/layout_graph.mjs (Node), which works out every
 position and writes static/graph/view.json and detail.json: what the renderer
-(themes/bifrost/static/js/knowledge-graph.js) draws, so the browser lays out
+(themes/meridian/static/js/knowledge-graph.js) draws, so the browser lays out
 nothing. All three files are committed, since the Cloudflare build runs Zola only.
 
 Run: `mise run graph` (or python3 scripts/build_graph.py [--core ../core]).
@@ -34,6 +34,7 @@ import argparse
 import collections
 import math
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -103,7 +104,7 @@ LINK_PATTERNS = [
 
 
 def read_page(path: Path) -> tuple[dict, str] | None:
-    m = FRONT.match(path.read_text(encoding="utf-8"))
+    m = FRONT.match(path.read_text(encoding="utf-8-sig").lstrip())
     if not m:
         return None
     try:
@@ -281,7 +282,18 @@ def localize_index(index: dict, lang: str) -> dict:
     return out
 
 
+def generated_topic(path: Path) -> bool:
+    page = read_page(path)
+    return bool(page and page[0].get("extra", {}).get("generated") is True)
+
+
+def check_topic_target(path: Path) -> None:
+    if path.exists() and not generated_topic(path):
+        raise ValueError(f"Cannot replace an authored topic with a generated page: {path}")
+
+
 def write_index_stub(dirpath: Path, title: str, description: str) -> None:
+    check_topic_target(dirpath / "_index.md")
     desc = description.replace('"', '\\"')
     (dirpath / "_index.md").write_text(
         "+++\n"
@@ -302,6 +314,7 @@ def write_topic_pages(index: dict, base: Path = TOPIC_PAGES) -> None:
     base.mkdir(parents=True, exist_ok=True)
     keep = set()
     for weight, (slug, t) in enumerate(index["topics"].items(), start=1):
+        check_topic_target(base / f"{slug}.md")
         keep.add(f"{slug}.md")
         desc = t["description"].replace('"', '\\"')
         (base / f"{slug}.md").write_text(
@@ -317,11 +330,30 @@ def write_topic_pages(index: dict, base: Path = TOPIC_PAGES) -> None:
             encoding="utf-8",
         )
     for stale in base.glob("*.md"):
-        if stale.name != "_index.md" and stale.name not in keep:
+        if stale.name != "_index.md" and stale.name not in keep and generated_topic(stale):
             stale.unlink()
 
 
-def build(core_dir: Path | None) -> dict:
+def load_claims(core_dir: Path) -> list[tuple[dict, dict]]:
+    """Require a complete core checkout before replacing any published data."""
+    model = core_dir / "model"
+    catalog = model / "catalog.json"
+    if not catalog.is_file():
+        raise ValueError(f"Missing {catalog}. Set WOH_CORE_DIR or pass --core to the core checkout.")
+    claims = json.loads(catalog.read_bytes()).get("claims")
+    if not claims:
+        raise ValueError(f"No claims in {catalog}. Check the core checkout.")
+    records = []
+    for claim in claims:
+        path = model / claim["record"]
+        if not path.is_file():
+            raise ValueError(f"Missing core claim record {path}. Check the core checkout.")
+        records.append((claim, json.loads(path.read_bytes())))
+    return records
+
+
+def build(core_dir: Path) -> dict:
+    claims = load_claims(core_dir)
     topics = load_topics()
     catalog = json.loads((DATA / "library" / "catalog.json").read_text(encoding="utf-8"))
     books = {b["slug"]: b for b in catalog["books"]}
@@ -474,27 +506,21 @@ def build(core_dir: Path | None) -> dict:
                 links.append((src, pid("library", slug), "quotes"))
 
     # ---- core claims ------------------------------------------------------------
-    if core_dir and (core_dir / "model" / "catalog.json").exists():
-        catalog_c = json.loads((core_dir / "model" / "catalog.json").read_text(encoding="utf-8"))
-        for c in catalog_c["claims"]:
-            rec_path = core_dir / "model" / c["record"]
-            rec = json.loads(rec_path.read_text(encoding="utf-8")) if rec_path.exists() else {}
-            node_id = f"claim:{c['id']}"
-            label = rec.get("public_label", "")
-            nodes[node_id] = {
-                "id": node_id,
-                "kind": "claim",
-                "label": c["title"],
-                "url": CORE_URL.format(c["id"]),
-                "meta": " · ".join(x for x in [c["id"], c.get("claim_kind", ""), label] if x),
-                "desc": first_sentence(rec.get("statement", ""), 260),
-            }
-            if label:
-                nodes[node_id]["claim"] = label
-            for dep in rec.get("dependencies", []) or []:
-                links.append((node_id, f"claim:{dep}", "depends_on"))
-    else:
-        print("  core repository not found — claims left out (pass --core)", file=sys.stderr)
+    for c, rec in claims:
+        node_id = f"claim:{c['id']}"
+        label = rec.get("public_label", "")
+        nodes[node_id] = {
+            "id": node_id,
+            "kind": "claim",
+            "label": c["title"],
+            "url": CORE_URL.format(c["id"]),
+            "meta": " · ".join(x for x in [c["id"], c.get("claim_kind", ""), label] if x),
+            "desc": first_sentence(rec.get("statement", ""), 260),
+        }
+        if label:
+            nodes[node_id]["claim"] = label
+        for dep in rec.get("dependencies", []) or []:
+            links.append((node_id, f"claim:{dep}", "depends_on"))
 
     # ---- sources ----------------------------------------------------------------
     source_topics: dict[str, list] = collections.defaultdict(list)
@@ -576,24 +602,36 @@ def build(core_dir: Path | None) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--core", type=Path, default=ROOT.parent / "core", help="path to the core repository")
+    ap.add_argument("--core", type=Path, default=os.environ.get("WOH_CORE_DIR") or ROOT.parent / "core",
+                    help="path to the core repository (defaults to WOH_CORE_DIR or ../core)")
+    ap.add_argument("--check-core", action="store_true", help="verify the claim catalogue and records without generating files")
+    ap.add_argument("--keep-stubs", action="store_true", help="refresh data without rewriting the content submodule")
     args = ap.parse_args()
-    graph = build(args.core if args.core.exists() else None)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
+    try:
+        if args.check_core:
+            load_claims(args.core)
+            return
+        graph = build(args.core)
+    except ValueError as error:
+        ap.error(str(error))
     node = shutil.which("node")
     if not node:
         sys.exit("node not found: view.json and detail.json would no longer match graph.json. Run via `mise run graph`.")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
     subprocess.run([node, str(ROOT / "scripts" / "layout_graph.mjs")], check=True)
     TOPICS_OUT.write_text(json.dumps(TOPIC_INDEX, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    write_topic_pages(TOPIC_INDEX)
+    if not args.keep_stubs:
+        write_topic_pages(TOPIC_INDEX)
     for lang in LANGS:
         if not (TOPIC_I18N / f"{lang}.toml").exists():
             continue
         loc = localize_index(TOPIC_INDEX, lang)
         (DATA / "graph" / f"topics.{lang}.json").write_text(
             json.dumps(loc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        if args.keep_stubs:
+            continue
         base = CONTENT / lang / "topics"
         write_topic_pages(loc, base)
         idx = loc.get("index") or {}

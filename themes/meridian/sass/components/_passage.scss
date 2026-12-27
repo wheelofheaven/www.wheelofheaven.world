@@ -1,0 +1,270 @@
+// Passages: the /ref/ passage page, the connections list (shared by the
+// page and the reader's panel), and the reader's connections marker.
+// JS: passage-refs.js, library-connections.js, ref-page.js.
+@use "../abstracts/variables" as vars;
+@use "../abstracts/mixins" as mix;
+@use "../base/typography" as typo;
+
+// ---------------------------------------------------------------------------
+// Reader marker: a quiet node icon + count after the translated line.
+// ---------------------------------------------------------------------------
+.library-book__connections-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    margin-inline-start: vars.$spacing-2xs;
+    padding: vars.$spacing-2xs 0.3em;
+    margin-block: calc(-1 * #{vars.$spacing-2xs});
+    background: transparent;
+    border: 0;
+    border-radius: vars.$border-radius-xs;
+    color: color-mix(in srgb, currentColor 60%, transparent);
+    font-family: typo.$font-family-mono;
+    font-size: 0.72em;
+    line-height: 1;
+    vertical-align: baseline;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color vars.$transition-base ease, background-color vars.$transition-base ease;
+
+    svg { display: block; }
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+        color: var(--color-accent-primary);
+        background: color-mix(in srgb, var(--color-accent-primary) 10%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Connections list.
+// ---------------------------------------------------------------------------
+.passage-connections {
+    &__group + &__group { margin-top: vars.$spacing-lg; }
+
+    &__heading {
+        display: flex;
+        align-items: baseline;
+        gap: vars.$spacing-xs;
+        margin: 0 0 vars.$spacing-xs;
+        font-family: typo.$font-family-mono;
+        font-size: 0.7rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+
+    &__count { opacity: 0.7; }
+
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: vars.$spacing-2xs;
+
+        > li { margin: 0; }
+    }
+
+    &__ref,
+    &__page {
+        display: inline-flex;
+        align-items: baseline;
+        gap: vars.$spacing-xs;
+        color: var(--color-text);
+        text-decoration: none;
+        line-height: 1.45;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-accent-primary);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+    }
+
+    &__kind {
+        flex: 0 0 auto;
+        font-family: typo.$font-family-mono;
+        font-size: 0.66rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+    }
+
+    &__parallel {
+        padding: vars.$spacing-sm 0;
+        border-top: 1px solid var(--color-border);
+
+        &:first-child { border-top: 0; padding-top: 0; }
+    }
+
+    &__parallel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: vars.$spacing-xs;
+    }
+
+    &__status {
+        font-size: 0.72rem;
+        font-style: italic;
+        color: var(--color-text-muted);
+    }
+
+    &__parallel-title {
+        margin-top: vars.$spacing-2xs;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    &__text {
+        margin-top: vars.$spacing-2xs;
+        font-size: 0.92em;
+        line-height: 1.55;
+        color: var(--color-text-muted);
+
+        p { margin: 0 0 vars.$spacing-xs; }
+        p:last-child { margin-bottom: 0; }
+    }
+
+    &__refs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: vars.$spacing-2xs vars.$spacing-md;
+        margin-top: vars.$spacing-xs;
+        font-size: 0.92em;
+    }
+
+    // The reader's floating panel: right-hand sheet on wide screens,
+    // bottom sheet on phones.
+    &--panel {
+        position: fixed;
+        z-index: vars.$z-modal;
+        right: vars.$spacing-md;
+        top: 5rem;
+        width: min(26rem, calc(100vw - 2rem));
+        max-height: calc(100vh - 7rem);
+        max-height: calc(100dvh - 7rem);
+        display: flex;
+        flex-direction: column;
+        @include mix.chrome-glass(vars.$border-radius-xl, var(--color-menu-bg));
+        color: var(--color-text);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+
+        &[hidden] { display: none; }
+
+        @media (max-width: 640px) {
+            left: vars.$spacing-xs;
+            right: vars.$spacing-xs;
+            top: auto;
+            bottom: vars.$spacing-xs;
+            width: auto;
+            max-height: 70vh;
+            max-height: 70dvh;
+        }
+    }
+
+    &__header {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: vars.$spacing-xs;
+        padding: 0.65rem 0.9rem 0.55rem 1rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    &__title {
+        font-size: 0.86rem;
+        font-weight: 600;
+    }
+
+    &__ref-id {
+        font-family: typo.$font-family-mono;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        color: var(--color-text-muted);
+    }
+
+    &__close {
+        width: 1.6rem;
+        height: 1.6rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        border-radius: vars.$border-radius-full;
+        color: var(--color-text-muted);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--color-background-secondary);
+            color: var(--color-text);
+        }
+    }
+
+    &__body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 0.9rem 1.1rem 1.1rem;
+        font-size: 0.92rem;
+        scrollbar-width: thin;
+    }
+
+    &__footer {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: vars.$spacing-sm;
+        padding: 0.55rem 1rem 0.65rem;
+        border-top: 1px solid var(--color-border);
+        font-size: 0.85rem;
+    }
+
+    &__open {
+        color: var(--color-accent-primary);
+        text-decoration: none;
+
+        &:hover { text-decoration: underline; }
+    }
+
+    &__copy {
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: vars.$border-radius-full;
+        padding: 0.2rem 0.7rem;
+        color: var(--color-text);
+        font: inherit;
+        cursor: pointer;
+
+        &:hover { border-color: var(--color-accent-primary); }
+    }
+}
+
+// Library page header: the way in to /sheets/ (templates/library-section.html).
+.wiki-header__sheets {
+    font-family: typo.$font-family-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible { color: var(--color-accent-primary); }
+}
+
+.wiki-header__left:has(.wiki-header__sheets) { flex-wrap: wrap; }

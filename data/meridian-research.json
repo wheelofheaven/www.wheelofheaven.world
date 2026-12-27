@@ -1,0 +1,120 @@
+{
+  "en": {
+    "topics": "Find a topic",
+    "members": "Find a title or keyword",
+    "contents": "On this page",
+    "summaries": "Show summaries",
+    "connections": "Connected topics and pages",
+    "datasets": "Download research data, from comparisons of ancient texts to the links between pages. Each collection includes its sources, file formats and terms of use.",
+    "groups": [
+      {
+        "id": "mythology",
+        "name": "Comparative mythology",
+        "entries": [
+          "flood-myths",
+          "divine-council-index",
+          "myth-index",
+          "theomachy-crossrefs"
+        ]
+      },
+      {
+        "id": "traditions",
+        "name": "Chronology and traditions",
+        "entries": [
+          "antediluvian-chronologies",
+          "world-ages",
+          "prophets-and-religions"
+        ]
+      },
+      {
+        "id": "folklore",
+        "name": "Folklore",
+        "entries": [
+          "aarne-1910-tale-types",
+          "grimm-khm-index"
+        ]
+      },
+      {
+        "id": "corpus",
+        "name": "Texts and connections",
+        "entries": [
+          "woh-parallel-corpus",
+          "content-graph"
+        ]
+      }
+    ],
+    "results": "Results"
+  },
+  "de": {
+    "topics": "Thema suchen",
+    "members": "Titel oder Stichwort suchen",
+    "contents": "Auf dieser Seite",
+    "summaries": "Zusammenfassungen anzeigen",
+    "connections": "Verwandte Themen und Seiten",
+    "results": "Ergebnisse"
+  },
+  "es": {
+    "topics": "Buscar un tema",
+    "members": "Buscar por título o palabra clave",
+    "contents": "En esta página",
+    "summaries": "Mostrar resúmenes",
+    "connections": "Temas y páginas relacionados",
+    "results": "Resultados"
+  },
+  "fr": {
+    "topics": "Rechercher un sujet",
+    "members": "Rechercher un titre ou un mot-clé",
+    "contents": "Sur cette page",
+    "summaries": "Afficher les résumés",
+    "connections": "Sujets et pages liés",
+    "results": "Résultats"
+  },
+  "he": {
+    "topics": "חיפוש נושא",
+    "members": "חיפוש כותרת או מילת מפתח",
+    "contents": "בעמוד זה",
+    "summaries": "הצגת תקצירים",
+    "connections": "נושאים ודפים קשורים",
+    "results": "תוצאות"
+  },
+  "ja": {
+    "topics": "トピックを検索",
+    "members": "タイトルやキーワードで検索",
+    "contents": "このページの内容",
+    "summaries": "概要を表示",
+    "connections": "関連トピックとページ",
+    "results": "検索結果"
+  },
+  "ko": {
+    "topics": "주제 검색",
+    "members": "제목 또는 키워드 검색",
+    "contents": "이 페이지의 내용",
+    "summaries": "요약 보기",
+    "connections": "관련 주제와 페이지",
+    "results": "검색 결과"
+  },
+  "ru": {
+    "topics": "Найти тему",
+    "members": "Поиск по названию или ключевому слову",
+    "contents": "На этой странице",
+    "summaries": "Показать краткие описания",
+    "connections": "Связанные темы и страницы",
+    "results": "Результаты"
+  },
+  "zh": {
+    "topics": "搜索主题",
+    "members": "搜索标题或关键词",
+    "contents": "本页目录",
+    "summaries": "显示摘要",
+    "connections": "相关主题和页面",
+    "results": "搜索结果"
+  },
+  "zh-Hant": {
+    "topics": "搜尋主題",
+    "members": "搜尋標題或關鍵字",
+    "contents": "本頁目錄",
+    "summaries": "顯示摘要",
+    "connections": "相關主題與頁面",
+    "results": "搜尋結果"
+  }
+}

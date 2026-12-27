@@ -1,0 +1,28 @@
+{# Wiki cross-link component.
+
+   Paired-tag form, body is the visible label:
+       {% <wiki slug="elohim"> %}Elohim{% </wiki> %}
+       {% <wiki slug="elohim"> %}the Elohim{% </wiki> %}
+
+   Renders an in-corpus link to /wiki/<slug>/ with the .wikilink class
+   so canon-internal links are visually distinct from outbound links.
+   The link is language-aware — resolves to /<lang>/wiki/<slug>/ for
+   translated pages.
+
+   Use this instead of writing markdown links by hand:
+     bad:  [Elohim](/wiki/elohim/)
+     good: {% <wiki slug="elohim"> %}Elohim{% </wiki> %}
+
+   The component form keeps the path centralised — if /wiki/ ever moves
+   or gets renamed, every reference still resolves. #}
+{% component wiki(slug) -%}
+{%- set lang = <page_lang /> -%}
+{%- set _slug = slug | trim -%}
+{%- set _label = body | trim -%}
+{#- A label such as "2. Könige 1" would start a numbered list in Markdown
+    (German writes book numbers with a full stop): escape that full stop. -#}
+{%- set _label = _label | regex_replace(pattern=`^(\\d+)\\. `, rep=`${1}\\. `) -%}
+
+{%- set _href = <i18n_url.content path={"wiki/" ~ _slug} lang /> -%}
+<a class="wikilink" href="{{ _href | safe }}">{{ _label | markdown(inline=true) | safe }}</a>
+{%- endcomponent wiki %}

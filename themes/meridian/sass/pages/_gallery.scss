@@ -1,0 +1,205 @@
+// Gallery viewer (shared with the full-resolution prints).
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+
+.gallery {
+    // ---- Lightbox ----
+    &__lightbox {
+        --viewer-button: clamp(44px, 2.75rem, 56px);
+        --viewer-edge: min(1rem, 20px);
+        --viewer-clearance: calc(var(--viewer-button) + var(--viewer-edge) + .5rem);
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--viewer-clearance);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+
+        &.is-open { opacity: 1; }
+        &[hidden] { display: none; }
+
+        @media (max-width: 640px) {
+            padding-inline: min(.75rem, 16px);
+            padding-block-start: calc(var(--viewer-clearance) + env(safe-area-inset-top, 0px));
+            padding-block-end: calc(var(--viewer-clearance) + env(safe-area-inset-bottom, 0px));
+        }
+    }
+
+    &__lightbox-scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    &__lightbox-panel {
+        position: relative;
+        z-index: 1;
+        width: min(72rem, 100%);
+        max-height: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+    }
+
+    // Close, previous, next: at the edges of the screen, so they stay put
+    // while the images change size. On phones the arrows sit at the bottom.
+    &__lightbox-close,
+    &__lightbox-step {
+        position: absolute;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--viewer-button);
+        height: var(--viewer-button);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 50%;
+        background: rgba(20, 20, 24, 0.72);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &:hover { background: rgba(60, 60, 68, 0.9); border-color: rgba(255, 255, 255, 0.45); }
+        &:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    }
+
+    &__lightbox-close {
+        top: calc(var(--viewer-edge) + env(safe-area-inset-top, 0px));
+        inset-inline-end: var(--viewer-edge);
+    }
+
+    &__lightbox-step {
+        top: calc(50% - var(--viewer-button) / 2);
+
+        &--previous { inset-inline-start: var(--viewer-edge); }
+        &--next { inset-inline-end: var(--viewer-edge); }
+        html[dir="rtl"] & svg { transform: scaleX(-1); }
+
+        @media (max-width: 640px) {
+            top: auto;
+            bottom: calc(var(--viewer-edge) + env(safe-area-inset-bottom, 0px));
+
+            &--previous { inset-inline-start: calc(50% - var(--viewer-button) - .5rem); }
+            &--next { inset-inline-end: calc(50% - var(--viewer-button) - .5rem); }
+        }
+    }
+
+    &__lightbox-count {
+        position: absolute;
+        top: calc(var(--viewer-edge) + env(safe-area-inset-top, 0px));
+        inset-inline-start: var(--viewer-edge);
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        height: var(--viewer-button);
+        max-width: calc(100% - var(--viewer-button) - 3 * var(--viewer-edge));
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        color: rgba(255, 255, 255, 0.8);
+        font-family: var(--font-family-tech, monospace);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__lightbox-figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        flex: none;
+    }
+
+    &__lightbox-picture {
+        display: flex;
+        min-height: 0;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        border-radius: v.$border-radius-lg;
+        overflow: hidden;
+
+        &.is-film img { aspect-ratio: auto 16 / 9; }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto 2 / 1;
+            max-height: max(8rem, calc(100vh - 14rem));
+            max-height: max(8rem, calc(100dvh - 14rem));
+            margin: 0 auto;
+            border-radius: v.$border-radius-lg;
+            object-fit: contain;
+        }
+    }
+
+    &__lightbox.is-loading &__lightbox-picture img { opacity: 0; }
+
+    &__lightbox-meta {
+        padding: .875rem .4rem .45rem;
+        text-align: center;
+    }
+
+    &__lightbox-caption {
+        margin: 0 0 0.5rem;
+        color: rgba(255, 255, 255, 0.92); // on the dark scrim in both themes
+        font-size: 0.9375rem;
+        line-height: 1.5;
+
+        &[hidden] { display: none; }
+    }
+
+    &__lightbox-used {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.4rem 0.6rem;
+        font-size: 1rem;
+    }
+
+    &__lightbox-used-label {
+        font-family: var(--font-family-tech, monospace);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    &__lightbox-used-links {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        min-width: 0;
+        gap: 0.4rem 0.75rem;
+
+        a {
+            min-width: 0;
+            min-height: 1.5rem;
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.4);
+            text-underline-offset: 0.2em;
+        }
+        a:hover { text-decoration-color: currentColor; }
+        a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery__lightbox,
+    .gallery__lightbox-close, .gallery__lightbox-step { transition: none; }
+}
+
+// Lock scroll while the lightbox is open.
+html:has(body.gallery-lightbox-open),
+body.gallery-lightbox-open {
+    overflow: hidden;
+}

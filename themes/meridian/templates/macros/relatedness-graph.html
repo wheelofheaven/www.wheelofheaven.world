@@ -1,0 +1,87 @@
+{# Relatedness mini-graph (Decision 15, G3 — see the wheelofheaven repo
+   .claude/plans/strategy-distribution-2026.md §"The graph / relatedness
+   surface").
+
+   A scoped view of the content graph: the current entry at the centre, the
+   entries it links to around it, and one further ring of context — the
+   neighbours' own neighbours — drawn small and unlabelled. Reading the shape
+   should tell you something about where the entry sits: a dense mesh means a
+   tightly-bound cluster, a sparse fan means a bridging entry.
+
+   Geometry is precomputed. The positions come from a force simulation
+   (scripts/build_relatedness_layout.py -> data/relatedness.json), because
+   Tera has neither mutable float loops nor trigonometry. What lands here is
+   already drawable: line segments and points in viewBox coordinates, so this
+   component only loops and emits SVG. An earlier version laid the neighbours on a
+   fixed coordinate ring, which always read as a star however the edges were
+   drawn, and found its edges by scanning whole sections at render time.
+
+   Accessibility: the figure is decorative and aria-hidden — the see_also list
+   below it is the semantic, crawlable backbone — so first-ring links are
+   pulled from the tab order. The "full graph" link is deliberately outside
+   the figure so it stays reachable.
+
+   Positions are language-independent, so translations share one layout; keys
+   are canonical ("wiki/eden") with any locale prefix stripped. #}
+
+{% component relatedness_graph.neighborhood(title, see_also, lang, page_path) %}
+{% set RG_LOCALES = ["de", "es", "fr", "he", "ja", "ko", "ru", "zh", "zh-Hant"] %}
+
+{# Canonical key for this page, e.g. "/de/wiki/eden/" -> "wiki/eden". #}
+{% set rg_key = page_path | trim_start(pat="/") | trim_end(pat="/") %}
+{% set rg_parts = rg_key | split(pat="/") %}
+{% if rg_parts | length > 1 and rg_parts[0] in RG_LOCALES %}
+    {% set rg_key = rg_parts[1:] | join(sep="/") %}
+{% endif %}
+
+{% set rg_all = load_data(path="data/relatedness.json", required=false) %}
+{% set rg = rg_all[rg_key] or false %}
+
+{% if rg %}
+{% set rg_map_url = <i18n_url.content path='graph' lang={lang} /> ~ '#node=/' ~ rg_key ~ '/' %}
+<div class="relatedness-graph">
+<figure class="relatedness-graph__figure" aria-hidden="true">
+  <svg class="relatedness-graph__svg" viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+    <g class="relatedness-graph__edges">
+      {% for e in rg.e %}
+      <line class="relatedness-graph__edge relatedness-graph__edge--{% if e[4] == 0 %}spoke{% elif e[4] == 1 %}chord{% else %}outer{% endif %}"
+            x1="{{ e[0] }}" y1="{{ e[1] }}" x2="{{ e[2] }}" y2="{{ e[3] }}"></line>
+      {% endfor %}
+    </g>
+    <g class="relatedness-graph__context">
+      {% for p in rg.s %}
+      <circle class="relatedness-graph__dot relatedness-graph__dot--context" cx="{{ p[0] }}" cy="{{ p[1] }}" r="2.6"></circle>
+      {% endfor %}
+    </g>
+    <g class="relatedness-graph__nodes">
+      {% for item in see_also %}
+      {% set nkey = (item.path or "") | trim_start(pat="/") | trim_end(pat="/") %}
+      {% set nparts = nkey | split(pat="/") %}
+      {% if nparts | length > 1 and nparts[0] in RG_LOCALES %}{% set nkey = nparts[1:] | join(sep="/") %}{% endif %}
+      {% set pos = rg.n?[nkey] or false %}
+      {% if pos %}
+      {% if item.url %}{% set href = item.url %}{% else %}{% set item_path = item.path | trim_start(pat="/") %}{% set href = <i18n_url.content path={item_path} lang /> %}{% endif %}
+      <a class="relatedness-graph__node" href="{{ href | escape_xml | safe }}" tabindex="-1">
+        <title>{{ item.title }}</title>
+        <circle class="relatedness-graph__dot" cx="{{ pos[0] }}" cy="{{ pos[1] }}" r="6"></circle>
+        {# Label above the node in the upper half of the frame, below it in the
+           lower half, so labels lean away from the crowded middle. #}
+        <text class="relatedness-graph__label" text-anchor="middle"
+              x="{{ pos[0] }}" y="{% if pos[1] < 170 %}{{ pos[1] - 12 }}{% else %}{{ pos[1] + 17 }}{% endif %}">{{ item.title | truncate(length=20, end="…") }}</text>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </g>
+    <g class="relatedness-graph__center">
+      <circle class="relatedness-graph__dot relatedness-graph__dot--center" cx="{{ rg.c?[0] }}" cy="{{ rg.c?[1] }}" r="11"></circle>
+      <text class="relatedness-graph__label relatedness-graph__label--center" text-anchor="middle"
+            x="{{ rg.c?[0] }}" y="{{ rg.c?[1] + 24 }}">{{ title | truncate(length=26, end="…") }}</text>
+    </g>
+  </svg>
+</figure>
+<a class="relatedness-graph__full" href="{{ rg_map_url | escape_xml | safe }}">
+  {{ trans(key="seeAlsoFullGraph", lang=lang) }}<span class="relatedness-graph__full-arrow" aria-hidden="true">&rarr;</span>
+</a>
+</div>
+{% endif %}
+{% endcomponent relatedness_graph.neighborhood %}

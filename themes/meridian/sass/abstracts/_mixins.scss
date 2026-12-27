@@ -1,0 +1,142 @@
+// Mixins
+//
+// A mixin is a reusable block of styles that can include logic (like conditions or loops)
+// and output one or more declarations.
+
+// Focus ring mixin - consistent focus indicator
+@mixin focus-ring($offset: 2px, $color: var(--color-focus)) {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+}
+
+// Focus visible mixin - only shows for keyboard navigation
+@mixin focus-visible($offset: 2px, $color: var(--color-focus)) {
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        @include focus-ring($offset, $color);
+    }
+}
+
+// Focus ring with background highlight (for subtle elements)
+@mixin focus-ring-highlight($color: var(--color-focus)) {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+    background-color: var(--color-hover);
+}
+
+// Center element absolutely (unused)
+@mixin center-absolute {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+// Responsive font-size with clamp (unused)
+@mixin fluid-type($min, $max) {
+    font-size: clamp(#{$min}px, 2vw, #{$max}px);
+}
+
+// Wide prose tables: below tablet width the table scrolls inside its own
+// container instead of clipping at the viewport edge (the page itself
+// never scrolls horizontally, so clipped columns would be unreachable).
+@mixin mobile-table-scroll($breakpoint: 768px) {
+    @media (max-width: $breakpoint) {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+// ---- Document gutter -------------------------------------------------
+//
+// `--doc-gutter` is the horizontal inset shared by every section of a
+// document page: the page header, the lede, the body, See also, External
+// links, References, Notes, Read Next, Cite this page and the edit footer.
+// Each of those pads (or margins) to this one value, so their left and
+// right edges line up no matter which template renders them and no matter
+// which breakpoint is active.
+//
+// Two layout families use it:
+//
+//   * Full-width column pages (wiki, timeline) inset their sections from
+//     the column edge — they @include doc-gutter and get the ramp below.
+//   * Centred fixed-width pages (articles, dispatches) get their gutter
+//     from the container's max-width padding instead, so their sections
+//     are flush and they declare `--doc-gutter: 0`.
+//
+// Shared blocks that can land in either family (.related-content, .cite)
+// read `var(--doc-gutter, 0)` and are correct in both. A region that
+// supplies its own padding — a sidebar panel, a card — resets the token to
+// 0 so nested shared blocks don't inset twice.
+@mixin doc-gutter($desktop: 2rem, $tablet: 1.25rem, $mobile: 1rem,
+                  $tablet-at: 900px, $mobile-at: 768px) {
+    --doc-gutter: #{$desktop};
+
+    @media (max-width: $tablet-at) {
+        --doc-gutter: #{$tablet};
+    }
+
+    @media (max-width: $mobile-at) {
+        --doc-gutter: #{$mobile};
+    }
+}
+
+// Media query shortcut (unused)
+@mixin respond($breakpoint) {
+    @if $breakpoint == sm {
+        @media (max-width: 640px) {
+            @content;
+        }
+    } @else if $breakpoint == md {
+        @media (max-width: 768px) {
+            @content;
+        }
+    }
+}
+
+
+// Chrome glass — the navbar's exact recipe, for floating chrome that should
+// read as the same surface (see layout/_navbar.scss).
+//
+// Three details make a surface match rather than merely resemble:
+//
+//   * `--color-navbar-bg` (~10% alpha), NOT `--color-card-bg`, which is
+//     opaque and hides the blur entirely. A panel can declare
+//     backdrop-filter and still look like a flat card for exactly this
+//     reason.
+//   * blur(12px), no saturate().
+//   * painted on a ::before, so children keep their own stacking context and
+//     the token picks up the reduced-transparency and no-backdrop-filter
+//     fallbacks defined in themes/_init.scss.
+//
+// Requires a transform-free ancestor chain: WebKit silently refuses to paint
+// backdrop-filter anywhere below a transformed element.
+// The caller must establish a positioned, stacking context of its own (these
+// surfaces are all `position: absolute` already). The mixin deliberately does
+// NOT set `position`: Sass emits included declarations after the ones written
+// above the @include, so a `position: relative` here silently overrode the
+// call site's `position: absolute`.
+@mixin chrome-glass($radius: 0.5rem, $surface: var(--color-navbar-bg)) {
+    border-radius: $radius;
+    border: 1px solid var(--color-border);
+    background: none;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: $surface;
+        // A shorthand would be tidier, but background-image has to be cleared
+        // explicitly: this mixin sometimes overrides a rule that painted a
+        // gradient on the same pseudo-element.
+        background-image: none;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: -1;
+    }
+}

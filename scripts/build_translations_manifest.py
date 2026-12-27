@@ -31,6 +31,10 @@ Canonical-path normalization:
   - content/wiki/_index.md            -> "wiki"
   - content/_index.md                 -> "_root"           (special sentinel)
 
+Only documents rendered as web pages are listed. Frontmatter `path` and
+`slug` take precedence over filenames. Redirects and search JSON are not
+language editions. Git worktree locations do not affect this manifest.
+
 Run: `python scripts/build_translations_manifest.py` (or `mise run translations`).
 """
 
@@ -40,6 +44,8 @@ import datetime as dt
 import json
 import subprocess
 import sys
+import tomllib
+from collections.abc import Iterator
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -50,43 +56,39 @@ OUTPUT_PATH = PROJECT_ROOT / "data" / "translations.json"
 # lives at content/ (no prefix); the rest live at content/<code>/.
 LOCALES = ("de", "es", "fr", "he", "ja", "ko", "ru", "zh", "zh-Hant")
 DEFAULT_LOCALE = "en"
-GENERATED_SOURCE_DIRS = ("sources/_generated",)
 
 
-def canonical_path(md_file: Path) -> tuple[str, str]:
-    """Return (canonical_path, locale) for a content markdown file.
+def frontmatter(path: Path) -> dict:
+    """Read the TOML header only. Section and book bodies can be large."""
+    with path.open(encoding="utf-8-sig") as f:
+        opening = next((line.strip() for line in f if line.strip()), "")
+        if opening != "+++":
+            raise ValueError(f"{path} lacks a TOML header")
+        lines = []
+        for line in f:
+            if line.strip() == "+++":
+                try:
+                    return tomllib.loads("".join(lines))
+                except tomllib.TOMLDecodeError as exc:
+                    raise ValueError(f"{path}: {exc}") from exc
+            lines.append(line)
+    raise ValueError(f"{path} has an unterminated TOML header")
 
-    canonical_path is the language-agnostic key the hreflang template
-    looks up; locale is the file's language code.
-    """
-    rel = md_file.relative_to(CONTENT_ROOT)
-    parts = list(rel.parts)
 
-    # Detect locale prefix.
-    if parts and parts[0] in LOCALES:
-        locale = parts[0]
-        parts = parts[1:]
+def canonical_path(md_file: Path, meta: dict | None = None) -> tuple[str, str]:
+    """Return (canonical path, locale) for the public URL, ignoring aliases."""
+    if meta is None:
+        meta = frontmatter(md_file)
+    if meta.get("path"):
+        # Explicit paths are absolute in this project's directory-based locales.
+        parts = list(Path(meta["path"].strip("/")).parts)
     else:
-        locale = DEFAULT_LOCALE
-
-    # Drop the .md extension on the last segment, then drop _index/index.
-    if not parts:
-        # content/<locale>/_index.md case lands here after popping the locale.
-        return "_root", locale
-
-    if len(parts) >= 2 and parts[-2] == "_generated":
-        parts.pop(-2)
-
-    last = parts[-1]
-    if last in ("_index.md", "index.md"):
-        parts = parts[:-1]
-    else:
-        parts[-1] = last.removesuffix(".md")
-
-    if not parts:
-        return "_root", locale
-
-    return "/".join(parts), locale
+        parts = list(md_file.relative_to(CONTENT_ROOT).parts)
+        filename = parts.pop()
+        if filename not in ("_index.md", "index.md"):
+            parts.append(meta.get("slug") or filename.removesuffix(".md"))
+    locale = parts.pop(0) if parts and parts[0] in LOCALES else DEFAULT_LOCALE
+    return "/".join(parts) or "_root", locale
 
 
 def tracked_md_files() -> list[Path]:
@@ -97,34 +99,69 @@ def tracked_md_files() -> list[Path]:
     would emit hreflang pointing to URLs that 404 in production.
     """
     result = subprocess.run(
-        ["git", "-C", str(CONTENT_ROOT), "ls-files", "*.md"],
+        ["git", "-C", str(CONTENT_ROOT), "ls-files", "-z", "*.md"],
         capture_output=True,
         text=True,
         check=True,
     )
-    return [CONTENT_ROOT / line for line in result.stdout.splitlines() if line]
+    return [CONTENT_ROOT / line for line in result.stdout.split("\0") if line]
 
 
-def generated_source_stub_files() -> list[Path]:
-    paths: list[Path] = []
-    for rel_dir in GENERATED_SOURCE_DIRS:
-        for md_file in sorted((CONTENT_ROOT / rel_dir).rglob("*.md")):
-            paths.append(md_file)
-        for locale in LOCALES:
-            locale_dir = CONTENT_ROOT / locale / rel_dir
-            if locale_dir.is_dir():
-                paths.extend(sorted(locale_dir.rglob("*.md")))
-    return paths
+def publication_files() -> Iterator[tuple[Path, dict]]:
+    """Share one inventory between the language switcher and the A–Z.
+
+    An editorial refresh can add, rename or prune stubs before Git's index
+    changes. Only sources/_generated is entirely reserved for generated
+    files. Topics share their directory with an authored section page.
+    """
+    roots = [CONTENT_ROOT, *(CONTENT_ROOT / lang for lang in LOCALES)]
+    sources = {root / "sources/_generated" for root in roots}
+    topics = {root / "topics" for root in roots}
+    tracked = set(tracked_md_files())
+    live = {file for folder in sources | topics for file in folder.glob("*.md") if file.is_file()}
+    for file in sorted(tracked | live):
+        if any(part.startswith(".") for part in file.relative_to(CONTENT_ROOT).parts):
+            continue
+        if file.parent in sources or file.parent in topics:
+            if file not in live:
+                continue  # Git still lists a pruned stub.
+        if file not in tracked and file.parent in topics:
+            # Never publish a work in progress from an editor's checkout.
+            try:
+                meta = frontmatter(file)
+            except ValueError:
+                continue
+            if meta.get("extra", {}).get("generated") is not True:
+                continue
+        else:
+            meta = frontmatter(file)
+        if not meta.get("draft") and meta.get("render", True):
+            yield file, meta
 
 
 def build_manifest() -> dict:
     paths: dict[str, set[str]] = {}
+    owners: dict[str, str] = {}
 
-    for md_file in sorted({*tracked_md_files(), *generated_source_stub_files()}):
-        # Skip anything starting with "." just in case ls-files surfaces one.
-        if any(part.startswith(".") for part in md_file.parts):
+    def claim(route: str, filename: Path, kind: str) -> None:
+        # Zola writes a redirect for every alias. An alias sharing an output
+        # with a page can replace that page with a redirect to itself.
+        route = "/" + route.strip("/").removesuffix("/index.html").strip("/")
+        if route == "/index.html":
+            route = "/"
+        owner = f"{kind} in {filename.relative_to(CONTENT_ROOT)}"
+        if route in owners:
+            raise ValueError(f"Conflicting routes for {route}: {owners[route]} and {owner}")
+        owners[route] = owner
+
+    for md_file, meta in publication_files():
+        key, locale = canonical_path(md_file, meta)
+        prefix = "" if locale == DEFAULT_LOCALE else locale + "/"
+        claim(prefix + (key if key != "_root" else ""), md_file, "page")
+        for alias in meta.get("aliases", []):
+            claim(alias, md_file, "alias")
+        if meta.get("redirect_to") or meta.get("template") == "search-index.html":
             continue
-        key, locale = canonical_path(md_file)
         paths.setdefault(key, set()).add(locale)
 
     # Sort each language list for stable diffs.
@@ -144,12 +181,22 @@ def main() -> int:
         print(f"error: content/ not found at {CONTENT_ROOT}", file=sys.stderr)
         return 1
 
-    manifest = build_manifest()
+    try:
+        manifest = build_manifest()
+    except ValueError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
 
+    if OUTPUT_PATH.exists():
+        previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        if previous.get("paths") == manifest["paths"]:
+            print(f"{OUTPUT_PATH.relative_to(PROJECT_ROOT)} is current")
+            return 0
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
 
-    print(f"Wrote {OUTPUT_PATH.relative_to(PROJECT_ROOT)}: {manifest['_meta']['count']} canonical paths")
+    count = manifest["_meta"]["count"]
+    print(f"Wrote {OUTPUT_PATH.relative_to(PROJECT_ROOT)}: {count} canonical paths")
     return 0
 
 

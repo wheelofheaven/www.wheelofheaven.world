@@ -1,0 +1,33 @@
+<nav class="timeline-page__navigation" aria-label="{{ trans(key='chapterNavLabel', lang=detected_lang) }}">
+    <div class="timeline-page__prev-next">
+        {% for direction in ["prev", "next"] %}
+        {% set next = direction == "next" %}
+        {% set adjacent = page.extra?[direction ~ "_age"]?[0] %}
+        {% if adjacent %}
+        {% set slug = adjacent.link | split(pat="/") | nth(n=2) %}
+        {% set zodiac = slug | replace(from="age-of-", to="") %}
+        <a href="{{ <i18n_url.content path={adjacent.link} lang={detected_lang} /> | safe }}" rel="{{ direction }}" class="timeline-page__nav-btn timeline-page__nav-btn--{{ direction }}">
+            <span class="timeline-page__nav-label">
+                {% if next %}{{ trans(key="timelineNext", lang=detected_lang) }} {{ <meridian.arrow /> }}{% else %}{{ <meridian.arrow /> }} {{ trans(key="timelinePrev", lang=detected_lang) }}{% endif %}
+            </span>
+            <span class="timeline-page__nav-title">
+                {% if slug is starting_with(pat="age-of-") %}
+                <span aria-hidden="true">{{ <zodiac.icon name={zodiac} size={18} /> }}</span>
+                {% endif %}
+                {{ adjacent.name }}
+            </span>
+        </a>
+        {% endif %}
+        {% endfor %}
+    </div>
+    <a href="{{ get_url(path='timeline/', lang=detected_lang, trailing_slash=true) }}" class="timeline-page__hub-btn">
+        {{ trans(key="timelineBackToHub", lang=detected_lang) }}
+    </a>
+</nav>
+
+{% if neighbors %}
+{{ <reading.related pages={neighbors} id="read-next-title" title={trans(key="readNext", lang=detected_lang)} lang={detected_lang} /> }}
+{% endif %}
+{% if also_pages %}
+{{ <reading.related pages={also_pages} id="read-also-title" title={trans(key="readAlso", lang=detected_lang)} lang={detected_lang} /> }}
+{% endif %}

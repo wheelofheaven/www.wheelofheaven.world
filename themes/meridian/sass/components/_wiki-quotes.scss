@@ -1,0 +1,523 @@
+// Wiki Quote Components
+//
+// Enhanced blockquote styling with author profiles and revelations variant
+
+@use "../abstracts/colors" as c;
+@use "../base/typography" as typo;
+@use "glass-cloud-button" as gcc-btn;
+
+// Enhanced Regular Blockquote with Author Profiles
+.wiki-content blockquote {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        rgba(var(--color-accent-primary), 0.03) 0%,
+        rgba(var(--color-accent-secondary), 0.02) 100%
+    );
+    border: none;
+    border-left: 3px solid transparent;
+    background-image:
+        linear-gradient(var(--color-background), var(--color-background)),
+        linear-gradient(
+            135deg,
+            var(--color-accent-primary),
+            var(--color-accent-secondary)
+        );
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    font-family: var(--font-family-citation);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--color-text);
+    letter-spacing: 0.01em;
+    word-spacing: 0.02em;
+
+    &::before {
+        content: "\201C";
+        position: absolute;
+        top: 0.5rem;
+        left: 1rem;
+        font-size: 2.5rem;
+        color: var(--color-accent-primary);
+        font-family: var(--font-family-lead);
+        font-weight: 300;
+        opacity: 0.3;
+        line-height: 1;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            var(--color-accent-primary) 50%,
+            transparent 100%
+        );
+        opacity: 0.4;
+    }
+
+    p {
+        margin: 0 0 1rem 0;
+        position: relative;
+        z-index: 1;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    em {
+        font-style: italic;
+        color: var(--color-accent-secondary);
+        font-weight: 500;
+        position: relative;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.3;
+        }
+    }
+
+    strong {
+        font-weight: 700;
+        color: var(--color-text);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    cite {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-hairline-subtle);
+        font-style: italic;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        font-family: var(--font-family-body);
+        letter-spacing: 0.02em;
+
+        &::before {
+            content: "\2014\00a0";
+            font-weight: 300;
+        }
+
+        // Author profile integration
+        &[data-author] {
+            &::before {
+                display: none;
+            }
+        }
+    }
+
+    // Enhanced layout for author and work on same level
+    &[data-has-work] {
+        cite {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: start;
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+        }
+    }
+}
+
+// Author Profile Component
+.author-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-hairline-subtle);
+
+    &__avatar {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: var(--color-background-tertiary);
+        border: 2px solid var(--color-hairline);
+        object-fit: cover;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: var(--color-accent-primary);
+            transform: scale(1.05);
+        }
+
+        // Fallback for missing images
+        &--placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(
+                135deg,
+                var(--color-accent-primary),
+                var(--color-accent-secondary)
+            );
+            color: var(--color-background);
+            font-family: var(--font-family-lead);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+    }
+
+    &__info {
+        flex: 1;
+        min-width: 0;
+        text-align: right;
+    }
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-hairline-subtle);
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+    }
+
+    &__author-section {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+        order: 2;
+        flex-direction: row-reverse;
+    }
+
+    &__work-section {
+        text-align: left;
+        flex: 1;
+        order: 1;
+
+        @media (max-width: 768px) {
+            order: 2;
+        }
+    }
+
+    &__name {
+        font-family: var(--font-family-lead);
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--color-text);
+        margin: 0 0 0.2rem 0;
+        line-height: 1.2;
+    }
+
+    &__title {
+        font-family: typo.$font-family-tech;
+        font-size: 0.7rem;
+        color: var(--color-text-muted);
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    &__dates {
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        color: var(--color-text-subtle);
+        margin-top: 0.1rem;
+    }
+
+    &__work {
+        font-family: var(--font-family-body);
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        font-style: italic;
+        line-height: 1.4;
+
+        &::before {
+            content: "— ";
+            font-weight: 300;
+        }
+    }
+
+    &__work-link {
+        color: var(--color-accent-primary);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-bottom-color 0.2s ease;
+
+        &:hover {
+            border-bottom-color: var(--color-accent-primary);
+        }
+    }
+
+    &__work-title {
+        color: var(--color-text-muted);
+    }
+
+    &__work-year {
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        color: var(--color-text-subtle);
+        margin-left: 0.25rem;
+    }
+}
+
+// Library Quote Variant
+.library-quote {
+    position: relative;
+    border: none;
+    border-left: 3px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    font-family: var(--font-family-citation);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--color-text);
+    letter-spacing: 0.01em;
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--color-hairline-subtle);
+        margin-bottom: 1rem;
+
+        p {
+            margin: 0 0 1rem 0;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // Footer row: the "Read" link sits right next to the citation. Same
+    // treatment on every breakpoint.
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.6rem;
+    }
+
+    &__link {
+        flex-shrink: 0;
+    }
+
+    // Subtle "Read" link — a quiet ghost pill, not a lead CTA, so it doesn't
+    // compete with the quoted scripture. The citation already names the book,
+    // so the label is simply "Read".
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.1rem 0.5rem;
+        font-family: var(--font-family-body);
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        border: 1px solid var(--color-hairline);
+        border-radius: 0.4rem;
+        transition: color 0.2s ease, border-color 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-text);
+            border-color: var(--color-border);
+
+            .library-quote__arrow {
+                transform: translateX(2px);
+            }
+        }
+    }
+
+    &__arrow {
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    &__citation {
+        margin: 0;
+        min-width: 0;
+        padding-top: 0;
+        border-top: none;
+        font-style: italic;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        font-family: var(--font-family-body);
+
+        &::before {
+            content: "— ";
+            font-weight: 300;
+        }
+    }
+}
+
+// Interlinear original-language layer inside a library quote (rendered when
+// the shortcode is called with `interlinear=true`). Always visible: the
+// translation line, then the original script with the transliteration beneath
+// each word. Word-pair columns for cuneiform / Hebrew / Greek; a single line
+// for scripts that have no per-word transliteration in the corpus.
+.library-quote {
+    &__il-verse {
+        margin-bottom: 1.15rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__il-en {
+        margin-bottom: 0.3rem;
+    }
+
+    &__il-original {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.15rem 0.7rem;
+        align-items: flex-end;
+        padding: 0.35rem 0 0.1rem;
+        font-family: var(--font-family-body);
+        line-height: 1.45;
+
+        &--plain {
+            display: block;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--color-text);
+        }
+    }
+
+    &__il-word {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__il-script {
+        font-size: 1.1rem;
+        line-height: 1.5;
+        color: var(--color-text);
+    }
+
+    &__il-translit {
+        font-size: 0.78rem;
+        font-style: italic;
+        color: var(--color-text-subtle);
+        letter-spacing: 0.01em;
+    }
+
+    &__il-badge {
+        align-self: center;
+        font-size: 0.85rem;
+        color: var(--color-text-subtle);
+        cursor: help;
+    }
+}
+
+// Revelation Glow Animation
+@keyframes revelation-glow {
+    0%,
+    100% {
+        background-position:
+            100% 100%,
+            0% 50%;
+    }
+    33% {
+        background-position:
+            100% 100%,
+            100% 25%;
+    }
+    66% {
+        background-position:
+            100% 100%,
+            200% 75%;
+    }
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+    .wiki-content blockquote,
+    .revelation-quote {
+        margin: 1rem 0;
+        padding: 1.25rem;
+
+        &::before {
+            font-size: 1.5rem;
+        }
+    }
+
+    .author-profile {
+        &__avatar {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        &__name {
+            font-size: 0.8rem;
+        }
+
+        &__title {
+            font-size: 0.75rem;
+        }
+    }
+
+    .revelation-quote {
+        &__button {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.75rem;
+        }
+
+        &__button-text {
+            display: none;
+        }
+    }
+}
+
+// Print Styles
+@media print {
+    .wiki-content blockquote,
+    .revelation-quote {
+        background: none !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+    }
+
+    .revelation-quote__button {
+        display: none !important;
+    }
+
+    .author-profile__avatar {
+        border: 1px solid #ccc !important;
+    }
+}

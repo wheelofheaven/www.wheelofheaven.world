@@ -1,0 +1,31 @@
+{# One page classification, or the complete static key. Descriptions stay shared. #}
+{% component claim_badge.render(claim_type="", legend=none, lang="en") %}
+{% set types = ["direct", "framework", "inferred", "speculative"] %}
+{% set labels = [trans(key="claimTypeDirect", lang=lang), trans(key="claimTypeFramework", lang=lang), trans(key="claimTypeInferred", lang=lang), trans(key="claimTypeSpeculative", lang=lang)] %}
+{% set descriptions = [trans(key="claimBadgeDirectDesc", lang=lang), trans(key="claimBadgeFrameworkDesc", lang=lang), trans(key="claimBadgeInferredDesc", lang=lang), trans(key="claimBadgeSpeculativeDesc", lang=lang)] %}
+{% if legend %}
+<ul class="claim-badges claim-badges--legend" role="list">
+    {% for type in types %}
+    <li class="claim-badges__legend-item">
+        <span class="claim-badge claim-badge--{{ type }} claim-badge--active">{{ labels[loop.index0] }}</span>
+        <span class="claim-badges__legend-desc">{{ descriptions[loop.index0] }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% elif claim_type in types %}
+{% for type in types %}
+{% if type == claim_type %}
+<details class="claim-badges claim-badges--disclosure">
+    <summary class="claim-badges__summary" aria-label="{{ trans(key='claimReadingThisAs', lang=lang) }} {{ labels[loop.index0] }}">
+        <span class="claim-badge claim-badge--{{ type }} claim-badge--active">{{ labels[loop.index0] }}</span>
+        <svg class="claim-badges__info" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v1"/></svg>
+    </summary>
+    <div class="claim-badges__explanation">
+        <p>{{ descriptions[loop.index0] }}</p>
+        <a href="{{ get_url(path='method/', lang=lang, trailing_slash=true) }}">{{ trans(key="navbarMethod", lang=lang) }}</a>
+    </div>
+</details>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endcomponent claim_badge.render %}

@@ -1,0 +1,38 @@
+{# Dates in the reader's language. Zola's date filter only knows English
+   month names, so `%b %d, %Y` printed "Dec 16, 2026" on every translated
+   page.
+
+     {{ <dates.day value={page?.date} lang={detected_lang} /> }}
+     {{ <dates.day value={page?.date} lang={detected_lang} long={true} /> }}   English month in full
+     {{ <dates.day value={page?.date} lang={detected_lang} year={false} /> }}  day and month only #}
+{% component dates.day(value, lang="en", long=none, year=true) %}
+{%- set d = value | date(format="%-d") -%}
+{%- set m = value | date(format="%-m") | int -%}
+{%- set y = value | date(format="%Y") -%}
+{%- if lang == "ja" or lang == "zh" or lang == "zh-Hant" -%}
+{% if year %}{{ y }}年{% endif %}{{ m }}月{{ d }}日
+{%- elif lang == "ko" -%}
+{% if year %}{{ y }}년 {% endif %}{{ m }}월 {{ d }}일
+{%- elif lang == "de" -%}
+{%- set months = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] -%}
+{{ d }}. {{ months | nth(n=m - 1) }}{% if year %} {{ y }}{% endif %}
+{%- elif lang == "fr" -%}
+{%- set months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."] -%}
+{% if d == "1" %}1er{% else %}{{ d }}{% endif %} {{ months | nth(n=m - 1) }}{% if year %} {{ y }}{% endif %}
+{%- elif lang == "es" -%}
+{%- set months = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"] -%}
+{{ d }} {{ months | nth(n=m - 1) }}{% if year %} {{ y }}{% endif %}
+{%- elif lang == "ru" -%}
+{%- set months = ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."] -%}
+{{ d }} {{ months | nth(n=m - 1) }}{% if year %} {{ y }}{% endif %}
+{%- elif lang == "he" -%}
+{%- set months = ["בינואר", "בפברואר", "במרץ", "באפריל", "במאי", "ביוני", "ביולי", "באוגוסט", "בספטמבר", "באוקטובר", "בנובמבר", "בדצמבר"] -%}
+{{ d }} {{ months | nth(n=m - 1) }}{% if year %} {{ y }}{% endif %}
+{%- elif not year -%}
+{{ value | date(format="%b %-d") }}
+{%- elif long -%}
+{{ value | date(format="%B %-d, %Y") }}
+{%- else -%}
+{{ value | date(format="%b %-d, %Y") }}
+{%- endif -%}
+{% endcomponent dates.day %}

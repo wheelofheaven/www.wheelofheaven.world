@@ -1,0 +1,358 @@
+@use "grammar";
+@use "../abstracts/colors" as c;
+
+// Full-width scenes share the reading page's prism and base colour.
+@mixin sky {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    color: var(--color-text);
+    background:
+        linear-gradient(var(--color-background), transparent 16%, transparent 84%, var(--color-background)),
+        radial-gradient(ellipse 52% 86% at 18% 24%, rgba(c.$mauve-400, .12), transparent 80%),
+        radial-gradient(ellipse 50% 90% at 53% 70%, rgba(c.$cyan-400, .13), transparent 78%),
+        radial-gradient(ellipse 48% 84% at 86% 32%, rgba(c.$pink-400, .11), transparent 80%),
+        var(--color-background);
+}
+
+@mixin caption-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 3rem;
+    padding-top: clamp(1rem, 3vh, 2rem);
+
+    @media (max-width: 55rem) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+@mixin caption {
+    @include grammar.grammar-headline;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    text-wrap: balance;
+    margin: .6rem 0 .85rem;
+    color: var(--color-text);
+}
+@mixin strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .625rem;
+    padding-top: .875rem;
+    // The rule is a full-width row, so it keeps to the text edges.
+    &::after {
+        content: "";
+        order: 1;
+        flex: 0 0 100%;
+        height: 1px;
+        margin-top: .25rem;
+        background: var(--color-hairline);
+    }
+    @media (max-width: 50rem) { gap: .45rem; padding-top: .625rem; }
+}
+
+// A hairline that fills with ink up to the thumb (--fill, set in wheel.js).
+@mixin range-track {
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(var(--color-text) 0 0) 0 / var(--fill, 0%) 100% no-repeat var(--color-hairline);
+}
+@mixin range-thumb {
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-text);
+    box-shadow: 0 0 0 4px var(--color-background);
+}
+@mixin time-range {
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    &::-webkit-slider-runnable-track { @include range-track; }
+    &::-moz-range-track { @include range-track; }
+    &::-webkit-slider-thumb {
+        appearance: none;
+        margin-top: -7px;
+        @include range-thumb;
+    }
+    &::-moz-range-thumb { @include range-thumb; }
+}
+
+.play-icon {
+    display: none;
+    flex: none;
+    [data-play-state="play"] > &--play,
+    [data-play-state="pause"] > &--pause,
+    [data-play-state="replay"] > &--replay { display: block; }
+}
+
+.wheel {
+    padding-top: 2.25rem;
+    overflow-wrap: anywhere;
+    [hidden] { display: none !important; }
+
+    &__header {
+        @include grammar.grammar-index-header;
+        max-width: 44rem;
+        p { font-size: 1.125rem; }
+    }
+    &__title { margin: 0 0 .875rem; }
+    &__header a, article a { @include grammar.grammar-rainbow-link; }
+    &__nav, &__lines {
+        display: flex;
+        align-items: center;
+        gap: .625rem;
+    }
+    &__links {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-top: 1rem;
+        border-bottom: 1px solid var(--color-hairline);
+        > a {
+            @include grammar.grammar-pill;
+            order: 1;
+            min-height: 44px;
+            flex-shrink: 0;
+        }
+        &:has([open]) { flex-wrap: wrap; padding-bottom: 1rem; }
+    }
+
+    // Native radio group, with the same ink-on-paper switch as Four Lenses.
+    &__views {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        min-inline-size: 0;
+        padding: 4px;
+        margin: 0 0 clamp(1.25rem, 4vh, 3rem);
+        border: 1px solid var(--color-hairline);
+        border-radius: 999px;
+        background: var(--color-background);
+        box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .35);
+
+        legend, input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        label {
+            position: relative;
+            display: grid;
+            place-items: center;
+            padding-inline: .25rem;
+            min-height: 44px;
+            font: 500 .8rem/1.3 var(--font-family-tech);
+            color: var(--color-text-muted);
+            cursor: pointer;
+            text-align: center;
+            border-radius: 999px;
+            &:hover { color: var(--color-text); }
+            &:has(:checked) {
+                background: var(--color-text);
+                color: var(--color-background);
+            }
+            &:has(:focus-visible) {
+                outline: 2px solid var(--color-focus);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    &__short { display: none; }
+    &__still { display: block; width: min(75%, 20rem); margin-inline: auto; }
+    &[data-ready] &__still { display: none; }
+    &[data-ready] &__story { @include caption-row; }
+    &:not([data-ready]) article { margin-bottom: 2.5rem; }
+    small, &__scale { @include grammar.grammar-eyebrow; }
+    h2 { @include caption; }
+    p { color: var(--color-text-muted); margin: 0; line-height: 1.55; }
+    article p { font-size: 1.125rem; max-width: 60ch; }
+    &__nav { flex-wrap: wrap; flex: none; max-width: 100%; }
+    &__copy { min-width: 0; }
+    &__nav button, &__controls button {
+        @include grammar.grammar-pill;
+        min-height: 44px;
+        justify-content: center;
+        padding-inline: 1rem;
+        &:disabled { opacity: .42; cursor: default; border-color: var(--color-hairline); }
+    }
+    [data-next] {
+        background: var(--color-text);
+        color: var(--color-background);
+        &:hover { box-shadow: var(--raised-shadow); }
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+        scroll-margin-block: 5.5rem 1rem;
+    }
+    &__figure {
+        @include sky;
+        height: var(--scene-height);
+        canvas { width: 100%; height: 100%; display: block; touch-action: pan-y pinch-zoom; cursor: grab; }
+        canvas:active { cursor: grabbing; }
+    }
+    &__ring {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: min(100%, var(--scene-height));
+        aspect-ratio: 1;
+        pointer-events: none;
+        display: grid;
+        place-items: center;
+        color: var(--color-text);
+        button, a {
+            pointer-events: auto;
+            &:focus-visible { outline-color: var(--color-focus); }
+        }
+        button {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--color-background);
+            color: inherit;
+            border: 1px solid var(--color-hairline);
+            left: calc(50% + 41% * var(--dx));
+            top: calc(50% - 41% * var(--dy));
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            &:hover { border-color: currentColor; }
+            &[aria-pressed=true] { background: var(--color-text); color: var(--color-background); }
+        }
+        a {
+            @include grammar.grammar-rainbow-link;
+            color: inherit;
+            max-width: 50%;
+            font: 500 min(1.25rem, 4.8vw)/1.35 var(--font-family-lead);
+            text-align: center;
+            text-wrap: balance;
+        }
+    }
+    &__controls {
+        @include strip;
+        input { @include time-range; }
+        [data-run] { min-width: 6.25rem; }
+        [data-reset] {
+            width: 44px;
+            padding: 0;
+            svg { width: 1.1rem; height: 1.1rem; }
+        }
+    }
+    &__time {
+        flex: 1 1 9rem;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: .4rem;
+        input {
+            grid-column: 1/-1;
+            width: 100%;
+            height: 32px;
+            min-width: 0;
+            margin: 0;
+        }
+        [data-output] {
+            font: 500 .75rem/1.35 var(--font-family-tech);
+            max-width: 16ch;
+            text-align: end;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    &__lines {
+        position: absolute;
+        bottom: .625rem;
+        right: max(1rem, env(safe-area-inset-right));
+        padding-inline: .75rem;
+        min-height: 44px;
+        font: .75rem/1.2 var(--font-family-tech);
+        background: var(--raised-panel);
+        color: var(--color-text);
+        border: 1px solid var(--raised-line);
+        box-shadow: var(--raised-shadow);
+        border-radius: 999px;
+        cursor: pointer;
+        input { margin: 0; accent-color: var(--color-text); }
+    }
+    details {
+        min-width: 0;
+        padding-bottom: .75rem;
+        summary {
+            @include grammar.grammar-eyebrow;
+            color: var(--color-text);
+            cursor: pointer;
+            padding-block: 1rem;
+        }
+        p { font-size: .95rem; max-width: 76ch; margin-bottom: .75rem; }
+        a { @include grammar.grammar-rainbow-link; }
+    }
+
+    @media (max-width: 50rem) {
+        &__long { display: none; }
+        &__short { display: inline; }
+        &__views { margin-bottom: .75rem; }
+        &__views label { font-size: .75rem; }
+        &__controls [data-run] { min-width: 5.5rem; padding-inline: .55rem; }
+        &__time {
+            flex-basis: 8rem;
+            input { height: 36px; }
+        }
+        &__nav { justify-content: space-between; }
+        h2 { margin: .3rem 0 .6rem; }
+        article p, &__header p { max-width: 48ch; font-size: 1rem; line-height: 1.45; }
+    }
+    @media (max-width: 23rem) {
+        &__time { flex-basis: 100%; order: -1; }
+        [data-reset] { margin-inline-start: auto; }
+        &__views { border-radius: 1rem; }
+        &__views label { padding: .25rem 0; }
+        &__links { flex-wrap: wrap; padding-bottom: .75rem; }
+    }
+}
+
+// The sidebar remains alongside wiki figures. Below it, the drawing
+// reaches the edges while the controls stay aligned with the article.
+.wheel--embed {
+    --scene-height: clamp(19rem, 47svh, 30rem);
+    padding: 0;
+    margin: 0 var(--doc-gutter, 0px) 1.75rem;
+    .wheel__views {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 26rem;
+        margin: 0 auto .75rem;
+    }
+    .wheel__caption {
+        padding-block: .85rem;
+        font-size: 1rem;
+        a { @include grammar.grammar-rainbow-link; }
+        p { margin-bottom: .4rem; }
+    }
+    .wheel__controls { padding-inline: 0; }
+    details {
+        border-top: 1px solid var(--color-hairline);
+        .diagram { margin: 0; }
+    }
+    @media (max-width: 900px) {
+        --scene-height: clamp(17rem, min(100vw, 46svh), 27rem);
+        .wheel__figure {
+            width: 100vw;
+            margin-inline-start: calc(50% - 50vw);
+        }
+    }
+    @media print {
+        .wheel__views, .wheel__player, .wheel__caption, summary { display: none; }
+        details::details-content { content-visibility: visible; }
+    }
+}

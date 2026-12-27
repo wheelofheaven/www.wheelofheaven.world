@@ -1,0 +1,75 @@
+// Editorial headings, tools and alphabet shared by the large directories.
+.m-intro {
+  h1, h2 {
+    margin: 0;
+    color: var(--ink);
+    font: 500 var(--headline)/1.08 var(--type);
+    letter-spacing: var(--display-track);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  h2 { font-size: var(--subhead); }
+  > p {
+    color: var(--ink);
+    margin: 1rem 0 0;
+    max-width: 54ch;
+    font-size: clamp(1.4rem,2vw,2rem);
+    letter-spacing: -.01em;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  &::after { content: ""; display: block; width: 5rem; height: 4px; background: var(--accent); margin-block-start: 1.55rem; }
+}
+.m-find, .m-select {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  font-size: 1.1rem;
+  border-radius: .42rem;
+  min-height: 3.16rem;
+  padding-inline: .9rem;
+  gap: .7rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.m-find {
+  svg { flex-shrink: 0; }
+  input { flex: 1; min-width: 0; width: 100%; padding-block: .6rem; border: none; background: none; color: inherit; font-size: inherit; }
+  input::placeholder { color: var(--soft); opacity: 1; }
+  &:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+  input:focus { outline: 0; }
+}
+.m-select { display: block; padding-inline: .75rem 1.8rem; }
+.m-letters {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .32rem;
+  &__range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .22rem;
+    &:empty, &:not(:has(> :not([hidden]))) { display: none; }
+  }
+  a {
+    display: grid;
+    place-items: center;
+    flex: 1 0 2.2rem;
+    min-inline-size: max-content;
+    padding-inline: .26rem;
+    min-height: 2.6rem;
+    max-width: 3.7rem;
+    font: 500 1.23rem/1 var(--type);
+    color: var(--ink);
+    background: transparent;
+    text-decoration: none;
+    border-radius: .38rem;
+  }
+  a:hover, a[aria-current] { background: var(--hover); }
+}
+@media (max-width: 43rem) {
+  .m-letters__range { gap: 0; }
+  .m-letters a { flex-basis: 2rem; }
+  .m-select { padding-inline: .55rem; font-size: 1rem; }
+}

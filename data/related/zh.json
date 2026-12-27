@@ -1134,6 +1134,28 @@
         "description": "大年的第一时代——耶洛因的科学家抵达一颗无形、水覆盖的地球，从轨道上对其进行勘测，并为一项跨越数千年的造物工程奠定基础。"
       }
     ],
+    "zh/timeline/chronology": [
+      {
+        "path": "/zh/timeline/age-of-aquarius/",
+        "title": "水瓶座时代",
+        "description": "大年的第十二个、也是当前的时代——启示的时代。前十一个时代所积累的全部内容,在终于具备理解能力的人类面前变得清晰可读。1946年的门槛、1973年的接触、大使馆计划、黄金时代,以及人类最终参与创造循环。"
+      },
+      {
+        "path": "/zh/timeline/age-of-aries/",
+        "title": "白羊座时代",
+        "description": "大年的第十个时代——摩西、出埃及、西奈山立法、白羊时代先知的双角、迦南的征服、先知传统、被保留而未传播的信息、议会培育波斯与希腊，以及为双鱼座所做的世界性轴心时代准备。"
+      },
+      {
+        "path": "/zh/timeline/age-of-cancer/",
+        "title": "巨蟹座时代",
+        "description": "大年的第七个时代——安息日及其后果。伊甸园的驱逐、该隐与亚伯、被流放的造物者与人类女子交合、拿非利人,以及一个令母星警觉的洪水前文明的兴起。"
+      },
+      {
+        "path": "/zh/timeline/age-of-capricorn/",
+        "title": "摩羯座时代",
+        "description": "大年的第一时代——耶洛因的科学家抵达一颗无形、水覆盖的地球，从轨道上对其进行勘测，并为一项跨越数千年的造物工程奠定基础。"
+      }
+    ],
     "zh/timeline/in-the-beginning": [
       {
         "path": "/zh/timeline/age-of-aquarius/",

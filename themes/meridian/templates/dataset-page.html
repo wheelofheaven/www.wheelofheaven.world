@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include "partials/schema/dataset.html" %}
+{% set info = page.extra %}
+{% set labels = load_data(path="data/meridian-research.json") %}
+{% set strings = labels[detected_lang] or labels.en %}
+{% set graph = load_data(path="data/graph/topics.json", required=false) %}
+{% set topics = graph?.by_page?[page.path] or [] %}
+<article class="research research--dataset" aria-labelledby="dataset-title">
+    <header class="research__head">
+        <div class="research__intro">
+            <div class="research__path">
+                <a href="{{ get_url(path='datasets', trailing_slash=true) }}">{{ <meridian.arrow /> }} {{ trans(key="topicSectionDatasets", lang=detected_lang) }}</a>
+                {% if info.dataset_version %}<span class="m-label">Version {{ info.dataset_version }}</span>{% endif %}
+            </div>
+            <h1 id="dataset-title">{{ page.title }}</h1>
+            {% if page.description %}<p data-ai-summary>{{ page.description }}</p>{% endif %}
+        </div>
+        <div class="research__facts">
+            {% if info.updated %}<small>Updated <time datetime="{{ info.updated }}">{% if info.updated is matching(pat="^[0-9]{4}-[0-9]{2}-[0-9]{2}$") %}{{ <dates.day value={info.updated} lang={detected_lang} long={true} /> }}{% else %}{{ info.updated }}{% endif %}</time></small>{% endif %}
+            {% if info.license %}
+                {% if info.license_url %}<a href="{{ info.license_url | escape_xml | safe }}" rel="license">{{ info.license }}</a>{% else %}<small>{{ info.license }}</small>{% endif %}
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="research__grid">
+        <nav class="research__nav" aria-label="{{ strings.contents }}">
+            <span class="m-label">{{ strings.contents }}</span>
+            {% if info.downloads %}<a href="#downloads">Downloads</a>{% endif %}
+            {% for heading in page.toc %}
+            <a href="#{{ heading.id }}">{{ heading.title | striptags | replace(from="`", to="") }}</a>
+            {% endfor %}
+            {% if info.citation_text or info.citation_bibtex %}<a href="#cite-heading">Cite this dataset</a>{% endif %}
+            {% if topics %}<a href="#related-topics">{{ trans(key="navbarTopics", lang=detected_lang) }}</a>{% endif %}
+        </nav>
+
+        <div>
+            {% if info.stats %}
+            <dl class="research__stats" aria-label="Dataset summary">
+                {% for stat in info.stats %}
+                <div>
+                    <dt>{{ stat.label }}</dt>
+                    <dd{% if stat.value is matching(pat="^[0-9][0-9,. ]*[+]?$") %} class="research__number"{% endif %}>{{ stat.value }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+            {% endif %}
+
+            {% if info.downloads %}
+            <section class="research__group" aria-labelledby="downloads">
+                <h2 id="downloads" tabindex="-1">Downloads</h2>
+                <ul class="research__works research__downloads">
+                    {% for download in info.downloads %}
+                    {% set local = download.url is starting_with(pat="/") %}
+                    <li>
+                        <a href="{{ download.url | escape_xml | safe }}"{% if local %} download type="{{ download.format }}"{% endif %}>
+                            <div>
+                                <h3>{{ download.label }}</h3>
+                                {% if download.note %}<p>{{ download.note }}</p>{% endif %}
+                            </div>
+                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                                {% if local %}<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>{% else %}<path d="M5 19 19 5M6 5h13v13"/>{% endif %}
+                            </svg>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% if info.api_url or info.schema_url %}
+                <div class="research__facts">
+                    {% if info.api_url %}<a href="{{ info.api_url | escape_xml | safe }}">API endpoint</a>{% endif %}
+                    {% if info.schema_url %}<a href="{{ info.schema_url | escape_xml | safe }}">JSON schema</a>{% endif %}
+                </div>
+                {% endif %}
+            </section>
+            {% endif %}
+
+            {% if page.content %}
+            <div class="research__prose">{{ page.content | safe }}</div>
+            {% endif %}
+            {% if info.citation_text or info.citation_bibtex %}
+            <section class="research__citation" aria-labelledby="cite-heading">
+                <h2 id="cite-heading" tabindex="-1">Cite this dataset</h2>
+                {% if info.citation_text %}
+                <p id="citation-text" data-ai-cite>{{ info.citation_text }}</p>
+                <button type="button" data-copy-citation hidden>Copy citation</button>
+                <span id="citation-status" role="status"></span>
+                {% endif %}
+                {% if info.citation_bibtex %}
+                <details>
+                    <summary>BibTeX</summary>
+                    <pre><code>{{ info.citation_bibtex }}</code></pre>
+                </details>
+                {% endif %}
+            </section>
+            {% endif %}
+            {% if topics %}
+            <nav class="research__related" id="related-topics" aria-label="{{ trans(key='navbarTopics', lang=detected_lang) }}">
+                <div>
+                    <span class="m-label">{{ trans(key="navbarTopics", lang=detected_lang) }}</span>
+                    {% for slug in topics %}
+                    <a href="{{ get_url(path='topics/' ~ slug, lang=detected_lang, trailing_slash=true) }}">{{ graph.topics[slug].name }}</a>
+                    {% endfor %}
+                </div>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% if info.citation_text %}<script src="{{ get_url(path='js/meridian-research.js', cachebust=true) | safe }}" defer></script>{% endif %}
+{% endblock content %}

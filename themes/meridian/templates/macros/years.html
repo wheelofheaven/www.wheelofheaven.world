@@ -1,0 +1,31 @@
+{# Years as people write them, in each language's own wording — the one the
+   translated texts use: 8,850–6,690 BCE · 8.850–6.690 v. Chr. ·
+   紀元前8,850–6,690年.
+   Values are signed years as strings ("-8850", "−8850"). Years before the
+   common era are grouped by thousands; years of the common era are not. #}
+
+{% component years.year(year, lang="en") %}
+{%- set y = year | replace(from="−", to="-") | int -%}
+{%- set n = <year_parts.number year lang /> -%}
+{%- set before = y < 0 -%}
+{{ <year_parts.era text={n} before lang /> }}
+{%- endcomponent years.year %}
+
+{# A `from` that is no number ("before -21810") leaves the span open: …–21,810 BCE. #}
+{% component years.span(from, to, lang="en") %}
+{%- set b = to | replace(from="−", to="-") | int -%}
+{%- set b_s = <year_parts.number year={to} lang /> -%}
+{%- if from is matching(pat=`^[-−]?[0-9]+$`) -%}
+    {%- set a = from | replace(from="−", to="-") | int -%}
+    {%- set a_s = <year_parts.number year={from} lang /> -%}
+    {%- if a < 0 and b >= 0 -%}
+{{ <year_parts.era text={a_s} before={true} lang /> }} – {{ <year_parts.era text={b_s} before={false} lang /> }}
+    {%- else -%}
+        {%- set before = a < 0 -%}
+{{ <year_parts.era text={a_s ~ "–" ~ b_s} before lang /> }}
+    {%- endif -%}
+{%- else -%}
+    {%- set before = b < 0 -%}
+{{ <year_parts.era text={"…–" ~ b_s} before lang /> }}
+{%- endif -%}
+{% endcomponent years.span %}

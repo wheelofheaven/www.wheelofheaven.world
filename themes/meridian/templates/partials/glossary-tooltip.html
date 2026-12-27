@@ -1,0 +1,11 @@
+{# A single explanation follows the focused or hovered term. The term
+   itself remains the only link. There is no second stop in the tab order. #}
+<div class="glossary-tooltip" id="glossaryTooltip" role="tooltip" hidden
+     {% if detected_lang != "en" %}data-english="{{ get_url(path='data/wiki-previews/en.json', cachebust=true) | safe }}"{% endif %}
+     data-index="{{ get_url(path='data/wiki-previews/' ~ detected_lang ~ '.json', cachebust=true) | safe }}">
+    <div class="glossary-tooltip__header">
+        <span class="m-label">{{ trans(key="navbarWiki", lang=detected_lang) }}</span>
+        <bdi id="glossaryTerm"></bdi>
+    </div>
+    <p id="glossaryDefinition"></p>
+</div>

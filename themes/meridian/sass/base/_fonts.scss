@@ -1,0 +1,507 @@
+// Script ranges cover the bundled fonts' character maps. A line of Hebrew
+// or CJK should not download a bold Latin face just to discover it is empty.
+$writer-range: U+0020-04FF, U+0E3F, U+1E00-20BF, U+2113-2265, U+25CA,
+    U+2713-274C, U+2B0E-2B11, U+EBE7, U+FB01-FB02;
+$firmament-range: U+0000-045F, U+1E00-1EF3, U+2010-20BD, U+2122-215E,
+    U+2202-2265, U+25CA, U+FF10-FF19;
+
+@font-face {
+    font-family: iAWriterQuattroS;
+    unicode-range: $writer-range;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src:
+        local("iAWriterQuattroS-Regular"),
+        url("fonts/vendor/ia-writer-quattro/iAWriterQuattroS-Regular.woff2")
+            format("woff2");
+}
+
+@font-face {
+    font-family: iAWriterQuattroS;
+    unicode-range: $writer-range;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src:
+        local("iAWriterQuattroS-Bold"),
+        url("fonts/vendor/ia-writer-quattro/iAWriterQuattroS-Bold.woff2")
+            format("woff2");
+}
+
+// True monospace sibling of Quattro, for code: every glyph is 600/1000 wide,
+// so BibTeX fields and listings align. Pinned in vendor/ia-writer-mono/README.md.
+@font-face {
+    font-family: iAWriterMonoS;
+    unicode-range: $writer-range;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src:
+        local("iAWriterMonoS-Regular"),
+        url("fonts/vendor/ia-writer-mono/iAWriterMonoS-Regular.woff2")
+            format("woff2");
+}
+
+@font-face {
+    font-family: iAWriterMonoS;
+    unicode-range: $writer-range;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src:
+        local("iAWriterMonoS-Bold"),
+        url("fonts/vendor/ia-writer-mono/iAWriterMonoS-Bold.woff2")
+            format("woff2");
+}
+
+// Scholarly Latin + upstream Cyrillic; pinned in vendor/firmament-sans/README.md.
+// No local() override: installed Firmament Sans versions may have different coverage.
+// Local fallback while Firmament downloads. The adjusted widths come
+// from Latin prose in the reading room. Each style preserves Firmament’s
+// 1070/375 line metrics at 1000 units per em. Restrict coverage to avoid
+// taking over Greek, transliteration marks or other script-specific faces.
+@each $style, $weight, $name, $alias, $compatible, $scale in (
+    (normal, 400, "Arial", "ArialMT", "Liberation Sans", .975),
+    (normal, 700, "Arial Bold", "Arial-BoldMT", "Liberation Sans Bold", .99),
+    (italic, 400, "Arial Italic", "Arial-ItalicMT", "Liberation Sans Italic", .962),
+    (italic, 700, "Arial Bold Italic", "Arial-BoldItalicMT", "Liberation Sans Bold Italic", .98)
+) {
+    @font-face {
+        font-family: "Firmament Fallback";
+        src: local($name), local($alias), local($compatible);
+        font-weight: $weight;
+        font-style: $style;
+        font-display: swap;
+        size-adjust: $scale * 100%;
+        ascent-override: calc(107% / $scale);
+        descent-override: calc(37.5% / $scale);
+        line-gap-override: 0%;
+        unicode-range: U+0020-00FF, U+0100-017F, U+0400-045F;
+    }
+}
+
+@font-face {
+    font-family: "Firmament Sans";
+    unicode-range: $firmament-range;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/firmament-sans/0.1/FirmamentSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Firmament Sans";
+    unicode-range: $firmament-range;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/vendor/firmament-sans/0.1/FirmamentSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Firmament Sans";
+    unicode-range: $firmament-range;
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/firmament-sans/0.1/FirmamentSans-Italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Firmament Sans";
+    unicode-range: $firmament-range;
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/vendor/firmament-sans/0.1/FirmamentSans-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: SpaceGrotesk;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src:
+        local("SpaceGrotesk-Regular"),
+        url("fonts/vendor/space-grotesk/space-grotesk-v21-latin-regular.woff2")
+            format("woff2");
+}
+
+@font-face {
+    font-family: SpaceGrotesk;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src:
+        local("SpaceGrotesk-Bold"),
+        url("fonts/vendor/space-grotesk/space-grotesk-v21-latin-700.woff2")
+            format("woff2");
+}
+
+// Language-switcher CJK subsets — 12-glyph slivers of Noto Sans
+// {SC,TC,JP,KR} containing exactly the labels 简体中文, 繁體中文,
+// 日本語, 한국어. Each declaration is bound to the precise codepoints
+// of its label via `unicode-range`, so the font is only consulted for
+// those specific glyphs and never shadows other CJK content. Loaded
+// on every page (the switcher is in the navbar) so the labels render
+// correctly even on Latin-language pages where the full Noto Sans CJK
+// fonts are not loaded and the user's system may not have PingFang/
+// Hiragino/Apple SD Gothic available.
+//
+// Why this is here: Google Fonts ships its `&text=` subsets WITHOUT
+// `unicode-range`, which means the @font-face claims all of Unicode
+// while only containing 12 glyphs — any CJK character not in the
+// subset falls back to a Latin-substitute glyph (e.g. 释 → ü). Our
+// local declarations include the right `unicode-range` so this
+// shadow-bug cannot recur.
+@font-face {
+    font-family: "Noto Sans SC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-cjk-switcher/noto-sans-sc-switcher.woff2")
+        format("woff2");
+    // 简 体 中 文
+    unicode-range: U+4E2D, U+4F53, U+6587, U+7B80;
+}
+@font-face {
+    font-family: "Noto Sans TC";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-cjk-switcher/noto-sans-tc-switcher.woff2")
+        format("woff2");
+    // 繁 體 中 文
+    unicode-range: U+4E2D, U+6587, U+7E41, U+9AD4;
+}
+@font-face {
+    font-family: "Noto Sans JP";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-cjk-switcher/noto-sans-jp-switcher.woff2")
+        format("woff2");
+    // 日 本 語
+    unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+    font-family: "Noto Sans KR";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-cjk-switcher/noto-sans-kr-switcher.woff2")
+        format("woff2");
+    // 한 국 어
+    unicode-range: U+AD6D, U+C5B4, U+D55C;
+}
+
+// ─── Frank Ruhl Libre (self-hosted) ───────────────────────────────
+//
+// Hebrew citation serif (אֱלֹהִים etc.). Previously pulled from Google
+// Fonts; now self-hosted to remove the render-blocking CSS roundtrip.
+// One WOFF2 per Unicode subset covers all weights (the file is a
+// variable font upstream).
+
+@font-face {
+    font-family: "Frank Ruhl Libre";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("fonts/vendor/frank-ruhl-libre/frl-hebrew.woff2") format("woff2");
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC,
+        U+FB1D-FB4F;
+}
+
+// ─── Miriam Libre (self-hosted) ───────────────────────────────────
+//
+// Hebrew body + display companion for the Hebrew locale (`:lang(he)`
+// in _base.scss). Monolinear Hebrew sans by Michal Sahar, reviving
+// Raphael Frank's Miriam; chosen in the Firmament companion proof
+// (https://firmament.wheelofheaven.world/companions/) for matching
+// Firmament Sans on stem weight and typographic colour. One variable
+// WOFF2 (wght 400–700) subset to the Hebrew blocks; the unicode-range
+// mirrors the subset so Latin, digits and punctuation keep coming from
+// Firmament Sans / Space Grotesk and the file is never fetched on pages
+// without Hebrew. Provenance and checksum: fonts/vendor/miriam-libre/.
+//
+// Not a replacement for Frank Ruhl Libre: inline Hebrew citations and
+// pointed source text stay in the citation serif (see _base.scss).
+
+@font-face {
+    font-family: "Miriam Libre";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/vendor/miriam-libre/miriam-libre-hebrew.woff2") format("woff2");
+    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+// ─── Cairo + Noto Naskh Arabic (self-hosted) ──────────────────────
+//
+// Arabic companions chosen in the Firmament companion proof
+// (https://firmament.wheelofheaven.world/companions/): Cairo for
+// interface text and inline citations (Kufi-based, stem 0.96× the
+// Firmament contract), Noto Naskh Arabic for extended reading through
+// the citation layer (the Hidden Words in the library). Each is one
+// variable WOFF2 subset to the Arabic blocks, with the unicode-range
+// mirroring the subset so neither file is fetched on pages without
+// Arabic. Provenance and checksums: fonts/vendor/cairo/ and
+// fonts/vendor/noto-naskh-arabic/. Cairo's slant axis is pinned upright.
+
+@font-face {
+    font-family: "Cairo";
+    font-style: normal;
+    font-weight: 200 1000;
+    font-display: swap;
+    src: url("fonts/vendor/cairo/cairo-arabic.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC,
+        U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+    font-family: "Noto Naskh Arabic";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/vendor/noto-naskh-arabic/noto-naskh-arabic.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC,
+        U+FB50-FDFF, U+FE70-FEFF;
+}
+
+// ─── Noto Sans Cuneiform (self-hosted) ────────────────────────────
+//
+// Sumerian / Akkadian cuneiform script (𒀭, 𒆠, 𒈗). Self-hosted from
+// Google Fonts (Noto family, OFL). The unicode-range is the Cuneiform
+// block proper plus Cuneiform Numbers and Punctuation — the file is
+// never loaded for non-cuneiform pages because no codepoint outside
+// these ranges triggers it.
+
+@font-face {
+    font-family: "Noto Sans Cuneiform";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-cuneiform/noto-sans-cuneiform-regular.woff2")
+        format("woff2");
+    unicode-range: U+12000-123FF, U+12400-1246E, U+12470-12474,
+        U+12480-12543;
+}
+
+// ─── Noto Serif Devanagari (self-hosted) ──────────────────────────
+//
+// Devanāgarī with the Vedic accent signs, for the Vedic books in the
+// library interlinear (Müller's Rig Veda, Weber's Śatapatha). System
+// Devanāgarī faces lack the Vedic Extensions (ꣳ, the dot signs), which
+// render as boxes. Subset of Noto Serif Devanagari (OFL); bounded to the
+// Devanāgarī, Vedic Extensions and Devanāgarī Extended blocks.
+
+@font-face {
+    font-family: "Noto Serif Devanagari";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-serif-devanagari/noto-serif-devanagari-regular.woff2")
+        format("woff2");
+    unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D,
+        U+25CC;
+}
+
+// ─── Noto Sans Ugaritic (self-hosted) ─────────────────────────────
+//
+// Ugaritic alphabetic cuneiform (𐎀, 𐎁, 𐎂, ...). 30-letter abjad in
+// wedges, used by Late Bronze Age Northwest-Semitic literature from
+// Ras Shamra (Baal Cycle, Aqhat, Kirta). Unicode block U+10380–U+1039F
+// is distinct from Sumero-Akkadian cuneiform (U+12000–U+1247F) so
+// browsers select the right face automatically via unicode-range.
+// Self-hosted from Google Fonts (Noto family, OFL).
+
+@font-face {
+    font-family: "Noto Sans Ugaritic";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-ugaritic/noto-sans-ugaritic-regular.woff2")
+        format("woff2");
+    unicode-range: U+10380-1039F;
+}
+
+// ─── GFS Didot (self-hosted) ──────────────────────────────────────
+//
+// Ancient/Modern Greek serif (ἀποκάλυψις etc.). Single weight (400);
+// italic/bold Greek contexts fall through to Cardo / Noto Serif via
+// $font-family-greek.
+
+@font-face {
+    font-family: "GFS Didot";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/gfs-didot/gfs-greek-ext.woff2") format("woff2");
+    unicode-range: U+1F00-1FFF;
+}
+@font-face {
+    font-family: "GFS Didot";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/gfs-didot/gfs-greek.woff2") format("woff2");
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1,
+        U+03A3-03FF;
+}
+@font-face {
+    font-family: "GFS Didot";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/gfs-didot/gfs-vietnamese.woff2") format("woff2");
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169,
+        U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309,
+        U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+    font-family: "GFS Didot";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/gfs-didot/gfs-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+// ─── IBM Plex Serif (self-hosted) ─────────────────────────────────
+//
+// Layer 3 — citation / scholarly serif. Used for quotations, scripture
+// excerpts, bibliographic references, epigraphs, translated ancient
+// texts. See docs/typography.md.
+//
+// Latin + Latin Extended subsets, regular/bold/italic. Non-Latin
+// citations fall through to Noto Serif / Frank Ruhl Libre / GFS Didot
+// via $font-family-citation. Files are Google Fonts' upstream subsets
+// (jiz* hashed filenames re-saved under predictable names).
+
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-regular.woff2")
+        format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-ext-regular.woff2")
+        format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+        U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+        U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-700.woff2")
+        format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-ext-700.woff2")
+        format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+        U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+        U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-italic.woff2")
+        format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+        U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+        U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-ext-italic.woff2")
+        format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+        U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+        U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+        U+A720-A7FF;
+}
+
+// ─── Noto Sans IPA (self-hosted latin-ext subset) ─────────────────
+//
+// IPA Extensions, Spacing Modifier Letters, and Phonetic Extensions
+// glyphs for pronunciation guides (e.g. /əˈpɒkəlɪpsɪs/). The .woff2
+// is Google's Noto Sans `latin-ext` subset; the unicode-range here
+// is narrowed to IPA-only codepoints so this @font-face is never
+// consulted for Latin Extended A or anything Firmament Sans already covers.
+@font-face {
+    font-family: "Noto Sans IPA";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-ipa/noto-sans-ipa.woff2") format("woff2");
+    unicode-range: U+0250-02AF, U+02B0-02FF, U+1D00-1DBF;
+}
+
+// ─── Coptic, Avestan, Ethiopic (self-hosted) ──────────────────────
+//
+// Original-script faces for the library interlinear: Sahidic Coptic
+// (Gospel of Thomas), Avestan (Vendidad) and Ge'ez (1 Enoch, Jubilees).
+// Few systems ship these scripts, so without the faces the originals
+// render as boxes. Each face is bounded to its script block, so it
+// loads only where that script appears. Google Fonts subsets, OFL;
+// provenance in each folder's README.
+
+@font-face {
+    font-family: "Noto Sans Coptic";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-coptic/noto-sans-coptic-regular.woff2")
+        format("woff2");
+    unicode-range: U+2C80-2CFF, U+03E2-03EF;
+}
+
+@font-face {
+    font-family: "Noto Sans Avestan";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-avestan/noto-sans-avestan-regular.woff2")
+        format("woff2");
+    unicode-range: U+10B00-10B3F;
+}
+
+@font-face {
+    font-family: "Noto Serif Ethiopic";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-serif-ethiopic/noto-serif-ethiopic-regular.woff2")
+        format("woff2");
+    unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F;
+}

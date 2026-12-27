@@ -1,0 +1,26 @@
+{% component figure(src="", alt="", caption="", @config) %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+<figure class="figure">
+    {% set cdn_url = config.extra.cdn_url or "" %}
+    {% set img_src = src %}
+    {% if cdn_url and not img_src is starting_with(pat="http") %}
+        {% set full_src = cdn_url ~ "/images/" ~ img_src %}
+    {% else %}
+        {% set full_src = "/images/" ~ img_src %}
+    {% endif %}
+    <picture>
+        <source srcset="{{ full_src | escape_xml | safe }}.avif" type="image/avif" sizes="(max-width: 768px) 100vw, 720px">
+        <source srcset="{{ full_src | escape_xml | safe }}.webp" type="image/webp" sizes="(max-width: 768px) 100vw, 720px">
+        <img src="{{ full_src | escape_xml | safe }}.webp"
+             alt="{{ alt or caption }}"
+             loading="lazy"
+             decoding="async"
+             sizes="(max-width: 768px) 100vw, 720px"
+             class="figure__image">
+    </picture>
+    {% if caption %}
+    <figcaption class="figure__caption">{{ caption }}</figcaption>
+    {% endif %}
+</figure>
+{% endfilter %}
+{% endcomponent figure %}

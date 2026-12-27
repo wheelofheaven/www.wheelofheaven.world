@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+{% set _prefix = "" %}
+{% if detected_lang != "en" %}{% set _prefix = detected_lang ~ "/" %}{% endif %}
+{% set _essays = get_section(path=_prefix ~ "articles/_index.md", lang=config.default_language) %}
+{% set _dispatches = get_section(path=_prefix ~ "news/_index.md", lang=config.default_language) %}
+{% set _latest = [..._essays.pages, ..._dispatches.pages] | sort(attribute="date") | reverse %}
+{% set _catalog = load_data(path="data/library/catalog.json") %}
+{% set _count = [book for book in _catalog.books if book.status in ["complete","partial"]] | length %}
+{% set _start = get_url(path="start",lang=detected_lang,trailing_slash=true) %}
+{% set _obs = get_url(path="timeline/chronology",lang=detected_lang,trailing_slash=true) %}
+{% set _lens = get_url(path="library/genesis-woh/lenses",trailing_slash=true) %}
+{% set _genesis = get_url(path="library/genesis-woh",lang=detected_lang,trailing_slash=true) ~ "#c1p26" %}
+{% if detected_lang == "en" %}{% set _genesis = _lens ~ "1/?view=verse#v26" %}{% endif %}
+<div class="front">
+    <header class="m-frame front__opening" id="section-1">
+        <h1>{{ _ui.question }}</h1> <p data-ai-summary="true" data-speakable="true">{{ _ui.intro }}</p>
+    </header>
+    <section class="front__sky" aria-label="{{ _ui.verse }}" data-sky>
+        <div class="front__landscape">
+            <img src="{{ get_url(path='images/meridian/sky.webp') }}" width="1280" height="720" fetchpriority="high" alt="">
+            <video muted playsinline loop preload="none" aria-hidden="true" data-film="{{ config.extra.cdn_url }}/videos/landing/01-question.webm?v=ef3c4713216e"></video>
+        </div>
+        <div class="front__verse">
+            <h2 lang="he" dir="rtl" data-ai-cite="true">וַיֹּ֣אמֶר אֱלֹהִ֔ים נַֽעֲשֶׂ֥ה אָדָ֛ם</h2>
+            <p lang="he-Latn" dir="ltr">wayyōʾmer ʾĕlōhīm naʿăśeh ʾādām</p>
+            <div class="front__actions">
+                <a href="{{ _genesis | safe }}" class="m-button">{{ _ui.verse }}{{ <meridian.arrow /> }}</a>
+                <a href="{{ _start | safe }}">{{ trans(key="startHereLink", lang=detected_lang) }}</a>
+            </div>
+        </div>
+        {{ <meridian.play lang={detected_lang} /> }}
+    </section>
+    <div class="m-frame">
+        <div class="front__continue" data-continue-chip></div>
+        <div class="front__routes" id="section-7">
+            <section>
+                <span class="m-label">{{ trans(key="navbarLibrary",lang=detected_lang) }}</span>
+                <h2>{{ _ui.textHeading }}</h2>
+                <p>{{ _ui.textNote }}</p>
+                <a href="{{ _lens | safe }}" hreflang="en"><span>{{ trans(key="navbarReadLenses",lang=detected_lang) }}{% if detected_lang != "en" %} <small lang="en">EN</small>{% endif %}</span>{{ <meridian.arrow /> }}</a>
+                <a href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}"><span>{{ _ui.browse | replace(from="{n}",to=_count ~ "") }}</span>{{ <meridian.arrow /> }}</a>
+            </section>
+            <section>
+                <span class="m-label">{{ trans(key="navbarMethod",lang=detected_lang) }}</span>
+                <h2>{{ _ui.hypothesis }}</h2>
+                <p>{{ _ui.hypothesisNote }}</p>
+                <a href="{{ _start | safe }}#premise"><span>{{ _ui.premise }}</span>{{ <meridian.arrow /> }}</a>
+                <a href="{{ _start | safe }}#against"><span>{{ _ui.against }}</span>{{ <meridian.arrow /> }}</a>
+            </section>
+            <section>
+                <span class="m-label">{{ trans(key="navbarTimeline",lang=detected_lang) }}</span>
+                <h2>{{ _ui.ages }}</h2>
+                <p>{{ _ui.agesNote }}</p>
+                <a href="{{ get_url(path='timeline',lang=detected_lang,trailing_slash=true) }}"><span>{{ _ui.follow }}</span>{{ <meridian.arrow /> }}</a>
+                <a href="{{ _obs | safe }}"><span>{{ trans(key="navbarObservatory",lang=detected_lang) }}</span>{{ <meridian.arrow /> }}</a>
+            </section>
+        </div>
+        {% include "partials/front-brief.html" %}
+        {% if _latest %}
+        <section class="front__writing" id="section-8">
+            <div class="front__heading">
+                <h2>{{ _ui.latest }}</h2>
+                <a href="{{ get_url(path='articles',lang=detected_lang,trailing_slash=true) }}">{{ _ui.all }}{{ <meridian.arrow /> }}</a>
+            </div>
+            {% for story in _latest[:4] %}
+            <a class="front__story" href="{{ story.permalink | escape_xml | safe }}">
+                <time datetime="{{ story.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={story.date} lang={detected_lang} /> }}</time>
+                <span class="m-label">{% if "/news/" in story.path %}{{ trans(key="dispatchChipLabel",lang=detected_lang) }}{% else %}{{ _ui.article }}{% endif %}</span>
+                <span class="front__title">{{ story.title }}</span>
+                {{ <meridian.arrow /> }}
+            </a>
+            {% endfor %}
+        </section>
+        {% endif %}
+        <section class="front__explore">
+            <div class="front__heading"><h2>{{ trans(key="navbarGroupExplore",lang=detected_lang) }}</h2></div>
+            <div class="front__pair">
+                <a href="{{ get_url(path='map',lang=detected_lang,trailing_slash=true) }}">
+                    <div><img src="{{ get_url(path='images/meridian/land.webp') }}" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+                    <h3>{{ trans(key="navbarMap",lang=detected_lang) }}{{ <meridian.arrow /> }}</h3>
+                </a>
+                <a href="{{ _obs | safe }}">
+                    <div><img src="{{ get_url(path='images/meridian/observatory.webp') }}" alt="" width="800" height="450" loading="lazy" decoding="async"></div>
+                    <h3><span>{{ trans(key="navbarObservatory",lang=detected_lang) }}</span>{{ <meridian.arrow /> }}</h3>
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
+<script src="{{ get_url(path='js/meridian-sky.js',cachebust=true) | safe }}" defer></script>
+{% endblock content %}

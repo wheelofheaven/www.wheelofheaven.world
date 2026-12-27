@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="m-frame offline" data-offline-list data-unavailable="{{ _ui.offlineUnavailable }}">
+    <header class="m-intro">
+        <h1>{{ trans(key="offlineCachedTitle", lang=detected_lang) }}</h1>
+        <p>{{ trans(key="offlineTip1",lang=detected_lang) }}</p>
+    </header>
+    <div class="offline__network" hidden>
+        <p role="status">{{ trans(key="offlineDescription",lang=detected_lang) }}</p>
+        <button class="m-button" type="button">{{ trans(key="offlineTryAgain",lang=detected_lang) }}</button>
+    </div>
+    <p class="offline__note">{{ _ui.offlineNote }}</p>
+    <div class="offline__shelf">
+        <p class="offline__empty" role="status" hidden>{{ trans(key="offlineCachedEmpty",lang=detected_lang) }}</p>
+        <ul aria-busy="true" aria-label="{{ trans(key='offlineCachedTitle',lang=detected_lang) }}"></ul>
+        <noscript><p>{{ _ui.offlineUnavailable }}</p></noscript>
+    </div>
+    <a href="{{ get_url(path='read',lang=detected_lang,trailing_slash=true) }}#index" class="offline__more">{{ _ui.directory }}{{ <meridian.arrow /> }}</a>
+</div>
+<script src="{{ get_url(path='js/meridian-offline.js',cachebust=true) | safe }}" defer></script>
+{% endblock content %}
