@@ -1,0 +1,28 @@
+// Meridian · main
+@use "components/reading-progress";
+@use "components/print";
+@use "base/fonts";
+@use "base/reset";
+@use "base/typography";
+// Locale stacks override the root defaults before Meridian resolves --type.
+@use "themes/init";
+@use "base/base";
+@use "themes/light";
+@use "themes/dark";
+@use "themes/raised";
+@use "layout/rtl";
+@use "layout/search-modal";
+@use "layout/search-grammar";
+@use "components/breadcrumbs";
+@use "components/modal";
+@use "components/totop";
+@use "components/snackbar";
+@use "components/keyboard-shortcuts";
+@use "components/pwa";
+@use "components/focus";
+@use "components/reading-list";
+@use "components/notification-stack";
+@use "meridian/system" as m-system;
+@use "meridian/mast" as m-mast;
+@use "meridian/endpaper" as m-endpaper;
+@use "meridian/search" as m-search;

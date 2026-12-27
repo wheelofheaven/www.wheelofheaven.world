@@ -1,0 +1,792 @@
+// Listen Button & Audio Player
+// Text-to-Speech with SoundCloud-style bottom bar
+
+@use "../abstracts/variables" as vars;
+@use "../abstracts/colors" as c;
+
+// Trigger button (inline on page)
+.listen-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-hover);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    &:hover {
+        background-color: var(--color-active);
+        border-color: var(--color-accent-primary);
+        color: var(--color-accent-primary);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    // While the page is being read aloud the button pauses it.
+    &:not(&--playing) &__pause,
+    &--playing > svg:not(.listen-trigger__pause) {
+        display: none;
+    }
+
+    // Re-assert the UA `[hidden]` default. The featured title button ships
+    // with the `hidden` attribute and is unhidden by listen-button.js only
+    // once a prerecorded audio play is confirmed for this book + language.
+    // Without this, the `display: inline-flex` above (an author rule) wins
+    // over the user-agent `[hidden] { display: none }`, so the play button
+    // would show on every book — including those with no audio.
+    &[hidden] {
+        display: none;
+    }
+
+    // Featured variant — circular play-button shown next to a page title
+    // (library-book uses this on the right of `.library-book__title`).
+    // Carries no label, just the play glyph, so it must center its single
+    // child on both axes (the base rule only centers vertically, which left
+    // the icon flush-left). Filled with a slowly drifting duo-tone gradient
+    // of the two theme accents so it reads as a modern, living call-to-action
+    // on books that have a prerecorded audio play.
+    &--featured {
+        padding: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--color-background);
+        border-color: transparent;
+        flex-shrink: 0;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+        // Duo-tone gradient (primary → secondary → primary). Oversized via
+        // background-size so the animation can pan it back and forth for a
+        // subtle moving sheen without the seam ever showing.
+        background-image: linear-gradient(
+            120deg,
+            var(--color-accent-primary) 0%,
+            var(--color-accent-secondary, var(--color-accent-primary)) 50%,
+            var(--color-accent-primary) 100%
+        );
+        background-size: 200% 200%;
+        background-position: 0% 50%;
+        animation: listen-featured-sheen 6s ease-in-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        svg {
+            width: 22px;
+            height: 22px;
+            // Optical centering of the play triangle — its visual mass sits
+            // toward the base, so nudge it a hair right of true center.
+            transform: translateX(1.5px);
+        }
+
+        &:hover {
+            color: var(--color-background);
+            border-color: transparent;
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        @media (max-width: 600px) {
+            width: 2.5rem;
+            height: 2.5rem;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    }
+}
+
+@keyframes listen-featured-sheen {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+// =====================================================================
+// Audio Player — floating bottom bar with a compact + expanded state.
+//
+//   Compact (default): the play button (with a progress ring that fills
+//   as the track plays) + the title and subtitle. Progress is read at a
+//   glance from the ring; no scrubber clutter.
+//
+//   Expanded (tap the meta area): the bar grows UPWARD — because it's
+//   anchored to the bottom of the viewport, adding the panel at the top
+//   of the flex column pushes the top edge up — revealing a tactile
+//   scrubber and the secondary actions (chapter jump, cinematic view).
+// =====================================================================
+.audio-player {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 100;
+    // Match the navbar's footprint (90% up to 80rem) so the top and bottom
+    // glass bars share the same span.
+    width: 90%;
+    max-width: 80rem;
+    transform: translate(-50%, calc(100% + 2rem));
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Flex column: panel (top) then bar (bottom). Anchored to the bottom,
+    // so the whole element grows upward as the panel opens.
+    display: flex;
+    flex-direction: column;
+
+    // Glass — matches the navbar and the FAB family (blur, border, radius).
+    background-color: var(--color-navbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+
+    @media (max-width: 640px) {
+        bottom: 0.75rem;
+    }
+
+    &--visible {
+        transform: translate(-50%, 0);
+    }
+
+    // ---- Compact bar -----------------------------------------------------
+    &__bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+
+        @media (max-width: 480px) {
+            gap: 0.5rem;
+        }
+    }
+
+    // Play/Pause button — solid accent circle with the v4.4 progress ring.
+    &__play {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background-color: var(--color-accent-primary);
+        color: var(--color-background);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 768px) {
+            width: 34px;
+            height: 34px;
+        }
+    }
+
+    // v4.4 — progress ring around the play button. The SVG is centered via
+    // top/left 50% + translate(-50%,-50%); rotated -90deg so the fill runs
+    // clockwise from the top. --progress (0..100) is set in JS on `&__play`.
+    &__play-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 48px;
+        height: 48px;
+        pointer-events: none;
+        transform: translate(-50%, -50%) rotate(-90deg);
+        overflow: visible;
+
+        @media (max-width: 768px) {
+            width: 46px;
+            height: 46px;
+        }
+    }
+
+    &__play-ring-track,
+    &__play-ring-fill {
+        fill: none;
+        stroke-width: 6;        // viewBox=100, so ~2.8px on a 48px ring
+    }
+
+    &__play-ring-track {
+        stroke: var(--color-border);
+        opacity: 0.55;
+    }
+
+    &__play-ring-fill {
+        stroke: var(--color-accent-primary);
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: calc(100 - var(--progress, 0));
+        transition: stroke-dashoffset 0.15s linear;
+    }
+
+    &__icon {
+        display: none;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        &--play {
+            display: flex;
+            padding-left: 2px; // Visual centering for play icon
+        }
+    }
+
+    &--playing &__icon--play {
+        display: none;
+    }
+
+    &--playing &__icon--pause {
+        display: flex;
+    }
+
+    // ---- Meta (expand toggle): title over subtitle + chevron ------------
+    &__meta {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.25rem 0.25rem 0;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        text-align: left;
+        color: inherit;
+        font: inherit;
+
+        &:hover .audio-player__title-text {
+            color: var(--color-accent-primary);
+        }
+    }
+
+    &__title-stack {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.05rem;
+    }
+
+    // Book + chapter rows are now permanently stacked and visible. The JS
+    // still toggles `is-active` (legacy crossfade) but these styles ignore
+    // it, so there's no flicker.
+    &__title-row {
+        display: block;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+
+        // Collapse the chapter line when there is no chapter (TTS pages),
+        // so the title sits vertically centered on its own.
+        &--chapter:has(.audio-player__chapter-text:empty) {
+            display: none;
+        }
+    }
+
+    &__title-text {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--color-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 0.2s ease;
+    }
+
+    &__chapter-text {
+        display: block;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        display: inline-flex;
+        color: var(--color-text-muted);
+        transition:
+            transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            color 0.2s ease;
+    }
+
+    // ---- Expanded panel -------------------------------------------------
+    &__panel {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        padding: 0 0.875rem;
+        transition:
+            max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.25s ease;
+    }
+
+    // Tactile scrubber: current time · draggable progress · total time.
+    &__scrubber {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding-top: 0.625rem;
+    }
+
+    &__time {
+        flex-shrink: 0;
+        min-width: 3rem;
+        font-size: 0.75rem;
+        font-family: var(--font-mono, monospace);
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+
+        &--current { text-align: right; }
+        &--total { text-align: left; }
+    }
+
+    // Generous touch target; the visible track is a thin centered bar with
+    // an always-visible handle (tactile, drag-to-seek via listen-button.js).
+    &__progress {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        height: 1.25rem;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        // touch-action:none stops the browser treating a horizontal drag as
+        // a scroll gesture, so the user can scrub during playback.
+        touch-action: none;
+    }
+
+    &__progress-bg {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 5px;
+        transform: translateY(-50%);
+        background-color: var(--color-border);
+        border-radius: 3px;
+    }
+
+    &__progress-fill {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        height: 5px;
+        width: 0%;
+        transform: translateY(-50%);
+        background: linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary, var(--color-accent-primary)));
+        border-radius: 3px;
+        transition: width 0.1s linear;
+    }
+
+    &__progress-handle {
+        position: absolute;
+        top: 50%;
+        left: 0%;
+        width: 16px;
+        height: 16px;
+        background-color: var(--color-accent-primary);
+        border: 2px solid var(--color-background);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.15s ease;
+    }
+
+    &__progress:hover &__progress-handle,
+    &__progress:active &__progress-handle {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    // Cinematic preview — a live tile that shows the CURRENT scene, framed
+    // by an animated Bifrost-rainbow border that invites the tap. Tapping it
+    // opens the fullscreen cinematic view. Revealed by JS (hidden attr) only
+    // once the chapter's cinematic timeline has loaded.
+    &__cinematic-preview {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 5.5rem;
+        margin-top: 0.75rem;
+        padding: 0;
+        cursor: pointer;
+        overflow: hidden;
+        border: 3px solid transparent;
+        border-radius: 0.75rem;
+        // Two-layer paint: opaque inner fill on the padding box, flowing
+        // rainbow on the border box. Animating the border layer's position
+        // makes the spectrum drift around the frame.
+        background:
+            linear-gradient(var(--color-navbar-bg), var(--color-navbar-bg)) padding-box,
+            linear-gradient(90deg,
+                #{c.$yellow-500}, #{c.$pink-500}, #{c.$lavender-500},
+                #{c.$mauve-500}, #{c.$blue-500}, #{c.$cyan-500},
+                #{c.$teal-500}, #{c.$mint-500}, #{c.$green-500},
+                #{c.$yellow-500}) border-box;
+        background-size: auto, 200% 100%;
+        animation: audio-cinematic-flow 5s linear infinite;
+
+        &[hidden] { display: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        // Sharpen the invitation on hover/focus — quicker drift + a lift.
+        &:hover,
+        &:focus-visible {
+            animation-duration: 2.5s;
+        }
+        &:hover .audio-player__cinematic-hint,
+        &:focus-visible .audio-player__cinematic-hint {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0) 65%);
+        }
+    }
+
+    // The scene still fills the frame inside the rainbow border.
+    &__cinematic-scene {
+        position: absolute;
+        inset: 0;
+        border-radius: 0.55rem;
+        background-color: var(--color-background);
+        background-size: cover;
+        background-position: center;
+        z-index: 0;
+
+        // No published scene art yet → a soft accent-tinted gradient so the
+        // tile still reads as a "watch" surface behind the rainbow frame.
+        &--fallback {
+            background-image: linear-gradient(135deg,
+                color-mix(in srgb, var(--color-accent-primary) 24%, #0b0b12),
+                #0b0b12 62%);
+        }
+    }
+
+    // Label overlay — "▶ Cinematic view", bottom-left over a scrim.
+    &__cinematic-hint {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.4rem;
+        padding: 0.5rem 0.625rem;
+        border-radius: 0.55rem;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 55%);
+        transition: background 0.2s ease;
+
+        svg { flex-shrink: 0; }
+    }
+
+    &__cinematic-hint-label {
+        line-height: 1;
+    }
+
+    // ---- Expanded state --------------------------------------------------
+    &--expanded {
+        .audio-player__panel {
+            // Generous cap — the scrubber + cinematic preview + chapter list
+            // are taller than the old actions row; the chapter list scrolls
+            // within its own max-height so the panel never runs away.
+            max-height: min(75vh, 34rem);
+            opacity: 1;
+            padding-bottom: 0.75rem;
+        }
+
+        .audio-player__bar {
+            border-top: 1px solid var(--color-hairline);
+        }
+
+        .audio-player__chevron {
+            transform: rotate(180deg);
+            color: var(--color-text);
+        }
+    }
+
+    // ---- Option row (read citations aloud) — a small switch ------------
+    &__option {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 0.75rem;
+        padding: 0.35rem 0.6rem;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: var(--color-text);
+        user-select: none;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &:hover {
+            background-color: var(--color-hover);
+        }
+    }
+
+    &__option-input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__option-switch {
+        position: relative;
+        flex: none;
+        width: 1.9rem;
+        height: 1.1rem;
+        border-radius: vars.$border-radius-full;
+        background: color-mix(in srgb, var(--color-text) 22%, transparent);
+        transition: background-color vars.$transition-base ease;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0.15rem;
+            left: 0.15rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 50%;
+            background: var(--color-background);
+            transition: transform vars.$transition-base ease;
+        }
+    }
+
+    &__option-input:checked + &__option-switch {
+        background: var(--color-accent-primary);
+
+        &::after {
+            transform: translateX(0.8rem);
+        }
+    }
+
+    &__option-input:focus-visible + &__option-switch {
+        outline: 2px solid var(--color-accent-primary);
+        outline-offset: 2px;
+    }
+
+    // ---- Chapter list — inline in the panel, scrolls if long ------------
+    &__chapters {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        margin-top: 0.75rem;
+        max-height: 14rem;
+        overflow-y: auto;
+        // Keep the current chapter and scrollbar off the panel's rounded
+        // edge without clipping the scrollbar.
+        padding-right: 0.125rem;
+        overscroll-behavior: contain;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__chapter-item {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.4rem 0.6rem;
+        background: transparent;
+        border: none;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        font: inherit;
+        color: var(--color-text);
+        text-align: left;
+        width: 100%;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover, &:focus-visible {
+            background-color: var(--color-hover);
+            color: var(--color-accent-primary);
+        }
+
+        &.is-current {
+            color: var(--color-accent-primary);
+            font-weight: 600;
+        }
+    }
+
+    &__chapter-item-num {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.7rem;
+        color: var(--color-text-subtle);
+        min-width: 1.5rem;
+    }
+
+    &__chapter-item-name {
+        flex: 1;
+        font-size: 0.85rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__chapter-item-dur {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.7rem;
+        color: var(--color-text-subtle);
+    }
+
+    // Loading overlay (studio model download / warmup)
+    &__loading {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.875rem 0.6rem;
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+        border-top: 1px solid var(--color-hairline);
+
+        &--visible {
+            display: flex;
+        }
+    }
+
+    &__loading-spinner {
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--color-border);
+        border-top-color: var(--color-accent-primary);
+        border-radius: 50%;
+        animation: audio-player-spin 0.8s linear infinite;
+        flex-shrink: 0;
+    }
+
+    // Close button (in the compact bar)
+    &__close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: transparent;
+        color: var(--color-text-muted);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background-color: var(--color-hover);
+            color: var(--color-text);
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 768px) {
+            width: 24px;
+            height: 24px;
+
+            svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+}
+
+// Add padding to body when player is visible so the bar doesn't cover
+// the bottom of the content.
+body.has-audio-player {
+    padding-bottom: 80px;
+
+    @media (max-width: 768px) {
+        padding-bottom: 70px;
+    }
+
+    // Keep bottom-right controls above the compact player.
+    .to-top {
+        bottom: 6rem;
+    }
+
+    // search-fab follows the same stacking. The existing rule
+    // `.to-top--visible ~ .search-fab` keeps it one slot above the
+    // to-top button when both are present.
+    .search-fab {
+        bottom: 6rem;
+    }
+
+    .to-top--visible ~ .search-fab {
+        bottom: 9.5rem;
+    }
+}
+
+// When the player is EXPANDED it's much taller than the collapsed bar, so
+// the lifted bottom-right FABs would land on top of the scrubber/actions
+// (they overlapped the total-time + action buttons). Fade them out while
+// the panel is open — the user is focused on the player then anyway — and
+// they fade back when it collapses. Their own `bottom`/`opacity` transitions
+// make this smooth both ways.
+body:has(.audio-player--expanded) {
+    .to-top,
+    .search-fab {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@keyframes audio-player-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Drift the rainbow frame around the cinematic preview. Moving the 200%-wide
+// border-box gradient by its full width loops seamlessly (yellow → … → yellow).
+@keyframes audio-cinematic-flow {
+    0%   { background-position: 0 0, 0% 50%; }
+    100% { background-position: 0 0, 200% 50%; }
+}
+
+// Hide on print
+@media print {
+    .listen-trigger,
+    .audio-player {
+        display: none !important;
+    }
+}

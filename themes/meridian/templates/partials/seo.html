@@ -1,0 +1,476 @@
+{# Compose the OG image URL once and reuse it for og:image, twitter:image,
+   and structured data. Order of precedence:
+     1. page.extra.image / page.extra.header_image — manual override
+     2. generated OG on the CDN: {cdn_url}/images/og/{lang}/{section}/{slug}.jpg
+        (rendered by data-images/og/scripts/generate_og.py, deployed via
+         sync_og_to_cdn.py to assets.wheelofheaven.world)
+     3. section.extra.image (section-level override)
+     4. brand fallback
+
+   Zola's page.components includes the language prefix for non-default
+   languages, so we strip it before reading section/slug. Top-level pages
+   (no section dir) map to section="section" matching the manifest layout. #}
+{% set _og_lang = detected_lang or "en" %}
+{% if _is_landing %}
+    {# A localized root can arrive with or without a language component. #}
+    {% set _og_section = "default" %}
+    {% set _og_slug = "index" %}
+{% elif page %}
+    {% set _og_comps = page?.components %}
+    {% if _og_comps | length > 0 and _og_comps | first == _og_lang %}
+        {% set _og_comps = _og_comps[1:] %}
+    {% endif %}
+    {#- The generator renders a page card only where the live URL is
+        /{section}/{slug}/. A page nested deeper (the Genesis lens chapters,
+        /sources/tradition/*) has none, so it takes its section's card. -#}
+    {% set _og_url_comps = page?.path | trim_start(pat="/" ~ _og_lang ~ "/") | trim_start(pat="/") | trim_end(pat="/") | split(pat="/") %}
+    {% if _og_comps | length > 1 and _og_url_comps | length > 2 %}
+        {% set _og_section = _og_comps | first %}
+        {% set _og_slug = "index" %}
+    {% elif _og_comps | length > 1 %}
+        {% set _og_section = _og_comps | first %}
+        {# Source filenames may end with a dash. The image generator
+           keeps that dash while Zola normalizes it out of page.slug. #}
+        {% set _og_slug = page?.extra?.source_id or page?.slug %}
+    {% elif _og_comps | length == 1 %}
+        {# Top-level page (e.g. /about/, /faq/) — rendered under section/. #}
+        {% set _og_section = "section" %}
+        {% set _og_slug = _og_comps | first %}
+    {% else %}
+        {% set _og_section = "default" %}
+        {% set _og_slug = "index" %}
+    {% endif %}
+{% elif section %}
+    {% set _og_comps = section?.components %}
+    {% if _og_comps | length > 0 and _og_comps | first == _og_lang %}
+        {% set _og_comps = _og_comps[1:] %}
+    {% endif %}
+    {% if _og_comps | length > 0 %}
+        {% set _og_section = _og_comps | first %}
+    {% else %}
+        {% set _og_section = "default" %}
+    {% endif %}
+    {% set _og_slug = "index" %}
+{% else %}
+    {% set _og_section = "default" %}
+    {% set _og_slug = "index" %}
+{% endif %}
+{% set _og_fallback = false %}
+{% if page?.extra?.image %}
+    {% if page?.extra?.image is starting_with(pat="http") %}
+    {% set og_image_url = page?.extra?.image %}
+    {% else %}
+    {% set og_image_url = get_url(path=page?.extra?.image) %}
+    {% endif %}
+{% elif page?.extra?.header_image %}
+    {% if page?.extra?.header_image is starting_with(pat="http") %}
+    {% set og_image_url = page?.extra?.header_image %}
+    {% else %}
+    {% set og_image_url = get_url(path=page?.extra?.header_image) %}
+    {% endif %}
+{% elif config.extra.cdn_url %}
+    {# Keep new images enabled by default. Only use a section's card for
+       confirmed misses in the inventory from scripts/build_meridian_og.py. #}
+    {% if _og_slug != "index" %}
+        {% set _missing_cards = load_data(path="data/meridian-og.json") %}
+        {% set _card = _og_section ~ "/" ~ _og_slug %}
+        {% if detected_lang in (_missing_cards?[_card] or []) %}
+            {% if _og_section == "section" %}{% set _og_section = "default" %}{% endif %}
+            {% set _og_slug = "index" %}
+            {% set _og_fallback = true %}
+        {% endif %}
+    {% endif %}
+    {% set og_image_url = config.extra.cdn_url ~ "/images/og/" ~ _og_lang ~ "/" ~ _og_section ~ "/" ~ _og_slug ~ ".jpg" %}
+{% elif section?.extra?.image %}
+    {% if section?.extra?.image is starting_with(pat="http") %}
+    {% set og_image_url = section?.extra?.image %}
+    {% else %}
+    {% set og_image_url = get_url(path=section?.extra?.image) %}
+    {% endif %}
+{% else %}
+    {% set og_image_url = get_url(path="brand/wheel-of-heaven.jpg") %}
+{% endif %}
+
+{# One title and description for the document and its previews. Keep an
+   editor's short search description separate from the visible lede. #}
+{# Semantic roles come from the canonical route, never a substring match.
+   An archive, a chapter and a whole book require different extraction hints. #}
+{% set _type = "WebPage" %}
+{% set _entity = "page" %}
+{% if _is_landing %}
+    {% set _type = "WebSite" %}{% set _entity = "website" %}
+{% elif page?.extra?.schema_type %}
+    {% set _type = page.extra.schema_type %}{% set _entity = "chapter" %}
+{% elif page?.extra?.source_id %}
+    {% set _type = "Article" %}{% set _entity = "bibliographic_record" %}
+{% elif section or group == "topics" %}
+    {% set _type = "CollectionPage" %}{% set _entity = "collection" %}
+{% elif group == "wiki" %}
+    {% set _type = "DefinedTerm" %}{% set _entity = "concept" %}
+{% elif group == "articles" %}
+    {% set _type = "ScholarlyArticle" %}{% set _entity = "explanation" %}
+{% elif group == "news" %}
+    {% set _type = "NewsArticle" %}{% set _entity = "dispatch" %}
+{% elif group == "timeline" and route != "timeline/chronology" %}
+    {% set _type = "Event" %}{% set _entity = "historical_event" %}
+{% elif group == "library" %}
+    {% set _type = "Book" %}{% set _entity = "book" %}
+{% elif group == "datasets" %}
+    {% set _type = "Dataset" %}{% set _entity = "dataset" %}
+{% elif route == "faq" %}
+    {% set _type = "FAQPage" %}{% set _entity = "faq" %}
+{% elif page?.extra?.author_info %}
+    {% set _type = "Person" %}{% set _entity = "person" %}
+{% endif %}
+{% set _site_description = config.languages?[detected_lang]?.description or config.description %}
+{% set _seo_name = page?.title or section?.title or config.title %}
+{% set _seo_text = page?.description or page?.extra?.tldr or section?.description or _site_description %}
+{% if route == "articles" %}
+    {% set _writing = load_data(path="data/meridian-reading.json", required=false) %}
+    {% set _seo_name = _writing?[detected_lang]?.writing or _seo_name %}
+    {% set _seo_text = _writing?[detected_lang]?.intro or _seo_text %}
+{% elif _type == "Book" and _volume %}
+    {% set _seo_name = _lib_meta?.titles?[detected_lang] or _seo_name %}
+    {% set _seo_text = _book_description or _seo_text %}
+{% elif route == "datasets" %}
+    {% set _research = load_data(path="data/meridian-research.json") %}
+    {% set _seo_text = _research[detected_lang]?.datasets or _research.en.datasets %}
+{% elif route == "sources" %}
+    {% set _source_labels = load_data(path="data/meridian-sources.json") %}
+    {% set _seo_name = trans(key="navbarSources",lang=detected_lang) %}
+    {% set _seo_text = _source_labels[detected_lang].intro %}
+{% elif page?.extra?.source_id %}
+    {% if not page?.description %}
+        {% set _record = load_data(path="data/sources/records/" ~ page.extra.source_id ~ ".json", required=false) %}
+        {% set _details = [_seo_name, (_record?.authored_by or []) | join(sep=", "), _record?.publish_date] %}
+        {% set _seo_text = [part for part in _details if part] | join(sep=" · ") %}
+    {% endif %}
+    {# Source descriptions can contain multiple Markdown sections, title
+       illustrations and related links. Use only the opening paragraph. #}
+    {% set _seo_text = _seo_text | split(pat="\n\n") | first | regex_replace(pattern=`!?\\[([^\\]]*)\\]\\([^)]*\\)`, rep=`$1`) %}
+{% elif _is_landing %}
+    {% set _seo_text = _site_description %}
+{% elif route == "about" and _seo_text == _site_description %}
+    {% set _seo_text = trans(key="navbarAboutDesc", lang=detected_lang) ~ " " ~ trans(key="aboutCommitmentsIntro", lang=detected_lang) %}
+{% elif route == "method" and _seo_text == _site_description and page?.toc %}
+    {% set _seo_text = [it.title for it in page.toc[:4]] | join(sep=" · ") %}
+{% elif not page and not section %}
+    {% set _seo_name = trans(key="notFoundTitle", lang=detected_lang) %}
+    {% set _seo_text = trans(key="notFoundBody", lang=detected_lang) %}
+{% endif %}
+{% set _seo_text = _seo_text | striptags | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | trim %}
+{% set _snippet = (page?.extra?.seo_description or _seo_text) | striptags | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | trim %}
+{% set _social_snippet = (page?.extra?.seo_description or page?.extra?.tldr or _seo_text) | striptags | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) | trim %}
+{# Distinguish homonymous subjects, reference pages and editions in tabs,
+   previews and search results. Leave the manuscript's title unchanged. #}
+{% set _display_name = _seo_name %}
+{% if _type == "Book" %}
+    {% set _edition = _credit?.name or _lib_meta?.shortVersionTitles?[detected_lang] or _lib_meta?.shortVersionTitles?.en or _lib_meta?.code or trans(key="navbarLibrary", lang=detected_lang) %}
+    {% set _display_name = _seo_name ~ " · " ~ _edition %}
+{% elif _type == "DefinedTerm" %}
+    {% set _display_name = _seo_name ~ " · " ~ trans(key="navbarWiki", lang=detected_lang) %}
+{% elif group == "topics" and page %}
+    {% set _display_name = _seo_name ~ " · " ~ trans(key="navbarTopics", lang=detected_lang) %}
+{% elif group == "contributors" and page %}
+    {% set _display_name = _seo_name ~ " · " ~ trans(key="footerContributors", lang=detected_lang) %}
+{% endif %}
+{# A long, unabridged introduction stays in the document and its schema.
+   Excerpts are explicitly marked and never override an editor's snippet. #}
+{% if not page?.extra?.seo_description and _snippet | length > 280 %}
+    {% set _snippet = _snippet | truncate(length=260, end="…") | regex_replace(pattern=`(.{80,250}[.!?。！？])(?:\\s|[^a-zA-Z])[^.!?。！？]*…$`, rep=`$1`) | regex_replace(pattern=`\\s+[^\\s]{1,23}…$`, rep=`…`) %}
+    {% if not page?.extra?.tldr %}{% set _social_snippet = _snippet %}{% endif %}
+{% endif %}
+<title>{{ _display_name }}{% if _seo_name != config.title %} | {{ config.title }}{% endif %}</title>
+<meta name="description" content="{{ _snippet }}">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="{% if _type in ["Article","ScholarlyArticle","NewsArticle"] %}article{% elif _type == "Book" %}book{% else %}website{% endif %}">
+<meta property="og:url" content="{{ current_url | safe }}">
+<meta property="og:title" content="{{ _display_name }}">
+<meta property="og:description" content="{{ _social_snippet }}">
+<meta property="og:image" content="{{ og_image_url | safe }}">
+{% if not page?.extra?.image and not page?.extra?.header_image %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}
+{% set _og_alt = page?.extra?.image_alt or _seo_name %}
+{% if _og_fallback %}
+    {% set _og_alt = config.title %}
+    {% if group == "sources" %}{% set _og_alt = trans(key="navbarSources", lang=detected_lang) ~ " · " ~ config.title %}
+    {% elif group == "library" %}{% set _og_alt = trans(key="navbarLibrary",lang=detected_lang) ~ " · " ~ config.title %}
+    {% elif group == "timeline" %}{% set _og_alt = trans(key="navbarTimeline", lang=detected_lang) ~ " · " ~ config.title %}{% endif %}
+{% endif %}
+<meta property="og:image:alt" content="{{ _og_alt }}">
+<meta property="og:site_name" content="{{ config.title }}">
+{# Open Graph locale wants `language_TERRITORY`. Facebook silently accepts
+   bare language codes, but the spec wants region. Map each supported
+   locale to its primary territory. #}
+{% if detected_lang == "de" %}{% set og_locale = "de_DE" %}
+{% elif detected_lang == "fr" %}{% set og_locale = "fr_FR" %}
+{% elif detected_lang == "es" %}{% set og_locale = "es_ES" %}
+{% elif detected_lang == "ru" %}{% set og_locale = "ru_RU" %}
+{% elif detected_lang == "ja" %}{% set og_locale = "ja_JP" %}
+{% elif detected_lang == "zh" %}{% set og_locale = "zh_CN" %}
+{% elif detected_lang == "zh-Hant" %}{% set og_locale = "zh_TW" %}
+{% elif detected_lang == "ko" %}{% set og_locale = "ko_KR" %}
+{% elif detected_lang == "he" %}{% set og_locale = "he_IL" %}
+{% else %}{% set og_locale = "en_US" %}
+{% endif %}
+<meta property="og:locale" content="{{ og_locale }}">
+{% if page and page?.date %}
+<meta property="article:published_time" content="{{ page?.date | date(format="%Y-%m-%dT%H:%M:%S") }}+00:00">
+{% endif %}
+{% if page and page?.updated %}
+<meta property="article:modified_time" content="{{ page?.updated | date(format="%Y-%m-%dT%H:%M:%S") }}+00:00">
+{% endif %}
+{% if page?.extra?.category %}
+<meta property="article:section" content="{{ page?.extra?.category }}">
+{% endif %}
+{% if page?.taxonomies?.authors %}
+    {% for author in page?.taxonomies?.authors %}
+<meta property="article:author" content="{{ author }}">
+    {% endfor %}
+{% endif %}
+{% if page?.taxonomies?.tags %}
+    {% for tag in page?.taxonomies?.tags %}
+<meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+{% endif %}
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{{ current_url | safe }}">
+<meta name="twitter:title" content="{{ _display_name }}">
+<meta name="twitter:description" content="{{ _social_snippet }}">
+<meta name="twitter:image" content="{{ og_image_url | safe }}">
+<meta name="twitter:image:alt" content="{{ _og_alt }}">
+{% if config.extra.twitter_username %}
+<meta name="twitter:site" content="@{{ config.extra.twitter_username }}">
+<meta name="twitter:creator" content="@{{ config.extra.twitter_username }}">
+{% endif %}
+
+<!-- Additional SEO Meta Tags -->
+{# Robots policy — two independent noindex reasons:
+   1. HARD noindex,nofollow — explicit page.extra.noindex, or generated
+      source-record stubs (extra.source_id): boilerplate we never want indexed
+      or crawled.
+   2. SOFT noindex,FOLLOW — machine-translated locales while the young domain
+      earns crawl trust (strategy-distribution-2026, Decision 15 / H1.4).
+      "follow" so link equity and hreflang still flow to the English core.
+      Toggled by config.extra.noindex_translations + index_languages, so a
+      locale can be re-opened without a content change. #}
+{% set _noindex_hard = page?.extra?.noindex or page?.extra?.source_id or section?.extra?.noindex %}
+{#- The 404 (no page, no section) is never indexed. -#}
+{% if route == "404.html" %}{% set _noindex_hard = true %}{% endif %}
+{% set _seo_lang = detected_lang or "en" %}
+{% set _noindex_soft = config.extra.noindex_translations and (_seo_lang not in config.extra.index_languages) and not _noindex_hard %}
+{% set _noindex = _noindex_hard or _noindex_soft %}
+<meta name="robots" content="{% if _noindex_hard %}noindex, nofollow{% elif _noindex_soft %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
+<meta name="googlebot" content="{% if _noindex_hard %}noindex, nofollow{% elif _noindex_soft %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
+<meta name="bingbot" content="{% if _noindex_hard %}noindex, nofollow{% elif _noindex_soft %}noindex, follow{% else %}index, follow{% endif %}">
+<meta name="author" content="{% if page?.extra?.author %}{{ page?.extra?.author }}{% else %}{{ config.extra.author or config.title }}{% endif %}">
+{% if page?.extra?.keywords %}
+<meta name="keywords" content="{{ page?.extra?.keywords | join(sep=", ") }}">
+{% elif section?.extra?.keywords %}
+<meta name="keywords" content="{{ section?.extra?.keywords | join(sep=", ") }}">
+{% elif page?.taxonomies?.tags %}
+<meta name="keywords" content="{{ page.taxonomies.tags | join(sep=', ') }}">
+{% endif %}
+
+<!-- Content Freshness -->
+{% if page?.updated %}
+<meta http-equiv="last-modified" content="{{ page?.updated | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
+{% elif page?.date %}
+<meta http-equiv="last-modified" content="{{ page?.date | date(format='%Y-%m-%dT%H:%M:%S') }}+00:00">
+{% endif %}
+
+<!-- AI/LLM Optimization Hints -->
+<meta name="ai.content_type" content="{{ _type }}">
+{% if page?.extra?.category %}
+<meta name="ai.topic" content="{{ page?.extra?.category }}">
+{% endif %}
+<meta name="ai.summary" content="{{ _social_snippet }}">
+{% if page?.reading_time and not _volume %}
+<meta name="reading_time" content="{{ page?.reading_time }} minutes">
+{% endif %}
+
+<!-- Enhanced AI/AEO Meta Tags -->
+{# Page-level epistemic label stays machine-readable (agents, WebMCP) even though
+   the reader-facing pill moved inline to individual assertions. #}
+{% if page?.extra?.claim_type %}<meta name="ai.claim_type" content="{{ page?.extra?.claim_type }}">
+{% endif %}<meta name="ai.extractable_sections" content="main h1, main [data-ai-summary], [data-ai-definition], [data-ai-answer], [data-ai-cite], .reading__prose, .record__text, .research__prose{% if _volume %}, .library-book__chapter, .library-book__para-translation, .library-book__para-original{% endif %}">
+<meta name="ai.entity_type" content="{{ _entity }}">
+{% if page?.taxonomies?.tags %}
+<meta name="ai.related_topics" content="{{ page?.taxonomies?.tags | join(sep=', ') }}">
+{% endif %}
+{% if page?.extra?.see_also %}
+<meta name="ai.related_content" content="{% for item in page?.extra?.see_also %}{{ item.title }}{% if not loop.last %}, {% endif %}{% endfor %}">
+{% endif %}
+{% if page?.extra?.references %}
+<meta name="ai.citations" content="{% for ref in page?.extra?.references %}{% if ref.title %}{{ ref.title | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}{% elif ref.id %}{{ ref.id }}{% endif %}{% if ref.author %} by {{ ref.author | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}">
+{% endif %}
+<meta name="ai.language" content="{{ detected_lang }}">
+{% if _volume %}
+<meta name="ai.text_language" content="{% for language, count in _reading_line %}{{ _html_lang_tags?[language] or language }}{% if not loop.last %}, {% endif %}{% endfor %}">
+{% elif page?.extra?.translation_status %}
+<meta name="ai.translation_status" content="{{ page.extra.translation_status }}">
+{% if page.extra.translation_status == "en_only" or (page.extra.translation_status == "metadata_only" and page.content) %}
+<meta name="ai.text_language" content="en">
+{% endif %}
+{% endif %}
+<meta name="ai.publisher" content="{{ config.title }}">
+{% if page?.word_count and not _volume %}
+<meta name="ai.word_count" content="{{ page?.word_count }}">
+{% endif %}
+{#- Library books may carry their own licence (data/library/<slug>/_meta.json
+    `licensing.output.spdx`), e.g. rights-reserved texts reproduced with
+    permission, or public-domain editions. Datasets declare their own terms. #}
+{%- set_global _ai_license = "CC0-1.0" -%}
+{%- if _type == "Dataset" and page?.extra?.license %}
+    {% set_global _ai_license = page.extra.license %}
+{% elif page?.slug and _type == "Book" -%}
+{%- set _book_rights = _declared_rights -%}
+{%- if _book_rights == "Public Domain" %}
+    {% set_global _ai_license = "LicenseRef-Public-Domain" %}
+{% elif _book_rights %}
+    {% set_global _ai_license = _book_rights %}
+{% endif -%}
+{%- endif %}
+<meta name="ai.license" content="{{ _ai_license }}">
+<meta name="ai.crawlable" content="true">
+<meta name="ai.indexable" content="{% if _noindex %}false{% else %}true{% endif %}">
+{% if page %}
+{% if page?.extra?.questions_answered %}
+<meta name="ai.questions_answered" content="{{ page?.extra?.questions_answered | join(sep='; ') }}">
+{% elif detected_lang == "en" and _type == "DefinedTerm" %}
+<meta name="ai.questions_answered" content="What is {{ page?.title }}?; What does {{ page?.title }} mean?">
+{% endif %}
+{% if page?.extra?.keywords %}
+<meta name="ai.key_concepts" content="{{ page?.extra?.keywords | join(sep=', ') | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}">
+{% elif page?.extra?.alternative_names %}
+<meta name="ai.key_concepts" content="{{ page?.title }}, {{ page?.extra?.alternative_names | join(sep=', ') | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}">
+{% endif %}
+{% endif %}
+
+
+<!-- Canonical URL -->
+<link rel="canonical" href="{{ current_url | safe }}">
+
+<!-- RSS/Atom Feed Autodiscovery -->
+{# Offer the edition’s complete feed and, where relevant, a feed for
+   just essays or news. Wiki and source records have no publication dates. #}
+{% for kind in ["atom", "rss"] %}
+<link rel="alternate" type="application/{{ kind }}+xml" title="{{ config.title }} · {{ kind | upper }}" href="{{ get_url(path=kind ~ '.xml', lang=detected_lang) }}">
+{% if group in ["articles", "news"] %}
+{% set label = trans(key="navbarArticles",lang=detected_lang) %}
+{% if group == "news" %}{% set label = trans(key="navbarNews",lang=detected_lang) %}{% endif %}
+<link rel="alternate" type="application/{{ kind }}+xml" title="{{ config.title }} · {{ label }} · {{ kind | upper }}" href="{{ get_url(path=group ~ '/' ~ kind ~ '.xml', lang=detected_lang) }}">
+{% endif %}
+{% endfor %}
+
+<!-- llms.txt Autodiscovery (LLM-friendly content map and full corpus) -->
+<link rel="alternate" type="text/markdown" title="{{ config.title }} - llms.txt" href="{{ get_url(path='llms.txt') }}">
+<link rel="alternate" type="text/markdown" title="{{ config.title }} - llms-full.txt" href="{{ get_url(path='llms-full.txt') }}">
+
+{# The API publishes a different set of book editions and source IDs.
+   Its shared bibliography uses the same English records in every UI.
+   A missing book translation must not advertise a different edition. #}
+{% set _twin = "" %}
+{% set _api_lang = detected_lang %}
+{% set _api_path = _p | trim_start(pat="/") %}
+{% if _api_path == "" %}
+    {% set _twin = "/" %}
+{% elif _api_path == "about/" %}
+    {% set _twin = "/context/" %}
+{% elif _api_path == "method/" %}
+    {% set _twin = "/context/method/" %}
+{% elif route == "library" or group in ["wiki", "articles", "news"] or (group == "timeline" and (route != "timeline/chronology" or detected_lang == "en")) %}
+    {% set _twin = "/" ~ _api_path %}
+{% elif _record_path and _record_lang == detected_lang %}
+    {% set _twin = _record_path %}
+{% elif _api_path == "sources/" %}
+    {% set _twin = "/sources/" %}
+{% elif _api_path is starting_with(pat="sources/tradition/") %}
+    {% set _twin = "/" ~ _api_path | replace(from="sources/tradition/", to="sources/traditions/") %}
+{% elif page?.extra?.source_id %}
+    {% set _api = load_data(path="data/meridian-api.json") %}
+    {% if _api.sources?[page.extra.source_id] %}
+        {% set _twin = "/sources/" ~ page.extra.source_id ~ "/" %}
+        {% set _api_lang = "en" %}
+    {% endif %}
+{% endif %}
+{% if _twin %}
+<link rel="alternate" type="application/json" title="{{ config.title }} · JSON · {{ _api_lang }}" href="https://api.wheelofheaven.world/v1{{ _twin | safe }}">
+{% endif %}
+
+<!-- Organization Schema (included on all pages) -->
+{% include "partials/schema/organization.html" %}
+
+{% if _is_landing %}
+    {% include "partials/schema/website.html" %}
+{% elif _type == "ScholarlyArticle" %}
+    {% include "partials/schema/scholarly-article.html" %}
+{% elif _type == "NewsArticle" %}
+    {% include "partials/schema/news-article.html" %}
+{% elif page?.extra?.source_id %}
+    {% include "partials/schema/source.html" %}
+{% endif %}
+
+{# Distinct identities for the publication, this page and its subject.
+   The content templates describe the subject, e.g. a Book or DefinedTerm. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "{% if _type == "CollectionPage" %}CollectionPage{% else %}WebPage{% endif %}",
+    "@id": {{ (current_url ~ "#webpage") | json_encode | safe }},
+    "url": {{ current_url | json_encode | safe }},
+    "name": {{ _seo_name | json_encode | safe }},
+    "description": {{ _seo_text | json_encode | safe }},
+    "inLanguage": {{ detected_lang | json_encode | safe }},
+    {% if _type in ["Article", "Book", "Chapter", "Dataset", "DefinedTerm", "Event", "NewsArticle", "ScholarlyArticle"] %}
+    "mainEntity": {"@id": {{ current_url | json_encode | safe }}},
+    {% elif _type == "FAQPage" %}
+    "mainEntity": {"@id": {{ (current_url ~ "#faq") | json_encode | safe }}},
+    {% elif page?.extra?.author_info?.id %}
+    "mainEntity": {"@id": {{ (config.base_url ~ "/#person-" ~ page.extra.author_info.id) | json_encode | safe }}},
+    {% endif %}
+    {% if page?.date %}
+    "datePublished": "{{ page.date | date(format="%Y-%m-%dT%H:%M:%S") }}+00:00",
+    {% endif %}
+    {% if page?.updated %}
+    "dateModified": "{{ page.updated | date(format="%Y-%m-%dT%H:%M:%S") }}+00:00",
+    {% endif %}
+    {% if page?.reading_time and not _volume %}
+    "timeRequired": "PT{{ page.reading_time }}M",
+    {% endif %}
+    {% if page?.extra?.image or page?.extra?.header_image %}
+    "image": {
+        "@type": "ImageObject",
+        "url": {{ og_image_url | json_encode | safe }},
+        "name": {{ _seo_name | json_encode | safe }},
+        "caption": {{ (page?.extra?.image_caption or page?.extra?.image_alt or _seo_name) | json_encode | safe }}
+    },
+    {% endif %}
+    {% if page?.extra?.author %}
+    "author": {% include "partials/schema/author.html" %},
+    {% endif %}
+    {% if not _is_landing and route != "404.html" %}
+    "breadcrumb": {"@id": {{ (current_url ~ "#breadcrumb") | json_encode | safe }}},
+    {% endif %}
+    {% include "partials/schema/speakable.html" %}
+    "publisher": {
+        "@type": "Organization",
+        "@id": {{ (config.extra.organization_id or config.base_url ~ "/#organization") | json_encode | safe }}
+    },
+    "isAccessibleForFree": true,
+    "isPartOf": {
+        "@type": "WebSite",
+        "@id": {{ (config.base_url ~ "/#website") | json_encode | safe }}
+    }
+}
+</script>
+
+<!-- DNS Prefetch for External Resources -->
+{% if config.extra.analytics_domain %}
+<link rel="dns-prefetch" href="//{{ config.extra.analytics_domain | escape_xml | safe }}">
+{% endif %}

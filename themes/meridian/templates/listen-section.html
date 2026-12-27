@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set recordings = load_data(path="data/audioplays.json") %}
+{% set labels = load_data(path="themes/meridian/data/meridian-library.json") %}
+{% set copy = labels[detected_lang] %}
+<div class="catalogue recordings" id="listen-root">
+    <header class="catalogue__intro">
+        <h1 class="catalogue__title">{{ section.title }}</h1>
+        <p data-ai-summary="true" data-speakable="true">{{ copy.listen }}</p>
+        <noscript><p>{{ _ui.audioDirect }}</p></noscript>
+    </header>
+
+    {# A recording can exist for fewer languages than the text. The links
+       below point only to published recordings that the reader can play. #}
+    {% if recordings.books %}
+        {% for item in recordings.books %}
+            {% set book = load_data(path="data/library/" ~ item.slug ~ "/_meta.json", required=false) %}
+            {% if not book %}{% set book = load_data(path="data/library/" ~ item.slug ~ ".json", required=false) %}{% endif %}
+            {% set key = "library/" ~ item.slug %}
+            {% set_global editions = [] %}
+            {% for code in item.languages %}
+                {% if code in (_routes?[key] or []) and not book?.audioHold?[code] %}
+                    {% set_global editions = [...editions, code] %}
+                {% endif %}
+            {% endfor %}
+            {% if book and editions %}
+                {% set title = <library.get_book_title book_data={book} lang={detected_lang} /> | trim %}
+                {% set description = <library.get_book_blurb book_data={book} lang={detected_lang} /> | trim %}
+                {% set active = detected_lang %}
+                {% if active not in editions %}{% set active = editions | first %}{% endif %}
+                <article class="recordings__entry" aria-labelledby="title-{{ item.slug }}" data-slug="{{ item.slug }}" data-langs="{{ editions | join(sep=',') }}">
+                    <div class="recordings__number" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+                            <path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 4v16M22 10v4"/>
+                        </svg>
+                        <bdi>{{ book.code }}</bdi>
+                    </div>
+                    <div class="recordings__work">
+                        <h2 id="title-{{ item.slug }}"><a href="{{ get_url(path=key, lang=active, trailing_slash=true) }}" hreflang="{{ active }}">
+                            <span{{ <fallback.attrs map={book.titles or false} lang={detected_lang} /> }}>{{ title }}</span>
+                            {% if active != detected_lang %}<span class="recordings__other" lang="{{ active }}">{{ <meridian.locale code={active} /> }}</span>{% endif %}
+                            {{ <meridian.arrow /> }}
+                        </a></h2>
+                        {% if description %}<p{{ <fallback.attrs map={book.descriptions or false} lang={detected_lang} instead={book.subtitles or false} /> }}>{{ description | markdown(inline=true) | striptags | safe }}</p>{% endif %}
+                    </div>
+                    <div class="recordings__editions">
+                        <h3 id="langs-{{ item.slug }}">{{ trans(key="listenAvailableIn", lang=detected_lang) }}</h3>
+                        <ul role="list" aria-labelledby="title-{{ item.slug }} langs-{{ item.slug }}">
+                        {% for code in editions %}
+                            <li><a href="{{ get_url(path=key, lang=code, trailing_slash=true) }}" hreflang="{{ code }}"{% if code == detected_lang %} class="recordings__preferred"{% endif %}>
+                                <bdi lang="{{ code }}">{{ <meridian.locale code={code} /> }}</bdi>
+                                <span class="visually-hidden"> · {{ title }}</span>
+                            </a></li>
+                        {% endfor %}
+                        </ul>
+                    </div>
+                </article>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+    <p>{{ trans(key="listenNoneYet", lang=detected_lang) }}</p>
+    {% endif %}
+
+    <div class="catalogue__resources">
+        <a href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}">{{ trans(key="navbarLibrary", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+    </div>
+    {% if section.extra?.summary or section.description %}
+    <p class="recordings__about">{{ section.extra?.summary or section.description }}</p>
+    {% endif %}
+</div>
+{% endblock content %}

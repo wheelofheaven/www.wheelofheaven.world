@@ -1,15 +1,9 @@
 {
   "_meta": {
-    "generated_at": "2026-12-13T15:01:36+00:00",
-    "count": 1400
+    "generated_at": "2026-12-26T17:53:02+00:00",
+    "count": 1412
   },
   "paths": {
-    "AGENTS": [
-      "en"
-    ],
-    "README": [
-      "en"
-    ],
     "_root": [
       "de",
       "en",
@@ -47,9 +41,6 @@
       "zh-Hant"
     ],
     "articles/anunnaki-and-the-elohim": [
-      "en"
-    ],
-    "articles/as-foolish-to-search-for-the-beginning": [
       "en"
     ],
     "articles/lucifer-and-satan": [
@@ -260,7 +251,16 @@
       "zh-Hant"
     ],
     "articles/the-reporter-at-the-razors-edge": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "articles/the-scrolls-that-woke-in-year-one": [
       "de",
@@ -336,18 +336,6 @@
     ],
     "articles/watchers-and-the-nephilim": [
       "en"
-    ],
-    "author": [
-      "de",
-      "en",
-      "es",
-      "fr",
-      "he",
-      "ja",
-      "ko",
-      "ru",
-      "zh",
-      "zh-Hant"
     ],
     "author/zara-zinsfuss": [
       "de",
@@ -489,10 +477,28 @@
       "zh-Hant"
     ],
     "gallery": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "graph": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "library": [
       "de",
@@ -824,6 +830,9 @@
     "library/amos-woh": [
       "en"
     ],
+    "library/appu-woh": [
+      "en"
+    ],
     "library/atrahasis": [
       "de",
       "en",
@@ -840,6 +849,9 @@
       "en"
     ],
     "library/baal-cycle-woh": [
+      "en"
+    ],
+    "library/berossus-woh": [
       "en"
     ],
     "library/book-of-abraham": [
@@ -914,6 +926,9 @@
       "zh",
       "zh-Hant"
     ],
+    "library/cow-and-fisherman-woh": [
+      "en"
+    ],
     "library/daniel": [
       "de",
       "en",
@@ -963,6 +978,9 @@
       "zh-Hant"
     ],
     "library/ecclesiastes-woh": [
+      "en"
+    ],
+    "library/elkunirsha-woh": [
       "en"
     ],
     "library/enki-and-ninhursag-woh": [
@@ -1045,6 +1063,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "library/etana-woh": [
+      "en"
     ],
     "library/ether": [
       "de",
@@ -1361,6 +1382,9 @@
       "zh",
       "zh-Hant"
     ],
+    "library/illuyanka-woh": [
+      "en"
+    ],
     "library/isaiah": [
       "de",
       "en",
@@ -1620,6 +1644,9 @@
       "zh-Hant"
     ],
     "library/matthew-woh": [
+      "en"
+    ],
+    "library/memphite-theology-woh": [
       "en"
     ],
     "library/micah": [
@@ -1886,6 +1913,15 @@
     "library/shiur-qomah-woh": [
       "en"
     ],
+    "library/song-of-emergence-woh": [
+      "en"
+    ],
+    "library/song-of-hedammu-woh": [
+      "en"
+    ],
+    "library/song-of-silver-woh": [
+      "en"
+    ],
     "library/song-of-solomon": [
       "de",
       "en",
@@ -1901,10 +1937,16 @@
     "library/song-of-the-hoe-woh": [
       "en"
     ],
+    "library/song-of-ullikummi-woh": [
+      "en"
+    ],
     "library/sumerian-king-list-woh": [
       "en"
     ],
     "library/tablet-of-the-universe-woh": [
+      "en"
+    ],
+    "library/telipinu-woh": [
       "en"
     ],
     "library/thanh-ngon-hiep-tuyen-woh": [
@@ -1958,11 +2000,22 @@
       "zh",
       "zh-Hant"
     ],
+    "library/works-and-days-woh": [
+      "en"
+    ],
     "library/zechariah-woh": [
       "en"
     ],
     "library/zephaniah": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "library/zephaniah-woh": [
       "en"
@@ -2211,7 +2264,16 @@
       "zh-Hant"
     ],
     "ref": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "sheets": [
       "en"
@@ -4419,6 +4481,18 @@
       "zh-Hant"
     ],
     "sources/digha-nikaya-26-sujato": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/directed-panspermia": [
       "de",
       "en",
       "es",
@@ -7034,7 +7108,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/life-itself-its-origin-and-nature": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/life-itself-its-origin-and-nature-the-book-length-development-of-directed-panspe": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/lifecloud-the-origin-of-life-in-the-universe": [
       "de",
       "en",
       "es",
@@ -12774,7 +12872,16 @@
       "zh-Hant"
     ],
     "timeline/chronology": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "timeline/in-the-beginning": [
       "de",
@@ -13796,7 +13903,7 @@
       "zh",
       "zh-Hant"
     ],
-    "wiki/council-of-eternals": [
+    "wiki/council-of-the-eternals": [
       "de",
       "en",
       "es",
@@ -14676,7 +14783,16 @@
       "zh-Hant"
     ],
     "wiki/puy-de-lassolas-encounter": [
-      "en"
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
     ],
     "wiki/rael": [
       "de",

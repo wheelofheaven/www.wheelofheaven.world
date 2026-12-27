@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set gallery = load_data(path="data/gallery.json") %}
+{% set labels = load_data(path="data/meridian-gallery.json") %}
+{% set words = labels[detected_lang] %}
+{% set categories = {"timeline": trans(key="navbarTimeline", lang=detected_lang), "wiki": trans(key="navbarWiki", lang=detected_lang), "cinematic": words.cinematic} %}
+<div class="gallery" data-gallery>
+    <header class="gallery__header m-intro">
+        <h1 class="gallery__title" id="gallery-title">{{ page.title }}</h1>
+        <p class="gallery__desc" data-ai-summary="true">{{ page.description }}</p>
+    </header>
+
+    <div class="gallery__tools" hidden>
+        <label class="gallery__search">
+            <span class="gallery__search-label">{{ words.search }}</span>
+            <span class="m-find">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5.5 5.5"/></svg>
+                <input type="search" aria-label="{{ words.search }}" placeholder="{{ words.search }}" aria-controls="gallery-grid" autocomplete="off" dir="auto">
+            </span>
+        </label>
+        <div class="gallery__filters" role="group" aria-label="{{ words.filter }}">
+            <button class="gallery__chip is-active" type="button" aria-pressed="true" data-filter="all" aria-controls="gallery-grid">
+                {{ words.all }}
+                <span class="gallery__chip-count">{{ gallery.total }}</span>
+            </button>
+            {% for cat in gallery.categories %}
+            <button class="gallery__chip" type="button" aria-pressed="false" data-filter="{{ cat.key }}" aria-controls="gallery-grid">
+                {{ categories[cat.key] or cat.label }}
+                <span class="gallery__chip-count">{{ cat.count }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+    <p class="gallery__matches" role="status" aria-atomic="true" data-matches='{{ words.matches | json_encode }}' data-empty="{{ words.empty }}"></p>
+
+    {# The English captions and image descriptions belong to the works. The
+       surrounding links use the published edition of the cited page, including
+       when JavaScript is unavailable. Preserve the first legacy film bookmark. #}
+    {% set aliases = [img.name for img in gallery.images if img.category != "cinematic"] %}
+    <ul class="gallery__grid" role="list" id="gallery-grid">
+        {% for img in gallery.images %}
+        {% set name = img.name %}
+        {% set cinematic = img.category == "cinematic" %}
+        {% if cinematic %}
+            {% set book = img.full_src | split(pat="/cinematic/") | last | split(pat="/") | first %}
+            {% set name = book ~ "--" ~ img.name %}
+        {% endif %}
+        <li class="gallery__item" id="{{ name }}" data-category="{{ img.category }}"{% if not img.used_on %} data-unused="true"{% endif %}>
+            <a class="gallery__tile" href="{{ img.full_src | escape_xml | safe }}" lang="en" dir="ltr"
+                    data-name="{{ name }}"
+                    {% if cinematic and img.name not in aliases %}
+                    id="{{ img.name }}" data-alias="{{ img.name }}"
+                    {% set_global aliases = [...aliases, img.name] %}
+                    {% endif %}
+                    {% if img.full %}data-full="{{ img.full | escape_xml | safe }}"{% endif %}
+                    {% if img.full_webp %}data-full-webp="{{ img.full_webp | escape_xml | safe }}"{% endif %}
+                    aria-label="{{ (img.alt or img.name) | escape }}">
+                <picture>
+                    {% if loop.first and img.full %}
+                    <source media="(min-width: 36rem)" srcset="{{ img.full | escape_xml | safe }}" type="image/avif">
+                    {% endif %}
+                    <source srcset="{{ img.thumb | escape_xml | safe }}" type="image/avif">
+                    <source srcset="{{ img.thumb_webp | escape_xml | safe }}" type="image/webp">
+                    <img src="{{ img.thumb_webp | escape_xml | safe }}" alt="{{ img.alt | escape }}" width="400" height="200" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+                </picture>
+            </a>
+            <p class="gallery__caption" lang="en" dir="ltr">{{ img.caption or img.alt }}</p>
+            {% for ref in img.used_on %}
+                {% set path = ref.url | trim_start(pat="/") | trim_end(pat="/") %}
+                {% set lang = "en" %}
+                {% set title = ref.title %}
+                {% set href = ref.url %}
+                {% if detected_lang != "en" and detected_lang in _routes?[path] %}
+                    {% set translated = get_page(path=detected_lang ~ "/" ~ path ~ ".md", lang=config.default_language) %}
+                    {% set lang = detected_lang %}
+                    {% set title = translated.title %}
+                    {% set href = translated.path %}
+                {% endif %}
+            <a class="gallery__publication" href="{{ href | escape_xml | safe }}" lang="{{ lang }}" hreflang="{{ lang }}" dir="auto">{{ title }}{% if lang != detected_lang %} (EN){% endif %}</a>
+            {% endfor %}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="gallery__lightbox" id="galleryLightbox" role="dialog" aria-modal="true"
+         aria-label="{{ words.viewer }}" aria-describedby="galleryLbTitle" hidden>
+        <div class="gallery__lightbox-scrim" data-lb-close></div>
+        <span class="gallery__lightbox-count" id="galleryLbCount" aria-live="polite" aria-atomic="true" data-position="{{ words.position }}"></span>
+        <div class="gallery__lightbox-panel">
+            <figure class="gallery__lightbox-figure">
+                <picture class="gallery__lightbox-picture">
+                    <source id="galleryLbAvif" type="image/avif">
+                    <source id="galleryLbWebp" type="image/webp">
+                    <img id="galleryLbImg" lang="en" dir="ltr" alt="">
+                </picture>
+                <figcaption class="gallery__lightbox-meta">
+                    <p class="gallery__lightbox-caption" id="galleryLbTitle" lang="en" dir="ltr"></p>
+                    <div class="gallery__lightbox-used" id="galleryLbUsed">
+                        <span class="gallery__lightbox-used-label">{{ words.appears }}</span>
+                        <span class="gallery__lightbox-used-links"></span>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+        <button class="gallery__lightbox-step gallery__lightbox-step--previous" type="button" data-lb-step="-1" aria-label="{{ words.previous }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="gallery__lightbox-step gallery__lightbox-step--next" type="button" data-lb-step="1" aria-label="{{ words.next }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="gallery__lightbox-close" type="button" data-lb-close aria-label="{{ trans(key='close', lang=detected_lang) }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+</div>
+<script src="{{ get_url(path='js/gallery.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

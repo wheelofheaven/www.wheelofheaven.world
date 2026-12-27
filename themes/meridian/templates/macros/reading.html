@@ -1,0 +1,83 @@
+{# A component in a Markdown document knows which note it cites, but has
+   no knowledge of earlier calls. Number uses once the prose is complete,
+   so every marker is addressable even in static HTML and without scripts.
+   Preserve the first id as published. Only the id attribute changes. #}
+{% component reading.prose(html) -%}
+    {%- if 'id="citeref-' in html or 'id="fnref-' in html -%}
+        {%- set pieces = html | split(pat='id="') -%}
+        {{- pieces | first | safe -}}
+        {%- set seen = [] -%}
+        {%- for part in pieces[1:] -%}
+            {%- if part is starting_with(pat="citeref-") or part is starting_with(pat="fnref-") -%}
+                {%- set fields = part | split(pat='"') -%}
+                {%- set key = fields | first -%}
+                {%- if key in seen -%}
+                    {%- set uses = [v for v in seen if v == key] -%}
+                    id="{{ key | safe }}-{{ (uses | length) + 1 }}"{{ fields[1:] | join(sep='"') | safe }}
+                {%- else -%}
+                    id="{{ part | safe }}
+                {%- endif -%}
+                {%- set_global seen = [...seen, key] -%}
+            {%- else -%}
+                id="{{ part | safe }}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- else -%}
+        {{- html | safe -}}
+    {%- endif -%}
+{%- endcomponent reading.prose %}
+
+{# Multiple addresses are useful even when the reader came straight from
+   the contents or from a link shared by another reader. #}
+{% component reading.returns(id, count, label, back) %}
+{% if count > 1 %}
+<span class="reading__returns">
+    {% for n in range(start=1, end=count + 1) %}
+    <a class="reading__return" href="#{{ id }}{% if n > 1 %}-{{ n }}{% endif %}" aria-label="{{ label }} {{ n }} · {{ back }}">{{ label }} {{ n }}</a>
+    {% endfor %}
+</span>
+{% endif %}
+{% endcomponent reading.returns %}
+
+{% component reading.filter(total, lang, results) %}
+{% if total > 1 %}
+{% set search = trans(key='resourcesSearchPlaceholder', lang=lang) %}
+<div class="reading__filter" hidden>
+    <label>
+        <span class="reading__search-label">{{ search }}</span>
+        <span class="reading__search-box">
+            <svg aria-hidden="true" fill="none" width="20" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="7.5"></circle>
+                <path d="m16 16 5 5"></path>
+            </svg>
+            <input type="search" autocomplete="off" data-filter-references placeholder="{{ search }}" aria-label="{{ search }}" aria-controls="reading-references">
+        </span>
+    </label>
+    <span role="status" aria-atomic="true">{{ results }} <bdi><span data-count>{{ total }}</span> / {{ total }}</bdi></span>
+</div>
+{% endif %}
+{% endcomponent reading.filter %}
+
+{% component reading.related(pages, id, title, lang) %}
+<aside class="related-content" aria-labelledby="{{ id }}">
+    <h2 class="related-content__title" id="{{ id }}">{{ title }}</h2>
+    <div class="related-content__grid">
+        {% for related in pages %}
+        {#- Content lives in language directories. Zola reports its default
+           language even for translated wiki and timeline pages. -#}
+        {% set target_lang = "en" -%}
+        {%- if related.path is starting_with(pat="/" ~ lang ~ "/") %}{% set target_lang = lang %}{% endif %}
+        <a href="{{ related.permalink | escape_xml | safe }}" class="related-content__card"{% if lang != target_lang %} hreflang="{{ target_lang }}"{% endif %}>
+            {% if related.extra.category %}
+            <span class="related-content__card-category">{{ <category.name cat={related.extra.category} lang /> }}</span>
+            {% endif %}
+            <h3 class="related-content__card-title"{% if lang != target_lang %} lang="{{ target_lang }}" dir="auto"{% endif %}>{{ related.title }}</h3>
+            {% if related.description %}
+            <p class="related-content__card-desc"{% if lang != target_lang %} lang="{{ target_lang }}" dir="auto"{% endif %}>{{ related.description | markdown(inline=true) | striptags }}</p>
+            {% endif %}
+            <span class="related-content__card-link">{{ trans(key="readMore", lang=lang) }} {{ <meridian.arrow /> }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</aside>
+{% endcomponent reading.related %}

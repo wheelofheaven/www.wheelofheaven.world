@@ -1,0 +1,9 @@
+{# Firefox otherwise adds a tab stop to the container when its contents scroll. #}
+<nav class="skip-links" tabindex="-1" aria-label="{{ trans(key='skipNavigation', lang=detected_lang) }}">
+    <a href="#main-content" class="skip-links__link">{{ trans(key="skipToContent", lang=detected_lang) }}</a>
+    {% if not _is_landing %}
+    <a class="skip-links__link" data-skip-target="toc" hidden>{{ trans(key="skipToTOC", lang=detected_lang) }}</a>
+    {% endif %}
+    <button class="skip-links__link" type="button" data-search-toggle>{{ trans(key="skipToSearch", lang=detected_lang) }}</button>
+    <a href="#footer" class="skip-links__link">{{ trans(key="skipToFooter", lang=detected_lang) }}</a>
+</nav>

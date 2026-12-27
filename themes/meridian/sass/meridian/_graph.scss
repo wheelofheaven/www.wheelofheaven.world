@@ -1,0 +1,99 @@
+// The drawing and the key below it share the page measure.
+.graph-page {
+  width: var(--frame);
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(2.2rem,4vw,4.5rem) 0 var(--vspace);
+  overflow-wrap: anywhere;
+  &__header {
+    display: grid;
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+    gap: 0 var(--gap);
+    max-width: none;
+    padding: 0;
+    margin-bottom: clamp(1.4rem,3.2vw,3rem);
+    &::after { content: none; }
+  }
+  &__eyebrow {
+    grid-area: 1 / 2; justify-self: end; align-self: center;
+    font: 500 .86rem/1.45 var(--meta); color: var(--soft);
+    margin: 0; letter-spacing: .03em;
+  }
+  &__title {
+    grid-area: 1 / 1; font: 500 var(--headline)/1.08 var(--type);
+    letter-spacing: var(--display-track); color: var(--ink); margin: 0;
+  }
+  &__lede {
+    color: var(--ink); max-width: 54ch; font-size: clamp(1.4rem,2vw,2rem);
+    line-height: 1.3; text-wrap: pretty; margin: 1rem 0 0;
+    &::after { content: ""; display: block; width: 5rem; height: 4px; background: var(--accent); margin-block-start: 1.55rem; }
+  }
+  &__links {
+    justify-self: end; align-self: end; flex-direction: column; align-items: stretch;
+    border-top: 1px solid var(--rule); gap: 0; width: min(100%,19rem);
+  }
+  &__pill, &__pill:hover {
+    color: var(--ink); border: none; border-bottom: 1px solid var(--rule);
+    border-radius: 0; background: none; box-shadow: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 500 1.18rem/1.2 var(--type); padding: .9rem .15rem;
+    text-decoration: none; white-space: normal;
+  }
+  &__pill:hover { color: var(--signal); background: var(--hover); }
+  .kg:not(:fullscreen) { border-radius: .75rem; border-color: var(--rule); }
+}
+@media (max-width: 50rem) {
+  .graph-page {
+    &__header { display: block; }
+    &__eyebrow { font-size: .75rem; margin-bottom: .75rem; }
+    &__links { flex-flow: row wrap; gap: 0 1.4rem; margin: 1rem 0 0; width: auto; border: none; }
+    &__pill, &__pill:hover { border: none; font-size: 1rem; gap: .45rem; }
+    &__lede { font-size: 1.24rem; }
+    .kg:not(:fullscreen) { margin-inline: calc(-1 * var(--gutter)); border-inline: none; border-radius: 0; }
+  }
+}
+
+html:not(.js) .kg {
+  height: auto;
+  min-height: 0;
+  margin-inline: 0;
+  padding: 1rem;
+  background: var(--hover);
+  > :not(noscript) { display: none; }
+  .kg__status { position: static; width: 100%; transform: none; margin: 0; color: var(--ink); }
+}
+
+html:not(.js) {
+  .kg-tools, .graph-data [data-copy-url] { display: none; }
+}
+
+.kg {
+  &__en {
+    font: 500 .75rem/1.3 var(--meta);
+    letter-spacing: .03em;
+  }
+
+  &__link .kg__en { margin-inline-start: .45rem; }
+  &__links .kg__link span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  @container graph-view (max-width: 22rem) {
+    &__card-disc { display: none; }
+    &__card-head, &__card-body { padding: .55rem; gap: .35rem; }
+    &__card-open { padding-inline: .6rem; }
+    &__row { gap: .45rem; padding-inline: .4rem; }
+  }
+  @container graph-view (max-width: 18rem) {
+    &__row .kg__icon, &__results .kg__icon { display: none; }
+    &__row { gap: .2rem; padding-inline: .2rem; }
+    &__row-name { min-inline-size: 0; }
+    &__search-input { padding-inline: 1.55rem 2rem; }
+    &__search-icon { inset-inline-start: .55rem; }
+    &__card-open { flex-wrap: wrap; }
+    &__card-close { width: 1.5rem; height: 1.5rem; }
+    &__results li { padding-inline: .3rem; }
+    &__hit-name, &__hit > small { white-space: normal; }
+  }
+}

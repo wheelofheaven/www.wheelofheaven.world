@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="contributors guide">
+    {{ <guide.heading title={section.title} description={section.description or ""} block="contributors" id="contributors-title" lang={detected_lang} /> }}
+    {% if section.content %}
+    <div class="contributors__intro guide__prose">{{ section.content | safe }}</div>
+    {% endif %}
+
+    {% if section.pages %}
+    <div class="contributors__grid">
+        {% for member in section.pages %}
+        {% set profile = get_page(path="author/" ~ member.slug ~ ".md", lang=config.default_language, allow_missing=true) %}
+        <article class="contributors__card" aria-labelledby="person-{{ member.slug }}">
+            {{ <guide.portrait profile /> }}
+            <div>
+                {% if member.extra.role %}<p class="contributors__role m-label">{{ member.extra.role }}</p>{% endif %}
+                <h2 class="contributors__name" id="person-{{ member.slug }}">
+                    <a href="{{ member.permalink | escape_xml | safe }}">{{ member.title }} {{ <meridian.arrow /> }}</a>
+                </h2>
+                {% if member.description %}<p class="contributors__bio">{{ member.description }}</p>{% endif %}
+                {% if member.extra.github %}
+                <a href="https://github.com/{{ member.extra.github | escape_xml | safe }}" class="contributors__github" rel="noopener noreferrer"><bdi dir="ltr">@{{ member.extra.github }}</bdi></a>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock content %}

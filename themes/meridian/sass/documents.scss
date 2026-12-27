@@ -1,0 +1,13 @@
+// Shared prose styles for pages with citations, sources and reading tools.
+@use "pages/grammar";
+@use "vendors/highlight";
+@use "components/wiki-shortcodes";
+@use "components/wiki-quotes";
+@use "components/scripture";
+@use "components/glossary-tooltip";
+@use "components/highlight-share";
+@use "components/figure";
+@use "components/claim-badge";
+@use "components/claim-inline";
+@use "components/diagram";
+@include grammar.document-rules;

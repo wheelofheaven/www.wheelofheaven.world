@@ -1,0 +1,75 @@
+// Print: text on white paper, without anything that floats or only makes
+// sense on screen. The theme switch is in static/js/print.js.
+@media print {
+    @page {
+        margin: 1.6cm;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    html,
+    body,
+    main {
+        background: none !important;
+    }
+
+    // The site's own bar and footer. Never the bare `header` element: page
+    // titles sit in one.
+    .mast,
+    .endpaper,
+    .skip-links,
+    .js-only,
+    .reading-progress,
+    .translation-notice,
+    .keyboard-shortcuts-modal,
+    .reading-list-panel,
+    .search-modal,
+    nav,
+    .breadcrumbs,
+    .search-fab,
+    .to-top,
+    .back-fab,
+    .reader-fab,
+    .toc-compact__toggle,
+    .notification-stack,
+    .snackbar-container,
+    .search-modal__backdrop,
+    .search-modal-blur,
+    .claim-note,
+    .faq__tools,
+    .social-share,
+    .wiki-filters,
+    .source-filters,
+    .library-book__settings,
+    .library-search {
+        display: none !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        break-after: avoid;
+    }
+
+    // The first thing on the sheet is the title, not the space the menu bar needs.
+    main {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    .wiki__article {
+        border: 0 !important;
+    }
+
+    figure,
+    blockquote,
+    tr {
+        break-inside: avoid;
+    }
+}

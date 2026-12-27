@@ -1,0 +1,435 @@
+{# Genesis four-lens reader — templates/genesis-chapter.html.
+
+   One chapter, four lenses on every verse:
+     1 Hebrew   the Masoretic text with a transliteration under each word
+     2 Literal  the Wheel of Heaven literal translation (genesis-woh, layer 2);
+                its translator's note opens from the note icon
+     3 Reading  the literal sentence with the canon-decoded words swapped in
+                (lens file `decoded`; "Reading in preparation" until written)
+     4 Meaning  the verse retold through the Messages (lens file `meaning`),
+                and under each passage's cards a folded note (`note`)
+
+   Lenses 1-2 come from data/library/genesis-woh/chapter-N.json, lenses 3-4
+   from data/library/genesis-woh/lenses/chapter-N.json (schemaVersion 2). A
+   card is one Meaning unit: the verses one lens-4 sentence covers (usually
+   one verse). Without a lens file each verse is its own card and only
+   lenses 1-2 exist.
+
+   Notes (verse and passage) open from the library reader's note icon (the
+   bracketed speech bubble, .library-book__commentary-link) as an inline
+   fold. Without JS the folds are simply open and the icon is not shown;
+   genesis-lens.js hides them and wires the icon (aria-expanded/controls).
+
+   Which pane shows is decided in CSS (sass/pages/_genesis-reader.scss) from
+   the checked slider radio, so the reader works without JS; genesis-lens.js
+   adds keys, per-card stepping, the URL, memory and motion.
+
+   Interpretation stays out of lenses 1-2: passage titles, canon chips and
+   claim labels appear only in the Reading and Meaning panes.
+
+   Components take everything they need as arguments: they cannot see the
+   calling template's variables. #}
+
+{# The four stops. `has_lenses` false: stops 3-4 are disabled and marked as
+   coming. Radios, not buttons, so the control works without JS (the CSS
+   reads `:checked` through `:has()`) and arrow keys move between stops. #}
+{% component genesis.lens_slider(has_lenses, chapter) %}
+{% set names = ["Hebrew", "Literal", "Reading", "Meaning"] %}
+{% set hints = ["The Hebrew text with a transliteration", "The Wheel of Heaven literal translation", "The literal text with the words the Messages decode", "What each verse means, through the Messages"] %}
+<div class="genesis-lens">
+    <fieldset class="genesis-lens__set" aria-describedby="genesis-lens-hint">
+        <legend class="genesis-lens__legend">Lens</legend>
+        <div class="genesis-lens__track">
+            {% for name in names %}
+            {% set k = loop.index %}
+            {% set off = not has_lenses and k > 2 %}
+            <input class="genesis-lens__input" type="radio" name="genesis-lens" id="genesis-lens-{{ k }}" value="{{ k }}"{% if k == 2 %} checked{% endif %}{% if off %} disabled{% endif %}>
+            <label class="genesis-lens__stop{% if off %} genesis-lens__stop--off{% endif %}" for="genesis-lens-{{ k }}" title="{{ hints[loop.index0] }}{% if off %} (coming){% endif %}">
+                <span class="genesis-lens__name">{{ name }}</span>
+                {% if off %}<span class="visually-hidden">, coming</span>{% endif %}
+            </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+</div>
+<p class="genesis-lens__hint" id="genesis-lens-hint">
+    {% if has_lenses %}Choose a lens for the chapter. Use the arrow beside a verse to change that verse alone.<span class="genesis-lens__keys"> Keys 1–4 switch lenses.</span>{% else %}Genesis {{ chapter }} is available in Hebrew and literal translation. Reading and Meaning are in preparation.{% endif %}
+</p>
+{% endcomponent genesis.lens_slider %}
+
+{# Chapter switcher, under the chapter header: previous and next chapter,
+   and a disclosure with every chapter (a <details>, so it opens without
+   JS; genesis-lens.js closes it on Escape and on a click outside).
+   Chapters with all four lenses carry a dot, as on the index. #}
+{% component genesis.chapter_nav(page, chapter, lang, show_drafts, @config) %}
+{% set index = get_section(path="library/genesis-woh/lenses/_index.md", lang=config.default_language) %}
+<nav class="genesis-jump" aria-label="Chapter">
+    {% if page.lower %}
+    <a class="genesis-jump__step" href="{{ page.lower?.permalink | safe }}" rel="prev" aria-label="Previous chapter: {{ page.lower?.title }}"><span aria-hidden="true">←</span> {{ page.lower?.extra?.chapter }}</a>
+    {% endif %}
+    <details class="genesis-jump__menu">
+        <summary class="genesis-jump__summary">Chapter {{ chapter }} <span class="genesis-jump__of">of {{ index.pages | length }}</span></summary>
+        <div class="genesis-jump__panel">
+            <ol class="genesis-jump__grid" role="list">
+                {% for p in index.pages %}
+                {% set c = p.extra?.chapter or 0 %}
+                {% set lensfile = load_data(path="data/library/genesis-woh/lenses/chapter-" ~ c ~ ".json", required=false) %}
+                {% set four = lensfile and ((lensfile.lens?.status or "draft") == "stable" or show_drafts) %}
+                <li>
+                    <a class="genesis-jump__chapter{% if four %} genesis-jump__chapter--four{% endif %}" href="{{ p.permalink | safe }}"{% if c == chapter %} aria-current="page"{% endif %} title="{{ p.extra?.chapter_title or p.title }}{% if four %} · four lenses{% endif %}" aria-label="Genesis {{ c }}, {{ p.extra?.chapter_title or '' }}{% if four %}, four lenses{% endif %}">{{ c }}</a>
+                </li>
+                {% endfor %}
+            </ol>
+            <p class="genesis-jump__legend"><span class="genesis-jump__dot" aria-hidden="true"></span> Four lenses <span aria-hidden="true">·</span> <a href="{{ get_url(path='library/genesis-woh/lenses/', lang=lang, trailing_slash=true) }}">All chapters</a></p>
+        </div>
+    </details>
+    {% if page.higher %}
+    <a class="genesis-jump__step" href="{{ page.higher?.permalink | safe }}" rel="next" aria-label="Next chapter: {{ page.higher?.title }}">{{ page.higher?.extra?.chapter }} <span aria-hidden="true">→</span></a>
+    {% endif %}
+</nav>
+{% endcomponent genesis.chapter_nav %}
+
+{# One passage: an optional header (range; title only in lenses 3-4), its
+   cards, and the Meaning pane. `passage` is a lens-file passage, or false for
+   a chapter without one (then `verses` are all the chapter's verses and each
+   becomes a card). #}
+{% component genesis.passage(passage, verses, chapter, lang, has_lenses) %}
+{% if passage %}
+{% set decoded = passage.decoded or [] %}
+{% set first = passage.range | first %}
+{% set last = passage.range | last %}
+{% set first_n = first | split(pat=":") | last %}
+{% set last_n = last | split(pat=":") | last %}
+<section class="genesis-passage genesis-passage--lensed" id="{{ passage.id }}" aria-labelledby="{{ passage.id }}-title">
+    <header class="genesis-passage__header">
+        <p class="genesis-passage__range">Genesis {{ chapter }}:{{ first_n }}{% if last_n != first_n %}–{{ last_n }}{% endif %}</p>
+        <h2 class="genesis-passage__title" id="{{ passage.id }}-title">{{ passage.title?[lang] or passage.title?.en }}</h2>
+        {{ <genesis.coverage passage /> }}
+    </header>
+    <ol class="genesis-passage__cards" role="list">
+        {% for unit in passage.meaning %}
+        {{ <genesis.lens_card reading={unit} refs={unit.refs} verses chapter lang has_lenses={true} decoded /> }}
+        {% endfor %}
+    </ol>
+    {{ <genesis.passage_note passage verses chapter lang /> }}
+</section>
+{% else %}
+<section class="genesis-passage" id="genesis-{{ chapter }}" aria-label="Genesis {{ chapter }}">
+    <ol class="genesis-passage__cards" role="list">
+        {% for verse in verses %}
+        {{ <genesis.lens_card reading={false} refs={[chapter ~ ":" ~ verse.n]} verses chapter lang has_lenses={false} decoded={[]} /> }}
+        {% endfor %}
+    </ol>
+</section>
+{% endif %}
+{% endcomponent genesis.passage %}
+
+{# One card. Its bar (verse reference, the card's own lens when stepped, the
+   step and reset controls) stays put; the panes below it open and close.
+   The verse anchors (#v1 …) sit at the top of the card. The bar is the
+   card's gutter: verse number, step arrow, and the reset when stepped. #}
+{% component genesis.lens_card(reading, refs, verses, chapter, lang, has_lenses, decoded) %}
+{# refs are "C:V" or "C:V-W" (lens schema): expand to verse numbers, and
+   keep only verses the chapter has, so a bad ref can never index outside
+   the verse list. #}
+{% set_global genesis_ns = [] %}
+{% for ref in refs %}
+    {% set part = ref | split(pat=":") | last %}
+    {% set lo = part | split(pat="-") | first | int %}
+    {% set hi = part | split(pat="-") | last | int %}
+    {% if hi < lo %}{% set hi = lo %}{% endif %}
+    {% for v in range(start=lo, end=hi + 1) %}
+        {% if v >= 1 and v <= verses | length %}{% set_global genesis_ns = [...genesis_ns, v] %}{% endif %}
+    {% endfor %}
+{% endfor %}
+{% set ns = genesis_ns %}
+{% if ns | length == 0 %}{% set ns = [1] %}{% endif %}
+{% set first_n = ns | first %}
+{% set last_n = ns | last %}
+{% set short = first_n %}
+{% if last_n != first_n %}{% set short = first_n ~ "–" ~ last_n %}{% endif %}
+{% set label = chapter ~ ":" ~ short %}
+<li class="genesis-card{% if ns | length > 1 %} genesis-card--multi{% endif %}" id="v{{ first_n }}" data-first="{{ first_n }}" data-label="{{ label }}"{% if has_lenses %} data-lenses="1234"{% else %} data-lenses="12"{% endif %}>
+    <div class="genesis-card__inner">
+        <div class="genesis-card__bar">
+            {% for v in ns %}{% if not loop.first %}<span class="genesis-card__anchor" id="v{{ v }}"></span>{% endif %}{% endfor %}
+            <a class="genesis-card__ref" href="#v{{ first_n }}" aria-label="Genesis {{ label }}, link to this verse">{{ short }}</a>
+            {# The step names the lens it leads to; genesis-lens.js keeps the
+               name, the tooltip and the accessible label current. #}
+            {% if has_lenses %}{% set next_name = "Reading" %}{% else %}{% set next_name = "Hebrew" %}{% endif %}
+            <button type="button" class="genesis-card__step" aria-label="Show {{ label }} in the {{ next_name }} lens" title="Show this verse in {{ next_name }}" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                <span class="genesis-card__step-name" aria-hidden="true">{{ next_name }}</span>
+            </button>
+            <button type="button" class="genesis-card__reset" aria-label="Show {{ label }} in the page lens again" title="Back to the page lens" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            </button>
+        </div>
+        <div class="genesis-card__panes">
+            {{ <genesis.pane_original ns verses /> }}
+            {{ <genesis.pane_literal ns verses /> }}
+            {% if reading %}
+            {{ <genesis.pane_decoded ns decoded lang /> }}
+            {{ <genesis.pane_meaning reading lang /> }}
+            {% endif %}
+        </div>
+    </div>
+</li>
+{% endcomponent genesis.lens_card %}
+
+{# Lens 1. The Hebrew + transliteration word pairs are copied from
+   macros/library.html render_verse (the has_hebrew_pair branch) — copied, not
+   called, so the library reader is never touched by this page. #}
+{% component genesis.pane_original(ns, verses) %}
+<div class="genesis-pane genesis-pane--1" data-pane="1">
+    <div class="genesis-pane__clip">
+        <div class="genesis-pane__body">
+            <p class="genesis-pane__label">Hebrew</p>
+            {% for n in ns %}
+            {% set i = n - 1 %}
+            {% set verse = verses | nth(n=i) %}
+            <div class="genesis-verse genesis-verse--original" data-source-verse="{{ n }}">
+                <div class="genesis-verse__original" lang="he" dir="rtl">
+                    {% set heb_tokens = verse.text | split(pat=" ") %}
+                    {% set translit_tokens = (verse.translit or "") | split(pat=" ") %}
+                    <span class="genesis-verse__row">
+                        <span class="genesis-verse__n" dir="ltr" aria-hidden="true">{{ n }}</span>
+                        {% for heb_token in heb_tokens %}
+                        <span class="genesis-verse__word">
+                            <span class="genesis-verse__heb" lang="he" dir="rtl">{{ heb_token }}</span>
+                            <span class="genesis-verse__translit" lang="he-Latn" dir="ltr">{{ translit_tokens[loop.index0] or "" }}</span>
+                        </span>
+                        {% endfor %}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endcomponent genesis.pane_original %}
+
+{# Lens 2. The reviewed literal translation; the translator's note on the
+   verse (genesis-woh notes.official) folds out beneath it. #}
+{% component genesis.pane_literal(ns, verses) %}
+<div class="genesis-pane genesis-pane--2" data-pane="2">
+    <div class="genesis-pane__clip">
+        <div class="genesis-pane__body">
+            <p class="genesis-pane__label">Literal</p>
+            {% for n in ns %}
+            {% set i = n - 1 %}
+            {% set verse = verses | nth(n=i) %}
+            {% set note = verse.notes?.official or "" %}
+            {% if note is map %}{% set note = note.en or "" %}{% endif %}
+            {% set has_note = note | trim != "" %}
+            <div class="genesis-verse genesis-verse--literal" data-source-verse="{{ n }}">
+                <p class="genesis-verse__text"><span class="genesis-verse__n">{{ n }}</span> {{ (verse.i18n?.en or "") | markdown(inline=true) | safe }}{% if has_note %} {{ <genesis.note_icon target={"genesis-note-v" ~ n} label={"the translation note on verse " ~ n} title="Translation note" /> }}{% endif %}</p>
+                {% if has_note %}
+                <div class="genesis-fold genesis-note" id="genesis-note-v{{ n }}" role="region" aria-label="Translation note on verse {{ n }}">
+                    <p class="genesis-fold__label">Translation note</p>
+                    <div class="genesis-note__body">{{ note | replace(from="](#", to="](" ~ get_url(path="library/genesis-woh", trailing_slash=true) ~ "#") | markdown | safe }}</div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endcomponent genesis.pane_literal %}
+
+{# The library reader's note icon (macros/library.html, the bracketed
+   `.library-book__commentary-link` marker): the same SVG, classes and
+   label pattern, opening an inline fold instead of the library's popover.
+   `hidden` until genesis-lens.js wires it; without JS the fold is open. #}
+{% component genesis.note_icon(target, label, title) %}<button class="library-book__commentary-link genesis-note-link" type="button" aria-controls="{{ target }}" aria-expanded="false" aria-label="Open {{ label }}" data-label="{{ label }}" title="{{ title }}" hidden><svg class="library-book__commentary-link-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button>{% endcomponent genesis.note_icon %}
+
+{# Lens 3. The decoded translation: the literal sentence with the
+   canon-decoded words swapped in, unmarked. A decoded unit shows in the
+   card of its first verse (the validator warns when one reaches into the
+   next card). No unit yet: the "in preparation" state. #}
+{% component genesis.pane_decoded(ns, decoded, lang) %}
+{% set_global genesis_decoded = [] %}
+{% for unit in decoded %}
+    {% set part = unit.refs | first | split(pat=":") | last %}
+    {% set lo = part | split(pat="-") | first | int %}
+    {% if lo in ns %}{% set_global genesis_decoded = [...genesis_decoded, unit] %}{% endif %}
+{% endfor %}
+<div class="genesis-pane genesis-pane--3{% if genesis_decoded | length == 0 %} genesis-pane--pending{% endif %}" data-pane="3">
+    <div class="genesis-pane__clip">
+        <div class="genesis-pane__body">
+            <p class="genesis-pane__label">Reading</p>
+            {% if genesis_decoded | length > 0 %}
+            {% for unit in genesis_decoded %}
+            {% set first_ref = unit.refs | first | split(pat=":") | last %}
+            {% set last_ref = unit.refs | last | split(pat=":") | last %}
+            {% set lo = first_ref | split(pat="-") | first %}
+            {% set hi = last_ref | split(pat="-") | last %}
+            <div class="genesis-verse genesis-verse--decoded">
+                <p class="genesis-verse__text"><span class="genesis-verse__n">{{ lo }}{% if hi != lo %}–{{ hi }}{% endif %}</span> {{ (unit.text?[lang] or unit.text?.en) | markdown(inline=true) | safe }}</p>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="genesis-pending">Reading in preparation</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endcomponent genesis.pane_decoded %}
+
+{# Lens 4. One sentence or short paragraph for the whole card, its claim
+   label, and the canon paragraphs it rests on. #}
+{% component genesis.pane_meaning(reading, lang) %}
+{% set text = reading.text?[lang] or reading.text?.en %}
+<div class="genesis-pane genesis-pane--4" data-pane="4">
+    <div class="genesis-pane__clip">
+        <div class="genesis-pane__body">
+            <p class="genesis-pane__label">Meaning</p>
+            <p class="genesis-reading__basis genesis-reading__basis--{{ reading.basis or 'synthesis' }}">{% if (reading.basis or "") == "canon" %}From the Messages{% else %}A Wheel of Heaven reading{% endif %}</p>
+            <p class="genesis-reading__text">{{ <genesis.segment text claim={reading.claim or ""} core={reading.coreClaim or ""} canon={reading.canon or []} lang /> }}</p>
+        </div>
+    </div>
+</div>
+{% endcomponent genesis.pane_meaning %}
+
+{# Lens 4, in the passage header: what the Messages say about the passage,
+   before the cards it qualifies. #}
+{% component genesis.coverage(passage) %}
+{% set coverage = passage.canonCoverage or "silent" %}
+<p class="genesis-coverage genesis-coverage--{{ coverage }}">
+    {% if coverage == "quotes" %}The Messages quote this passage and explain it.
+    {% elif coverage == "comments" %}The Messages comment on this passage.
+    {% elif coverage == "alludes" %}The Messages allude to this passage.
+    {% else %}The Messages do not comment on this passage; what follows is a Wheel of Heaven reading.{% endif %}
+</p>
+{% endcomponent genesis.coverage %}
+
+{# Lens 4, under the passage's cards: the passage note, folded behind the
+   note icon. The paragraphs of labelled segments, an optional figure, and
+   the passage's literal lines (layer 2), themselves folded. #}
+{% component genesis.passage_note(passage, verses, chapter, lang) %}
+{% set ex = passage.note or false %}
+{% set lo = passage.range | first | split(pat=":") | last | int %}
+{% set hi = passage.range | last | split(pat=":") | last | int %}
+{% set where = "Genesis " ~ chapter ~ ":" ~ lo %}{% if hi != lo %}{% set where = where ~ "–" ~ hi %}{% endif %}
+{% if ex %}
+<div class="genesis-passage-note genesis-pane genesis-pane--4" data-pane="4" id="{{ passage.id }}-meaning">
+    <div class="genesis-pane__clip">
+        <div class="genesis-pane__body">
+            <p class="genesis-passage-note__bar"><span class="genesis-passage-note__name">Note on this passage</span> {{ <genesis.note_icon target={passage.id ~ "-note"} label={"the note on " ~ where} title="Note on this passage" /> }}</p>
+            <div class="genesis-fold genesis-passage-note__body" id="{{ passage.id }}-note" role="region" aria-label="Note on {{ where }}">
+                {% for para in ex.paragraphs or [] %}
+                <p class="genesis-passage-note__para">{% for seg in para %}{% if not loop.first %} {% endif %}{{ <genesis.segment text={seg.text?[lang] or seg.text?.en} claim={seg.claim or ""} core={seg.coreClaim or ""} canon={seg.canon or []} lang /> }}{% endfor %}</p>
+                {% endfor %}
+                {% if ex.visual %}{{ <genesis.visual visual={ex.visual} lang /> }}{% endif %}
+                <details class="genesis-text">
+                    <summary class="genesis-text__summary">{{ where }}<span class="genesis-text__hint">· the literal text</span></summary>
+                    <ol class="genesis-text__lines" role="list">
+                        {% for n in range(start=lo, end=hi + 1) %}
+                        {% if n >= 1 and n <= verses | length %}
+                        {% set i = n - 1 %}
+                        {% set verse = verses | nth(n=i) %}
+                        <li class="genesis-text__line"><span class="genesis-text__n">{{ n }}</span> {{ (verse.i18n?.en or "") | markdown(inline=true) | safe }}</li>
+                        {% endif %}
+                        {% endfor %}
+                    </ol>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endcomponent genesis.passage_note %}
+
+{# One labelled assertion: the claim marker (macros/claim.html — the same
+   markup as the `<claim>` component) followed by its canon chips. #}
+{% component genesis.segment(text, claim, core, canon, lang) %}
+{%- set html = text | markdown(inline=true) -%}
+{%- if claim -%}{{ <claim.inline type={claim} text={html} lang id={core} /> }}{%- else -%}{{ html | safe }}{%- endif -%}
+{%- if canon | length > 0 %} {{ <genesis.canon_refs canon /> }}{%- endif -%}
+{% endcomponent genesis.segment %}
+
+{# The canon references of one segment as a single quiet run, consecutive
+   paragraphs of one book merged: "TBWTT 2:28, 2:30 · LWTE 3:4". Each
+   paragraph stays its own link (full book name in its aria-label, the
+   paragraph's opening words in its title). #}
+{% component genesis.canon_refs(canon) %}
+{%- set_global genesis_ref_book = "" -%}
+<span class="genesis-refs">
+{%- for ref in canon -%}
+{%- if ref is map -%}{%- set r = ref.ref -%}{%- else -%}{%- set r = ref -%}{%- endif -%}
+{%- set code = r | split(pat="-") | first -%}
+{%- if not loop.first -%}{%- if code == genesis_ref_book -%}<span class="genesis-refs__sep">, </span>{%- else -%}<span class="genesis-refs__sep genesis-refs__sep--book"> · </span>{%- endif -%}{%- endif -%}
+{%- set same_book = code == genesis_ref_book -%}
+{#- "opinion" is written once, after the last paragraph of a run -#}
+{%- set last_of_book = true -%}
+{%- if not loop.last -%}{%- set nxt = canon | nth(n=loop.index) -%}{%- if nxt is map -%}{%- set nxt = nxt.ref -%}{%- endif -%}{%- if nxt | split(pat="-") | first == code -%}{%- set last_of_book = false -%}{%- endif -%}{%- endif -%}
+{{ <genesis.canon_chip ref short={same_book} note={last_of_book} /> }}
+{%- set_global genesis_ref_book = code -%}
+{%- endfor -%}
+</span>
+{%- endcomponent genesis.canon_refs %}
+
+{# A canon reference as a small link into the library reader. `ref` is
+   "TBWTT-2:5", or {ref, standing} where standing "author-opinion" marks
+   Raël's own commentary (LWTE), which is cited as opinion, never as canon. #}
+{% component genesis.canon_chip(ref, short=none, note=true) %}
+{%- if ref is map -%}{%- set r = ref.ref -%}{%- set standing = ref.standing or "" -%}{%- else -%}{%- set r = ref -%}{%- set standing = "" -%}{%- endif -%}
+{%- set code = r | split(pat="-") | first -%}
+{%- set loc = r | split(pat="-") | last -%}
+{%- set ch = loc | split(pat=":") | first -%}
+{%- set para = loc | split(pat=":") | last -%}
+{%- set slug = "" -%}{%- set book = code -%}
+{%- if code == "TBWTT" -%}{%- set slug = "the-book-which-tells-the-truth" -%}{%- set book = "The Book Which Tells the Truth" -%}
+{%- elif code == "ETTMTTP" -%}{%- set slug = "extraterrestrials-took-me-to-their-planet" -%}{%- set book = "Extraterrestrials Took Me to Their Planet" -%}
+{%- elif code == "LWTE" -%}{%- set slug = "lets-welcome-the-extraterrestrials" -%}{%- set book = "Let's Welcome the Extraterrestrials" -%}{%- set standing = "author-opinion" -%}
+{%- endif -%}
+{%- set_global genesis_chip_quote = "" -%}
+{#- A chapter the site does not publish (LWTE 1 and 4, founder 2026-12-15)
+    is cited as a plain reference: no link, no quotation. -#}
+{%- set_global genesis_chip_published = true -%}
+{%- if slug -%}
+{%- set chip_meta = load_data(path="data/library/" ~ slug ~ "/_meta.json", required=false) -%}
+{%- if chip_meta and chip_meta.unpublishedChapterFiles -%}{%- for cf in chip_meta.unpublishedChapterFiles -%}{%- if cf.n ~ "" == ch -%}{%- set_global genesis_chip_published = false -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- endif -%}
+{%- if slug and genesis_chip_published -%}
+{%- set chapter_data = load_data(path="data/library/" ~ slug ~ "/chapter-" ~ ch ~ ".json", required=false) -%}
+{%- if chapter_data -%}{%- for p in chapter_data.paragraphs -%}{%- if p.refId == r -%}{%- set_global genesis_chip_quote = p.i18n?.en or "" -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{#- The hover preview shows the paragraph's first sentence only. A lens
+    passage cites a paragraph for one point; the rest of it can carry
+    material the lens deliberately leaves out (e.g. the race sentences of
+    TBWTT 2:62 and 2:68 in Genesis 6-9), and the link opens the full text. -#}
+{%- set sentences = genesis_chip_quote | split(pat=". ") -%}
+{%- if sentences | length > 1 -%}{%- set first_sentence = sentences | first -%}{%- set_global genesis_chip_quote = first_sentence ~ ". …" -%}{%- endif -%}
+{%- endif -%}
+{%- if slug and genesis_chip_published -%}
+<a class="genesis-chip{% if standing == 'author-opinion' %} genesis-chip--opinion{% endif %}" href="{{ get_url(path='library/' ~ slug ~ '/', trailing_slash=true) }}#c{{ ch }}p{{ para }}" aria-label="{{ code }} {{ ch }}:{{ para }}{% if standing == 'author-opinion' %} opinion{% endif %}, {{ book }}"{% if genesis_chip_quote %} title="{{ genesis_chip_quote | truncate(length=180) }}"{% endif %}>{% if not short %}{{ code }} {% endif %}{{ ch }}:{{ para }}{% if standing == 'author-opinion' and note %}<span class="genesis-chip__note"> opinion</span>{% endif %}</a>
+{%- elif slug -%}
+<span class="genesis-chip genesis-chip--plain{% if standing == 'author-opinion' %} genesis-chip--opinion{% endif %}" title="{{ book }}">{% if not short %}{{ code }} {% endif %}{{ ch }}:{{ para }}{% if standing == 'author-opinion' and note %}<span class="genesis-chip__note"> opinion</span>{% endif %}</span>
+{%- else -%}
+<span class="genesis-chip">{{ r }}</span>
+{%- endif -%}
+{% endcomponent genesis.canon_chip %}
+
+{# Passage-note figure. A diagram from the gen_diagrams.py family when its SVG
+   exists (static/diagrams/{ref}.svg); otherwise a labelled empty plate, so
+   a missing drawing is visible on the dev server rather than silent. #}
+{% component genesis.visual(visual, lang) %}
+{% set alt = visual.alt?[lang] or visual.alt?.en or "" %}
+{% set svg = load_data(path="themes/meridian/static/diagrams/" ~ visual.ref ~ ".svg", required=false, format="plain") %}
+{# Optional phone variant ({ref}-narrow.svg), swapped by the same media query
+   as the diagram component (.diagram--has-narrow in _diagram.scss). #}
+{% set narrow = load_data(path="themes/meridian/static/diagrams/" ~ visual.ref ~ "-narrow.svg", required=false, format="plain") %}
+<figure class="genesis-figure diagram diagram--{{ visual.ref }}{% if narrow %} diagram--has-narrow{% endif %}"{% if alt %} aria-label="{{ alt }}"{% endif %}>
+    {% if svg %}
+    <div class="diagram__plate">
+        <div class="diagram__canvas{% if narrow %} diagram__canvas--wide{% endif %}">{{ svg | safe }}</div>
+        {% if narrow %}<div class="diagram__canvas diagram__canvas--narrow" aria-hidden="true">{{ narrow | safe }}</div>{% endif %}
+    </div>
+    {% else %}
+    <div class="genesis-figure__pending">Diagram “{{ visual.ref }}” is not drawn yet</div>
+    {% endif %}
+    {# A drawn diagram says it all; the lens alt stays its accessible name.
+       Only the empty plate repeats it as a visible caption. #}
+    {% if alt and not svg %}<figcaption class="diagram__caption">{{ alt }}</figcaption>{% endif %}
+</figure>
+{% endcomponent genesis.visual %}

@@ -1,0 +1,109 @@
+{
+  "name": "Wheel of Heaven",
+  "short_name": "Wheel",
+  "description": "지구 생명이 인간과 닮은 모문명에 의해 설계되었다는 가설과 인류의 미래 가능성을 독립적으로 연구합니다. 자료, 근거, 방법을 공개합니다.",
+  "version": "1.0.0",
+  "start_url": "/ko/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "news",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-wide-ko.jpg",
+      "sizes": "1280x920",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Wheel of Heaven · 창세기의 신들이 하나의 문명이었다면 어떨까요?"
+    },
+    {
+      "src": "/images/screenshot-narrow-ko.jpg",
+      "sizes": "412x900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Wheel of Heaven · 창세기의 신들이 하나의 문명이었다면 어떨까요?"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "도서관",
+      "url": "/ko/library/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "글",
+      "url": "/ko/articles/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "위키",
+      "url": "/ko/wiki/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "시작하기",
+      "url": "/ko/start/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

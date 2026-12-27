@@ -1,0 +1,30 @@
+{# Start has an authored, timed route. The other guides follow their own
+   section headings, including questions and commitments from frontmatter. #}
+{% if timed_route or page.toc or page.extra.faq_groups or page.extra.commitments %}
+<details class="guide__outline{% if timed_route %} guide__outline--timed{% elif page.extra.faq_groups %} faq__toc{% endif %}"{% if timed_route %} open{% endif %}>
+    <summary id="toc-heading">{{ trans(key="onThisPage", lang=detected_lang) }} {{ <meridian.chevron /> }}</summary>
+    {% if timed_route %}
+    {{ timed_route | safe }}
+    {% else %}
+    <nav aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
+        <ol class="guide__chapters">
+            {% if page.extra.faq_groups %}
+                {% for group in page.extra.faq_groups %}
+                <li><a href="#{{ group.slug }}">{{ group.title }}</a></li>
+                {% endfor %}
+            {% else %}
+                {% for heading in page.toc %}
+                <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+                {% endfor %}
+                {% if page.extra.commitments %}
+                <li><a href="#commitments-title">{{ trans(key="aboutCommitmentsTitle", lang=detected_lang) }}</a></li>
+                {% endif %}
+            {% endif %}
+        </ol>
+    </nav>
+    {% endif %}
+    {% if page.extra.faq_groups and page.extra.summary %}
+    <p class="faq__summary" data-ai-summary="true">{{ page.extra.summary }}</p>
+    {% endif %}
+</details>
+{% endif %}

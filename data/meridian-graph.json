@@ -1,0 +1,1582 @@
+{
+  "en": {
+    "nodes": "{n} nodes",
+    "edges": "{n} links",
+    "key": "How to read the graph",
+    "error": "The graph could not be loaded. The index below lists its topics.",
+    "noScript": "The interactive graph needs JavaScript. You can browse the topic index below.",
+    "show": "Show",
+    "showLabel": "Show on the graph",
+    "every": "Every source",
+    "extra": "Include those cited by just one page",
+    "find": "Find on the graph",
+    "clear": "Clear",
+    "matches": "Matches",
+    "zoom": "Zoom",
+    "out": "Zoom out",
+    "in": "Zoom in",
+    "fit": "Show the whole graph",
+    "start": "Start with",
+    "selected": "Selected on the graph",
+    "close": "Close",
+    "wheel": "Hold ⌘ or Ctrl to zoom, or open full screen",
+    "mouse": "Click a dot to see its connections. Double-click to open it. Drag to move and hold ⌘ or Ctrl while scrolling to zoom.",
+    "touch": "Tap a dot to see its connections. Drag to move and pinch to zoom.",
+    "export": "Export",
+    "image": "Image",
+    "vector": "Vector",
+    "data": "Data",
+    "types": "Kinds",
+    "relations": "Relations",
+    "dataTitle": "The graph as data",
+    "download": "Download graph.json",
+    "copy": "Copy its URL",
+    "mcp": "Copy the MCP address",
+    "js": {
+      "full": "Full screen",
+      "leave": "Leave full screen",
+      "page": "Open the page",
+      "topic": "Open the topic",
+      "source": "Open the source",
+      "claim": "Open the record",
+      "more": "{n} more",
+      "empty": "No matches",
+      "copied": "Copied"
+    },
+    "guide": "Each dot represents a page, topic, claim or source. Colour shows its kind, size shows how many connections it has, and the icon indicates a tradition, category or topic. Select a page to reveal the sources only it cites. Turn on “Every source” to see them all.",
+    "provenance": "Topic vocabulary",
+    "file": "Download the nodes and links in a single JSON file under CC0. Use the file in Gephi or NetworkX, or give an agent the URL or the MCP server address.",
+    "index": "Browse topics by kind. Every link opens a topic page with its related reading.",
+    "kinds": {
+      "topic": {
+        "one": "Topic",
+        "name": "Topics",
+        "desc": "A subject that connects several parts of the collection."
+      },
+      "wiki": {
+        "one": "Encyclopedia",
+        "name": "Encyclopedia",
+        "desc": "An entry on a term, figure, place or concept."
+      },
+      "article": {
+        "one": "Article",
+        "name": "Articles",
+        "desc": "A long-form exploration of one idea."
+      },
+      "timeline": {
+        "one": "Timeline",
+        "name": "Timeline",
+        "desc": "A precessional age or its chronological context."
+      },
+      "book": {
+        "one": "Library",
+        "name": "Library",
+        "desc": "A primary text or translation."
+      },
+      "news": {
+        "one": "Dispatch",
+        "name": "Newsroom",
+        "desc": "A report on a current event."
+      },
+      "dataset": {
+        "one": "Dataset",
+        "name": "Datasets",
+        "desc": "An open dataset drawn from the collection."
+      },
+      "claim": {
+        "one": "Core claim",
+        "name": "Core claims",
+        "desc": "A research record with a ring showing its claim type."
+      },
+      "source": {
+        "one": "Source",
+        "name": "Sources",
+        "desc": "A cited book, paper or film."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "Topics",
+        "back": "",
+        "desc": "The title, names, keywords and summary help assign a page to a topic.",
+        "shape": "page → topic"
+      },
+      "broader": {
+        "name": "Part of",
+        "back": "Includes",
+        "desc": "A topic belongs to a broader subject.",
+        "shape": "topic → topic"
+      },
+      "defines": {
+        "name": "Defines",
+        "back": "Defined in",
+        "desc": "An encyclopedia entry defines a topic.",
+        "shape": "entry → topic"
+      },
+      "links": {
+        "name": "Links to",
+        "back": "Linked from",
+        "desc": "One page links to another in its text.",
+        "shape": "page → page"
+      },
+      "see_also": {
+        "name": "See also",
+        "back": "See also",
+        "desc": "An editor recommends a related page.",
+        "shape": "page → page"
+      },
+      "cites": {
+        "name": "Sources",
+        "back": "Cited by",
+        "desc": "A page cites a work in its references.",
+        "shape": "page → source"
+      },
+      "binds": {
+        "name": "Claims it rests on",
+        "back": "Pages resting on it",
+        "desc": "The page draws on these core claims.",
+        "shape": "page → claim"
+      },
+      "depends_on": {
+        "name": "Builds on",
+        "back": "Built on by",
+        "desc": "One claim depends on another.",
+        "shape": "claim → claim"
+      },
+      "quotes": {
+        "name": "Quotes",
+        "back": "Quoted by",
+        "desc": "A book of the Raëlian canon quotes another scripture.",
+        "shape": "book → book"
+      },
+      "precedes": {
+        "name": "Next age",
+        "back": "Previous age",
+        "desc": "The ages follow one another in precessional order.",
+        "shape": "age → age"
+      }
+    }
+  },
+  "de": {
+    "nodes": "{n} Knoten",
+    "edges": "{n} Verbindungen",
+    "key": "So liest du den Graphen",
+    "error": "Der Graph konnte nicht geladen werden. Unten findest du das Themenverzeichnis.",
+    "noScript": "Für den interaktiven Graphen ist JavaScript nötig. Das Themenverzeichnis unten funktioniert auch ohne.",
+    "show": "Anzeigen",
+    "showLabel": "Im Graphen anzeigen",
+    "every": "Alle Quellen",
+    "extra": "Auch Quellen, die nur eine Seite zitiert",
+    "find": "Im Graphen suchen",
+    "clear": "Suche löschen",
+    "matches": "Treffer",
+    "zoom": "Zoom",
+    "out": "Verkleinern",
+    "in": "Vergrößern",
+    "fit": "Gesamten Graphen anzeigen",
+    "start": "Einstieg",
+    "selected": "Auswahl im Graphen",
+    "close": "Schließen",
+    "wheel": "Halte zum Zoomen ⌘ oder Strg gedrückt oder öffne den Vollbildmodus.",
+    "mouse": "Klicke auf einen Punkt, um seine Verbindungen zu sehen. Ein Doppelklick öffnet ihn. Ziehe zum Verschieben und halte beim Scrollen ⌘ oder Strg zum Zoomen gedrückt.",
+    "touch": "Tippe auf einen Punkt, um seine Verbindungen zu sehen. Ziehe zum Verschieben und zoome mit zwei Fingern.",
+    "export": "Exportieren",
+    "image": "Bild",
+    "vector": "Vektorgrafik",
+    "data": "Daten",
+    "types": "Knotentypen",
+    "relations": "Beziehungen",
+    "dataTitle": "Graphdaten",
+    "download": "graph.json herunterladen",
+    "copy": "URL kopieren",
+    "mcp": "MCP-Adresse kopieren",
+    "js": {
+      "full": "Vollbild",
+      "leave": "Vollbild verlassen",
+      "page": "Seite öffnen",
+      "topic": "Thema öffnen",
+      "source": "Quelle öffnen",
+      "claim": "Eintrag öffnen",
+      "more": "{n} weitere",
+      "empty": "Keine Treffer",
+      "copied": "Kopiert"
+    },
+    "guide": "Jeder Punkt steht für eine Seite, ein Thema, eine These oder eine Quelle. Die Farbe zeigt den Typ, die Größe die Anzahl der Verbindungen und das Symbol die Tradition, Kategorie oder das Thema. Wähle eine Seite aus, um die Quellen zu sehen, die nur sie zitiert. „Alle Quellen“ zeigt sie alle an.",
+    "provenance": "Themenvokabular",
+    "file": "Die JSON-Datei enthält alle Knoten und Verbindungen unter CC0. Öffne sie in Gephi oder NetworkX oder übergib einem Agenten die URL oder die Adresse des MCP-Servers.",
+    "index": "Die Themen sind nach Typ geordnet. Jeder Link führt zur Themenseite mit weiterführender Lektüre.",
+    "kinds": {
+      "topic": {
+        "one": "Thema",
+        "name": "Themen",
+        "desc": "Ein Gegenstand, der mehrere Teile der Sammlung verbindet."
+      },
+      "wiki": {
+        "one": "Lexikoneintrag",
+        "name": "Lexikon",
+        "desc": "Ein Eintrag zu einem Begriff, einer Gestalt, einem Ort oder einem Konzept."
+      },
+      "article": {
+        "one": "Artikel",
+        "name": "Artikel",
+        "desc": "Ein ausführlicher Beitrag zu einem Gedanken."
+      },
+      "timeline": {
+        "one": "Zeitleiste",
+        "name": "Zeitleiste",
+        "desc": "Ein Präzessionszeitalter oder sein zeitlicher Kontext."
+      },
+      "book": {
+        "one": "Bibliothek",
+        "name": "Bibliothek",
+        "desc": "Ein Quellentext oder eine Übersetzung."
+      },
+      "news": {
+        "one": "Meldung",
+        "name": "Meldungen",
+        "desc": "Ein Bericht über ein aktuelles Ereignis."
+      },
+      "dataset": {
+        "one": "Datensatz",
+        "name": "Datensätze",
+        "desc": "Offene Daten aus der Sammlung."
+      },
+      "claim": {
+        "one": "Kernthese",
+        "name": "Kernthesen",
+        "desc": "Ein Forschungseintrag mit einem Ring, der den Thesentyp anzeigt."
+      },
+      "source": {
+        "one": "Quelle",
+        "name": "Quellen",
+        "desc": "Ein zitiertes Buch, eine Studie oder ein Film."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "Themen",
+        "back": "",
+        "desc": "Titel, Namen, Schlagwörter und Kurzfassung ordnen eine Seite einem Thema zu.",
+        "shape": "Seite → Thema"
+      },
+      "broader": {
+        "name": "Teil von",
+        "back": "Umfasst",
+        "desc": "Ein Thema gehört zu einem übergeordneten Thema.",
+        "shape": "Thema → Thema"
+      },
+      "defines": {
+        "name": "Definiert",
+        "back": "Definiert in",
+        "desc": "Ein Lexikoneintrag definiert ein Thema.",
+        "shape": "Eintrag → Thema"
+      },
+      "links": {
+        "name": "Verweist auf",
+        "back": "Verlinkt von",
+        "desc": "Der Text einer Seite verweist auf eine andere.",
+        "shape": "Seite → Seite"
+      },
+      "see_also": {
+        "name": "Siehe auch",
+        "back": "Siehe auch",
+        "desc": "Die Redaktion empfiehlt eine verwandte Seite.",
+        "shape": "Seite → Seite"
+      },
+      "cites": {
+        "name": "Quellen",
+        "back": "Zitiert von",
+        "desc": "Das Werk steht im Quellenverzeichnis einer Seite.",
+        "shape": "Seite → Quelle"
+      },
+      "binds": {
+        "name": "Zugrunde liegende Thesen",
+        "back": "Darauf gestützte Seiten",
+        "desc": "Eine Seite stützt sich auf Kernthesen.",
+        "shape": "Seite → These"
+      },
+      "depends_on": {
+        "name": "Baut auf",
+        "back": "Grundlage für",
+        "desc": "Eine These setzt eine andere voraus.",
+        "shape": "These → These"
+      },
+      "quotes": {
+        "name": "Zitiert",
+        "back": "Zitiert in",
+        "desc": "Ein Buch des raëlianischen Kanons zitiert eine heilige Schrift.",
+        "shape": "Buch → Buch"
+      },
+      "precedes": {
+        "name": "Nächstes Zeitalter",
+        "back": "Voriges Zeitalter",
+        "desc": "Die Zeitalter folgen der Reihenfolge der Präzession.",
+        "shape": "Zeitalter → Zeitalter"
+      }
+    }
+  },
+  "es": {
+    "nodes": "{n} nodos",
+    "edges": "{n} enlaces",
+    "key": "Cómo leer el grafo",
+    "error": "No se ha podido cargar el grafo. Los temas aparecen en el índice de abajo.",
+    "noScript": "El grafo interactivo requiere JavaScript. Puedes consultar el índice de temas más abajo.",
+    "show": "Mostrar",
+    "showLabel": "Mostrar en el grafo",
+    "every": "Todas las fuentes",
+    "extra": "Incluye las que cita una sola página",
+    "find": "Buscar en el grafo",
+    "clear": "Borrar búsqueda",
+    "matches": "Resultados",
+    "zoom": "Zoom",
+    "out": "Alejar",
+    "in": "Acercar",
+    "fit": "Ver el grafo completo",
+    "start": "Para empezar",
+    "selected": "Selección en el grafo",
+    "close": "Cerrar",
+    "wheel": "Mantén pulsada la tecla ⌘ o Ctrl para usar el zoom o abre la pantalla completa.",
+    "mouse": "Haz clic en un punto para ver sus conexiones y doble clic para abrirlo. Arrastra el grafo para moverlo y mantén pulsada la tecla ⌘ o Ctrl al desplazar la rueda para cambiar el zoom.",
+    "touch": "Toca un punto para ver sus conexiones. Arrastra para mover el grafo y usa dos dedos para ajustar el zoom.",
+    "export": "Exportar",
+    "image": "Imagen",
+    "vector": "Vector",
+    "data": "Datos",
+    "types": "Tipos de nodos",
+    "relations": "Relaciones",
+    "dataTitle": "Datos del grafo",
+    "download": "Descargar graph.json",
+    "copy": "Copiar la URL",
+    "mcp": "Copiar la dirección MCP",
+    "js": {
+      "full": "Pantalla completa",
+      "leave": "Salir de pantalla completa",
+      "page": "Abrir la página",
+      "topic": "Abrir el tema",
+      "source": "Abrir la fuente",
+      "claim": "Abrir el registro",
+      "more": "{n} más",
+      "empty": "Sin resultados",
+      "copied": "Copiado"
+    },
+    "guide": "Cada punto representa una página, un tema, una tesis o una fuente. El color indica el tipo, el tamaño representa el número de conexiones y el icono señala la tradición, la categoría o el tema. Selecciona una página para ver las fuentes que solo ella cita. Activa «Todas las fuentes» para verlas todas.",
+    "provenance": "Vocabulario de temas",
+    "file": "El archivo JSON contiene todos los nodos y enlaces bajo CC0. Puedes abrirlo en Gephi o NetworkX o darle a un agente la URL o la dirección del servidor MCP.",
+    "index": "Los temas se agrupan por tipo. Cada enlace abre la página del tema y sus lecturas relacionadas.",
+    "kinds": {
+      "topic": {
+        "one": "Tema",
+        "name": "Temas",
+        "desc": "Un asunto que une distintas partes de la colección."
+      },
+      "wiki": {
+        "one": "Entrada",
+        "name": "Enciclopedia",
+        "desc": "Una entrada sobre un término, una figura, un lugar o un concepto."
+      },
+      "article": {
+        "one": "Artículo",
+        "name": "Artículos",
+        "desc": "Un análisis en profundidad de una idea."
+      },
+      "timeline": {
+        "one": "Cronología",
+        "name": "Cronología",
+        "desc": "Una era de la precesión o su contexto cronológico."
+      },
+      "book": {
+        "one": "Biblioteca",
+        "name": "Biblioteca",
+        "desc": "Un texto original o una traducción."
+      },
+      "news": {
+        "one": "Despacho",
+        "name": "Despachos",
+        "desc": "Una noticia de actualidad."
+      },
+      "dataset": {
+        "one": "Conjunto de datos",
+        "name": "Conjuntos de datos",
+        "desc": "Datos abiertos extraídos de la colección."
+      },
+      "claim": {
+        "one": "Tesis central",
+        "name": "Tesis centrales",
+        "desc": "Un registro de investigación cuyo anillo indica el tipo de tesis."
+      },
+      "source": {
+        "one": "Fuente",
+        "name": "Fuentes",
+        "desc": "Un libro, estudio o película que se cita."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "Temas",
+        "back": "",
+        "desc": "El título, los nombres, las palabras clave y el resumen permiten asignar un tema a la página.",
+        "shape": "página → tema"
+      },
+      "broader": {
+        "name": "Forma parte de",
+        "back": "Incluye",
+        "desc": "Un tema pertenece a otro más amplio.",
+        "shape": "tema → tema"
+      },
+      "defines": {
+        "name": "Define",
+        "back": "Definido en",
+        "desc": "Una entrada de la enciclopedia define un tema.",
+        "shape": "entrada → tema"
+      },
+      "links": {
+        "name": "Enlaces a",
+        "back": "Enlaces desde",
+        "desc": "El texto de una página enlaza a otra.",
+        "shape": "página → página"
+      },
+      "see_also": {
+        "name": "Véase también",
+        "back": "Véase también",
+        "desc": "La redacción recomienda una página relacionada.",
+        "shape": "página → página"
+      },
+      "cites": {
+        "name": "Fuentes",
+        "back": "Páginas que la citan",
+        "desc": "Una obra figura en las referencias de una página.",
+        "shape": "página → fuente"
+      },
+      "binds": {
+        "name": "Tesis en que se basa",
+        "back": "Páginas que se basan en ella",
+        "desc": "Una página se apoya en estas tesis centrales.",
+        "shape": "página → tesis"
+      },
+      "depends_on": {
+        "name": "Se basa en",
+        "back": "Sirve de base a",
+        "desc": "Una tesis depende de otra.",
+        "shape": "tesis → tesis"
+      },
+      "quotes": {
+        "name": "Cita",
+        "back": "Citado en",
+        "desc": "Un libro del canon raeliano cita un texto sagrado.",
+        "shape": "libro → libro"
+      },
+      "precedes": {
+        "name": "Era siguiente",
+        "back": "Era anterior",
+        "desc": "Las eras siguen el orden de la precesión.",
+        "shape": "era → era"
+      }
+    }
+  },
+  "fr": {
+    "nodes": "{n} nœuds",
+    "edges": "{n} liens",
+    "key": "Comment lire le graphe",
+    "error": "Le chargement du graphe a échoué. L’index ci-dessous présente les thèmes.",
+    "noScript": "Le graphe interactif nécessite JavaScript. L’index des thèmes reste consultable ci-dessous.",
+    "show": "Afficher",
+    "showLabel": "Afficher sur le graphe",
+    "every": "Toutes les sources",
+    "extra": "Inclure celles que cite une seule page",
+    "find": "Chercher dans le graphe",
+    "clear": "Effacer la recherche",
+    "matches": "Résultats",
+    "zoom": "Zoom",
+    "out": "Réduire",
+    "in": "Agrandir",
+    "fit": "Voir le graphe entier",
+    "start": "Pour commencer",
+    "selected": "Sélection dans le graphe",
+    "close": "Fermer",
+    "wheel": "Maintenez ⌘ ou Ctrl pour zoomer ou passez en plein écran.",
+    "mouse": "Cliquez sur un point pour voir ses liens et double-cliquez pour l’ouvrir. Faites glisser le graphe pour le déplacer. Pour zoomer, maintenez ⌘ ou Ctrl en faisant défiler la page.",
+    "touch": "Touchez un point pour voir ses liens. Faites glisser le graphe pour le déplacer et pincez l’écran pour zoomer.",
+    "export": "Exporter",
+    "image": "Image",
+    "vector": "Image vectorielle",
+    "data": "Données",
+    "types": "Types de nœuds",
+    "relations": "Relations",
+    "dataTitle": "Données du graphe",
+    "download": "Télécharger graph.json",
+    "copy": "Copier l’URL",
+    "mcp": "Copier l’adresse MCP",
+    "js": {
+      "full": "Plein écran",
+      "leave": "Quitter le plein écran",
+      "page": "Ouvrir la page",
+      "topic": "Ouvrir le thème",
+      "source": "Ouvrir la source",
+      "claim": "Ouvrir la fiche",
+      "more": "Encore {n}",
+      "empty": "Aucun résultat",
+      "copied": "Copié"
+    },
+    "guide": "Chaque point représente une page, un thème, une thèse ou une source. La couleur indique son type, la taille le nombre de liens et l’icône la tradition, la catégorie ou le thème. Sélectionnez une page pour voir les sources qu’elle est seule à citer. Activez « Toutes les sources » pour les voir toutes.",
+    "provenance": "Vocabulaire des thèmes",
+    "file": "Le fichier JSON rassemble tous les nœuds et liens sous CC0. Ouvrez-le dans Gephi ou NetworkX, ou transmettez à un agent l’URL du fichier ou l’adresse du serveur MCP.",
+    "index": "Les thèmes sont classés par type. Chaque lien mène à la page du thème et aux lectures associées.",
+    "kinds": {
+      "topic": {
+        "one": "Thème",
+        "name": "Thèmes",
+        "desc": "Un sujet qui relie différentes parties du corpus."
+      },
+      "wiki": {
+        "one": "Notice",
+        "name": "Encyclopédie",
+        "desc": "Une notice sur un terme, un personnage, un lieu ou un concept."
+      },
+      "article": {
+        "one": "Article",
+        "name": "Articles",
+        "desc": "L’examen approfondi d’une idée."
+      },
+      "timeline": {
+        "one": "Chronologie",
+        "name": "Chronologie",
+        "desc": "Un âge de la précession ou son contexte chronologique."
+      },
+      "book": {
+        "one": "Bibliothèque",
+        "name": "Bibliothèque",
+        "desc": "Un texte original ou une traduction."
+      },
+      "news": {
+        "one": "Dépêche",
+        "name": "Dépêches",
+        "desc": "Un article d’actualité."
+      },
+      "dataset": {
+        "one": "Jeu de données",
+        "name": "Jeux de données",
+        "desc": "Des données ouvertes tirées du corpus."
+      },
+      "claim": {
+        "one": "Thèse centrale",
+        "name": "Thèses centrales",
+        "desc": "Une fiche de recherche dont l’anneau indique le type de thèse."
+      },
+      "source": {
+        "one": "Source",
+        "name": "Sources",
+        "desc": "Un livre, une étude ou un film cité."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "Thèmes",
+        "back": "",
+        "desc": "Le titre, les noms, les mots-clés et le résumé rattachent une page à un thème.",
+        "shape": "page → thème"
+      },
+      "broader": {
+        "name": "Fait partie de",
+        "back": "Comprend",
+        "desc": "Un thème relève d’un sujet plus large.",
+        "shape": "thème → thème"
+      },
+      "defines": {
+        "name": "Définit",
+        "back": "Défini dans",
+        "desc": "Une notice de l’encyclopédie définit un thème.",
+        "shape": "notice → thème"
+      },
+      "links": {
+        "name": "Liens vers",
+        "back": "Liens depuis",
+        "desc": "Dans son texte, une page renvoie à une autre.",
+        "shape": "page → page"
+      },
+      "see_also": {
+        "name": "Voir aussi",
+        "back": "Voir aussi",
+        "desc": "La rédaction recommande une page connexe.",
+        "shape": "page → page"
+      },
+      "cites": {
+        "name": "Sources",
+        "back": "Cité par",
+        "desc": "L’ouvrage figure dans les références d’une page.",
+        "shape": "page → source"
+      },
+      "binds": {
+        "name": "Thèses à l’appui",
+        "back": "Pages qui s’y appuient",
+        "desc": "La page s’appuie sur ces thèses centrales.",
+        "shape": "page → thèse"
+      },
+      "depends_on": {
+        "name": "S’appuie sur",
+        "back": "Sert de base à",
+        "desc": "Une thèse dépend d’une autre.",
+        "shape": "thèse → thèse"
+      },
+      "quotes": {
+        "name": "Cite",
+        "back": "Cité dans",
+        "desc": "Un livre du canon raëlien cite un texte sacré.",
+        "shape": "livre → livre"
+      },
+      "precedes": {
+        "name": "Âge suivant",
+        "back": "Âge précédent",
+        "desc": "Les âges se succèdent dans l’ordre de la précession.",
+        "shape": "âge → âge"
+      }
+    }
+  },
+  "he": {
+    "nodes": "{n} צמתים",
+    "edges": "{n} קשרים",
+    "key": "איך לקרוא את הגרף",
+    "error": "טעינת הגרף נכשלה. רשימת הנושאים מופיעה למטה.",
+    "noScript": "הגרף האינטראקטיבי דורש JavaScript. אפשר לעיין במפתח הנושאים למטה.",
+    "show": "הצגה",
+    "showLabel": "הצגה בגרף",
+    "every": "כל המקורות",
+    "extra": "כולל מקורות שמופיעים בדף אחד בלבד",
+    "find": "חיפוש בגרף",
+    "clear": "ניקוי החיפוש",
+    "matches": "תוצאות",
+    "zoom": "תקריב",
+    "out": "הקטנה",
+    "in": "הגדלה",
+    "fit": "הצגת הגרף כולו",
+    "start": "נקודות התחלה",
+    "selected": "הבחירה בגרף",
+    "close": "סגירה",
+    "wheel": "לשינוי התקריב יש להחזיק את ⌘ או Ctrl או לעבור למסך מלא.",
+    "mouse": "לחיצה על נקודה מציגה את הקשרים שלה, ולחיצה כפולה פותחת אותה. אפשר לגרור את הגרף ולהגדיל או להקטין אותו בגלילה תוך לחיצה על ⌘ או Ctrl.",
+    "touch": "נגיעה בנקודה מציגה את הקשרים שלה. גוררים כדי להזיז את הגרף ומשתמשים בשתי אצבעות כדי להגדיל או להקטין.",
+    "export": "ייצוא",
+    "image": "תמונה",
+    "vector": "וקטור",
+    "data": "נתונים",
+    "types": "סוגי צמתים",
+    "relations": "קשרים",
+    "dataTitle": "נתוני הגרף",
+    "download": "הורדת graph.json",
+    "copy": "העתקת הקישור",
+    "mcp": "העתקת כתובת שרת MCP",
+    "js": {
+      "full": "מסך מלא",
+      "leave": "יציאה ממסך מלא",
+      "page": "פתיחת הדף",
+      "topic": "פתיחת הנושא",
+      "source": "פתיחת המקור",
+      "claim": "פתיחת הרשומה",
+      "more": "עוד {n}",
+      "empty": "לא נמצאו תוצאות",
+      "copied": "הועתק"
+    },
+    "guide": "כל נקודה מייצגת דף, נושא, טענה או מקור. הצבע מציין את הסוג, הגודל את מספר הקשרים והסמל את המסורת, הקטגוריה או הנושא. בחירת דף חושפת מקורות שמצוטטים רק בו. כדי להציג את כולם יש להפעיל את האפשרות ״כל המקורות״.",
+    "provenance": "אוצר המילים של הנושאים",
+    "file": "כל הצמתים והקשרים זמינים בקובץ JSON אחד בתנאי CC0. אפשר לפתוח אותו ב־Gephi או ב־NetworkX, או להעביר לסוכן את הקישור לקובץ או את כתובת שרת MCP.",
+    "index": "הנושאים מסודרים לפי סוג. כל קישור מוביל לדף נושא ולחומר קריאה קשור.",
+    "kinds": {
+      "topic": {
+        "one": "נושא",
+        "name": "נושאים",
+        "desc": "עניין משותף לחלקים שונים באוסף."
+      },
+      "wiki": {
+        "one": "ערך",
+        "name": "אנציקלופדיה",
+        "desc": "ערך על מונח, דמות, מקום או מושג."
+      },
+      "article": {
+        "one": "מאמר",
+        "name": "מאמרים",
+        "desc": "עיון מעמיק ברעיון אחד."
+      },
+      "timeline": {
+        "one": "ציר זמן",
+        "name": "ציר זמן",
+        "desc": "עידן במחזור הנקיפה או מקומו ברצף הכרונולוגי."
+      },
+      "book": {
+        "one": "ספרייה",
+        "name": "ספרייה",
+        "desc": "טקסט מקורי או תרגום."
+      },
+      "news": {
+        "one": "דיווח",
+        "name": "דיווחים",
+        "desc": "דיווח על אירוע עכשווי."
+      },
+      "dataset": {
+        "one": "מאגר נתונים",
+        "name": "מאגרי נתונים",
+        "desc": "נתונים פתוחים מתוך האוסף."
+      },
+      "claim": {
+        "one": "טענה מרכזית",
+        "name": "טענות מרכזיות",
+        "desc": "רשומת מחקר מוקפת בטבעת שמציינת את סוג הטענה."
+      },
+      "source": {
+        "one": "מקור",
+        "name": "מקורות",
+        "desc": "ספר, מחקר או סרט שמוזכרים כמקור."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "נושאים",
+        "back": "",
+        "desc": "הכותרת, השמות, מילות המפתח והתקציר משייכים דף לנושא.",
+        "shape": "דף ← נושא"
+      },
+      "broader": {
+        "name": "חלק מתוך",
+        "back": "כולל",
+        "desc": "נושא נכלל בנושא רחב יותר.",
+        "shape": "נושא ← נושא"
+      },
+      "defines": {
+        "name": "מגדיר",
+        "back": "מוגדר בערך",
+        "desc": "ערך באנציקלופדיה מגדיר נושא.",
+        "shape": "ערך ← נושא"
+      },
+      "links": {
+        "name": "קישורים אל",
+        "back": "קישורים מתוך",
+        "desc": "קישור בגוף הטקסט מוביל מדף אחד לאחר.",
+        "shape": "דף ← דף"
+      },
+      "see_also": {
+        "name": "ראו גם",
+        "back": "ראו גם",
+        "desc": "המלצה של המערכת על דף קשור.",
+        "shape": "דף ← דף"
+      },
+      "cites": {
+        "name": "מקורות",
+        "back": "מצוטט בדפים",
+        "desc": "יצירה מופיעה ברשימת המקורות של דף.",
+        "shape": "דף ← מקור"
+      },
+      "binds": {
+        "name": "טענות שבבסיס הדף",
+        "back": "דפים המבוססים עליה",
+        "desc": "הדף נשען על טענות מרכזיות.",
+        "shape": "דף ← טענה"
+      },
+      "depends_on": {
+        "name": "מבוססת על",
+        "back": "משמשת בסיס עבור",
+        "desc": "טענה אחת תלויה בטענה אחרת.",
+        "shape": "טענה ← טענה"
+      },
+      "quotes": {
+        "name": "מצטט",
+        "back": "מצוטט בספר",
+        "desc": "ספר מן הקאנון הראלי מצטט ספר קודש.",
+        "shape": "ספר ← ספר"
+      },
+      "precedes": {
+        "name": "העידן הבא",
+        "back": "העידן הקודם",
+        "desc": "העידנים מופיעים לפי סדרם במחזור הנקיפה.",
+        "shape": "עידן ← עידן"
+      }
+    }
+  },
+  "ja": {
+    "nodes": "ノード {n} 件",
+    "edges": "リンク {n} 件",
+    "key": "グラフの読み方",
+    "error": "グラフを読み込めませんでした。下の索引からトピックを探せます。",
+    "noScript": "グラフの操作には JavaScript が必要です。下のトピック索引もご利用いただけます。",
+    "show": "表示",
+    "showLabel": "グラフに表示する項目",
+    "every": "すべての出典",
+    "extra": "1 ページだけで引用される出典も表示",
+    "find": "グラフ内を検索",
+    "clear": "検索をクリア",
+    "matches": "検索結果",
+    "zoom": "ズーム",
+    "out": "縮小",
+    "in": "拡大",
+    "fit": "グラフ全体を表示",
+    "start": "ここからたどる",
+    "selected": "選択した項目",
+    "close": "閉じる",
+    "wheel": "⌘ または Ctrl を押しながらズームするか、全画面表示に切り替えてください。",
+    "mouse": "点をクリックするとつながりが表示され、ダブルクリックすると項目が開きます。ドラッグで移動し、⌘ または Ctrl を押しながらスクロールすると拡大・縮小できます。",
+    "touch": "点をタップするとつながりが表示されます。ドラッグで移動し、2 本の指で拡大・縮小できます。",
+    "export": "書き出す",
+    "image": "画像",
+    "vector": "ベクター",
+    "data": "データ",
+    "types": "ノードの種類",
+    "relations": "関係",
+    "dataTitle": "グラフのデータ",
+    "download": "graph.json をダウンロード",
+    "copy": "URL をコピー",
+    "mcp": "MCP のアドレスをコピー",
+    "js": {
+      "full": "全画面表示",
+      "leave": "全画面表示を終了",
+      "page": "ページを開く",
+      "topic": "トピックを開く",
+      "source": "出典を開く",
+      "claim": "記録を開く",
+      "more": "ほか {n} 件",
+      "empty": "該当する項目はありません",
+      "copied": "コピーしました"
+    },
+    "guide": "点はページ、トピック、主張、出典を表します。色は種類、大きさはつながりの数、アイコンは伝統、分類、トピックを示します。ページを選ぶと、そのページだけで引用される出典も表示されます。「すべての出典」を有効にすると、すべての出典を一度に確認できます。",
+    "provenance": "トピックの語彙表",
+    "file": "すべてのノードとリンクを一つの JSON ファイルにまとめ、CC0 で公開しています。Gephi や NetworkX に読み込むか、ファイルの URL または MCP サーバーのアドレスをエージェントに渡してください。",
+    "index": "トピックを種類別にまとめました。各リンク先で関連する資料を読めます。",
+    "kinds": {
+      "topic": {
+        "one": "トピック",
+        "name": "トピック",
+        "desc": "複数の資料に共通する題材です。"
+      },
+      "wiki": {
+        "one": "百科事典",
+        "name": "百科事典",
+        "desc": "用語、人物、場所、概念の解説です。"
+      },
+      "article": {
+        "one": "記事",
+        "name": "記事",
+        "desc": "一つの考えを掘り下げた論考です。"
+      },
+      "timeline": {
+        "one": "タイムライン",
+        "name": "タイムライン",
+        "desc": "歳差運動に基づく時代やその位置づけです。"
+      },
+      "book": {
+        "one": "図書館",
+        "name": "図書館",
+        "desc": "原典または翻訳です。"
+      },
+      "news": {
+        "one": "ニュース",
+        "name": "ニュース",
+        "desc": "最近の出来事を伝える記事です。"
+      },
+      "dataset": {
+        "one": "データセット",
+        "name": "データセット",
+        "desc": "収録資料から抽出したオープンデータです。"
+      },
+      "claim": {
+        "one": "中心的な主張",
+        "name": "中心的な主張",
+        "desc": "研究記録を囲む輪が主張の種類を示します。"
+      },
+      "source": {
+        "one": "出典",
+        "name": "出典",
+        "desc": "引用された書籍、論文、映画です。"
+      }
+    },
+    "links": {
+      "about": {
+        "name": "トピック",
+        "back": "",
+        "desc": "表題、名称、キーワード、要約をもとにページをトピックに分類します。",
+        "shape": "ページ → トピック"
+      },
+      "broader": {
+        "name": "上位トピック",
+        "back": "下位トピック",
+        "desc": "あるトピックがより広いトピックに含まれます。",
+        "shape": "トピック → トピック"
+      },
+      "defines": {
+        "name": "定義するトピック",
+        "back": "定義している項目",
+        "desc": "百科事典の項目がトピックを定義します。",
+        "shape": "項目 → トピック"
+      },
+      "links": {
+        "name": "リンク先",
+        "back": "リンク元",
+        "desc": "本文から別のページへリンクしています。",
+        "shape": "ページ → ページ"
+      },
+      "see_also": {
+        "name": "関連項目",
+        "back": "関連項目",
+        "desc": "編集者が関連ページを推薦しています。",
+        "shape": "ページ → ページ"
+      },
+      "cites": {
+        "name": "出典",
+        "back": "引用元のページ",
+        "desc": "ページの参考文献に挙がっている資料です。",
+        "shape": "ページ → 出典"
+      },
+      "binds": {
+        "name": "根拠となる主張",
+        "back": "この主張に基づくページ",
+        "desc": "ページが根拠とする中心的な主張です。",
+        "shape": "ページ → 主張"
+      },
+      "depends_on": {
+        "name": "前提となる主張",
+        "back": "この主張を前提とする主張",
+        "desc": "ある主張が別の主張に依存します。",
+        "shape": "主張 → 主張"
+      },
+      "quotes": {
+        "name": "引用する書物",
+        "back": "引用した書物",
+        "desc": "ラエリアンの正典が他の聖典を引用しています。",
+        "shape": "書物 → 書物"
+      },
+      "precedes": {
+        "name": "次の時代",
+        "back": "前の時代",
+        "desc": "歳差運動に沿って時代が続きます。",
+        "shape": "時代 → 時代"
+      }
+    }
+  },
+  "ko": {
+    "nodes": "노드 {n}개",
+    "edges": "연결 {n}개",
+    "key": "그래프 읽는 법",
+    "error": "그래프를 불러오지 못했습니다. 아래 주제 색인에서 찾아보세요.",
+    "noScript": "그래프를 조작하려면 JavaScript가 필요합니다. 아래 주제 색인은 그대로 이용할 수 있습니다.",
+    "show": "표시",
+    "showLabel": "그래프에 표시할 항목",
+    "every": "모든 출처",
+    "extra": "한 페이지에서만 인용한 출처도 포함",
+    "find": "그래프에서 찾기",
+    "clear": "검색어 지우기",
+    "matches": "검색 결과",
+    "zoom": "확대 및 축소",
+    "out": "축소",
+    "in": "확대",
+    "fit": "그래프 전체 보기",
+    "start": "여기서 시작하기",
+    "selected": "그래프에서 선택한 항목",
+    "close": "닫기",
+    "wheel": "⌘ 또는 Ctrl을 누른 채 확대하거나 전체 화면을 여세요.",
+    "mouse": "점을 클릭하면 연결된 항목을 볼 수 있고 두 번 클릭하면 해당 항목이 열립니다. 드래그로 이동하고 ⌘ 또는 Ctrl을 누른 채 스크롤하면 확대하거나 축소할 수 있습니다.",
+    "touch": "점을 누르면 연결된 항목이 보입니다. 한 손가락으로 끌어 이동하고 두 손가락으로 확대하거나 축소하세요.",
+    "export": "내보내기",
+    "image": "이미지",
+    "vector": "벡터",
+    "data": "데이터",
+    "types": "노드 유형",
+    "relations": "관계",
+    "dataTitle": "그래프 데이터",
+    "download": "graph.json 다운로드",
+    "copy": "URL 복사",
+    "mcp": "MCP 주소 복사",
+    "js": {
+      "full": "전체 화면",
+      "leave": "전체 화면 종료",
+      "page": "페이지 열기",
+      "topic": "주제 열기",
+      "source": "출처 열기",
+      "claim": "기록 열기",
+      "more": "{n}개 더 보기",
+      "empty": "검색 결과가 없습니다",
+      "copied": "복사됨"
+    },
+    "guide": "각 점은 페이지, 주제, 주장 또는 출처를 나타냅니다. 색은 유형을, 크기는 연결 수를, 아이콘은 전통이나 분류, 주제를 나타냅니다. 페이지를 선택하면 그 페이지에서만 인용한 출처가 나타납니다. 한 번에 모두 보려면 ‘모든 출처’를 켜세요.",
+    "provenance": "주제 어휘 목록",
+    "file": "모든 노드와 연결을 하나의 JSON 파일에 담아 CC0로 공개합니다. Gephi나 NetworkX에서 열거나 에이전트에게 파일 URL 또는 MCP 서버 주소를 알려 주세요.",
+    "index": "유형별로 정리한 주제입니다. 각 링크에서 주제와 관련된 읽을거리를 찾을 수 있습니다.",
+    "kinds": {
+      "topic": {
+        "one": "주제",
+        "name": "주제",
+        "desc": "여러 자료를 연결하는 공통 소재입니다."
+      },
+      "wiki": {
+        "one": "백과사전",
+        "name": "백과사전",
+        "desc": "용어, 인물, 장소 또는 개념을 설명하는 항목입니다."
+      },
+      "article": {
+        "one": "글",
+        "name": "글",
+        "desc": "한 가지 생각을 깊이 다룬 글입니다."
+      },
+      "timeline": {
+        "one": "타임라인",
+        "name": "타임라인",
+        "desc": "세차 운동에 따른 시대와 그 연대기적 맥락입니다."
+      },
+      "book": {
+        "one": "도서관",
+        "name": "도서관",
+        "desc": "원문 또는 번역문입니다."
+      },
+      "news": {
+        "one": "소식",
+        "name": "소식",
+        "desc": "최근 사건을 다루는 기사입니다."
+      },
+      "dataset": {
+        "one": "데이터셋",
+        "name": "데이터셋",
+        "desc": "수록 자료에서 추출한 공개 데이터입니다."
+      },
+      "claim": {
+        "one": "핵심 주장",
+        "name": "핵심 주장",
+        "desc": "연구 기록을 둘러싼 고리가 주장의 유형을 나타냅니다."
+      },
+      "source": {
+        "one": "출처",
+        "name": "출처",
+        "desc": "인용한 책, 논문 또는 영화입니다."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "주제",
+        "back": "",
+        "desc": "제목, 이름, 키워드, 요약을 바탕으로 페이지를 주제별로 분류합니다.",
+        "shape": "페이지 → 주제"
+      },
+      "broader": {
+        "name": "상위 주제",
+        "back": "하위 주제",
+        "desc": "한 주제가 더 넓은 주제에 속합니다.",
+        "shape": "주제 → 주제"
+      },
+      "defines": {
+        "name": "정의하는 주제",
+        "back": "정의한 항목",
+        "desc": "백과사전 항목에서 주제를 정의합니다.",
+        "shape": "항목 → 주제"
+      },
+      "links": {
+        "name": "링크 대상",
+        "back": "링크한 페이지",
+        "desc": "한 페이지의 본문이 다른 페이지로 연결됩니다.",
+        "shape": "페이지 → 페이지"
+      },
+      "see_also": {
+        "name": "함께 보기",
+        "back": "함께 보기",
+        "desc": "편집자가 관련 페이지를 추천합니다.",
+        "shape": "페이지 → 페이지"
+      },
+      "cites": {
+        "name": "출처",
+        "back": "인용한 페이지",
+        "desc": "페이지의 참고 문헌에 실린 자료입니다.",
+        "shape": "페이지 → 출처"
+      },
+      "binds": {
+        "name": "근거가 되는 주장",
+        "back": "이 주장에 근거한 페이지",
+        "desc": "페이지가 근거로 삼는 핵심 주장입니다.",
+        "shape": "페이지 → 주장"
+      },
+      "depends_on": {
+        "name": "전제가 되는 주장",
+        "back": "이 주장을 전제로 하는 주장",
+        "desc": "한 주장이 다른 주장에 의존합니다.",
+        "shape": "주장 → 주장"
+      },
+      "quotes": {
+        "name": "인용한 경전",
+        "back": "인용한 책",
+        "desc": "라엘리안 정전의 책이 다른 경전을 인용합니다.",
+        "shape": "책 → 책"
+      },
+      "precedes": {
+        "name": "다음 시대",
+        "back": "이전 시대",
+        "desc": "세차 운동의 순서에 따라 시대가 이어집니다.",
+        "shape": "시대 → 시대"
+      }
+    }
+  },
+  "ru": {
+    "nodes": "Узлы · {n}",
+    "edges": "Связи · {n}",
+    "key": "Как читать граф",
+    "error": "Не удалось загрузить граф. Список тем приведён ниже.",
+    "noScript": "Для работы с интерактивным графом нужен JavaScript. Ниже доступен указатель тем.",
+    "show": "Показать",
+    "showLabel": "Показать на графе",
+    "every": "Все источники",
+    "extra": "Включая те, на которые ссылается лишь одна страница",
+    "find": "Найти на графе",
+    "clear": "Очистить поиск",
+    "matches": "Результаты",
+    "zoom": "Масштаб",
+    "out": "Уменьшить",
+    "in": "Увеличить",
+    "fit": "Показать весь граф",
+    "start": "С чего начать",
+    "selected": "Выбрано на графе",
+    "close": "Закрыть",
+    "wheel": "Для изменения масштаба удерживайте ⌘ или Ctrl либо разверните граф на весь экран.",
+    "mouse": "Щёлкните по точке, чтобы увидеть связи. Двойной щелчок откроет страницу. Перетаскивайте граф для перемещения и прокручивайте колесо с нажатой ⌘ или Ctrl для изменения масштаба.",
+    "touch": "Нажмите на точку, чтобы увидеть её связи. Перетаскивайте граф одним пальцем и меняйте масштаб двумя.",
+    "export": "Экспорт",
+    "image": "Рисунок",
+    "vector": "Вектор",
+    "data": "Данные",
+    "types": "Типы узлов",
+    "relations": "Связи",
+    "dataTitle": "Данные графа",
+    "download": "Скачать graph.json",
+    "copy": "Копировать ссылку",
+    "mcp": "Копировать адрес MCP",
+    "js": {
+      "full": "На весь экран",
+      "leave": "Выйти из полноэкранного режима",
+      "page": "Открыть страницу",
+      "topic": "Открыть тему",
+      "source": "Открыть источник",
+      "claim": "Открыть запись",
+      "more": "Ещё {n}",
+      "empty": "Ничего не найдено",
+      "copied": "Скопировано"
+    },
+    "guide": "Каждая точка обозначает страницу, тему, тезис или источник. Цвет показывает тип узла, размер — количество связей, значок — традицию, категорию или тему. Выберите страницу, чтобы увидеть источники, на которые ссылается только она. Чтобы увидеть их все, включите «Все источники».",
+    "provenance": "Словарь тем",
+    "file": "Все узлы и связи доступны в одном файле JSON на условиях CC0. Откройте его в Gephi или NetworkX либо передайте агенту ссылку на файл или адрес сервера MCP.",
+    "index": "Темы сгруппированы по типам. Ссылки ведут к страницам тем и материалам для чтения.",
+    "kinds": {
+      "topic": {
+        "one": "Тема",
+        "name": "Темы",
+        "desc": "Предмет, объединяющий разные разделы собрания."
+      },
+      "wiki": {
+        "one": "Энциклопедия",
+        "name": "Энциклопедия",
+        "desc": "Статья о термине, персонаже, месте или понятии."
+      },
+      "article": {
+        "one": "Статья",
+        "name": "Статьи",
+        "desc": "Подробный разбор одной идеи."
+      },
+      "timeline": {
+        "one": "Хронология",
+        "name": "Хронология",
+        "desc": "Прецессионная эпоха или её место в хронологии."
+      },
+      "book": {
+        "one": "Библиотека",
+        "name": "Библиотека",
+        "desc": "Исходный текст или перевод."
+      },
+      "news": {
+        "one": "Сводка",
+        "name": "Сводки",
+        "desc": "Сообщение о текущем событии."
+      },
+      "dataset": {
+        "one": "Набор данных",
+        "name": "Наборы данных",
+        "desc": "Открытые данные из собрания."
+      },
+      "claim": {
+        "one": "Основной тезис",
+        "name": "Основные тезисы",
+        "desc": "Исследовательская запись в кольце, цвет которого обозначает тип тезиса."
+      },
+      "source": {
+        "one": "Источник",
+        "name": "Источники",
+        "desc": "Цитируемая книга, работа или фильм."
+      }
+    },
+    "links": {
+      "about": {
+        "name": "Темы",
+        "back": "",
+        "desc": "Название, имена, ключевые слова и аннотация помогают отнести страницу к теме.",
+        "shape": "страница → тема"
+      },
+      "broader": {
+        "name": "Входит в",
+        "back": "Включает",
+        "desc": "Тема входит в более широкую тему.",
+        "shape": "тема → тема"
+      },
+      "defines": {
+        "name": "Определяет",
+        "back": "Определение в статье",
+        "desc": "Статья энциклопедии даёт определение темы.",
+        "shape": "статья → тема"
+      },
+      "links": {
+        "name": "Ссылки на",
+        "back": "Ссылки со страниц",
+        "desc": "Одна страница ссылается на другую в тексте.",
+        "shape": "страница → страница"
+      },
+      "see_also": {
+        "name": "См. также",
+        "back": "См. также",
+        "desc": "Редакция рекомендует материал по теме.",
+        "shape": "страница → страница"
+      },
+      "cites": {
+        "name": "Источники",
+        "back": "Цитируется на страницах",
+        "desc": "Работа указана в списке литературы на странице.",
+        "shape": "страница → источник"
+      },
+      "binds": {
+        "name": "Тезисы в основе",
+        "back": "Связанные страницы",
+        "desc": "Страница опирается на основные тезисы.",
+        "shape": "страница → тезис"
+      },
+      "depends_on": {
+        "name": "Опирается на",
+        "back": "Служит основой для",
+        "desc": "Один тезис зависит от другого.",
+        "shape": "тезис → тезис"
+      },
+      "quotes": {
+        "name": "Цитирует",
+        "back": "Цитируется в",
+        "desc": "Книга раэлианского канона цитирует священное писание.",
+        "shape": "книга → книга"
+      },
+      "precedes": {
+        "name": "Следующая эпоха",
+        "back": "Предыдущая эпоха",
+        "desc": "Эпохи расположены в порядке прецессии.",
+        "shape": "эпоха → эпоха"
+      }
+    }
+  },
+  "zh": {
+    "nodes": "{n} 个节点",
+    "edges": "{n} 条连线",
+    "key": "如何阅读图谱",
+    "error": "无法加载图谱，请参考下方的主题索引。",
+    "noScript": "互动图谱需要 JavaScript。你仍可浏览下方的主题索引。",
+    "show": "显示",
+    "showLabel": "在图谱中显示",
+    "every": "所有来源",
+    "extra": "包括仅被一个页面引用的来源",
+    "find": "搜索图谱",
+    "clear": "清空搜索",
+    "matches": "搜索结果",
+    "zoom": "缩放",
+    "out": "缩小",
+    "in": "放大",
+    "fit": "显示完整图谱",
+    "start": "从这里开始",
+    "selected": "图谱中选中的项目",
+    "close": "关闭",
+    "wheel": "按住 ⌘ 或 Ctrl 缩放，或进入全屏模式。",
+    "mouse": "单击节点查看关联，双击打开。拖动以移动图谱，按住 ⌘ 或 Ctrl 滚动鼠标滚轮以缩放。",
+    "touch": "轻触节点查看关联。拖动以移动图谱，双指捏合或张开以缩放。",
+    "export": "导出",
+    "image": "图片",
+    "vector": "矢量图",
+    "data": "数据",
+    "types": "节点类型",
+    "relations": "关系",
+    "dataTitle": "图谱数据",
+    "download": "下载 graph.json",
+    "copy": "复制网址",
+    "mcp": "复制 MCP 地址",
+    "js": {
+      "full": "全屏",
+      "leave": "退出全屏",
+      "page": "打开页面",
+      "topic": "打开主题",
+      "source": "查看来源",
+      "claim": "查看记录",
+      "more": "另有 {n} 项",
+      "empty": "未找到匹配项",
+      "copied": "已复制"
+    },
+    "guide": "每个节点代表一个页面、主题、论断或来源。颜色表示节点类型，大小表示关联数量，图标表示所属的传统、类别或主题。选择页面可查看仅被该页引用的来源。启用“所有来源”可一次查看全部来源。",
+    "provenance": "主题词表",
+    "file": "所有节点和连线汇总在一个按 CC0 发布的 JSON 文件中。你可以将文件导入 Gephi 或 NetworkX，也可以将文件网址或 MCP 服务器地址提供给智能体。",
+    "index": "主题按类型分组。点击链接即可查看主题页面及相关阅读材料。",
+    "kinds": {
+      "topic": {
+        "one": "主题",
+        "name": "主题",
+        "desc": "贯穿多份资料的共同内容。"
+      },
+      "wiki": {
+        "one": "百科条目",
+        "name": "百科",
+        "desc": "解释术语、人物、地点或概念的条目。"
+      },
+      "article": {
+        "one": "文章",
+        "name": "文章",
+        "desc": "深入探讨一个观点的长文。"
+      },
+      "timeline": {
+        "one": "时间线",
+        "name": "时间线",
+        "desc": "岁差周期中的时代及其年代背景。"
+      },
+      "book": {
+        "one": "图书馆",
+        "name": "图书馆",
+        "desc": "原典或译本。"
+      },
+      "news": {
+        "one": "快讯",
+        "name": "快讯",
+        "desc": "关于近期事件的报道。"
+      },
+      "dataset": {
+        "one": "数据集",
+        "name": "数据集",
+        "desc": "从所收录资料中提取的开放数据。"
+      },
+      "claim": {
+        "one": "核心论断",
+        "name": "核心论断",
+        "desc": "研究记录外围的圆环表示论断类型。"
+      },
+      "source": {
+        "one": "来源",
+        "name": "来源",
+        "desc": "引用的书籍、论文或电影。"
+      }
+    },
+    "links": {
+      "about": {
+        "name": "主题",
+        "back": "",
+        "desc": "根据标题、名称、关键词和摘要为页面归类。",
+        "shape": "页面 → 主题"
+      },
+      "broader": {
+        "name": "上位主题",
+        "back": "下位主题",
+        "desc": "一个主题隶属于范围更广的主题。",
+        "shape": "主题 → 主题"
+      },
+      "defines": {
+        "name": "定义的主题",
+        "back": "定义该主题的条目",
+        "desc": "百科条目对主题作出定义。",
+        "shape": "条目 → 主题"
+      },
+      "links": {
+        "name": "链接到",
+        "back": "链接自",
+        "desc": "页面的正文链接到另一页面。",
+        "shape": "页面 → 页面"
+      },
+      "see_also": {
+        "name": "另见",
+        "back": "另见",
+        "desc": "编辑推荐的相关页面。",
+        "shape": "页面 → 页面"
+      },
+      "cites": {
+        "name": "来源",
+        "back": "引用此来源的页面",
+        "desc": "作品列于页面的参考文献中。",
+        "shape": "页面 → 来源"
+      },
+      "binds": {
+        "name": "依据的论断",
+        "back": "以此论断为依据的页面",
+        "desc": "页面以这些核心论断为依据。",
+        "shape": "页面 → 论断"
+      },
+      "depends_on": {
+        "name": "依赖的论断",
+        "back": "依赖此论断的其他论断",
+        "desc": "一个论断依赖另一个论断。",
+        "shape": "论断 → 论断"
+      },
+      "quotes": {
+        "name": "引用的书籍",
+        "back": "引用此书的书籍",
+        "desc": "雷尔经典中的书籍引用了其他经书。",
+        "shape": "书籍 → 书籍"
+      },
+      "precedes": {
+        "name": "下一个时代",
+        "back": "上一个时代",
+        "desc": "各时代按照岁差周期依次排列。",
+        "shape": "时代 → 时代"
+      }
+    }
+  },
+  "zh-Hant": {
+    "nodes": "{n} 個節點",
+    "edges": "{n} 條連線",
+    "key": "如何閱讀圖譜",
+    "error": "無法載入圖譜，請參閱下方的主題索引。",
+    "noScript": "互動圖譜需要 JavaScript。你仍可瀏覽下方的主題索引。",
+    "show": "顯示",
+    "showLabel": "在圖譜中顯示",
+    "every": "所有來源",
+    "extra": "包含僅被一個頁面引用的來源",
+    "find": "搜尋圖譜",
+    "clear": "清除搜尋",
+    "matches": "搜尋結果",
+    "zoom": "縮放",
+    "out": "縮小",
+    "in": "放大",
+    "fit": "顯示完整圖譜",
+    "start": "從這裡開始",
+    "selected": "圖譜中選取的項目",
+    "close": "關閉",
+    "wheel": "按住 ⌘ 或 Ctrl 縮放，或進入全螢幕模式。",
+    "mouse": "點選節點查看關聯，按兩下開啟。拖曳以移動圖譜，按住 ⌘ 或 Ctrl 捲動滑鼠滾輪以縮放。",
+    "touch": "輕觸節點查看關聯。拖曳以移動圖譜，雙指捏合或張開以縮放。",
+    "export": "匯出",
+    "image": "圖片",
+    "vector": "向量圖",
+    "data": "資料",
+    "types": "節點類型",
+    "relations": "關係",
+    "dataTitle": "圖譜資料",
+    "download": "下載 graph.json",
+    "copy": "複製網址",
+    "mcp": "複製 MCP 位址",
+    "js": {
+      "full": "全螢幕",
+      "leave": "退出全螢幕",
+      "page": "開啟頁面",
+      "topic": "開啟主題",
+      "source": "查看來源",
+      "claim": "查看紀錄",
+      "more": "另有 {n} 項",
+      "empty": "找不到相符項目",
+      "copied": "已複製"
+    },
+    "guide": "每個節點代表一個頁面、主題、論斷或來源。顏色表示節點類型，大小表示關聯數量，圖示表示所屬的傳統、類別或主題。選取頁面即可查看僅被該頁引用的來源。啟用「所有來源」可一次查看全部來源。",
+    "provenance": "主題詞表",
+    "file": "所有節點和連線彙整在一個依 CC0 釋出的 JSON 檔案中。你可以將檔案匯入 Gephi 或 NetworkX，也可以將檔案網址或 MCP 伺服器位址提供給智慧代理。",
+    "index": "主題依類型分組。點選連結即可查看主題頁面及相關閱讀資料。",
+    "kinds": {
+      "topic": {
+        "one": "主題",
+        "name": "主題",
+        "desc": "貫穿多份資料的共同內容。"
+      },
+      "wiki": {
+        "one": "百科條目",
+        "name": "百科",
+        "desc": "解釋術語、人物、地點或概念的條目。"
+      },
+      "article": {
+        "one": "文章",
+        "name": "文章",
+        "desc": "深入探討一個觀點的長文。"
+      },
+      "timeline": {
+        "one": "時間軸",
+        "name": "時間軸",
+        "desc": "歲差週期中的時代及其年代背景。"
+      },
+      "book": {
+        "one": "圖書館",
+        "name": "圖書館",
+        "desc": "原典或譯本。"
+      },
+      "news": {
+        "one": "快訊",
+        "name": "快訊",
+        "desc": "關於近期事件的報導。"
+      },
+      "dataset": {
+        "one": "資料集",
+        "name": "資料集",
+        "desc": "從所收錄資料中擷取的開放資料。"
+      },
+      "claim": {
+        "one": "核心論斷",
+        "name": "核心論斷",
+        "desc": "研究紀錄外圍的圓環表示論斷類型。"
+      },
+      "source": {
+        "one": "來源",
+        "name": "來源",
+        "desc": "引用的書籍、論文或電影。"
+      }
+    },
+    "links": {
+      "about": {
+        "name": "主題",
+        "back": "",
+        "desc": "根據標題、名稱、關鍵字與摘要為頁面分類。",
+        "shape": "頁面 → 主題"
+      },
+      "broader": {
+        "name": "上位主題",
+        "back": "下位主題",
+        "desc": "一個主題隸屬於範圍更廣的主題。",
+        "shape": "主題 → 主題"
+      },
+      "defines": {
+        "name": "定義的主題",
+        "back": "定義該主題的條目",
+        "desc": "百科條目對主題作出定義。",
+        "shape": "條目 → 主題"
+      },
+      "links": {
+        "name": "連結至",
+        "back": "連結自",
+        "desc": "頁面的內文連結至另一頁面。",
+        "shape": "頁面 → 頁面"
+      },
+      "see_also": {
+        "name": "另見",
+        "back": "另見",
+        "desc": "編輯推薦的相關頁面。",
+        "shape": "頁面 → 頁面"
+      },
+      "cites": {
+        "name": "來源",
+        "back": "引用此來源的頁面",
+        "desc": "作品列於頁面的參考文獻中。",
+        "shape": "頁面 → 來源"
+      },
+      "binds": {
+        "name": "依據的論斷",
+        "back": "以此論斷為依據的頁面",
+        "desc": "頁面以這些核心論斷為依據。",
+        "shape": "頁面 → 論斷"
+      },
+      "depends_on": {
+        "name": "依賴的論斷",
+        "back": "依賴此論斷的其他論斷",
+        "desc": "一個論斷依賴另一個論斷。",
+        "shape": "論斷 → 論斷"
+      },
+      "quotes": {
+        "name": "引用的書籍",
+        "back": "引用此書的書籍",
+        "desc": "雷爾經典中的書籍引用了其他經書。",
+        "shape": "書籍 → 書籍"
+      },
+      "precedes": {
+        "name": "下一個時代",
+        "back": "上一個時代",
+        "desc": "各時代按照歲差週期依次排列。",
+        "shape": "時代 → 時代"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{# /ref/<address> serves the same document as /ref/. Keep the catalogue
+   independent from the eventual passage so the first view needs no API. #}
+{% block content %}
+{% set messages = load_data(path="themes/meridian/data/meridian-passage.json") %}
+{% set ui = messages[detected_lang] %}
+{% set library_messages = load_data(path="themes/meridian/data/meridian-library.json") %}
+{% set library_ui = library_messages[detected_lang] %}
+<article class="passage guide" aria-labelledby="passage-title">
+    {# Keep the help text out of the first paint on direct addresses.
+       The deferred reader takes over after parsing, with a load fallback. #}
+    <script>
+    (() => {
+        if (!/\/ref\/[^/]/.test(location.pathname) &&
+            !/^\?(?:[^=&]+(?:&|$)|.*\b[rq]=)/.test(location.search) &&
+            !/^#[^#]+(?:-|:|%3A)/i.test(location.hash)) return;
+        const page = document.currentScript.parentElement;
+        page.classList.add('passage--opening');
+        window.addEventListener('load', () => page.classList.remove('passage--opening'), { once: true });
+    })();
+    </script>
+    <header class="passage__header guide__head m-intro">
+        <div class="passage__address m-label" id="passage-address" dir="ltr" hidden></div>
+        <h1 class="passage__title" id="passage-title" tabindex="-1">{{ page.title }}</h1>
+        <p class="guide__lede" id="passage-description" data-ai-summary="true">{{ page.description }}</p>
+    </header>
+    <div class="guide__spread">
+        <aside class="guide__rail" aria-label="{{ ui.tools }}">
+            <form class="passage__go js-only" id="passage-go" role="search" aria-labelledby="passage-go-label" action="{{ page.permalink | safe }}" novalidate>
+                <label class="passage__go-label" id="passage-go-label" for="passage-go-input">{{ _ui.passage }}</label>
+                <div class="passage__go-row">
+                    <input class="passage__go-input" id="passage-go-input" name="r" type="text" required maxlength="160" autocomplete="off" spellcheck="false" placeholder="{{ ui.example }}" dir="auto" aria-describedby="passage-go-error">
+                    <button class="passage__go-button m-button" type="submit">{{ ui.open }}</button>
+                </div>
+                <p class="passage__go-error" id="passage-go-error" role="alert" hidden></p>
+            </form>
+            <noscript>
+                <p>{{ ui.noScript }}</p>
+                <ul class="passage__examples">
+                    <li><a href="{{ <i18n_url.content path='library/genesis-woh#c1p26' lang={detected_lang} /> | safe }}"><bdi dir="ltr">GEN-WOH-1:26</bdi></a></li>
+                    <li><a href="{{ <i18n_url.content path='library/the-book-which-tells-the-truth#c2p58' lang={detected_lang} /> | safe }}"><bdi dir="ltr">TBWTT-2:58</bdi></a></li>
+                    <li><a href="{{ <i18n_url.content path='library/enuma-elish-woh#c1p81' lang={detected_lang} /> | safe }}"><bdi dir="ltr">ENUM-WOH-I:81</bdi>{% if detected_lang not in _routes["library/enuma-elish-woh"] %} <small>({{ library_ui.english }})</small>{% endif %}</a></li>
+                </ul>
+            </noscript>
+            <nav class="sheet__browse" aria-label="{{ trans(key='navbarLibrary', lang=detected_lang) }}">
+                <a id="passage-book" href="{{ <i18n_url.content path='library' lang={detected_lang} /> | safe }}">{{ trans(key="navbarLibrary", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+                <a href="{{ <i18n_url.content path='sheets' lang={detected_lang} /> | safe }}"{% if detected_lang not in _routes.sheets %} hreflang="en"{% endif %}>
+                    <span>{{ trans(key="librarySourceSheets", lang=detected_lang) }}{% if detected_lang not in _routes.sheets %} <small>({{ library_ui.english }})</small>{% endif %}</span>
+                    {{ <meridian.arrow /> }}
+                </a>
+            </nav>
+        </aside>
+        <div class="guide__body">
+            <p class="passage__status" role="status" aria-atomic="true" id="passage-status"></p>
+            <div class="passage__help guide__prose" id="passage-help">
+                {{ page.content | replace(from="or type one below", to="or enter one in the search field") | safe }}
+            </div>
+            <div class="passage__root" id="passage-root" hidden></div>
+        </div>
+    </div>
+</article>
+{# Keep the connection headings identical to the reader's, without shipping
+   the study controls or translations for other locales with this page. #}
+{% set reader = load_data(path="data/reader-labels.json") %}
+{% set connection_labels = ["Connections","Copy link","Verse notes","Source text","Parallels","Cited in the Messages","Quoted on this site","Notes in other books that refer here","This note refers to","In source sheets","Wiki","Article","Timeline","Dispatch","Source sheet","Page","Parallel","Shared motif","Quotation","Retelling","Allusion","Contrast","Reviewed {n}","Proposed, not yet reviewed","Differences."] %}
+<script type="application/json" id="passage-ui">{
+    "htmlLangTags":{{ _html_lang_tags | json_encode | safe }},
+    "ui":{{ ui | json_encode | safe }},
+    "translation":{{ trans(key="libraryTranslation", lang=detected_lang) | json_encode | safe }},
+    "original":{{ library_ui.original | json_encode | safe }},
+    "prev":{{ trans(key="shortcutsPrevPassage", lang=detected_lang) | json_encode | safe }},
+    "next":{{ trans(key="shortcutsNextPassage", lang=detected_lang) | json_encode | safe }},
+    "labels":{ {% if detected_lang != "en" %}{% for key in connection_labels -%}
+        {{ key | json_encode | safe }}:{{ reader[detected_lang][key] | json_encode | safe }}{% if not loop.last %},{% endif %}
+    {%- endfor %}{% endif %} },
+    "sourceLanguages":{ {% for code, row in config.extra.language_names -%}
+        "{{ code }}":{{ <library.lang_name code={code} lang={detected_lang} /> | trim | json_encode | safe }}{% if not loop.last %},{% endif %}
+    {%- endfor %} }
+}</script>
+<script defer src="{{ get_url(path='js/dist/passage.bundle.js', cachebust=true) | safe }}"></script>
+{% endblock content %}

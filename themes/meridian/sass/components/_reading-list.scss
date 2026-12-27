@@ -1,0 +1,778 @@
+// Reading List / Bookmarks
+// Styles for bookmark buttons, toggle, and reading list panel
+
+@use "../abstracts/variables" as v;
+@use "../abstracts/colors" as c;
+@use "../base/typography" as typo;
+
+// Bookmark button (inline with content)
+.bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: v.$border-radius-md;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: v.$font-size-sm;
+    cursor: pointer;
+    transition: all v.$transition-base ease;
+
+    &:hover {
+        border-color: var(--color-accent-primary);
+        color: var(--color-accent-primary);
+        background-color: var(--color-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+    }
+
+    &.is-bookmarked {
+        border-color: var(--color-accent-primary);
+        background-color: rgba(c.$yellow, 0.1);
+        color: var(--color-accent-primary);
+
+        .bookmark-icon-outline {
+            display: none;
+        }
+
+        .bookmark-icon-filled {
+            display: block;
+        }
+    }
+
+    .bookmark-icon-filled {
+        display: none;
+    }
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+// Reading list toggle button (navbar). `position: relative` is the
+// containing block for the corner `.nav-badge` it hosts inside the burger
+// overlay — see components/_nav-badge.scss.
+.reading-list-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: v.$border-radius-md;
+    background-color: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all v.$transition-base ease;
+
+    &:hover {
+        background-color: var(--color-hover);
+        color: var(--color-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+    }
+
+}
+
+// Reading List Panel
+//
+// Not a drawer any more: this is the search overlay's card, opened from the
+// bookmark icon instead of the magnifier. Same geometry (a centred sheet
+// hanging just below the navbar), same glass on a `::before`, same unblurred
+// scrim over a 4px page blur, same fade-in — so the two overlays read as one
+// component the site opens for two different questions.
+//
+// Two things that recipe costs, both inherited deliberately:
+//
+//   * The panel cannot *slide*. Glass may live on a pseudo-element only while
+//     nothing above it is transformed — WebKit drops backdrop-filter for any
+//     element with a transformed ancestor — which is why `.search-modal`
+//     centres itself with `margin-inline: auto` rather than
+//     `translateX(-50%)`. Keep this subtree transform-free.
+//   * The card is a fixed height regardless of what is in it, so a long list
+//     scrolls inside rather than growing the sheet.
+//
+// The one geometric divergence from `.search-modal` is `max-width`: search
+// runs to 80rem because its results are a two-column grid of title + body
+// excerpt, whereas these are single-column rows, and a 1280px-wide column of
+// short titles reads as a mostly-empty table.
+.reading-list-panel {
+    position: fixed;
+    margin: auto;
+    padding: 0;
+    width: min(48rem,100% - 2rem);
+    max-width: none;
+    max-height: 90dvh;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: .9rem;
+    box-shadow: var(--shadow);
+    overflow: visible;
+
+    &:not([open]) { display: none; }
+    &::backdrop { background: rgb(15 16 20 / 50%); }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: min(45rem,90dvh);
+        border-radius: inherit;
+        overflow: hidden;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: transparent;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        @media (max-width: 640px) {
+            padding: 0.75rem 1rem;
+        }
+    }
+
+    &__title {
+        flex: 1;
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--color-text);
+        font-family: var(--font-family-body);
+
+        @media (max-width: 640px) {
+            font-size: 1rem;
+        }
+    }
+
+    // "Press Esc to close", same affordance and same hiding rule as the
+    // search overlay's — there is no Esc key to press on a phone.
+    &__shortcut {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.8rem;
+        color: var(--color-text-muted);
+        font-family: var(--font-family-body);
+
+        kbd {
+            background-color: var(--color-background-tertiary);
+            border: 1px solid var(--color-hairline);
+            border-radius: 0.25rem;
+            padding: 0.125rem 0.375rem;
+            font-size: 0.75rem;
+            font-family: typo.$font-family-tech;
+            font-weight: 500;
+            color: var(--color-text);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 999px) {
+            display: none;
+        }
+    }
+
+    &__close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: none;
+        color: var(--color-text-muted);
+        cursor: pointer;
+        // Enumerated, never `all` — see the note on `&__tab`.
+        transition: background-color v.$transition-base ease, color v.$transition-base ease;
+
+        &:hover,
+        &:focus {
+            background-color: var(--color-hover);
+            color: var(--color-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+
+        svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    }
+
+    // ── Tab strip ───────────────────────────────────────────────────────
+    //
+    // Deliberately the search overlay's *filter chip* row rather than an
+    // underlined tab bar: the two overlays sit one above the other in the
+    // same corner of the chrome, and giving them two different "pick a
+    // subset" idioms would make them look related but behave unrelated.
+    &__tabs {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid var(--color-hairline-subtle);
+        // Three pills fit a phone at these sizes in English, but a long
+        // locale label can push past it. Scroll the strip rather than wrap
+        // it into a second row that changes the card's height.
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            padding: 0.625rem 1rem;
+            gap: 0.375rem;
+        }
+    }
+
+    &__tab {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: 2rem;
+        background: var(--color-background-secondary);
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+        cursor: pointer;
+        // Enumerated rather than `all`, and that is a correctness fix, not
+        // tidiness. `visibility` is inherited, so opening the panel changes
+        // it on every descendant — and `transition: all` therefore animates
+        // it here, which holds the button at `hidden` for the length of the
+        // transition. A hidden element cannot take focus, so moving focus
+        // onto the selected tab as the panel opened silently did nothing.
+        transition:
+            background-color v.$transition-base ease,
+            border-color v.$transition-base ease,
+            color v.$transition-base ease,
+            opacity v.$transition-base ease;
+
+        &:hover {
+            border-color: var(--color-accent-primary);
+            color: var(--color-accent-primary);
+            background: var(--color-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+
+        &--empty { color: var(--soft); }
+
+        &--active {
+            // Filled from the badge pair rather than the raw accent.
+            // `--color-accent-primary` is a mid-tone in both themes, and
+            // neither white nor the page background clears 4.5:1 on it;
+            // `--color-badge-bg` / `--color-badge-text` is the theme's
+            // existing "accent fill with legible text on it" pair
+            // (mauve-700 on white in light, mint-300 on mint-900 in dark).
+            background: var(--color-badge-bg);
+            border-color: var(--color-badge-bg);
+            color: var(--color-badge-text);
+            opacity: 1;
+
+            &:hover {
+                background: var(--color-badge-bg);
+                border-color: var(--color-badge-bg);
+                color: var(--color-badge-text);
+            }
+        }
+
+        @media (max-width: 640px) {
+            padding: 0.3125rem 0.625rem;
+            font-size: 0.7rem;
+        }
+    }
+
+    &__tab-icon {
+        display: inline-flex;
+        align-items: center;
+
+        svg {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+
+        // The label carries the meaning; on the narrowest phones the glyph
+        // is what gives way, not the word.
+        @media (max-width: 380px) {
+            display: none;
+        }
+    }
+
+    &__tab-count {
+        // No pill of its own. A filled count chip would need a third
+        // background that reads on both the resting pill and the accent
+        // fill, and in dark theme the active fill is a *light* mint — any
+        // white-ish overlay disappears on it.
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        opacity: 1;
+    }
+
+    &__body {
+        flex: 1;
+        overflow-y: auto;
+        // Stop a flick that runs off the end of the list from chaining into
+        // whatever is behind the panel — the page on a normal route, the
+        // burger menu when the panel was opened from it.
+        overscroll-behavior: contain;
+        // Rows carry their own horizontal padding so their hairlines run
+        // full-bleed, exactly like `.search-result`.
+        padding: 0;
+
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-text-subtle) transparent;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: var(--color-text-subtle);
+            border-radius: 3px;
+
+            &:hover {
+                background-color: var(--color-text-muted);
+            }
+        }
+    }
+
+    &__tabpanel {
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    // Per-tab "nothing here" block, in `.search-modal__empty-state`'s shape.
+    &__empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+        text-align: center;
+
+        // `[hidden]` is a UA `display: none`, which the `display: flex`
+        // above would otherwise win against.
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__empty-icon {
+        display: block;
+        margin-bottom: 1rem;
+        color: var(--color-text-muted);
+        opacity: 0.5;
+
+        svg {
+            width: 48px;
+            height: 48px;
+        }
+    }
+
+    &__empty-title {
+        margin: 0 0 0.5rem;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--color-text);
+        font-family: var(--font-family-body);
+    }
+
+    &__empty-hint {
+        margin: 0;
+        max-width: 22rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--color-text-muted);
+    }
+
+    // Groups only survive inside a tab that holds more than one list — the
+    // reading tab, when there is something being read *and* something being
+    // listened to. Elsewhere the pill above already names the pile.
+    &__group-title {
+        margin: 0;
+        padding: 1rem 1.5rem 0.5rem;
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-text-muted);
+
+        @media (max-width: 640px) {
+            padding: 0.75rem 1rem 0.5rem;
+        }
+    }
+
+    &__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    // Rows separated by a rule, not floated as cards — the `.search-result`
+    // idiom. Cards (border + fill on every row) fought the panel's glass and
+    // made a short list look like a pile of receipts; a hairline between
+    // borderless rows lets the blur read through and puts the emphasis on
+    // the titles.
+    &__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.875rem 1.5rem;
+        border-bottom: 1px solid var(--color-hairline-subtle);
+        transition: background-color v.$transition-base ease;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+
+            .reading-list-panel__remove {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            padding: 0.75rem 1rem;
+        }
+    }
+
+    &__link {
+        flex: 1;
+        min-width: 0; // let long titles ellipsize instead of stretching the row
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        text-decoration: none;
+        color: inherit;
+
+        &:hover .reading-list-panel__item-title {
+            color: var(--color-accent-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+            border-radius: v.$border-radius-xs;
+        }
+    }
+
+    // Section chip — accent, uppercase, tech face. Matches how
+    // `.search-result__section` actually renders. (That rule also declares
+    // `rgba(var(--color-accent-primary), 0.1)` for a tint and border, but
+    // `--color-accent-primary` holds a hex, so `rgba()` gets an invalid
+    // argument and the browser drops both declarations. It renders as bare
+    // accent text — which is what this matches. Worth fixing there
+    // separately; doing it here alone would break the family resemblance.)
+    &__section {
+        // Glyph + label as one row. The section marks are pictograms with
+        // no baseline of their own, so left on the text baseline they sit
+        // visibly low against uppercase micro-type; a flex row centres them
+        // against the cap height instead. `align-self` keeps the chip as
+        // wide as its content inside the column-flex link.
+        display: flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 0.25rem;
+        font-family: typo.$font-family-tech;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-accent-primary);
+
+        .section-mark {
+            // Sized in rem, not the inherited 1em: at this font-size a 1em
+            // glyph is 11px, and these are detailed Game-Icons marks that
+            // turn to mush well before that.
+            width: 0.9375rem;
+            height: 0.9375rem;
+            // Take the chip's accent rather than the mark's muted default,
+            // so glyph and label read as one token.
+            color: currentColor;
+            // The row's `gap` already does this; the chip modifier's own
+            // margin would double it.
+            margin-right: 0;
+        }
+    }
+
+    &__item-title {
+        font-size: v.$font-size-sm;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.35;
+        transition: color v.$transition-base ease;
+    }
+
+    // "42% · 2 hours ago" — the quantitative line, quieter than the title
+    // and set in the tech face like `.search-result__url`.
+    //
+    // One deliberate divergence from that rule: it uses
+    // `--color-text-subtle` at `opacity: 0.7`, which on the light theme is
+    // $gray-500 — 2.1:1 against the panel before the opacity even applies,
+    // and this text carries real information (how far in, how long ago).
+    // `--color-text-muted` is the same role one step darker and clears 4.5:1,
+    // so it wins over matching that particular declaration exactly.
+    &__meta {
+        font-family: typo.$font-family-tech;
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+    }
+
+    // Also used for the quoted passage a note is anchored to, which is a
+    // `<q>` — the element supplies locale-correct quotation marks itself,
+    // so nothing here should add its own.
+    &__item-desc {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+        line-height: 1.4;
+        font-style: italic;
+    }
+
+    &__remove {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: none;
+        border-radius: v.$border-radius-sm;
+        background-color: transparent;
+        color: var(--color-text-muted);
+        cursor: pointer;
+        opacity: 1;
+        // Enumerated, never `all` — see the note on `&__tab`.
+        transition:
+            background-color v.$transition-base ease,
+            color v.$transition-base ease,
+            opacity v.$transition-base ease;
+
+        &:hover {
+            background-color: rgba(c.$pink, 0.1);
+            color: var(--ink);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+            opacity: 1;
+        }
+    }
+
+    // Export / Import / Clear act on the saved list alone, so the footer
+    // belongs to the saved tab — reading-list.js hides it on the others.
+    &__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        // Same rule weight as the header's, per the search-overlay recipe.
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__export,
+    &__import,
+    &__clear {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.85rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: v.$border-radius-sm;
+        background-color: transparent;
+        color: var(--color-text-muted);
+        font-size: v.$font-size-sm;
+        cursor: pointer;
+        // Enumerated, never `all` — see the note on `&__tab`.
+        transition:
+            background-color v.$transition-base ease,
+            border-color v.$transition-base ease,
+            color v.$transition-base ease;
+
+        &:hover {
+            border-color: var(--color-accent-primary);
+            color: var(--color-accent-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+    }
+
+    &__clear {
+        border-color: transparent;
+
+        &:hover {
+            background-color: rgba(c.$pink, 0.1);
+            border-color: rgba(c.$pink, 0.4);
+            color: c.$pink;
+        }
+    }
+}
+
+// Theme tweaks, mirroring the `.search-modal` pair. The glass tint itself is
+// theme-aware via `--color-navbar-bg` on the container's ::before, so the
+// only per-theme work is the surrounding shadow, the header rule and the
+// scrim.
+[data-theme="dark"] .reading-list-panel {
+    &__container {
+        box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.02),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    &__header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+}
+
+[data-theme="light"] .reading-list-panel {
+    &__backdrop {
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    // Mirror the navbar's direct background-color override so the two glass
+    // surfaces match in light theme. (See `_light.scss` for the navbar /
+    // translation-notice equivalents — same pattern.)
+    &__container {
+        background-color: var(--color-navbar-bg);
+        box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.1),
+            0 0 0 1px rgba(0, 0, 0, 0.05);
+    }
+
+    &__header {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    &__footer {
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    // The dark theme's white-veil hover is invisible on a light surface.
+    .reading-list-panel__item:hover {
+        background: rgba(0, 0, 0, 0.03);
+    }
+}
+
+// While the panel is up, the page it covers behaves the way it does under
+// the search overlay.
+//
+html:has(body.reading-list-open) { overflow: hidden; }
+
+// Social share bookmark button variant
+.social-share__btn--bookmark {
+    &.is-bookmarked {
+        color: var(--color-accent-primary);
+
+        .bookmark-icon-outline {
+            display: none;
+        }
+
+        .bookmark-icon-filled {
+            display: block;
+            fill: currentColor;
+        }
+    }
+
+    .bookmark-icon-filled {
+        display: none;
+    }
+}
+
+// Hide on print
+@media print {
+    .reading-list-panel,
+    .reading-list-toggle,
+    .bookmark-btn {
+        display: none !important;
+    }
+}
+
+
+// Use the same typography and neutral surfaces as the other reader controls.
+.reading-list-panel {
+    &__title { font: 500 1.48rem/1.15 var(--type); letter-spacing: -.018em; }
+    &__tabs { flex-flow: row wrap; }
+    &__tab {
+        min-height: 2.6rem;
+        border-radius: .52rem;
+        font: 500 1rem/1.18 var(--type);
+    }
+    &__tab-count { font: 500 .79rem/1 var(--meta); }
+    &__item-title { font: 500 1.24rem/1.3 var(--type); }
+    &__item-desc { color: var(--soft); font-size: 1.02rem; line-height: 1.45; font-style: normal; }
+    &__item-meta { font-size: .85rem; }
+    @media (max-width: 40rem) {
+        &__header { padding: 1rem; }
+        &__tabs { padding: .6rem .75rem; gap: .32rem; }
+        &__tab { flex: auto; padding-inline: .4rem; gap: .36rem; justify-content: center; }
+        &__tab-icon { display: none; }
+        &__footer { padding: .6rem; gap: .34rem; }
+    }
+}
+
+// Reading progress also appears in the home and directory modules.
+.continue-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: 0.375rem;
+    border-radius: 1px;
+    background-color: var(--color-hairline);
+    overflow: hidden;
+
+    &::after {
+        content: "";
+        display: block;
+        width: var(--continue-progress, 0%);
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--color-accent-primary);
+    }
+}

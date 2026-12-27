@@ -1,0 +1,16 @@
+<dialog class="reader-fab-toc" id="readerFabToc" aria-labelledby="readerFabTocTitle">
+    <div class="reader-fab-toc__backdrop" data-reader-fab-toc-close></div>
+    <div class="reader-fab-toc__sheet">
+        <header class="reader-fab-toc__header">
+            <h2 class="reader-fab-toc__title" id="readerFabTocTitle">{{ trans(key="tocContents", lang=detected_lang) }}</h2>
+            <span class="reader-fab-toc__left" data-reader-fab-left hidden></span>
+            <button type="button"
+                    class="reader-fab-toc__close"
+                    data-reader-fab-toc-close
+                    aria-label="{{ trans(key='closeContents', lang=detected_lang) }}">
+                {% include "partials/icons/feather-x.html" %}
+            </button>
+        </header>
+        <ul class="reader-fab-toc__list" id="readerFabTocList"></ul>
+    </div>
+</dialog>

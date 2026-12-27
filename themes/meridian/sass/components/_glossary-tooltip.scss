@@ -1,0 +1,29 @@
+.glossary-tooltip {
+    position: fixed;
+    z-index: 115;
+    width: min(22rem, 100vw - 2rem);
+    max-width: 100%;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: .6rem;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.18rem 1.14rem;
+    font: 400 1rem/1.45 var(--font-family-body);
+    text-align: start;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+
+    &[hidden] { display: none; }
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 .6rem auto;
+        height: 2px;
+        background: var(--accent);
+    }
+    &__header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .85rem; }
+    bdi { font: 500 1.25rem/1.28 var(--type); }
+    p { margin: .64rem 0 0; }
+    @media print { display: none; }
+}

@@ -1,0 +1,201 @@
+// Social Share Buttons
+// Compact share buttons for content pages
+
+.social-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    &__label {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+    }
+
+    &__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        min-width: 0;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid var(--color-hairline);
+        border-radius: 0.5rem;
+        background-color: var(--color-surface);
+        color: var(--color-text-muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: var(--color-accent-primary);
+            color: var(--color-accent-primary);
+            background-color: var(--color-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-accent-primary);
+            outline-offset: 2px;
+        }
+
+        // X/Twitter
+        &--x:hover {
+            border-color: #000;
+            color: #000;
+
+            @media (prefers-color-scheme: dark) {
+                border-color: #fff;
+                color: #fff;
+            }
+        }
+
+        :root[data-theme="dark"] &--x:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        // Reddit
+        &--reddit:hover {
+            border-color: #ff4500;
+            color: #ff4500;
+        }
+
+        // Copy button states
+        &--copy {
+            position: relative;
+
+            .social-share__icon-check {
+                position: absolute;
+                opacity: 0;
+                color: var(--color-success, #10b981);
+            }
+
+            &.social-share__btn--copied {
+                border-color: var(--color-success, #10b981);
+                color: var(--color-success, #10b981);
+
+                svg:first-of-type {
+                    opacity: 0;
+                }
+
+                .social-share__icon-check {
+                    opacity: 1;
+                }
+            }
+        }
+
+        // Native share (mobile only)
+        &--native {
+            display: none;
+
+            @media (hover: none) and (pointer: coarse) {
+                display: flex;
+            }
+        }
+
+        // Offline save button
+        &--offline {
+            position: relative;
+
+            &:hover {
+                border-color: var(--color-accent-secondary);
+                color: var(--color-accent-secondary);
+            }
+
+            // Saved state (applied by pwa.js). The download icon stays
+            // put — we signal "available offline" with a rainbow stroke
+            // ring drawn over the default border via the navbar's
+            // gradient-ring mask trick. No background fill, so the
+            // button still reads as part of the share row.
+            &.is-saved {
+                border-color: transparent;
+                background-color: transparent;
+                cursor: default;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    padding: 1.5px;
+                    background: linear-gradient(
+                        135deg,
+                        #f38ba8 0%,
+                        #fab387 18%,
+                        #f9e2af 36%,
+                        #a6e3a1 54%,
+                        #74c7ec 72%,
+                        #b4befe 90%,
+                        #cba6f7 100%
+                    );
+                    -webkit-mask:
+                        linear-gradient(#000 0 0) content-box,
+                        linear-gradient(#000 0 0);
+                    -webkit-mask-composite: xor;
+                    mask:
+                        linear-gradient(#000 0 0) content-box,
+                        linear-gradient(#000 0 0);
+                    mask-composite: exclude;
+                    pointer-events: none;
+                    animation: social-share-rainbow-rotate 6s linear infinite;
+                }
+
+                &:hover {
+                    border-color: transparent;
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+}
+
+// Inline variant (for use in article headers)
+.social-share--inline {
+    flex-wrap: wrap;
+}
+
+// Floating variant (for sidebar or fixed position)
+.social-share--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .social-share__buttons {
+        flex-direction: column;
+    }
+}
+
+// Hide on print
+@media print {
+    .social-share {
+        display: none !important;
+    }
+}
+
+// Subtle hue rotation on the saved-offline rainbow stroke so the ring
+// reads as alive without being distracting.
+@keyframes social-share-rainbow-rotate {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(360deg); }
+}
+
+.social-share__url {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: .35rem;
+    padding: .55rem;
+    margin-block-start: .6rem;
+    width: 100%;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 1rem;
+    min-inline-size: 0;
+}
+.social-share [hidden], html:not(.js) .social-share.js-only { display: none !important; }

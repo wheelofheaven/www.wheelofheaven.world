@@ -1,0 +1,53 @@
+{# One row per public page, preferring this edition. All anchors are present
+   without JavaScript, including the orphan bibliographic records. #}
+{% set directory = load_data(path="data/meridian-directory.json") %}
+{% set alphabet = directory.groups[detected_lang] %}
+{% set kinds = ["wiki","library","timeline","articles","news","topics","sources","sheets","datasets","other"] %}
+{% set names = [trans(key="navbarWiki",lang=detected_lang),trans(key="navbarLibrary",lang=detected_lang),trans(key="navbarTimeline",lang=detected_lang),trans(key="navbarArticles",lang=detected_lang),trans(key="navbarNews",lang=detected_lang),trans(key="navbarTopics",lang=detected_lang),trans(key="navbarSources",lang=detected_lang),trans(key="librarySourceSheets",lang=detected_lang),trans(key="navbarDatasets",lang=detected_lang),_ui.directoryOther] %}
+<section class="directory" id="index" aria-labelledby="index-title" tabindex="-1">
+    <header>
+        <h2 id="index-title">{{ _ui.directory }}</h2>
+        <div role="search" class="directory__tools js-only" aria-labelledby="index-title">
+            <label class="m-find">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.25"/><path d="m15 15 6.5 6.5"/></svg>
+                <input type="search" id="index-search" autocomplete="off" spellcheck="false" aria-label="{{ _ui.directoryFind }}" placeholder="{{ _ui.directoryFind }}" aria-controls="index-results">
+            </label>
+            <select aria-label="{{ _ui.index }}" aria-controls="index-results" class="m-select" id="index-kind">
+                <option value="">{{ _ui.index }}</option>
+                {% for kind in kinds %}<option value="{{ kind }}">{{ names[loop.index0] }}</option>{% endfor %}
+            </select>
+        </div>
+    </header>
+    <nav class="m-letters" aria-labelledby="index-title">
+        {{ <meridian.letters alphabet all_label={_ui.allLetters} /> }}
+    </nav>
+    <div class="directory__status">
+        <span role="status" aria-atomic="true"><bdi>{{ directory.entries | length }}</bdi> {{ trans(key="pagesLabel",lang=detected_lang) }}</span>
+        <button type="button" data-reset hidden>{{ trans(key="filterClear",lang=detected_lang) }}</button>
+    </div>
+    <div id="index-results">
+        {% for letter in alphabet %}
+        <section id="index-{{ loop.index }}" class="directory__list">
+            <h3 dir="auto">{{ letter[0] }}</h3>
+            <div>
+            {%- for idx in letter[1] -%}
+                {%- set row = directory.entries[idx] -%}
+                {%- set slug = row.p -%}
+                {%- set language = detected_lang -%}
+                {%- if detected_lang not in _routes[slug] %}{% set language = "en" %}{% endif -%}
+                {%- set label = row.i?[language] or row.t -%}
+                {%- set detail = row.d or row.q?[detected_lang] -%}
+                {%- set kind = slug | split(pat="/") | first -%}
+                {%- if kind not in kinds %}{% set kind = "other" %}{% endif -%}
+                {%- set target = slug -%}{% if slug == "_root" %}{% set target = "" %}{% endif -%}
+                <a href="{{ get_url(path=target,lang=language,trailing_slash=true) }}" data-kind="{{ kind }}"{% if row.alias?[language] %} data-alias="{{ row.alias[language] }}"{% endif %}{% if language != detected_lang %} hreflang="en"{% endif %}><bdi{% if language != detected_lang %} lang="en"{% endif %}>{{ label }}{% if language != detected_lang %} <small>EN</small>{% elif language in (row.englishBody or []) %} <small data-body-lang="en">{{ _ui.englishBody }}</small>{% endif %}{% if detail %} <small dir="auto">{{ detail }}</small>{% endif %}</bdi><span>{% for k in kinds %}{% if k == kind %}{{ names[loop.index0] }}{% endif %}{% endfor %}</span></a>
+            {%- endfor -%}
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+    <div class="directory__empty" hidden>
+        <h3>{{ trans(key="searchEmptyTitle",lang=detected_lang) }}</h3>
+        <button type="button" class="m-button">{{ trans(key="navbarSearchSite",lang=detected_lang) }}{{ <meridian.arrow /> }}</button>
+    </div>
+</section>

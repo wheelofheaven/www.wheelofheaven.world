@@ -1,0 +1,59 @@
+<!-- Reading List Translations -->
+<script>
+window.readingListTranslations = {
+    readingList: {{ trans(key='readingList', lang=detected_lang) | json_encode | safe }},
+    close: {{ trans(key='close', lang=detected_lang) | json_encode | safe }},
+    emptyReadingList: {{ trans(key='emptyReadingList', lang=detected_lang) | json_encode | safe }},
+    emptyReadingListHint: {{ trans(key='emptyReadingListHint', lang=detected_lang) | json_encode | safe }},
+    clearAll: {{ trans(key='clearAll', lang=detected_lang) | json_encode | safe }},
+    remove: {{ trans(key='remove', lang=detected_lang) | json_encode | safe }},
+    confirmClear: {{ trans(key='confirmClearReadingList', lang=detected_lang) | json_encode | safe }},
+    addedToList: {{ trans(key='addedToReadingList', lang=detected_lang) | json_encode | safe }},
+    removedFromList: {{ trans(key='removedFromReadingList', lang=detected_lang) | json_encode | safe }},
+    listCleared: {{ trans(key='readingListCleared', lang=detected_lang) | json_encode | safe }},
+    bookmark: {{ trans(key='bookmark', lang=detected_lang) | json_encode | safe }},
+    bookmarkThis: {{ trans(key='bookmarkThis', lang=detected_lang) | json_encode | safe }},
+    continuePanelTitle: {{ trans(key='continuePanelTitle', lang=detected_lang) | json_encode | safe }},
+    continueInProgress: {{ trans(key='continueInProgress', lang=detected_lang) | json_encode | safe }},
+    continueSaved: {{ trans(key='continueSaved', lang=detected_lang) | json_encode | safe }},
+    continueNotes: {{ trans(key='continueNotes', lang=detected_lang) | json_encode | safe }},
+    continueChapterFormat: {{ trans(key='continueChapterFormat', lang=detected_lang) | json_encode | safe }},
+    continueBadgeLabel: {{ trans(key='continueBadgeLabel', lang=detected_lang) | json_encode | safe }},
+    continueRemove: {{ trans(key='continueRemove', lang=detected_lang) | json_encode | safe }},
+    continueListening: {{ trans(key='continueListening', lang=detected_lang) | json_encode | safe }},
+    continueLanding: {{ trans(key='continueLanding', lang=detected_lang) | json_encode | safe }},
+    continueEmptyTitle: {{ trans(key='continueEmptyTitle', lang=detected_lang) | json_encode | safe }},
+    continueEmptyHint: {{ trans(key='continueEmptyHint', lang=detected_lang) | json_encode | safe }},
+    // Tab strip. Short labels of their own rather than the group titles
+    // above: "Saved for later" is a heading, not a tab, and three of those
+    // side by side don't fit a phone.
+    continueTabReading: {{ trans(key='continueTabReading', lang=detected_lang) | json_encode() | safe }},
+    continueTabSaved: {{ trans(key='continueTabSaved', lang=detected_lang) | json_encode() | safe }},
+    continueTabNotes: {{ trans(key='continueTabNotes', lang=detected_lang) | json_encode() | safe }},
+    continueNotesEmptyTitle: {{ trans(key='continueNotesEmptyTitle', lang=detected_lang) | json_encode() | safe }},
+    continueNotesEmptyHint: {{ trans(key='continueNotesEmptyHint', lang=detected_lang) | json_encode() | safe }},
+    // Export / Import and their outcome snackbars. These shipped without
+    // translation keys and so rendered English in all ten locales; the
+    // panel's footer made that permanently visible rather than transient.
+    exportReadingList: {{ trans(key='exportReadingList', lang=detected_lang) | json_encode() | safe }},
+    importReadingList: {{ trans(key='importReadingList', lang=detected_lang) | json_encode() | safe }},
+    readingListExported: {{ trans(key='readingListExported', lang=detected_lang) | json_encode() | safe }},
+    importInvalidJson: {{ trans(key='importInvalidJson', lang=detected_lang) | json_encode() | safe }},
+    importWrongKind: {{ trans(key='importWrongKind', lang=detected_lang) | json_encode() | safe }},
+    importTooNew: {{ trans(key='importTooNew', lang=detected_lang) | json_encode() | safe }},
+    importNothingNew: {{ trans(key='importNothingNew', lang=detected_lang) | json_encode() | safe }},
+    imported: {{ trans(key='imported', lang=detected_lang) | json_encode() | safe }},
+    // The panel wears the search overlay's "Press Esc to close" hint, so it
+    // reads the same string rather than keeping a duplicate of it. It
+    // carries a <kbd> element, hence json_encode over a quoted interpolation
+    // — Tera HTML-escapes .html templates and would ship &lt;kbd&gt;.
+    closeHint: {{ trans(key='searchModalCloseHint', lang=detected_lang) | json_encode() | safe }},
+    // Section labels for open items. Reuses the navbar's existing section
+    // names rather than adding parallel strings to all ten locale tables.
+    sectionWiki: {{ trans(key='navbarWiki', lang=detected_lang) | json_encode | safe }},
+    sectionArticles: {{ trans(key='navbarArticles', lang=detected_lang) | json_encode | safe }},
+    sectionTimeline: {{ trans(key='navbarTimeline', lang=detected_lang) | json_encode | safe }},
+    sectionNews: {{ trans(key='navbarNews', lang=detected_lang) | json_encode | safe }},
+    sectionLibrary: {{ trans(key='navbarLibrary', lang=detected_lang) | json_encode | safe }}
+};
+</script>

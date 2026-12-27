@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{# Every record has a real link. Preview text is fetched from that record
+   only on demand, keeping hundreds of long entries out of the index. #}
+{% block content %}
+{% set data = load_data(path="data/sources.json") %}
+{% set labels = load_data(path="data/meridian-sources.json") %}
+{% set strings = labels[detected_lang] %}
+{% set title = trans(key="navbarSources", lang=detected_lang) %}
+<div class="bibliography" data-open-label="{{ trans(key='sourcesOpen', lang=detected_lang) }}">
+    <header class="bibliography__intro">
+        <div>
+            <h1>{{ title }}</h1>
+            <p data-ai-summary>{{ strings.intro }}</p>
+        </div>
+        <div class="bibliography__paths">
+            <a href="{{ get_url(path='sources/tradition', trailing_slash=true) }}" hreflang="en">
+                <span>{{ strings.traditions }}{% if detected_lang != "en" %} <small lang="en" dir="ltr">EN</small>{% endif %}</span>
+                {{ <meridian.arrow /> }}
+            </a>
+            <a href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}">
+                <span>{{ trans(key="navbarLibrary", lang=detected_lang) }}</span>
+                {{ <meridian.arrow /> }}
+            </a>
+        </div>
+    </header>
+
+    {% if data.total > 0 %}
+    <div class="bibliography__filters js-only" role="search" aria-label="{{ title }}">
+        <div class="bibliography__search">
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+                <circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path>
+            </svg>
+            <input type="search" id="sources-search" autocomplete="off" spellcheck="false" aria-controls="sources-list"
+                   placeholder="{{ trans(key='resourcesSearchPlaceholder', lang=detected_lang) }}"
+                   aria-label="{{ trans(key='resourcesSearchPlaceholder', lang=detected_lang) }}">
+            <button type="button" class="m-icon" data-filter-clear aria-label="{{ trans(key='filterClear', lang=detected_lang) }}" hidden>
+                <svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M4 14 14 4"/></svg>
+            </button>
+        </div>
+        <select id="sources-medium-filter" aria-controls="sources-list" aria-label="{{ trans(key='resourcesMedium', lang=detected_lang) }}">
+            <option value="">{{ trans(key="resourcesAllMediums", lang=detected_lang) }}</option>
+            {% for medium, count in data.media_counts %}
+            {% if medium and medium != "unknown" %}
+            <option value="{{ medium }}">{{ trans(key="sourcesMedium-" ~ medium, lang=detected_lang) }} ({{ count }})</option>
+            {% endif %}
+            {% endfor %}
+            {% if data.media_counts.unknown %}<option value="unknown">{{ strings.other }} ({{ data.media_counts.unknown }})</option>{% endif %}
+        </select>
+        <select id="sources-sort" aria-controls="sources-list" aria-label="{{ trans(key='sourcesSort', lang=detected_lang) }}">
+            <option value="">{{ trans(key="resourcesSortAZ", lang=detected_lang) }}</option>
+            <option value="cited">{{ trans(key="sourcesSortCited", lang=detected_lang) }}</option>
+            <option value="newest">{{ trans(key="sourcesSortNewest", lang=detected_lang) }}</option>
+            <option value="oldest">{{ trans(key="sourcesSortOldest", lang=detected_lang) }}</option>
+        </select>
+    </div>
+    <div class="bibliography__status">
+        <span role="status" aria-atomic="true">
+            {{ strings.records }} <bdi id="sources-visible-count">{{ data.total }}</bdi>
+            {% if data.total_cites %} · {{ trans(key="sourcesCites", lang=detected_lang) | replace(from="{count}", to=data.total_cites ~ "") }}{% endif %}
+        </span>
+        <button type="button" data-reset hidden>{{ trans(key="searchFilterClearAll", lang=detected_lang) }}</button>
+        {% if detected_lang != "en" %}<span>{{ strings.language }}</span>{% endif %}
+        <label class="js-only"><input id="sources-cited-only" type="checkbox" aria-controls="sources-list">{{ strings.cited }}</label>
+    </div>
+    {# The published order and h2 targets also work without scripting. #}
+    <nav id="sources-letters" dir="ltr" class="bibliography__letters" aria-label="{{ trans(key='sourcesLetters', lang=detected_lang) }}">
+        {%- set previous = "" -%}
+        {%- for src in data.sources -%}
+            {%- if src.letter and src.letter != previous -%}
+                <a href="#s{{ loop.index }}" data-letter="{{ src.letter }}">{{ src.letter }}</a>
+                {%- set_global previous = src.letter -%}
+            {%- endif -%}
+        {%- endfor -%}
+    </nav>
+
+    <span class="visually-hidden" id="sources-preview">{{ strings.preview }}</span>
+    <ul class="bibliography__list" id="sources-list">
+        {% for src in data.sources %}
+        <li class="bib" data-letter="{{ src.letter }}"{% if src.medium %} data-medium="{{ src.medium }}"{% endif %}{% if src.cite_count %} data-cited="{{ src.cite_count }}"{% endif %}>
+            <div class="bib__work" lang="en" dir="ltr">
+                <h2 id="s{{ loop.index }}"><a href="{{ get_url(path='sources/' ~ src.id, lang=detected_lang, trailing_slash=true) }}">{{ src.name or src.title }}</a></h2>
+                {% if src.note %}<p>{{ src.note | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>{% endif %}
+            </div>
+            <div class="bib__byline" lang="en" dir="ltr">{{ src.authored_by | join(sep=", ") | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}{% if src.publish_date %}<span>{{ src.publish_date }}</span>{% endif %}</div>
+            <div class="bib__kind">
+                {% if src.medium %}{{ trans(key="sourcesMedium-" ~ src.medium, lang=detected_lang) }}{% endif %}
+                {% if src.cite_count == 1 %}<span>{{ trans(key="sourcesCiteOne", lang=detected_lang) }}</span>{% elif src.cite_count %}<span>{{ trans(key="sourcesCites", lang=detected_lang) | replace(from="{count}", to=src.cite_count ~ "") }}</span>{% endif %}
+            </div>
+            <button type="button" class="bib__preview m-icon js-only" aria-expanded="false" aria-labelledby="sources-preview s{{ loop.index }}"></button>
+        </li>
+        {% endfor %}
+    </ul>
+    <div class="bibliography__none" id="sources-no-results" hidden>
+        <h2>{{ trans(key="resourcesNoResultsTitle", lang=detected_lang) }}</h2>
+        <p>{{ trans(key="resourcesNoResultsMessage", lang=detected_lang) }}</p>
+        <button type="button" data-reset>{{ trans(key="filterClear", lang=detected_lang) }}</button>
+        <button type="button" data-filter-site>{{ trans(key="navbarSearchSite", lang=detected_lang) }}</button>
+    </div>
+    {% endif %}
+    <p class="bibliography__updated">
+        {{ trans(key="pageLastEdited", lang=detected_lang) }}
+        <time datetime="{{ data.generated_at | date(format='%Y-%m-%d') }}">{{ data.generated_at | date(format="%Y-%m-%d") }}</time>
+    </p>
+</div>
+<script src="{{ get_url(path='js/section-filter.js', cachebust=true) | safe }}" defer></script>
+<script src="{{ get_url(path='js/sources-index.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

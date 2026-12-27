@@ -1,0 +1,16 @@
+{# Page styles load in the head so neither the reading measure nor the first
+   scene changes after paint. Fonts and bundled controls are shared across routes. #}
+<link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) | safe }}">
+{% if _prose and not _volume %}<link rel="stylesheet" href="{{ get_url(path='documents.css', cachebust=true) | safe }}">{% endif %}
+{% set _css = _kind %}
+{% if _kind == "atlas" %}{% set _css = group %}{% endif %}
+{% if group == "library" and route != "library" %}
+    {% if _volume %}{% set _css = "reader" %}{% endif %}
+    {% if _book_audio %}<link rel="stylesheet" href="{{ get_url(path='audio.css', cachebust=true) | safe }}">{% endif %}
+    {% if "/lenses" in route %}{% set _css = "lenses" %}{% endif %}
+{% endif %}
+<link rel="stylesheet" href="{{ get_url(path=_css ~ '.css', cachebust=true) | safe }}">
+{% if route in ["wiki/precession","wiki/zodiac","wiki/world-age","wiki/great-year"] %}
+<link rel="stylesheet" href="{{ get_url(path='wheel-embed.css',cachebust=true) | safe }}">
+{% endif %}
+{% if _reader_tools %}<link rel="stylesheet" href="{{ get_url(path='reader-tools.css', cachebust=true) | safe }}">{% endif %}

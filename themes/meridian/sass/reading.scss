@@ -1,0 +1,11 @@
+// The four individual document views share one measure and one rail.
+// Shared content components are provided by documents.scss.
+@use "components/wiki-cite";
+@use "components/social-share";
+@use "components/related-content";
+@use "components/toc-compact";
+@use "components/translation-badge";
+@use "components/dispatch-chip";
+@use "components/relatedness-graph";
+@use "components/cite";
+@use "meridian/reading";

@@ -1,0 +1,407 @@
+
+// Reading controls share the sticky masthead with search and language.
+$_fab-mono: var(--meta);
+
+.reader-fab {
+    display: none;
+    @media (max-width: 999px) { display: flex; }
+    &__toggle { position: relative; }
+    &__toggle[aria-expanded="true"] [data-icon="menu"],
+    &__toggle[aria-expanded="false"] [data-icon="close"] { display: none; }
+    &__panel {
+        position: absolute;
+        inset-block-start: calc(100% - .25rem);
+        inset-inline-end: max(var(--gutter), (100% - 84rem) / 2);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        width: min(20rem, 100% - var(--gutter) * 2);
+        max-height: calc(100dvh - var(--mast-height) - 1rem);
+        background-color: var(--panel);
+        padding: .7rem;
+        border: 1px solid var(--rule);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+    }
+    &[data-state="collapsed"] &__panel { display: none; }
+    &__section {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+
+        & + & {
+            margin-top: 0.25rem;
+            padding-top: 0.375rem;
+            border-top: 1px solid var(--color-hairline);
+        }
+    }
+
+    // Single full-width option row: icon + label + optional meta.
+    &__option {
+        &[hidden] {
+            display: none;
+        }
+
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.5rem 0.625rem;
+        background: transparent;
+        border: 0;
+        border-radius: 0.5rem;
+        color: var(--color-text);
+        font-family: var(--font-family-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-hover);
+        }
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+            color: var(--color-text-muted);
+        }
+
+        // Wrapper around an inline SVG icon — used by Theme + the
+        // "Back to overview" link. Sizes the SVG and inherits the
+        // muted-icon colour from the rule above. Respect the [hidden]
+        // attribute (the theme button uses it to swap moon/sun); our
+        // class-based display: inline-flex would otherwise outweigh
+        // the UA `[hidden] { display: none }` default.
+        &-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 1rem;
+            height: 1rem;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        // Book rows that have no layer to show on this page. The class's
+        // display: flex would otherwise outweigh the UA `[hidden]` rule.
+        &[hidden] {
+            display: none;
+        }
+
+        // Active state for toggle-style options (e.g. Interlinear). The
+        // sidebar control uses `.library-book__btn--active`; we mirror
+        // the visual cue here so the FAB stays in sync with the page.
+        &--active {
+            color: var(--color-accent-primary);
+            background-color: var(--color-hover);
+
+            svg,
+            .reader-fab__option-icon {
+                color: var(--color-accent-primary);
+            }
+        }
+
+        &-label {
+            flex: 1 0 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        &-meta {
+            font-family: $_fab-mono;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            letter-spacing: 0.02em;
+            flex-shrink: 20;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    // Pair row (A− / A+) — two equal-width buttons sharing one slot.
+    &__pair {
+        display: flex;
+        gap: 0.375rem;
+        padding: 0.25rem 0.125rem;
+    }
+
+    &__pair-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 0.4rem 0.5rem;
+        background: var(--color-background-secondary);
+        border: 1px solid var(--color-hairline);
+        border-radius: 0.5rem;
+        color: var(--color-text);
+        font-family: $_fab-mono;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-hover);
+            border-color: var(--color-border);
+        }
+
+        &[aria-disabled="true"] {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+}
+
+// Context-aware option visibility.
+//
+// JS sets `data-context` on `.reader-fab`:
+//   • "book"    → on /library/<slug>/ (has .library-book)
+//   • "wiki"    → on a content page with a sidebar (.wiki__sidebar)
+//   • "article" → on /articles/<slug>/ (has .article)
+//   • "timeline" → on /timeline/<slug>/ (has .timeline-page)
+//   • (unset)   → generic pages: only the global section (Theme,
+//                 Back to top) is exposed.
+//
+// `data-fab-book-only` slots show only on book pages (font, bookmarks,
+// interlinear). `data-fab-reader-only` slots (TOC, metadata) show on every
+// reading page; reader-fab.js hides the ones a page has nothing for (an
+// article has no sidebar to jump to).
+.reader-fab:not([data-context="book"]) [data-fab-book-only] {
+    display: none;
+}
+
+.reader-fab:not([data-context]) [data-fab-reader-only] {
+    display: none;
+}
+
+// The `--context` section bundles all the reading-context options
+// (font, TOC, metadata, bookmarks, interlinear). On generic pages every
+// child is already hidden by the rules above, so the section itself
+// collapses to a phantom divider — hide it. The same goes for an article
+// without a contents list.
+.reader-fab:not([data-context]) .reader-fab__section--context,
+.reader-fab[data-context="article"] .reader-fab__section--context:not(:has([data-fab-reader-only]:not([hidden]))) {
+    display: none;
+}
+
+// Secondary TOC modal — opens from the FAB's "Contents" option.
+// Full-screen on mobile; a centered card on larger viewports just in
+// case the FAB ever surfaces there. Same glass recipe as the panel.
+.reader-fab-toc {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    margin: 0;
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    max-width: 100%;
+    border: 0;
+    color: var(--ink);
+    display: none;
+    &[open] { display: flex; }
+    &::backdrop { background: transparent; }
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+
+    &--open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    // Sheet — glass tint + blur on `::before` for the same iOS Safari
+    // reason documented on `&__panel` above: the entrance
+    // `transform: translateY(100%)` would otherwise collapse the blur
+    // and leave a ~10% alpha surface over the page.
+    &__sheet {
+        position: relative;
+        width: 100%;
+        max-height: 80vh;
+        max-height: 80dvh;
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--color-border);
+        border-radius: 1.25rem 1.25rem 0 0;
+        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.25);
+        transform: translateY(100%);
+        transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            background-color: var(--color-menu-bg);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+        }
+
+        .reader-fab-toc--open & {
+            transform: translateY(0);
+        }
+    }
+
+    &__header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem 0.75rem;
+        border-bottom: 1px solid var(--color-hairline);
+    }
+
+    &__title {
+        margin: 0;
+        font-family: var(--font-family-lead);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--color-text);
+    }
+
+    // "12 min left" beside the title.
+    &__left {
+        margin-inline: auto 0.5rem;
+        font-family: $_fab-mono;
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+    }
+
+    &__close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0.5rem;
+        color: var(--color-text-muted);
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-hover);
+            color: var(--color-text);
+        }
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    &__list {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        padding: 0.5rem 0.5rem max(1rem, env(safe-area-inset-bottom));
+        list-style: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    &__item {
+        display: block;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.5rem;
+        color: var(--color-text);
+        font-family: var(--font-family-body);
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-hover);
+        }
+
+        &--active {
+            background-color: var(--color-hover);
+            font-weight: 600;
+        }
+
+        // Subsections, one step in and quieter.
+        &--sub {
+            padding-inline-start: 2rem;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+    }
+
+    &__chapter-number {
+        flex-shrink: 0;
+        min-width: 1.75rem;
+        font-family: $_fab-mono;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--color-text-muted);
+        text-align: right;
+    }
+
+    &__chapter-title {
+        flex: 1;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+html:has(.reader-fab-toc[open]) { overflow: hidden; }
+.mast .reader-fab__option-label { flex-shrink: 1; white-space: normal; }
+.mast .reader-fab__option { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+    .reader-fab-toc, .reader-fab-toc__sheet { transition: none; }
+}
+
+.mast .reader-fab__option[data-interlinear-source]:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: .15rem .625rem;
+    svg { grid-row: 1 / span 2; }
+    .reader-fab__option-label, .reader-fab__option-meta {
+        grid-column: 2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        overflow: visible;
+        line-height: 1.4;
+    }
+    .reader-fab__option-meta:empty { display: none; }
+}

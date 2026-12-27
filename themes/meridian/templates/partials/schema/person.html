@@ -1,0 +1,80 @@
+<!-- Schema.org Person - Author E-E-A-T signals for better search visibility -->
+{% if page?.extra?.author_info %}
+{% set person_slug = page?.extra?.author_info?.id or page?.extra?.author | slugify %}
+{% set person_id = config.base_url ~ '/#person-' ~ person_slug %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ person_id | json_encode | safe }},
+  "name": {{ (page?.extra?.author_info?.name or page?.extra?.author) | json_encode | safe }},
+  {% if page?.extra?.author_info?.url %}
+  "url": {{ page?.extra?.author_info?.url | json_encode | safe }},
+  {% endif %}
+  {% if page?.extra?.author_info?.image %}
+  "image": {
+    "@type": "ImageObject",
+    "url": {{ get_url(path=page?.extra?.author_info?.image) | json_encode | safe }},
+    "width": 200,
+    "height": 200
+  },
+  {% endif %}
+  {% if page?.extra?.author_info?.job_title %}
+  "jobTitle": {{ page?.extra?.author_info?.job_title | json_encode | safe }},
+  {% endif %}
+  {% if page?.extra?.author_info?.description %}
+  "description": {{ page?.extra?.author_info?.description | json_encode | safe }},
+  {% endif %}
+  "worksFor": {
+    "@type": "Organization",
+    "@id": {{ (config.extra.organization_id or config.base_url ~ '/#organization') | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }}
+  },
+  {% if page?.extra?.author_info?.same_as %}
+  "sameAs": [
+    {% for link in page?.extra?.author_info?.same_as %}
+    {{ link | json_encode | safe }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  {% if page?.extra?.author_info?.knows_about %}
+  "knowsAbout": [
+    {% for topic in page?.extra?.author_info?.knows_about %}
+    {{ topic | json_encode | safe }}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  {% if page?.extra?.author_info?.credentials %}
+  "hasCredential": [
+    {% for credential in page?.extra?.author_info?.credentials %}
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": {{ credential | json_encode | safe }}
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "memberOf": {
+    "@type": "Organization",
+    "@id": {{ (config.extra.organization_id or config.base_url ~ '/#organization') | json_encode | safe }}
+  }
+}
+</script>
+{% elif page?.extra?.author %}
+<!-- Simplified Person schema for basic author attribution -->
+{% set author_slug = page?.extra?.author | slugify %}
+{% set person_id = config.base_url ~ '/#person-' ~ author_slug %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ person_id | json_encode | safe }},
+  "name": {{ page?.extra?.author | json_encode | safe }},
+  "worksFor": {
+    "@type": "Organization",
+    "@id": {{ (config.extra.organization_id or config.base_url ~ '/#organization') | json_encode | safe }},
+    "name": {{ config.title | json_encode | safe }}
+  }
+}
+</script>
+{% endif %}

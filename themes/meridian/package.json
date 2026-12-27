@@ -1,0 +1,13 @@
+{
+  "name": "meridian-theme",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bundle": "node scripts/bundle.js",
+    "section-icons": "node scripts/section-icons.js",
+    "bundle:watch": "node scripts/bundle.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

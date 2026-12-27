@@ -1,0 +1,109 @@
+{
+  "name": "Wheel of Heaven",
+  "short_name": "Wheel",
+  "description": "Независимое исследование гипотезы о создании жизни человекоподобной родительской цивилизацией и возможного будущего человечества. Открытые источники и методы.",
+  "version": "1.0.0",
+  "start_url": "/ru/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "lang": "ru",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "news",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-wide-ru.jpg",
+      "sizes": "1280x920",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Wheel of Heaven · Что, если боги Книги Бытия были цивилизацией?"
+    },
+    {
+      "src": "/images/screenshot-narrow-ru.jpg",
+      "sizes": "412x900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Wheel of Heaven · Что, если боги Книги Бытия были цивилизацией?"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Библиотека",
+      "url": "/ru/library/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Публикации",
+      "url": "/ru/articles/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Вики",
+      "url": "/ru/wiki/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "С чего начать",
+      "url": "/ru/start/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

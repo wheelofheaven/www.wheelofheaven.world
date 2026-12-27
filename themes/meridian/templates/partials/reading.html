@@ -1,0 +1,182 @@
+{% set reading_labels = load_data(path="data/meridian-reading.json") %}
+{% set words = reading_labels[detected_lang] or reading_labels.en %}
+{% set feature = kind == "article" and page.slug == "the-reporter-at-the-razors-edge" %}
+{% set english_body = detected_lang != "en" and page.extra?.translation_status == "metadata_only" and page.content %}
+{% set ref_heading = "references" %}
+{% set ref_label = trans(key="sectionReferences", lang=detected_lang) %}
+{% if kind == "dispatch" %}
+    {% set ref_label = trans(key="dispatchSources", lang=detected_lang) %}
+{% endif %}
+{# Some entries have both a hand-written References chapter and a structured
+   source list. The published chapter keeps its URL. #}
+{% if page.content and 'id="references"' in page.content %}
+    {% set ref_heading = "bibliography" %}
+    {% set ref_label = words.bibliography %}
+{% endif %}
+{% set notes_kind = kind %}
+{% set heading = kind ~ "-title" %}
+{% set lede = page.description or "" %}
+{% set abstract = "" %}
+{% if kind in ["article", "dispatch"] %}
+    {% set lede = page.extra.card_summary or lede %}
+    {% set abstract = page.extra.summary or page.extra.tldr or "" %}
+{% elif kind == "timeline-page" %}
+    {% set notes_kind = "wiki" %}
+    {% set heading = "page-title" %}
+    {% set lede = page.extra.genesis_interpretation or lede %}
+{% endif %}
+
+<div class="{{ kind }} reading{% if feature %} reading--feature{% endif %}" data-reading="{{ kind }}" data-source="{{ trans(key='sourcesOpen', lang=detected_lang) }}" data-close="{{ trans(key='close', lang=detected_lang) }}">
+    <article class="{{ kind }}__article" aria-labelledby="{{ heading }}">
+        <header class="reading__head">
+            <h1 class="{{ kind }}__title" id="{{ heading }}">{{ page.title }}</h1>
+            <div class="reading__dash" aria-hidden="true"></div>
+            {% if kind == "timeline-page" %}
+            {% set zodiac_name = page.slug | replace(from="age-of-", to="") %}
+            <div class="timeline-page__age-badge">
+                {% if observatory_url %}<span class="timeline-page__symbol" aria-hidden="true">{{ <zodiac.icon name={zodiac_name} size={28} /> }}</span>{% endif %}
+                {% if page.extra.start_year and page.extra.end_year %}
+                <span class="timeline-page__dates">{{ <years.span from={page.extra.start_year} to={page.extra.end_year} lang={detected_lang} /> }}</span>
+                {% endif %}
+                {% if page.extra.genesis_day %}
+                <span class="timeline-page__day">{{ trans(key="timelineDay", lang=detected_lang) }} {{ page.extra.genesis_day }}</span>
+                {% endif %}
+                {% if observatory_url %}
+                <a class="timeline-page__observatory" href="{{ observatory_url }}">{{ browse_label }} {{ <meridian.arrow /> }}</a>
+                {% endif %}
+            </div>
+            {% if page.extra.genesis_verse %}
+            <blockquote class="timeline-page__verse" data-ai-cite="true">
+                <p>{{ page.extra.genesis_verse }}</p>
+            </blockquote>
+            {% endif %}
+            {% endif %}
+            {% if lede %}
+            {% set lead_html = lede | markdown %}
+            {% set limit = 280 %}
+            {% if detected_lang in ["zh", "zh-Hant", "ja", "ko"] %}{% set limit = 125 %}{% endif %}
+            {# Never clip interactive Markdown. The full definition stays in
+               the document and flows normally for print and no-script users. #}
+            {% set long_lead = kind in ["wiki", "timeline-page"] and lede | length > limit and '<a ' not in lead_html %}
+            <div id="reading-lede" class="reading__lede{% if kind == 'wiki' %} wiki__lede{% elif kind == 'timeline-page' %} timeline-page__interpretation{% endif %}" data-ai-summary="true" data-summary-label="{{ trans(key='summaryLabel', lang=detected_lang) }}">
+                {{ lead_html | safe }}
+            </div>
+            {% if long_lead %}
+            <button class="reading__expand js-only" type="button" aria-expanded="false" aria-controls="reading-lede">
+                <span class="reading__more">{{ trans(key="summaryMore", lang=detected_lang) }}</span>
+                <span class="reading__less">{{ trans(key="summaryLess", lang=detected_lang) }}</span>
+                {{ <meridian.chevron /> }}
+            </button>
+            {% endif %}
+            {% endif %}
+            {% if english_body %}
+            <p class="reading__language">{{ trans(key="translationStatusMetadataOnlyDesc", lang=detected_lang) }}</p>
+            {% endif %}
+        </header>
+
+        <a class="reading__skip" href="#reading-body">{{ trans(key="skipToContent", lang=detected_lang) }}</a>
+        <div class="reading__spread">
+            {% include "partials/reading-rail.html" %}
+            <div class="reading__body" id="reading-body" tabindex="-1">
+                {% if feature %}
+                <figure class="reading__art">
+                    {% set image = config.extra.cdn_url ~ "/images/timeline/age-of-aquarius-nuclear-threshold" %}
+                    {% set size = "(max-width: 50rem) 89vw, (max-width: 67.5rem) 44rem, min(50vw, 44rem)" %}
+                    <picture>
+                        {# Local originals and thumb from assets. The intermediate
+                           sizes use Zola fit_width at AVIF quality 76 on the
+                           lossless PNG in data-images/raw. #}
+                        <source type="image/avif" sizes="{{ size }}" srcset="
+                            {{ get_url(path='images/meridian/age-of-aquarius-nuclear-threshold_thumb.avif') | safe }} 400w,
+                            {{ get_url(path='images/meridian/age-of-aquarius-nuclear-threshold-768.avif') | safe }} 768w,
+                            {{ get_url(path='images/meridian/age-of-aquarius-nuclear-threshold-1152.avif') | safe }} 1152w,
+                            {{ get_url(path='images/meridian/age-of-aquarius-nuclear-threshold.avif') | safe }} 1774w">
+                        <img src="{{ image | safe }}.webp" srcset="{{ image | safe }}_thumb.webp 400w, {{ image | safe }}.webp 1774w" sizes="{{ size }}" width="1774" height="887" fetchpriority="high" alt="{{ words.coverAlt }}">
+                    </picture>
+                    <figcaption><a href="{{ get_url(path='timeline/age-of-aquarius/', lang=detected_lang, trailing_slash=true) }}">{{ words.cover }}</a></figcaption>
+                </figure>
+                {% endif %}
+
+                {% if abstract and abstract != lede %}
+                <details class="reading__abstract">
+                    <summary>
+                        <span class="reading__more">{{ trans(key="summaryMore", lang=detected_lang) }}</span>
+                        <span class="reading__less">{{ trans(key="summaryLess", lang=detected_lang) }}</span>
+                        {{ <meridian.chevron /> }}
+                    </summary>
+                    <div id="page-summary" class="{{ kind }}__summary" data-ai-summary="true" data-summary-label="{{ trans(key='summaryLabel', lang=detected_lang) }}">
+                        {{ abstract | markdown | safe }}
+                    </div>
+                </details>
+                {% endif %}
+
+                {% if kind == "wiki" and page.extra.redirect_to %}
+                <aside class="wiki__redirect" role="note">
+                    <span>{{ trans(key="wikiRedirectsTo", lang=detected_lang) }}</span>
+                    <a href="{% if page.extra.redirect_to.url %}{{ page.extra.redirect_to.url | escape_xml | safe }}{% else %}{{ <i18n_url.content path={page.extra.redirect_to.path} lang={detected_lang} /> | safe }}{% endif %}">
+                        {{ page.extra.redirect_to.title }} {{ <meridian.arrow /> }}
+                    </a>
+                </aside>
+                {% endif %}
+                {% if kind == "wiki" %}
+                    {% set wheel_entries = {"precession": "precession", "zodiac": "sky", "world-age": "horizon", "great-year": "ages"} %}
+                    {% set wheel_mode = wheel_entries?[page.slug] %}
+                    {% if wheel_mode %}{% include "partials/wheel-embed.html" %}{% endif %}
+                {% endif %}
+
+                {% if page.content %}
+                <div class="{{ kind }}__content reading__prose"{% if english_body %} lang="en" dir="ltr"{% endif %}{% if kind == 'wiki' %} data-ai-definition="true" itemscope itemtype="https://schema.org/DefinedTerm"{% endif %}>
+                    {% if kind == "wiki" %}
+                    <meta itemprop="name"{% if english_body %} lang="{{ detected_lang }}"{% endif %} content="{{ page.title }}">
+                    <meta itemprop="description"{% if english_body %} lang="{{ detected_lang }}"{% endif %} content="{{ lede | markdown(inline=true) | striptags }}">
+                    {% endif %}
+                    {% set prose = page.content %}
+                    {# Bibliography autolinks used to read the complete URL aloud.
+                       Link the supplied citation instead, preserving the original
+                       URL, emphasis and any following editorial annotation. #}
+                    {% if kind == "wiki" and '>http' in prose %}
+                        {% set prose = prose | regex_replace(pattern='<p>((?:[^<>]|</?em>)+?) *(<a rel="external" href="https?://[^"]+">)https?://[^<]+</a>', rep='<p>$2$1</a>') %}
+                    {% endif %}
+                    {# A Markdown comparison matrix uses its first column as
+                       row headings. Its blank corner is not a heading. #}
+                    {% if '<thead><tr><th></th>' in prose %}
+                        {% set prose = prose | replace(from='<thead><tr><th></th>', to='<thead><tr><td></td>') | regex_replace(pattern='<tr><td>(<strong>[^<]+</strong>)</td>', rep='<tr><th scope="row">$1</th>') %}
+                    {% endif %}
+                    {# Reserve a keyboard-scrollable box for display math
+                       before KaTeX replaces its text with a wide formula. #}
+                    {% if '<p>$$' in prose %}
+                        {% set prose = prose | replace(from='<p>$$', to='<p class="reading__formula" dir="ltr">$$') %}
+                    {% endif %}
+                    {# The opening section is sometimes marked as a subsection.
+                       Render its existing outline level without changing the anchor. #}
+                    {% if page.toc and page.toc[0].level == 3 %}
+                        {% set prose = prose | regex_replace(pattern='(?s)^(.*?)<h3 ([^>]+)>(.*?)</h3>', rep='$1<h2 $2>$3</h2>') %}
+                    {% endif %}
+                    {# Keep the existing cross-entry deep link useful in the German edition. #}
+                    {% if detected_lang == "de" and page.path == "/de/wiki/plurality-of-gods/" %}
+                        {% set prose = prose | replace(from='elohim/#form-agreement-and-reference"', to='elohim/#form-kongruenz-und-bezug"') %}
+                    {% endif %}
+                    {%- if detected_lang != "en" -%}
+                        {%- set prose = <meridian.prose_links html={prose} lang={detected_lang} /> -%}
+                    {%- endif %}
+                    {{ <reading.prose html={prose} /> }}
+                </div>
+                {% endif %}
+
+                {% if kind != "timeline-page" %}{% include "partials/reading-links.html" %}{% endif %}
+                {% include "partials/reading-notes.html" %}
+                {% include "partials/cite-this.html" %}
+                {% if kind == "timeline-page" %}
+                    {% include "partials/reading-age.html" %}
+                {% elif kind in ["article", "wiki"] %}
+                    {% include "partials/related-content.html" %}
+                {% endif %}
+            </div>
+        </div>
+        {# End the sticky contents bar before the source and edit actions. #}
+        <div class="reading__spread">
+            {% include "partials/reading-maintenance.html" %}
+        </div>
+    </article>
+</div>
+<script defer src="{{ get_url(path='js/meridian-reading.js', cachebust=true) | safe }}"></script>

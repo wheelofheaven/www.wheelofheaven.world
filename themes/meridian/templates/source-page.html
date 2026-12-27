@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set source_id = page.extra.source_id or page.slug %}
+
+{# One small file per source, data/sources/records/<id>.json, written by
+   scripts/build_sources.py. Loading the 900 KB manifest plus the cited-by
+   index and filtering them for every one of the 8,000 source pages cloned
+   over 1 MB of JSON per page and was the largest cost of the full build.
+   The manifests stay as the fallback for an id the record files do not
+   know yet. #}
+{% set source_record = load_data(path="data/sources/records/" ~ source_id ~ ".json", required=false) %}
+
+{% set_global source = false %}
+{% set_global backlinks = [] %}
+{% if source_record and source_record.id %}
+    {% set_global source = source_record %}
+    {% if source_record.cited_by %}
+        {% set_global backlinks = source_record.cited_by %}
+    {% endif %}
+{% else %}
+    {% set sources_manifest = load_data(path="data/sources.json", required=false) %}
+    {% if sources_manifest and sources_manifest.sources %}
+        {% set source_matches = [it for it in sources_manifest.sources if it.id == source_id] %}
+        {% if source_matches | length > 0 %}
+            {% set_global source = source_matches | first %}
+        {% endif %}
+    {% endif %}
+
+    {% set cited_by_manifest = load_data(path="data/sources/cited-by.json", required=false) %}
+    {% if cited_by_manifest and cited_by_manifest.sources %}
+        {% set backlink_matches = [it for it in cited_by_manifest.sources if it.id == source_id] %}
+        {% if backlink_matches | length > 0 %}
+            {% set backlink_record = backlink_matches | first %}
+            {% if backlink_record.cited_by %}
+                {% set_global backlinks = backlink_record.cited_by %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endif %}
+
+{% set source_title = page.title %}
+{% if source and source.name %}
+    {% set source_title = source.name %}
+{% elif source and source.title %}
+    {% set source_title = source.title %}
+{% endif %}
+{% set source_description = page.description or "" %}
+{% if source and source.description %}
+    {% set source_description = source.description %}
+{% endif %}
+
+{% set text_lang = detected_lang %}
+{% if page.extra?.translation_status == "en_only" %}{% set text_lang = "en" %}{% endif %}
+{% set prefix = "" %}
+{% if detected_lang != config.default_language %}{% set prefix = detected_lang ~ "/" %}{% endif %}
+{% set prose = source_description or page.content or source?.note or backlinks %}
+{% set sidebar = (not prose) or source?.medium or source?.topics or source?.follow_url or source?.library %}
+<article class="record" aria-labelledby="page-title">
+    <header class="record__intro">
+        <a class="record__back" href="{{ get_url(path='sources', lang=detected_lang, trailing_slash=true) }}">
+            {{ <meridian.arrow /> }} {{ trans(key="navbarSources", lang=detected_lang) }}
+        </a>
+        <h1 id="page-title" lang="{{ text_lang }}" dir="auto">{{ source_title }}</h1>
+        {% if prose and (source?.authored_by or source?.publish_date) %}
+        <p class="record__byline" lang="{{ text_lang }}" dir="auto">
+            {{ source.authored_by | join(sep=", ") | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}{% if source.authored_by and source.publish_date %} · {% endif %}{{ source.publish_date }}
+        </p>
+        {% endif %}
+    </header>
+
+    <div class="record__grid{% if not prose or not sidebar %} record__grid--compact{% endif %}">
+        {% if prose %}
+        <div class="record__main">
+            {% if source_description or page.content or source?.note %}
+            <div class="record__text" lang="{{ text_lang }}" dir="{% if text_lang == 'he' %}rtl{% else %}ltr{% endif %}">
+                {% if source?.note and source.note != source_description %}
+                <p class="record__note" data-ai-summary>{{ source.note | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>
+                {% endif %}
+                {% if source_description %}
+                {# Legacy notes begin at h3 within an old resources page. They
+                   now follow their own h1. Preserve nested levels and IDs. #}
+                {% set_global copy = source_description | regex_replace(pattern=`(?m)^###(#?) `, rep=`##$1 `) %}
+                {# Only localize links for which the alternate actually exists. #}
+                {% if prefix and "](/" in copy %}
+                    {% for part in (source_description | split(pat="](/"))[1:] %}
+                        {% set target = part | split(pat=")") | first %}
+                        {% set key = target | split(pat="#") | first | trim_end(pat="/") %}
+                        {% if detected_lang in (_routes?[key] or []) %}
+                            {% set_global copy = copy | replace(from="](/" ~ target ~ ")", to="](/" ~ prefix ~ target ~ ")") %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                {% set rendered = copy | markdown %}
+                {# Only use the verified 900 × 278 photographs. Legacy
+                   descriptions all carry "Image" instead of real alt text. #}
+                {% if "![Image](images/" in copy %}
+                    {% set catalog = load_data(path="data/meridian-sources.json") %}
+                    {% set stem = copy | split(pat="![Image](images/") | last | split(pat=".jpg") | first %}
+                    {% set alt = catalog._covers?[stem] %}
+                    {% set covers = config.extra.cdn_url ~ "/images/library/" %}
+                    {% if alt %}
+                    {% set rendered = rendered | regex_replace(pattern=`<img src="[^"]*/images/([a-z0-9-]+)\\.jpg" alt="Image" title="([^"]+)"\\s*/?>`, rep=`<picture><source type="image/avif" srcset="` ~ covers ~ `$1.avif"><img src="` ~ covers ~ `$1.webp" width="900" height="278" decoding="async" loading="lazy" alt="` ~ (alt | escape) ~ `" title="$2"></picture>`) %}
+                    {% else %}
+                    {% set rendered = rendered | regex_replace(pattern=`<img src="[^"]*/images/[^"]+" alt="Image"[^>]*>`, rep="") %}
+                    {% endif %}
+                {% endif %}
+                {{ rendered | safe }}
+                {% endif %}
+                {% if page.content %}{{ page.content | safe }}{% endif %}
+            </div>
+            {% endif %}
+
+            {% if backlinks %}
+            <section class="record__cited" aria-label="{{ trans(key='sourcesCitedBy', lang=detected_lang) }}">
+                <h2>{{ trans(key="sourcesCitedBy", lang=detected_lang) }} <small>{{ backlinks | length }}</small></h2>
+                <ul>
+                    {% for cite in backlinks %}
+                    {# The references catalogue stores filenames, not always
+                       slugs. Reading the actual page resolves localized titles
+                       and overrides such as council-of-the-eternals. #}
+                    {% set file = (cite.path | trim_start(pat="/") | trim_end(pat="/")) ~ ".md" %}
+                    {% set cited = get_page(path=prefix ~ file, lang=config.default_language, allow_missing=true) %}
+                    {% set cite_lang = detected_lang %}
+                    {% if not cited %}
+                        {% set cited = get_page(path=file, lang=config.default_language, allow_missing=true) %}
+                        {% set cite_lang = config.default_language %}
+                    {% endif %}
+                    <li>
+                        <a href="{{ cited?.permalink or cite.path }}" hreflang="{{ cite_lang }}">
+                            <small>{% if cite.section == "wiki" %}{{ trans(key="navbarWiki", lang=detected_lang) }}{% elif cite.section == "articles" %}{{ _ui.writing }}{% elif cite.section == "timeline" %}{{ trans(key="navbarTimeline", lang=detected_lang) }}{% elif cite.section == "library" %}{{ trans(key="navbarLibrary", lang=detected_lang) }}{% else %}{{ cite.section }}{% endif %}{% if cite_lang != detected_lang %} <bdi lang="en">EN</bdi>{% endif %}</small>
+                            <bdi lang="{{ cite_lang }}">{{ cited?.title or cite.title }}</bdi>
+                            {{ <meridian.arrow /> }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if sidebar %}
+        <aside class="record__aside" aria-label="{{ trans(key='sourcesRecord', lang=detected_lang) }}">
+            {% if source and (not prose or source.medium or source.topics or source.follow_url) %}
+            <section>
+                <h2>{{ trans(key="sourcesRecord", lang=detected_lang) }}</h2>
+                <dl>
+                    {% if not prose and source.authored_by %}
+                    <div>
+                        <dt>{{ trans(key="resourcesAuthoredBy", lang=detected_lang) }}</dt>
+                        <dd lang="{{ text_lang }}" dir="auto">{{ source.authored_by | join(sep=", ") | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</dd>
+                    </div>
+                    {% endif %}
+                    {% if not prose and source.publish_date %}
+                    <div>
+                        <dt>{{ trans(key="resourcesPublished", lang=detected_lang) }}</dt>
+                        <dd lang="{{ text_lang }}" dir="auto">{{ source.publish_date }}</dd>
+                    </div>
+                    {% endif %}
+                    {% if source.medium %}
+                    <div>
+                        <dt>{{ trans(key="resourcesMedium", lang=detected_lang) }}</dt>
+                        <dd>{{ trans(key="sourcesMedium-" ~ source.medium, lang=detected_lang) }}</dd>
+                    </div>
+                    {% endif %}
+                    {% if source.topics %}
+                    <div>
+                        <dt>{{ trans(key="resourcesTopics", lang=detected_lang) }}</dt>
+                        <dd lang="{{ text_lang }}" dir="auto">{{ source.topics | join(sep=" · ") }}</dd>
+                    </div>
+                    {% endif %}
+                </dl>
+                {% if source.follow_url %}
+                {% set href = source.follow_url %}
+                {% set internal = href is starting_with(pat="/") %}
+                {% if internal %}{% set href = <i18n_url.content path={href} lang={detected_lang} /> %}{% endif %}
+                <a class="record__visit" href="{{ href }}"{% if not internal %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    {{ trans(key="resourcesVisitSource", lang=detected_lang) }}
+                    {% if internal %}{{ <meridian.arrow /> }}{% else %}
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {% endif %}
+                </a>
+                {% endif %}
+            </section>
+            {% endif %}
+
+            {% if source?.library %}
+            <section class="record__editions">
+                <h2>{{ trans(key="sourcesInLibrary", lang=detected_lang) }}</h2>
+                <ul>
+                    {% if source.library | length > 15 %}
+                    <li><a href="{{ get_url(path='library', lang=detected_lang, trailing_slash=true) }}">{{ source.library | length }} {{ trans(key="libraryCountSuffix", lang=detected_lang) }} {{ <meridian.arrow /> }}</a></li>
+                    {% else %}
+                    {% for book in source.library %}
+                    <li>
+                        <a href="{{ <i18n_url.content path={'library/' ~ book.slug} lang={detected_lang} /> | safe }}">
+                            <span>{{ book.titles?[detected_lang] or book.titles?.en }}{% if book.edition %} <small lang="en" dir="ltr">{{ book.edition }}</small>{% endif %}</span>
+                            {{ <meridian.arrow /> }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                    {% endif %}
+                </ul>
+            </section>
+            {% endif %}
+        </aside>
+        {% endif %}
+    </div>
+</article>
+{% endblock content %}

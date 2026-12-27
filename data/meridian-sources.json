@@ -1,0 +1,105 @@
+{
+  "en": {
+    "intro": "Find a book, paper, film or ancient text and follow its citations through Wheel of Heaven.",
+    "traditions": "Browse by tradition",
+    "records": "Sources",
+    "other": "Unclassified",
+    "preview": "Preview",
+    "cited": "Cited sources only",
+    "language": "The catalogue is in English."
+  },
+  "de": {
+    "intro": "Finde ein Buch, einen Fachartikel, einen Film oder einen antiken Text und sieh nach, wo das Werk in Wheel of Heaven zitiert wird.",
+    "traditions": "Nach Tradition stöbern",
+    "records": "Quellen",
+    "other": "Nicht zugeordnet",
+    "preview": "Vorschau",
+    "cited": "Nur zitierte Quellen",
+    "language": "Der Katalog ist auf Englisch."
+  },
+  "es": {
+    "intro": "Busca un libro, un artículo, una película o un texto antiguo y descubre dónde se cita en Wheel of Heaven.",
+    "traditions": "Explorar por tradición",
+    "records": "Fuentes",
+    "other": "Sin clasificar",
+    "preview": "Vista previa",
+    "cited": "Solo fuentes citadas",
+    "language": "El catálogo está en inglés."
+  },
+  "fr": {
+    "intro": "Retrouvez un livre, un article, un film ou un texte ancien et découvrez où il est cité dans Wheel of Heaven.",
+    "traditions": "Parcourir par tradition",
+    "records": "Sources",
+    "other": "Non classées",
+    "preview": "Aperçu",
+    "cited": "Sources citées uniquement",
+    "language": "Le catalogue est en anglais."
+  },
+  "he": {
+    "intro": "כאן אפשר למצוא ספר, מאמר, סרט או טקסט עתיק ולראות היכן הוא מצוטט ב־Wheel of Heaven.",
+    "traditions": "עיון לפי מסורת",
+    "records": "מקורות",
+    "other": "ללא סיווג",
+    "preview": "תצוגה מקדימה",
+    "cited": "מקורות מצוטטים בלבד",
+    "language": "הקטלוג באנגלית."
+  },
+  "ja": {
+    "intro": "書籍、論文、映画、古代文献を探し、Wheel of Heaven のどこで引用されているかをたどれます。",
+    "traditions": "伝統別に見る",
+    "records": "出典",
+    "other": "未分類",
+    "preview": "プレビュー",
+    "cited": "引用のある資料のみ",
+    "language": "目録は英語です。"
+  },
+  "ko": {
+    "intro": "책, 논문, 영화, 고대 문헌을 찾아 Wheel of Heaven의 어느 글에서 인용했는지 살펴보세요.",
+    "traditions": "전통별로 보기",
+    "records": "출처",
+    "other": "미분류",
+    "preview": "미리 보기",
+    "cited": "인용된 자료만 보기",
+    "language": "목록은 영어로 제공됩니다."
+  },
+  "ru": {
+    "intro": "Найдите книгу, статью, фильм или древний текст и узнайте, где на сайте Wheel of Heaven цитируется этот источник.",
+    "traditions": "По традициям",
+    "records": "Источники",
+    "other": "Без категории",
+    "preview": "Предпросмотр",
+    "cited": "Только цитируемые источники",
+    "language": "Каталог составлен на английском языке."
+  },
+  "zh": {
+    "intro": "查找书籍、论文、电影或古代文献，查看 Wheel of Heaven 中哪些文章引用了它们。",
+    "traditions": "按传统浏览",
+    "records": "来源",
+    "other": "未分类",
+    "preview": "预览",
+    "cited": "仅显示已引用的来源",
+    "language": "目录以英文编写。"
+  },
+  "zh-Hant": {
+    "intro": "查找書籍、論文、電影或古代文獻，查看 Wheel of Heaven 中哪些文章引用了它們。",
+    "traditions": "依傳統瀏覽",
+    "records": "來源",
+    "other": "未分類",
+    "preview": "預覽",
+    "cited": "僅顯示已引用的來源",
+    "language": "目錄以英文編寫。"
+  },
+  "_covers": {
+    "ces-dieux-qui-firent-le-ciel-et-la-terre-book": "An astronaut and a robed figure on the red cover of Ces dieux qui firent le ciel et la terre.",
+    "escaping-from-eden-book": "A figure casting a long shadow in orange light on the cover of Escaping from Eden.",
+    "gospel-in-the-stars-book": "A star chart with a coiled serpent on the cover of The Gospel in the Stars.",
+    "hamlets-mill-book": "A circular map of the constellations on the cream cover of Hamlet’s Mill.",
+    "la-bibbia-non-e-un-libro-sacro-book": "Gold lettering on Mauro Biglino’s Italian book La Bibbia non è un libro sacro.",
+    "la-lune-cle-de-la-bible-book": "The Moon behind a figure on Jean Sendy’s La Lune, clé de la Bible.",
+    "le-message-book": "A receding line of pale faces against a star field on the French cover of Raël’s book.",
+    "mazzaroth-rolleston-book": "A winged figure silhouetted against blue on the cover of Mazzaroth.",
+    "the-scars-of-eden-book": "A figure looking up at a blue vortex around Earth on the cover of The Scars of Eden.",
+    "the-zohar-pritzker-edition-book": "A facsimile of a Hebrew title page on the yellow cover of The Zohar, Pritzker Edition.",
+    "wonders-in-the-sky-book": "People watching objects in the sky on the illustrated cover of Wonders in the Sky."
+  }
+}

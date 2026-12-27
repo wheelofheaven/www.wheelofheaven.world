@@ -1,0 +1,662 @@
+@use "../base/typography" as typo;
+
+html[data-verse-arriving] { overflow-anchor: none; }
+
+// The text remains selectable and citable. Opening the tools gives them
+// their own line in the flow so they cannot obscure words or audio cues.
+.library-book {
+  --number-width: 2.8rem;
+  --portrait-size: 2rem;
+
+  &__content { padding-block-start: clamp(2rem, 4.5vw, 4.2rem); }
+  &__chapter {
+    border-block-start: 1px solid var(--ink);
+    padding-block-start: 1.5rem;
+    & + & { margin-block-start: clamp(3rem, 5.6vw, 6rem); }
+    &:focus { outline: none; }
+  }
+  &__chapter-header {
+    padding-block-end: 1.3rem;
+    > .library-book__chapter-lenses { margin-block-start: .85rem; }
+  }
+  &__chapter-number { display: block; margin-block-end: .6rem; }
+  &__chapter-title { font-size: clamp(1.95rem, 3vw, 3rem); line-height: 1.15; }
+  &__segment-heading, &__subheading {
+    display: block;
+    padding-block: 1.65rem .88rem;
+    font-size: clamp(1.35rem, 1rem + .9vw, 2rem);
+    text-wrap: balance;
+  }
+  &__segment-title { display: block; font: 500 1.46rem/1.24 var(--type); }
+  &__segment-label { display: block; padding-block: 1.45rem .5rem; }
+  &__segment-heading &__segment-label { padding-block-start: 0; }
+  &__lacuna {
+    color: var(--soft);
+    font: italic 1.08rem/1.5 var(--quote);
+    padding: 1.35rem 0;
+    border-block: 1px dashed var(--rule);
+    text-align: center;
+  }
+
+  &__text {
+    font: 400 var(--reader-font-size)/1.68 var(--quote);
+    letter-spacing: normal;
+  }
+  // Defer layout of distant text only, leaving each chapter heading and
+  // address in the normal flow. The browser keeps measured heights, native
+  // search, selection and accessibility. Print always lays out the full text.
+  @media screen {
+    // A single-chapter text can still contain deferred groups of verses.
+    &__text {
+      --row-height: clamp(5.45em, 16em - 36vw, 10.4em);
+    }
+    &__text[style], &__verses {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(var(--rows) * var(--row-height));
+      overflow-clip-margin: 1.25rem;
+    }
+    // Leave the real gutter, speaker links and line addresses in the
+    // grid. Only skip distant dialogue text. Approximate the height by
+    // character count at the full measure, phone and enlarged text widths.
+    // Browsers remember the real height after first use. Keep the rule
+    // stable across focus changes. Toggling it as a speaker loses focus
+    // can move the next portrait between pointerdown and click.
+    &:not(.library-book--interlinear, .library-book--show-reference)
+    &__text > &__paragraph:not(:target, [data-arriving],
+      .library-book__paragraph--selected, .library-book__paragraph--found,
+      .library-book__paragraph--reading) > &__para-content[style] {
+      --letter-height: max(.027em, .09em - .195vw, .18em - .7vw);
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto calc(.85em + var(--letter-height) * var(--speech-length));
+      overflow-clip-margin: 1.25rem;
+    }
+    &:is(:lang(he), :lang(zh), :lang(ja), :lang(ko)) &__text {
+      --row-height: clamp(4.2em, 12em - 27vw, 8em);
+    }
+    &.library-book--interlinear &__text, &.library-book--show-reference &__text {
+      --row-height: clamp(16em, 43em - 62vw, 31em);
+    }
+    &__chapter:is(:target, :focus-within, [data-selection], [data-found]) :is(&__text, &__verses) {
+      content-visibility: visible;
+    }
+  }
+  &__paragraph {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--number-width) minmax(0, 1fr);
+    align-items: start;
+    padding-block: .56em;
+    border-radius: .2rem;
+    cursor: text;
+    &:has(.library-book__speaker) {
+      @media (min-width: 601px) {
+        grid-template-columns: calc(var(--number-width) + var(--portrait-size) + 1.4rem) minmax(0, 1fr);
+      }
+    }
+    &--title .library-book__para-translation { font: 500 1.28em/1.3 var(--type); }
+    &--note .library-book__para-translation { font-size: .93em; color: var(--soft); }
+    &--continuation .library-book__para-num:not(:focus) { opacity: 0; }
+    &--reading, &--selected, &--found, &[data-arriving] {
+      background-color: var(--reader-action);
+      box-shadow: .65rem 0 var(--reader-action), -.65rem 0 var(--reader-action);
+    }
+    &--reading .library-book__para-num, &--selected .library-book__para-num {
+      font-weight: 600;
+      color: var(--focus);
+    }
+    &--bookmarked .library-book__para-num::after,
+    &--noted .library-book__para-num::after {
+      content: "";
+      width: .5rem;
+      height: .58rem;
+      position: absolute;
+      inset-inline-start: -.64rem;
+      inset-block-start: calc(50% - .28rem);
+      background: var(--focus);
+      border-radius: 50%;
+    }
+    &--bookmarked .library-book__para-num::after {
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+    }
+    > :is(.library-book__para-actions, .library-book__commentary-popover, .study-tools__note-editor) {
+      grid-column: 1 / -1;
+    }
+    @media (hover: hover) {
+      &:not(.library-book__paragraph--reading, .library-book__paragraph--selected, .library-book__paragraph--found):hover {
+        background-color: var(--hover);
+      }
+    }
+  }
+  &__para-gutter {
+    display: flex;
+    align-items: flex-start;
+    gap: .46rem;
+  }
+  &__para-num {
+    display: inline-block;
+    flex: 0 0 var(--number-width);
+    position: relative;
+    max-width: var(--number-width);
+    min-width: 24px;
+    padding-inline-end: .65rem;
+    font: 400 .9rem/1.3 var(--meta);
+    line-height: calc(1.68 * var(--reader-font-size));
+    color: var(--soft);
+    text-decoration: none;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    &:hover, &:focus-visible { color: var(--ink); text-decoration: underline; }
+    &--range { font-size: .8rem; }
+  }
+  // Each portrait links to a different person. Stack paired links inside
+  // the existing gutter, keeping their targets separate at every text size.
+  &__speaker {
+    flex: none;
+    margin-block-start: .12em;
+    display: grid;
+    justify-items: center;
+    gap: max(4px, .25rem);
+  }
+  a.library-book__speaker, &__speaker-layer {
+    display: grid;
+    place-items: center;
+    // Extend the hit area beyond the circular image on both axes.
+    min-inline-size: max(28px, var(--portrait-size) + .25rem);
+    min-block-size: max(28px, var(--portrait-size) + .25rem);
+    border-radius: .25rem;
+    &:focus-visible { outline-offset: 1px; }
+  }
+  &__speaker-image, &__part-speaker {
+    display: block;
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    object-fit: cover;
+    background: var(--panel);
+  }
+  &__part { display: block; & + & { margin-block-start: .6em; } }
+  &__part-speaker { display: inline-block; width: 1.18em; height: 1.18em; margin-inline-end: .4em; vertical-align: -.2em; }
+  &__alias { position: absolute; width: 0; height: 0; overflow: hidden; }
+  &__para-content { min-width: 0; }
+  &__para-translation { white-space: normal; hyphens: auto; }
+  &__para-translation:is(:lang(ja), :lang(zh), :lang(ko), :lang(he)) { hyphens: manual; }
+  &__para-translation:is(:lang(he), :lang(hbo)), &__para-original:is(:lang(he), :lang(hbo)),
+  &__interlinear-cun:is(:lang(he), :lang(hbo)) {
+    font-family: var(--biblical-hebrew);
+    line-height: 1.94;
+    letter-spacing: normal;
+  }
+  &__word--reading {
+    color: var(--focus);
+    text-decoration: underline .12em;
+    text-underline-offset: .2em;
+  }
+  &__word--reading-prev { color: var(--focus); }
+  &__canon-cite { text-decoration: underline dotted 1px; }
+  &__cite {
+    display: inline-block;
+    font: .82em/1.45 var(--font-family-body);
+    color: var(--soft);
+    background: var(--hover);
+    border-radius: .3rem;
+    padding-inline: .35em;
+    margin-inline-start: .33em;
+    max-width: 100%;
+    text-decoration: none;
+  }
+  &__cite--reading, a.library-book__cite:hover, &__canon-cite:hover {
+    color: var(--focus);
+    text-decoration: underline 1px;
+  }
+  &__edition-note { color: var(--soft); font-size: .93em; }
+
+  // A manuscript and its romanization, or a second published edition.
+  &__para-original, &__para-reference {
+    display: none;
+    margin-block-start: .75rem;
+    padding-block-start: .75rem;
+    border-block-start: 1px solid var(--rule);
+  }
+  &--interlinear &__para-original, &--show-reference &__para-reference { display: block; }
+  &__para-reference { font-size: .96em; color: var(--soft); }
+  &__para-reference-label, &__para-rasm-label {
+    display: block;
+    font: .92rem/1.4 var(--meta);
+    margin-block-end: .4rem;
+    color: var(--soft);
+  }
+  &__para-rasm { display: block; margin-block-end: .7rem; }
+  &__interlinear-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: .62rem .84rem;
+    margin-block-end: .65rem;
+    &:is([data-pairs], [data-whole-line]) {
+      display: block;
+      > span { display: block; }
+    }
+  }
+  &__interlinear-word {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  &__interlinear-word--whole { align-items: flex-start; }
+  &__interlinear-cun {
+    font-size: 1.12em;
+    line-height: 1.48;
+    &:is([lang$="-Xsux"], [lang="uga-Ugar"]) {
+      font-family: typo.$font-family-cuneiform;
+      font-size: 1.32em;
+    }
+    &[aria-hidden="true"]::before { content: "·"; color: var(--soft); }
+  }
+  &__interlinear-translit {
+    color: var(--soft);
+    font: 400 max(1rem, .82em)/1.36 var(--font-family-body);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  &__cuneiform-badge {
+    color: var(--soft);
+    font: 1.1rem/1.45 var(--font-family-body);
+    max-width: 100%;
+    > summary {
+      cursor: pointer;
+      width: fit-content;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      line-height: 2.5rem;
+      text-align: center;
+      &::marker { font-size: .7em; }
+      &:is(:hover, :focus-visible) { color: var(--focus); }
+    }
+  }
+  &__cuneiform-warning {
+    background: var(--panel);
+    color: var(--ink);
+    border-inline-start: 2px solid var(--rule);
+    padding: 1rem;
+    font-size: 1rem;
+    text-align: start;
+    strong { display: block; margin-block-end: .52rem; }
+  }
+
+  &__para-actions, &__commentary-popover { display: none; }
+  &__paragraph--selected:not(.library-book__paragraph--commentary-open) &__para-actions {
+    display: flex;
+    margin-block-start: .8rem;
+    padding: .18rem;
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    border: 1px solid var(--rule);
+    border-radius: .6rem;
+    background-color: var(--panel);
+  }
+  &__para-actions {
+    .study-tools__para-toolbar { display: contents; }
+    :is(button, .study-tools__btn) {
+      border: 0;
+      padding: .1rem;
+      border-radius: .4rem;
+      width: clamp(36px, 10vw, 44px);
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--soft);
+      background: transparent;
+      svg { width: 18px; height: 18px; }
+      &:hover, &:focus-visible { color: var(--ink); background-color: var(--hover); }
+      &.active, &.has-note { color: var(--focus); }
+    }
+    .library-book__para-commentary-btn { order: 1; }
+    .library-book__para-close-btn { order: 2; }
+  }
+  &__commentary-link, &__connections-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 28px;
+    min-width: 28px;
+    padding: .16rem .28rem;
+    margin-inline: .18rem;
+    border: 0;
+    border-radius: .3rem;
+    color: var(--soft);
+    background: transparent;
+    vertical-align: middle;
+    font: .92rem/1.2 var(--font-family-body);
+    &:hover, &[aria-expanded=true] { color: var(--ink); background: var(--hover); }
+  }
+  &__commentary-link::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  &__commentary-popover {
+    &.is-open { display: block; }
+    background: var(--panel);
+    border-radius: .5rem;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font: 1.13rem/1.5 var(--font-family-body);
+    margin-block-start: .9rem;
+    padding: .65rem clamp(.9rem, 2vw, 1.52rem) 1.2rem;
+  }
+  &__commentary-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7rem;
+    padding-block-end: .55rem;
+    border-block-end: 1px solid var(--rule);
+    margin-block-end: 1rem;
+  }
+  &__commentary-popover-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .9rem; }
+  &__commentary-popover-title { font: 500 1.4rem/1.25 var(--type); }
+  &__commentary-popover-ref { color: var(--soft); font: .9rem/1.3 var(--meta); }
+  &__commentary-popover-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: .4rem;
+    &:hover { background: var(--hover); }
+  }
+  &__note {
+    :is(p, ol, ul, h3, h4) + :is(p, ol, ul, h3, h4) { margin-block-start: .85em; }
+    :is(ul, ol) { padding-inline-start: 1.25em; }
+    a { color: var(--focus); text-decoration: underline 1px; }
+  }
+  &__community-notes { margin-block-start: 1.6rem; }
+  &__community-notes-title { font: 500 1.15rem/1.3 var(--type); margin-block-end: .7rem; }
+  &__note-author { color: var(--soft); }
+
+  // Several numbered records can belong to a single published paragraph.
+  &:not(.library-book--interlinear, .library-book--show-reference) &__reading-paragraph {
+    position: relative;
+    padding-block: .56em;
+    --reading-gutter: var(--number-width);
+    padding-inline-start: var(--reading-gutter);
+    display: flow-root;
+    @media (min-width: 601px) {
+      &:has(> .library-book__paragraph:first-child .library-book__speaker) {
+        --reading-gutter: calc(var(--number-width) + var(--portrait-size) + 1.4rem);
+      }
+    }
+    .library-book__paragraph {
+      position: static;
+      display: inline;
+      padding: 0;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    :is(.library-book__para-content, .library-book__para-translation) { display: inline; }
+    .library-book__para-gutter { display: none; }
+    .library-book__paragraph:first-child .library-book__para-gutter {
+      // Leave enough room for the whole gutter even if a short quotation
+      // wraps to fewer lines than its speakers. The text measure is fixed.
+      float: inline-start;
+      margin-inline-start: calc(-1 * var(--reading-gutter));
+      inline-size: var(--reading-gutter);
+      display: flex;
+    }
+  }
+  @media (max-width: 600px) {
+    --number-width: 1.95rem;
+    --portrait-size: 1.4rem;
+    &__para-gutter { flex-direction: column; gap: .2rem; align-items: center; padding-inline-end: .4rem; }
+    &__para-num {
+      font-size: .78rem;
+      line-height: 1.3;
+      min-height: 1.5rem;
+      text-align: center;
+      padding: .38rem 0 0;
+      flex: none;
+      &--range { font-size: .73rem; }
+    }
+    &__text { line-height: 1.61; }
+  }
+}
+
+body:not(.woh-audio-available) .library-book__para-actions .library-book__para-listen-btn { display: none; }
+
+.library-search {
+  &__field {
+    min-width: 0;
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    border: 1px solid color-mix(in srgb, var(--soft) 70%, var(--paper));
+    border-radius: .43rem;
+    background-color: var(--panel);
+    padding-inline: .75rem .45rem;
+    &:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+    > svg { flex-shrink: 0; color: var(--soft); }
+    button { background: transparent; border: 0; padding: .45rem; }
+  }
+  &__input {
+    padding: 0;
+    height: 46px;
+    font-size: 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    width: 100%;
+    min-width: 0;
+    &::placeholder { color: var(--soft); opacity: 1; }
+    &:focus { outline: 0; }
+  }
+  &__status { color: var(--soft); font-size: .98rem; }
+  &__status:not(:empty) { padding-block-start: .45rem; }
+}
+.library-search-bar, .library-reader__toast {
+  position: fixed;
+  z-index: 60;
+  inset-inline: 0;
+  width: fit-content;
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding: .35rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  color: var(--ink);
+  background-color: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+}
+.library-search-bar {
+  inset-block-start: calc(var(--mast-height) + .65rem);
+  &:not([hidden]) { display: flex; align-items: center; gap: .4rem; }
+  button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: none;
+    border-radius: .4rem;
+    background: transparent;
+    &:hover { background: var(--hover); }
+  }
+  .library-search__count { font-family: var(--meta); margin-inline: .35rem; }
+}
+.library-reader__toast {
+  padding: .8rem 1.1rem;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+  &--visible { opacity: 1; }
+}
+::highlight(library-search) { background-color: #ffe6a1; color: #212529; }
+::highlight(library-search-current) { background-color: #bce3ff; color: #212529; }
+
+@media print {
+  .library-book {
+    padding: 0;
+    &__container { width: auto; display: block; }
+    &__toolbar, &__para-actions, &__head-actions, &__edit-footer, &__resume,
+    &__commentary-link, &__connections-link, &__related { display: none !important; }
+    // Preserve the credits of every printed witness. With scripting
+    // disabled the sidebar remains in the rail, ahead of the article.
+    &__rail { display: contents; }
+    &__sidebar { margin-block: 1.25rem; font-size: 10pt; }
+    &__sidebar-header > :not(.library-book__licensing, .library-book__provenance-section) {
+      display: none !important;
+    }
+    &__sidebar-header {
+      > * { padding-block: .7rem; }
+      :is(h2, h3) { font-size: 13pt; margin-block-end: .65rem; }
+      .library-book__provenance-item, .library-book__licensing-note,
+      .library-book__license-attribution { font-size: inherit; }
+    }
+    &__paragraph, &__licensing-item, &__provenance-item { break-inside: avoid; }
+  }
+  .library-search-bar, .library-reader__toast { display: none !important; }
+}
+
+// The study drawer is a native dialog. Its close button and active tab
+// remain within reach when a long note or a translation wraps.
+body:has(dialog.study-panel[open]) { overflow: hidden; }
+:is(dialog.study-panel, .study-note-dialog, .library-book, .highlight-picker) {
+  // Match both site and independently selected reading themes.
+  --color-error: color-mix(in srgb, var(--ink) 53%, #cb263b);
+}
+.highlight-picker {
+  inline-size: max-content;
+  padding: min(.5rem, 10px);
+  &__colors { gap: min(.375rem, 8px); }
+  &__sharing {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(100% + 6px);
+    display: grid;
+    justify-content: center;
+    .highlight-share { position: static; transform: none; }
+    .highlight-share__arrow { display: none; }
+  }
+  &--above &__sharing { inset-block: auto calc(100% + 6px); }
+  button {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    border: 1px solid var(--soft);
+    &:disabled { opacity: .5; cursor: default; }
+  }
+  &__sharing button { border-color: transparent; }
+  &__remove:hover { color: var(--color-error); background: var(--paper); }
+}
+dialog.study-panel {
+  inset: 0;
+  inset-inline-start: auto;
+  margin: 0;
+  max-width: 100vw;
+  width: min(27.5rem, 100vw);
+  height: 100dvh;
+  max-height: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: none;
+  border-inline-start: 1px solid var(--rule);
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  &:not([open]) { display: none; }
+  &::backdrop { background: rgb(15 19 23 / .34); }
+  button, summary { min-height: 40px; font: 500 1rem/1.25 var(--font-family-body); }
+  .study-panel__close { min-height: 44px; min-width: 44px; }
+  .study-panel__title { font: 500 1.55rem/1.24 var(--type); }
+  .study-panel__tab--active::after { background: var(--accent); height: 3px; }
+  .study-panel__item-actions { flex-wrap: wrap; }
+  .study-panel__item-ref, .study-panel__item-date { font: .84rem/1.38 var(--meta); }
+  .study-panel__item-preview, .study-panel__item-note, .study-panel__hint { font-size: 1rem; }
+  .study-panel__item-note { white-space: pre-wrap; }
+  .study-panel__item-goto, .study-panel__item-edit { color: var(--ink); }
+  .study-panel__item-remove {
+    margin-inline: auto 0;
+    color: var(--color-error);
+    &:hover {
+      color: var(--color-error);
+      background-color: var(--hover);
+      border-color: currentColor;
+    }
+  }
+  .study-panel__item-export-toggle { display: inline-flex; align-items: center; }
+  .study-panel__item-export-menu { right: auto; inset-inline-end: 0; }
+  .study-panel__secondary-link { font-size: .94rem; }
+  @media (max-height: 450px) {
+    .study-panel__content { flex: none; overflow: visible; }
+    .study-panel__header { position: sticky; top: 0; background-color: var(--paper); z-index: 2; }
+  }
+}
+.library-book {
+  #study-panel-toggle { position: relative; }
+  .study-panel__badge {
+    right: auto;
+    inset-inline-end: -.38rem;
+    inset-block-start: -.4rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .study-highlight { color: #212529; }
+  .study-tools__note-save { color: var(--paper); background-color: var(--ink); }
+  .study-tools__note-delete {
+    margin-inline: auto 0;
+    color: var(--color-error);
+    &:hover {
+      color: var(--color-error);
+      background-color: var(--hover);
+      border-color: currentColor;
+    }
+  }
+  .study-tools__note-actions {
+    flex-wrap: wrap;
+    button { min-height: 44px; font: 500 1rem/1.3 var(--font-family-body); }
+  }
+  @media (max-width: 38rem) {
+    .study-panel__toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+}
+
+@media (forced-colors: active) {
+  .library-book {
+    &__paragraph--reading, &__paragraph--selected, &__paragraph--found {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+    &__paragraph--bookmarked &__para-num::after,
+    &__paragraph--noted &__para-num::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    mark.study-highlight {
+      color: CanvasText;
+      text-decoration: underline double;
+      text-underline-offset: .15em;
+    }
+    ::highlight(library-search), ::highlight(library-search-current) {
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
+  // The swatches represent the actual annotation colors.
+  .highlight-picker button.highlight-picker__color {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    &:focus-visible { outline-color: Highlight; }
+  }
+}

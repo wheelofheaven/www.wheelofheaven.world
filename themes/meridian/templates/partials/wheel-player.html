@@ -1,0 +1,34 @@
+<div class="wheel__player" hidden data-run-play="{{ trans(key='audioPlay',lang=detected_lang) }}" data-run-pause="{{ trans(key='audioPause',lang=detected_lang) }}" data-explore-label="{{ instrument.explore }}">
+    <div class="wheel__figure">
+        <canvas aria-hidden="true" data-mask="{{ get_url(path='earth-land.bin', cachebust=true) | safe }}"></canvas>
+        <div class="wheel__ring" hidden>
+            {% if not embedded or wheel_mode == "ages" %}
+            {% for age in ages_data %}
+            {% if not loop.first %}
+            {% set slug = age.link | split(pat="/") | nth(n=2) %}
+            {% set sign = slug | replace(from="age-of-", to="") %}
+            {% set age_title = ages_strings[slug]?.name or age.name %}
+            <button type="button" title="{{ age_title }}"{% if embedded %} data-href="{{ get_url(path='timeline/' ~ slug, lang=detected_lang, trailing_slash=true) }}"{% endif %} aria-label="{{ age_title }}">{{ <zodiac.icon name={sign} size={22} /> }}</button>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            <a data-chapter></a>
+        </div>
+        <label class="wheel__lines" hidden>
+            <input type="checkbox" checked> {{ instrument.stars }}
+        </label>
+    </div>
+    <div class="wheel__controls{% if not embedded %} chronology__frame{% endif %}">
+        <button type="button" data-run data-play-state="play">{% include "partials/play-icons.html" %}<span data-run-label>{{ trans(key='audioPlay', lang=detected_lang) }}</span></button>
+        <label class="wheel__time">
+            <span class="wheel__scale"></span>
+            <span data-output aria-hidden="true"></span>
+            <input type="range" min="0" value="0">
+        </label>
+        <button type="button" data-reset aria-label="{{ instrument.reset }}" title="{{ instrument.reset }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>
+            </svg>
+        </button>
+    </div>
+</div>

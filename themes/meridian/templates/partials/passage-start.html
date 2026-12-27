@@ -1,0 +1,46 @@
+{# Limit lookup requests and localized links to routes that actually
+   exist. No connection files are requested for books without links. #}
+{% set _passage_editions = load_data(path="data/meridian-editions.json") %}
+<script type="application/json" id="passage-books">{"version":1
+{%- for key, langs in _routes -%}
+    {%- if key is starting_with(pat="library/") -%}
+        {%- set slug = key | trim_start(pat="library/") -%}
+        {%- if "/" not in slug -%}
+            {%- set connected = load_data(path="static/data/connections/" ~ slug ~ ".json", format="plain", required=false) -%}
+            {%- set meta = load_data(path="data/library/" ~ slug ~ "/_meta.json", required=false) -%}
+            ,"{{ slug }}":{"langs":{{ langs | json_encode | safe }}{% if connected %},"connections":true{% endif %}
+            {%- if meta and meta.code and meta.chapterFiles -%}
+                {%- set rights = meta?.licensing?.output?.spdx or meta?.version?.license?.spdx or meta?.versionLicense or "" -%}
+                {%- if rights %},"license":{{ rights | json_encode | safe }}
+                {%- elif _passage_editions?[slug]?.legacyPublicDomain %},"license":"Public Domain"{% endif -%}
+                ,"code":"{{ meta.code }}","title":{{ (meta.titles?[detected_lang] or meta.titles.en) | json_encode | safe }}
+                {%- if not meta.titles?[detected_lang] %},"titleLang":"en"{% endif -%}
+                {%- if meta.primaryLang == "fr" %},"chapterLang":"fr"{% endif -%}
+                ,"chapters":[{% for ch in meta.chapterFiles %}{{ ch.n }}{% if not loop.last %},{% endif %}{% endfor %}]
+            {%- endif -%}
+            }
+        {%- endif -%}
+    {%- endif -%}
+{%- endfor -%}
+}</script>
+{# A direct numeric address needs one chapter. Start it while CSS and JS
+   load, using only known slugs and chapter numbers. Names and exceptional
+   locators still go through the full resolver. Leave /ref/ network idle. #}
+<script>
+(() => {
+    const query = new URLSearchParams(location.search);
+    const value = location.pathname.split('/ref/')[1]?.replace(/\/$/, '').replace(/%3A/gi, ':') ||
+        query.get('r') || query.get('q') || '';
+    const match = /^([1-9]?[A-Z][A-Z0-9]*(?:-WOH)?)-(\d+):\d+$/i.exec(value);
+    if (!match || value.length > 160) return;
+    const code = match[1].toUpperCase();
+    const chapter = Number(match[2]);
+    const books = JSON.parse(document.getElementById('passage-books').textContent);
+    const entry = Object.entries(books).find(([,book]) => book.code === code && book.chapters.includes(chapter));
+    if (!entry) return;
+    const api = document.documentElement.dataset.wohApi.replace(/\/$/, '');
+    const url = api + '/v1/passages/' + entry[0] + '/' + chapter + '.json';
+    const response = fetch(url, {credentials:'omit', priority:'high'}).catch(() => null);
+    window.wohOpeningPassage = {url, response};
+})();
+</script>

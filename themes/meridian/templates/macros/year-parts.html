@@ -1,0 +1,27 @@
+{# Building blocks for macros/years.html. #}
+
+{# One number, without its era. #}
+{% component year_parts.number(year, lang="en") %}
+{%- set y = year | replace(from="−", to="-") | int -%}
+{%- if y >= 0 -%}{{ y }}
+{%- elif lang == "de" or lang == "es" -%}{{ y | abs | num_format | replace(from=",", to=".") }}
+{%- elif lang == "fr" or lang == "ru" -%}{{ y | abs | num_format | replace(from=",", to=" ") }}
+{%- else -%}{{ y | abs | num_format }}
+{%- endif -%}
+{% endcomponent year_parts.number %}
+
+{# A number (or a range of numbers) with its era. `before`: before the
+   common era. #}
+{% component year_parts.era(text, before, lang="en") %}
+{%- if lang == "ja" -%}{% if before %}紀元前{% else %}西暦{% endif %}{{ text }}年
+{%- elif lang == "zh" -%}{% if before %}公元前{% else %}公元{% endif %} {{ text }} 年
+{%- elif lang == "zh-Hant" -%}{% if before %}西元前{% else %}西元{% endif %} {{ text }} 年
+{%- elif lang == "ko" -%}{% if before %}기원전{% else %}서기{% endif %} {{ text }}년
+{%- elif lang == "de" -%}{{ text }} {% if before %}v. Chr.{% else %}n. Chr.{% endif %}
+{%- elif lang == "fr" -%}{{ text }} {% if before %}av. J.-C.{% else %}apr. J.-C.{% endif %}
+{%- elif lang == "es" -%}{{ text }} {% if before %}a. C.{% else %}d. C.{% endif %}
+{%- elif lang == "ru" -%}{{ text }} {% if before %}до н. э.{% else %}н. э.{% endif %}
+{%- elif lang == "he" -%}{{ text }} {% if before %}לפנה״ס{% else %}לספירה{% endif %}
+{%- else -%}{{ text }} {% if before %}BCE{% else %}CE{% endif %}
+{%- endif -%}
+{% endcomponent year_parts.era %}

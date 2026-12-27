@@ -1,0 +1,41 @@
+{% set links = page.extra.canon_links or page.extra.see_also or [] %}
+{% if links %}
+{% set other_label = "sectionSeeAlso" %}
+{% if kind == "dispatch" %}{% set other_label = "dispatchCanonTouched" %}{% endif %}
+<section class="reading__links {% if kind == 'dispatch' %}dispatch__canon{% else %}{{ kind }}__see-also{% endif %}" aria-labelledby="see-also-heading">
+    <h2 class="reading__section" id="see-also-heading">{{ trans(key=other_label, lang=detected_lang) }}</h2>
+    {% if kind != "dispatch" %}
+    {{ <relatedness_graph.neighborhood title={page.title} see_also={links} lang={detected_lang} page_path={page.path} /> }}
+    {% endif %}
+    <ul class="{{ kind }}__link-list">
+        {% for item in links %}
+        <li class="{{ kind }}__link-item">
+            {% if item.url %}
+            <a href="{{ item.url | escape_xml | safe }}">{{ item.title }}</a>
+            {% else %}
+            <a href="{{ <i18n_url.content path={item.path} lang={detected_lang} /> | safe }}">{{ item.title }}</a>
+            {% endif %}
+            {% if item.description %}<span>{{ item.description | markdown(inline=true) | safe }}</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if page.extra.external_links %}
+<section class="reading__links {{ kind }}__external-links" aria-labelledby="external-links-heading">
+    <h2 class="reading__section" id="external-links-heading">{{ trans(key="sectionExternalLinks", lang=detected_lang) }}</h2>
+    <ul class="{{ kind }}__link-list">
+        {% for link in page.extra.external_links %}
+        <li class="{{ kind }}__link-item">
+            <a href="{{ link.url | escape_xml | safe }}" target="_blank" rel="noopener noreferrer">{{ link.title }}
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path>
+                </svg>
+            </a>
+            {% if link.description %}<span>{{ link.description | markdown(inline=true) | safe }}</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}

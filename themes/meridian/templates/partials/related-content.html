@@ -1,0 +1,45 @@
+<!-- Related Content Suggestions -->
+{# The cards come from data/related/<lang>.json, precomputed by
+   scripts/build_related.py (`mise run related`), keyed by page path.
+   This partial used to call get_section() and scan every sibling twice for
+   every page; Zola serialises the whole section, every page with its rendered
+   HTML, on each call, which made this partial half of the build's CPU time.
+   The selection rule is unchanged: same category first, then section order. #}
+{% if page and page?.path %}
+{% set rc_key = page?.path | trim_start(pat="/") | trim_end(pat="/") %}
+{% set rc_all = load_data(path="data/related/" ~ detected_lang ~ ".json", required=false) %}
+{% set related_pages = [] %}
+{% if rc_all and rc_all.pages and rc_key in rc_all.pages %}
+    {% set related_pages = rc_all.pages?[rc_key] %}
+{% endif %}
+
+{# Render the related content section if we have items #}
+{% if related_pages | length > 0 %}
+<aside class="related-content" role="complementary" aria-labelledby="related-content-title">
+    <h2 class="related-content__title" id="related-content-title">
+        {{ trans(key="readNext", lang=detected_lang) }}
+    </h2>
+    <div class="related-content__grid">
+        {% for related in related_pages %}
+        <a href="{{ get_url(path=related.path, trailing_slash=true) | escape_xml | safe }}" class="related-content__card">
+            {% if related.category %}
+            <span class="related-content__card-category">{{ related.category }}</span>
+            {% endif %}
+            <h3 class="related-content__card-title">{{ related.title }}</h3>
+            {% if related.description %}
+            <p class="related-content__card-desc">{{ related.description | escape | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`<em>$1</em>`) | safe }}</p>
+            {% endif %}
+            <span class="related-content__card-link">
+                {{ trans(key="readMore", lang=detected_lang) }}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+</aside>
+{% endif %}
+
+{% endif %}

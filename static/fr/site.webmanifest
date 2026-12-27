@@ -1,0 +1,109 @@
+{
+  "name": "Wheel of Heaven",
+  "short_name": "Wheel",
+  "description": "Une recherche indépendante sur la vie conçue, une civilisation mère semblable à l'humanité et nos futurs possibles, avec des sources et méthodes ouvertes.",
+  "version": "1.0.0",
+  "start_url": "/fr/",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "news",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot-wide-fr.jpg",
+      "sizes": "1280x920",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Wheel of Heaven · Et si les dieux de la Genèse formaient une civilisation ?"
+    },
+    {
+      "src": "/images/screenshot-narrow-fr.jpg",
+      "sizes": "412x900",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Wheel of Heaven · Et si les dieux de la Genèse formaient une civilisation ?"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bibliothèque",
+      "url": "/fr/library/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Publications",
+      "url": "/fr/articles/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Wiki",
+      "url": "/fr/wiki/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Commencer",
+      "url": "/fr/start/",
+      "icons": [
+        {
+          "src": "/brand/favicon-32x32.png",
+          "sizes": "32x32",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

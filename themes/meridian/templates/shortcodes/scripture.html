@@ -1,0 +1,189 @@
+{# Scripture quote component.
+
+   Pulls one verse, or a verse range, from a hosted book in /library/
+   and renders it in a styled block that mirrors the library reader's
+   interlinear view: the canonical translation above, the
+   original-language source beneath, plus a "Read in <Book>" deep link
+   to the verse anchor.
+
+   Inline form (no body):
+
+       {{ <scripture book="genesis-woh" chapter={1} verse={6} /> }}
+       {{ <scripture book="genesis-woh" chapter={1} verse={6} to_verse={8} /> }}
+
+   With per-verse translit override — pairs each Hebrew/source token
+   with its romanisation in a word-level interlinear row matching the
+   library reader's `__interlinear-word` pattern:
+
+       {{ <scripture book="genesis-woh" chapter={1} verse={6} translit="Vayomer Elohim yehi raqia ..." /> }}
+
+   With explicit Hebrew + English overrides — for books whose chapter
+   JSON isn't (yet) hosted in a WoH translation. Hebrew + translit
+   still produce the word-level interlinear; the cite link points to
+   the verse anchor in the book's library entry:
+
+       {{ <scripture book="jeremiah" chapter={1} verse={14} hebrew="וְהָיָה ..." translit="Ve-hayah ..." english="And it shall come to pass..." /> }}
+
+   Body form (paired) — overrides the displayed translation. When
+   `body` is set without an explicit `translit`, the auto-Hebrew is
+   skipped because the body is usually a partial clause and the
+   JSON's Hebrew is the full verse — pairing them would mislead.
+
+       {% <scripture book="genesis-woh" chapter={1} verse={6}> %}
+       And Elohim said: let there be a firmament in the midst of the waters.
+       {% </scripture> %}
+
+   Hidden behaviour:
+   - Book title + original-language code come from
+     `data/library/<book>/_meta.json`. Missing meta = fall back to the
+     slug as title and `und` as language (overridden to `he` when
+     `hebrew=` is supplied).
+   - If chapter JSON is missing, the component renders from the
+     explicit overrides alone — useful for non-hosted books. #}
+{% component scripture(book, chapter, verse, to_verse=none, translit="", hebrew="", english="") %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+{%- set lang = <page_lang /> -%}
+{%- set _book = book | trim -%}
+{%- set _labels = load_data(path="themes/meridian/data/meridian-library.json") -%}
+{%- set _languages = load_data(path="data/translations.json") -%}
+{%- set _target_lang = "en" -%}
+{%- set _edition_key = "library/" ~ _book -%}
+{%- if lang in (_languages.paths?[_edition_key] or []) %}{% set _target_lang = lang %}{% endif -%}
+{%- set _chapter = chapter -%}
+{%- set _verse = verse -%}
+{%- set _to_verse = to_verse or _verse -%}
+{%- set _body = (body or "") | trim -%}
+{%- set _translit = translit | trim -%}
+{%- set _hebrew_override = hebrew | trim -%}
+{%- set _english_override = english | trim -%}
+
+{%- set _meta = load_data(path="data/library/" ~ _book ~ "/_meta.json", required=false) -%}
+{%- set _book_title = _book -%}
+{%- set _original_lang = "und" -%}
+{%- if _meta -%}
+    {%- if _meta.titles?[lang] -%}{%- set _book_title = _meta.titles[lang] -%}
+    {%- elif _meta.titles?.en -%}{%- set _book_title = _meta.titles.en -%}
+    {%- elif _meta.title -%}{%- set _book_title = _meta.title -%}{%- endif -%}
+    {%- if _meta.originalLang -%}{%- set _original_lang = _meta.originalLang -%}{%- endif -%}
+{%- endif -%}
+
+{%- set _chapter_data = load_data(path="data/library/" ~ _book ~ "/chapter-" ~ _chapter ~ ".json", required=false) -%}
+
+{%- set _anchor = "#c" ~ _chapter ~ "p" ~ _verse -%}
+{%- set _book_url = get_url(path=_edition_key,lang=_target_lang,trailing_slash=true) -%}
+{%- set _verse_ref = _book_title ~ " " ~ _chapter ~ ":" ~ _verse -%}
+{%- if _to_verse != _verse -%}{%- set _verse_ref = _verse_ref ~ "-" ~ _to_verse -%}{%- endif -%}
+
+{# If the caller supplied an explicit `hebrew=` override but the book's
+   _meta.json didn't carry originalLang (typical for the ASV-only Bible
+   books we use as link targets), treat the source as Hebrew so RTL +
+   lang attributes are correct. #}
+{%- if _original_lang == "und" and _hebrew_override -%}
+    {%- set _original_lang = "he" -%}
+{%- endif -%}
+{%- set _is_rtl = _original_lang == "he" or _original_lang == "ar" -%}
+
+{%- set _have_json = _chapter_data and _chapter_data.paragraphs -%}
+
+<blockquote class="scripture" cite="{{ (_book_url ~ _anchor) | safe }}" data-book="{{ _book }}" data-chapter="{{ _chapter }}" data-verse="{{ _verse }}">
+    {%- if _have_json -%}
+        {%- for p in _chapter_data.paragraphs -%}
+            {%- if p.n >= _verse and p.n <= _to_verse -%}
+                {%- set _is_target = p.n == _verse and _to_verse == _verse -%}
+
+                {# Resolve translation: body > english_override > JSON i18n.en > JSON text.
+                   The local-scope rule in Tera means each `set` inside an if-branch
+                   doesn't leak to the outer scope unless the branch's set is the
+                   only assignment. So we re-evaluate inline at the use site. #}
+                {%- set _p_translation_initial = "" -%}
+                {%- if p.i18n and p.i18n?.en -%}{%- set _p_translation_initial = p.i18n?.en -%}
+                {%- elif p.text -%}{%- set _p_translation_initial = p.text -%}{%- endif -%}
+
+                {%- set _p_original_initial = "" -%}
+                {%- if p.i18n and p.i18n?.en and p.text -%}{%- set _p_original_initial = p.text -%}{%- endif -%}
+
+                <div class="scripture__verse">
+                    <span class="scripture__verse-num" aria-hidden="true">{{ p.n }}</span>
+                    <div class="scripture__verse-body">
+                        {%- if _is_target and _body -%}
+                            <p class="scripture__translation">{{ _body | markdown(inline=true) | safe }}</p>
+                        {%- elif _is_target and _english_override -%}
+                            <p class="scripture__translation">{{ _english_override | markdown(inline=true) | safe }}</p>
+                        {%- elif _p_translation_initial -%}
+                            <p class="scripture__translation">{{ _p_translation_initial | regex_replace(pattern=`\\*([^*\\s](?:[^*\n]*[^*\\s])?)\\*`, rep=`<em>${1}</em>`) | safe }}</p>
+                        {%- endif -%}
+
+                        {# Original-language + translit. Determine the effective
+                           original-language source for this verse: hebrew= override
+                           on the target verse, else the JSON Hebrew when paired
+                           with an i18n translation. #}
+                        {%- set _p_original = "" -%}
+                        {%- if _is_target and _hebrew_override -%}{%- set _p_original = _hebrew_override -%}
+                        {%- elif _p_original_initial -%}{%- set _p_original = _p_original_initial -%}{%- endif -%}
+                        {# Skip auto-Hebrew under body-form sub-clauses without
+                           translit. hebrew= override re-enables it. #}
+                        {%- if _is_target and _body and not _translit and not _hebrew_override -%}
+                            {%- set _p_original = "" -%}
+                        {%- endif -%}
+
+                        {%- if _p_original and _is_target and _translit -%}
+                            {%- set _orig_clean = _p_original | trim | replace(from="׃", to="") | replace(from="(פ)", to="") | replace(from="(ס)", to="") | replace(from="׀", to="") | trim -%}
+                            {%- set _orig_tokens = _orig_clean | split(pat=" ") -%}
+                            {%- set _translit_tokens = _translit | split(pat=" ") -%}
+                            {%- if _orig_tokens | length == _translit_tokens | length -%}
+                                <div class="scripture__interlinear"{% if _is_rtl %} dir="rtl"{% endif %} lang="{{ _original_lang }}">
+                                    {%- for tok in _orig_tokens -%}
+                                        <span class="scripture__interlinear-word">
+                                            <span class="scripture__interlinear-orig">{{ tok }}</span>
+                                            <span class="scripture__interlinear-translit" lang="{{ _original_lang }}-Latn" dir="ltr">{{ _translit_tokens[loop.index0] }}</span>
+                                        </span>
+                                    {%- endfor -%}
+                                </div>
+                            {%- else -%}
+                                <p class="scripture__original" lang="{{ _original_lang }}"{% if _is_rtl %} dir="rtl"{% endif %}>{{ _p_original }}</p>
+                                <p class="scripture__translit" lang="{{ _original_lang }}-Latn" dir="ltr">{{ _translit }}</p>
+                            {%- endif -%}
+                        {%- elif _p_original -%}
+                            <p class="scripture__original" lang="{{ _original_lang }}"{% if _is_rtl %} dir="rtl"{% endif %}>{{ _p_original }}</p>
+                        {%- endif -%}
+                    </div>
+                </div>
+            {%- endif -%}
+        {%- endfor -%}
+    {%- elif _hebrew_override or _english_override or _body -%}
+        {# No chapter JSON. Render a single virtual verse from overrides. #}
+        <div class="scripture__verse">
+            <span class="scripture__verse-num" aria-hidden="true">{{ _verse }}</span>
+            <div class="scripture__verse-body">
+                {%- if _body -%}
+                    <p class="scripture__translation">{{ _body | markdown(inline=true) | safe }}</p>
+                {%- elif _english_override -%}
+                    <p class="scripture__translation">{{ _english_override | markdown(inline=true) | safe }}</p>
+                {%- endif -%}
+                {%- if _hebrew_override and _translit -%}
+                    {%- set _orig_clean = _hebrew_override | trim | replace(from="׃", to="") | replace(from="(פ)", to="") | replace(from="(ס)", to="") | replace(from="׀", to="") | trim -%}
+                    {%- set _orig_tokens = _orig_clean | split(pat=" ") -%}
+                    {%- set _translit_tokens = _translit | split(pat=" ") -%}
+                    {%- if _orig_tokens | length == _translit_tokens | length -%}
+                        <div class="scripture__interlinear"{% if _is_rtl %} dir="rtl"{% endif %} lang="{{ _original_lang }}">
+                            {%- for tok in _orig_tokens -%}
+                                <span class="scripture__interlinear-word">
+                                    <span class="scripture__interlinear-orig">{{ tok }}</span>
+                                    <span class="scripture__interlinear-translit" lang="{{ _original_lang }}-Latn" dir="ltr">{{ _translit_tokens[loop.index0] }}</span>
+                                </span>
+                            {%- endfor -%}
+                        </div>
+                    {%- else -%}
+                        <p class="scripture__original" lang="{{ _original_lang }}"{% if _is_rtl %} dir="rtl"{% endif %}>{{ _hebrew_override }}</p>
+                        <p class="scripture__translit" lang="{{ _original_lang }}-Latn" dir="ltr">{{ _translit }}</p>
+                    {%- endif -%}
+                {%- elif _hebrew_override -%}
+                    <p class="scripture__original" lang="{{ _original_lang }}"{% if _is_rtl %} dir="rtl"{% endif %}>{{ _hebrew_override }}</p>
+                {%- endif -%}
+            </div>
+        </div>
+    {%- endif -%}
+    <cite class="scripture__citation"><a class="scripture__cite-link" href="{{ (_book_url ~ _anchor) | safe }}" hreflang="{{ _target_lang }}" title="{{ _labels[lang].readPassage | replace(from='{book}',to=_book_title) }}"><bdi>{{ _verse_ref }}</bdi>{% if _target_lang != lang %} <small lang="en" dir="ltr">EN</small>{% endif %}<span class="scripture__cite-arrow" aria-hidden="true"> →</span></a></cite>
+</blockquote>
+{% endfilter %}
+{% endcomponent scripture %}

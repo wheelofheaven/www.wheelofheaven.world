@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate data/related/<lang>.json — precomputed "Read next" cards for
-templates/partials/related-content.html in the bifrost theme.
+templates/partials/related-content.html in the Meridian theme.
 
 Why this is precomputed
 -----------------------
@@ -80,7 +80,7 @@ class Page:
 # --- frontmatter -----------------------------------------------------------
 
 def frontmatter(md: Path) -> dict:
-    text = md.read_text(encoding="utf-8", errors="replace")
+    text = md.read_text(encoding="utf-8-sig", errors="replace").lstrip()
     if not text.startswith("+++"):
         return {}
     end = text.find("+++", 3)

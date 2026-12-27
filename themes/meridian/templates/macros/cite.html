@@ -1,0 +1,52 @@
+{# Shared citation widget (Decision 15, H1.3). Renders the .cite <details>
+   block with APA / MLA / Chicago / BibTeX. Two callers:
+     - partials/cite-this.html  → page citation  (is_book=false, title-first, @misc)
+     - partials/cite-book.html  → book citation  (is_book=true, author-first, @book)
+   The copy-to-clipboard behaviour lives in static/js/cite-copy.js (core bundle),
+   so this component emits no inline script. #}
+{% component cite.heading(format, lang) %}
+{% set copy = trans(key='copyShort', lang=lang) %}
+{% set instruction = trans(key='copyCitationFormat', lang=lang) | replace(from='{format}', to=format) %}
+{% set copy_key = copy | lower %}
+{% set instruction_key = instruction | lower %}
+<div class="cite__format-head">
+    <span class="cite__format-label">{{ format }}</span>
+    <button type="button" class="cite__copy js-only" aria-label="{% if copy_key in instruction_key %}{{ instruction }}{% else %}{{ copy }} · {{ format }}{% endif %}">{{ copy }}</button>
+</div>
+<small role="status" class="visually-hidden"></small>
+{% endcomponent cite.heading %}
+
+{% component cite.widget(label, title, url, slug, year, site, author="", is_book=none, entry_type="misc", note="CC0-1.0 public domain", lang="en") %}
+{%- set lb = "{" -%}{%- set rb = "}" -%}
+{# Skip the period after a title that already ends in terminal punctuation. #}
+{%- set_global _dot = "." -%}
+{%- if title is ending_with(pat="?") or title is ending_with(pat="!") or title is ending_with(pat=".") -%}{%- set_global _dot = "" -%}{%- endif -%}
+{%- set labels = load_data(path="data/reader-labels.json", required=false) -%}
+<details class="cite" data-ai-cite="true" data-copied="{{ labels?[lang]?.Copied or 'Copied' }}" data-copy-failed="{{ trans(key='snackbarCopyFailed', lang=lang) }}">
+    <summary class="cite__summary">{{ label }}</summary>
+    <div class="cite__body">
+        <div class="cite__format">
+            {{ <cite.heading format="APA" lang /> }}
+            <pre class="cite__text">{% if is_book and author %}{{ author }}. ({{ year }}). {{ title }}{{ _dot }}{% else %}{{ title }}{{ _dot }} ({{ year }}).{% endif %} {{ site }}. {{ url | safe }}</pre>
+        </div>
+        <div class="cite__format">
+            {{ <cite.heading format="MLA" lang /> }}
+            <pre class="cite__text">{% if is_book and author %}{{ author }}. {{ title }}{{ _dot }} {{ year }}. {{ site }}, {{ url | safe }}.{% else %}"{{ title }}{{ _dot }}" {{ site }}, {{ year }}, {{ url | safe }}.{% endif %}</pre>
+        </div>
+        <div class="cite__format">
+            {{ <cite.heading format="Chicago" lang /> }}
+            <pre class="cite__text">{% if is_book and author %}{{ author }}. {{ title }}{{ _dot }} {{ year }}. {{ site }}. {{ url | safe }}.{% else %}"{{ title }}{{ _dot }}" {{ site }}, {{ year }}. {{ url | safe }}.{% endif %}</pre>
+        </div>
+        <div class="cite__format">
+            {{ <cite.heading format="BibTeX" lang /> }}
+            <pre class="cite__text">@{{ entry_type }}{{ lb }}woh-{{ slug }},
+{% if author %}  author       = {{ lb }}{% if not is_book %}{{ lb }}{% endif %}{{ author }}{% if not is_book %}{{ rb }}{% endif %}{{ rb }},
+{% endif %}  title        = {{ lb }}{{ title }}{{ rb }},
+  year         = {{ lb }}{{ year }}{{ rb }},
+  howpublished = {{ lb }}\url{{ lb }}{{ url }}{{ rb }}{{ rb }},
+  note         = {{ lb }}{{ note }}{{ rb }}
+{{ rb }}</pre>
+        </div>
+    </div>
+</details>
+{% endcomponent cite.widget %}

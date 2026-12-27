@@ -1,0 +1,116 @@
+// Light Theme Variables
+
+@use "sass:color";
+@use "../abstracts/colors" as colors;
+
+[data-theme="light"] {
+    // Core colors
+    --color-text: #{colors.$gray-900};
+    // Greys for secondary text on white. gray-500 measured 2.07:1 and
+    // gray-600 3.95:1 on the tinted surfaces, against a 4.5:1 minimum;
+    // these two steps towards gray-700 pass on white, gray-100 and (muted)
+    // gray-200 while keeping muted and subtle distinct.
+    --color-text-muted: #{color.mix(colors.$gray-700, colors.$gray-600, 30%)};
+    --color-text-subtle: #{color.mix(colors.$gray-700, colors.$gray-600, 10%)};
+    --color-background: #{colors.$white};
+    --color-background-secondary: #{colors.$gray-100};
+    --color-background-tertiary: #{colors.$gray-200};
+    // The accent is ink, as in the dark theme. On white the rainbow uses
+    // the 500 band: the pastel 300 band all but disappears as a 1-2px line.
+    --color-accent-primary: #{colors.$gray-900};
+    // Alias kept for the page styles that ask for a link colour.
+    --color-link: var(--color-accent-primary);
+    --accent-rainbow: linear-gradient(90deg, #{colors.$pink-500}, #{colors.$lavender-500}, #{colors.$mauve-500}, #{colors.$blue-500}, #{colors.$cyan-500}, #{colors.$mint-500}, #{colors.$green-500}, #{colors.$pink-500});
+    --accent-rainbow-wash: linear-gradient(90deg, #{rgba(colors.$pink-500, 0.26)}, #{rgba(colors.$lavender-500, 0.26)}, #{rgba(colors.$mauve-500, 0.26)}, #{rgba(colors.$blue-500, 0.26)}, #{rgba(colors.$cyan-500, 0.26)}, #{rgba(colors.$mint-500, 0.26)}, #{rgba(colors.$green-500, 0.26)}, #{rgba(colors.$pink-500, 0.26)});
+    --color-accent-secondary: #{colors.$blue-500};
+    --color-hairline: #{colors.$gray-300};
+    --color-hairline-subtle: #{colors.$gray-200};
+
+    // Interactive states
+    --color-hover: rgba(0, 0, 0, 0.1);
+    --color-active: rgba(0, 0, 0, 0.2);
+    --color-focus: #{colors.$gray-900};
+
+    // Notification colors
+    --color-success: #{colors.$green-500};
+    --color-error: #{colors.$soft-pink-600};
+    --color-warning: #{colors.$yellow-500};
+
+    // Component-specific colors
+    --color-landing-backdrop: #{colors.$white};
+
+    // Deliberately far more opaque than the dark theme's 0.1, and not a
+    // leftover: light-theme chrome draws *dark* glyphs, so anything dark
+    // passing under a transparent bar destroys them. Measured over the
+    // gallery's artwork, nav labels run 1.5:1 at 0.1 versus 7.6:1 here.
+    // Dark theme gets away with 0.1 because its glyphs are white and the
+    // content behind is dark — identical alpha cannot mean identical
+    // legibility when the text colours are inverted.
+    //
+    // The landing's hero sections are the one place light chrome sits on a
+    // deliberately dark scene, and they are handled separately: see the
+    // over-hero remap in pages/_home.scss, which lends the chrome the dark
+    // theme's tokens for exactly as long as a hero is behind it.
+    //
+    // (It used to render at ~0.88 effective, because the navbar and the
+    // translation notice each took a *second* fill on the element on top of
+    // the one their `::before` paints — see below. That second layer is
+    // gone, so this value is now what actually reaches the screen.)
+    --color-navbar-bg: rgba(255, 255, 255, 0.65);
+    --color-menu-bg: rgba(255, 255, 255, 0.96);
+    --color-badge-bg: #{colors.$gray-900};
+    --color-badge-text: #{colors.$white};
+    --color-footer-bg: #{colors.$gray-100};
+    --color-card-bg: #{colors.$white};
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-border-strong: rgba(0, 0, 0, 0.14);
+
+    // Input and form colors
+    --color-input-bg: rgba(255, 255, 255, 0.8);
+    --color-input-border: rgba(0, 0, 0, 0.1);
+    --color-placeholder: rgba(0, 0, 0, 0.6);
+
+    // Overlay and glass effects
+    --color-overlay: rgba(255, 255, 255, 0.5);
+    --color-glass-bg: rgba(255, 255, 255, 0.6);
+    --color-glass-border: rgba(0, 0, 0, 0.01);
+
+    // Scrollbar colors
+    --color-scrollbar-track: transparent;
+    --color-scrollbar-thumb: rgba(0, 0, 0, 0.15);
+    --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+}
+
+// Light theme specific wiki header gradient enhancement
+[data-theme="light"] .wiki__header {
+    // More visible gradient overlay for light theme
+    &::before {
+        opacity: 0.4 !important; // Much more transparent to show gradient
+        backdrop-filter: blur(4px) !important; // Less blur for more color
+        -webkit-backdrop-filter: blur(4px) !important;
+    }
+}
+
+[data-theme="light"] .card {
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+// The navbar and the translation-notice pill used to take a *second* fill
+// here, on the element itself, on top of the one their `::before` already
+// paints. `.navbar` is `position: fixed; z-index: 50`, so it opens a
+// stacking context and its `z-index: -1` pseudo-element composites above
+// the element's own background rather than replacing it — two 0.65 layers
+// resolving to ~0.88. Dark theme never had the second layer. Both now rely
+// on `::before` alone, in both themes.
+
+// See `_init.scss` for the rationale: keep navbar-style glass surfaces
+// legible when the user requests reduced transparency, since the
+// translucent default depends on backdrop-filter actually painting.
+@media (prefers-reduced-transparency: reduce) {
+    [data-theme="light"] {
+        --color-navbar-bg: #{colors.$gray-100};
+        --color-menu-bg: #{colors.$gray-100};
+    }
+}

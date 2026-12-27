@@ -1,0 +1,22 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ current_url | safe }}#breadcrumb",
+  "itemListElement": [
+    {% for _n in _bc_names %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": {{ _n | json_encode | safe }},
+      "item": {{ _bc_urls | nth(n=loop.index0) | json_encode | safe }}
+    },
+    {% endfor %}
+    {
+      "@type": "ListItem",
+      "position": {{ _bc_names | length + 1 }},
+      "name": {{ _bc_title | json_encode | safe }}
+    }
+  ]
+}
+</script>

@@ -1,0 +1,130 @@
+{# Article components — Articles (Explainers)
+
+   Render-helpers for the Articles section index. Parallel to
+   `macros/dispatch.html`: a `card()` for the chronological feed and a
+   `card_lead()` for the magazine-cover treatment at the top.
+
+   Usage:
+     {{ <article.card_lead page={entries | first} /> }}
+     {{ <article.card page /> }}
+
+   See .claude/rules/content-editing.md ("Articles (Explainers)"). #}
+
+{# Chip — small pill naming the article's type (Explainer, Comparison).
+   The section-type sibling of the Dispatch chip. It is a link: clicking it
+   opens the Articles hub filtered to that type (?type=…, handled by the
+   filter script in articles-section.html).
+
+   Usage:
+     {{ <article.chip type={page?.extra?.article_type | default(value="explainer")} lang={detected_lang} /> }} #}
+{% component article.chip(type="explainer", lang="en") %}
+{%- set _type = (type or "explainer") | lower -%}
+{%- if _type == "comparison" -%}
+    {%- set _label = trans(key="articleChipComparison", lang=lang) -%}
+{%- else -%}
+    {%- set _type = "explainer" -%}
+    {%- set _label = trans(key="articleChipLabel", lang=lang) -%}
+{%- endif -%}
+<a class="article-chip article-chip--{{ _type }}"
+   href="{{ get_url(path='articles/', lang=lang, trailing_slash=true) }}?type={{ _type }}"
+   title="{{ _label }}">
+    <svg class="article-chip__icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+    </svg>
+    <span class="article-chip__label">{{ _label }}</span>
+</a>
+{% endcomponent article.chip %}
+
+{# Compact claim-type pill — a tiny color-tinted chip for the card meta
+   row. Use the full `claim-badge.html` component on the article page itself;
+   this one trades the affordances for density. #}
+{% component article.claim_pill(claim_type="", lang="en") %}
+{% if claim_type %}
+{% if claim_type == "direct" %}{% set label = trans(key="claimTypeDirect", lang=lang) %}
+{% elif claim_type == "framework" %}{% set label = trans(key="claimTypeFramework", lang=lang) %}
+{% elif claim_type == "inferred" %}{% set label = trans(key="claimTypeInferred", lang=lang) %}
+{% elif claim_type == "speculative" %}{% set label = trans(key="claimTypeSpeculative", lang=lang) %}
+{% else %}{% set label = claim_type | title %}
+{% endif %}
+<span class="article-card__claim article-card__claim--{{ claim_type }}"
+      title="{{ label }}">{{ label }}</span>
+{% endif %}
+{% endcomponent article.claim_pill %}
+
+{# Card — feed-view entry for an article. #}
+{% component article.card(page, lang="en") %}
+<article class="article-card"
+         data-title="{{ page.title | lower }}"
+         data-category="{{ (page.extra.category or '') | lower }}"
+         data-type="{{ (page.extra.article_type or 'explainer') | lower }}"
+         data-claim-type="{{ page.extra.claim_type or '' }}"
+         data-date="{{ page.date or '' }}">
+    <div class="article-card__meta">
+        {% if page.extra.category %}
+        <span class="article-card__category">{{ <category.name cat={page.extra.category} lang /> }}</span>
+        {% endif %}
+        {% if page.date %}
+        <time class="article-card__date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.date} lang /> }}
+        </time>
+        {% endif %}
+        {% if page.reading_time %}
+        <span class="article-card__reading-time">{{ page.reading_time }} {{ trans(key="readingTimeUnit", lang=lang) }}</span>
+        {% endif %}
+    </div>
+    <h2 class="article-card__title">
+        <a href="{{ page.permalink | escape_xml | safe }}" class="article-card__link">{{ page.title }}</a>
+    </h2>
+    {% if page.extra.card_summary or page.description or page.extra.summary %}
+    {# Hoisted set: inline `default()` in output position double-escapes its fallback
+       (Tera bug); markdown(inline=true) renders the summary's *emphasis* properly. #}
+    {% set card_summary = (page.extra.card_summary or page.description) or page.extra.summary %}
+    <p class="article-card__summary">
+        {{ card_summary | markdown(inline=true) | safe }}
+    </p>
+    {% endif %}
+</article>
+{% endcomponent article.card %}
+
+{# Lead card — magazine-cover treatment for the featured/most-recent
+   article at the top of the section index. Same data, heavier visual
+   weight: "Featured Explainer" kicker, larger headline, longer lede.
+   The `--lead` modifier on the card root drives the size differences.
+
+   Meta row is intentionally lean here — kicker + category + date.
+   Claim type and reading time are still on the per-article page; the
+   lead exists to hook the reader, not to expose every facet. #}
+{% component article.card_lead(page, lang="en") %}
+<article class="article-card article-card--lead"
+         data-title="{{ page.title | lower }}"
+         data-category="{{ (page.extra.category or '') | lower }}"
+         data-type="{{ (page.extra.article_type or 'explainer') | lower }}"
+         data-claim-type="{{ page.extra.claim_type or '' }}"
+         data-date="{{ page.date or '' }}">
+    <div class="article-card__meta">
+        <span class="article-card__lead-kicker">{{ trans(key="articleFeaturedKicker", lang=lang) }}</span>
+        {% if page.extra.category %}
+        <span class="article-card__category">{{ <category.name cat={page.extra.category} lang /> }}</span>
+        {% endif %}
+        {% if page.date %}
+        <time class="article-card__date" datetime="{{ page.date | date(format='%Y-%m-%d') }}">
+            {{ <dates.day value={page.date} lang /> }}
+        </time>
+        {% endif %}
+    </div>
+    <h2 class="article-card__title">
+        <a href="{{ page.permalink | escape_xml | safe }}" class="article-card__link">{{ page.title }}</a>
+    </h2>
+    {% if page.extra.card_summary or page.description or page.extra.summary %}
+    {# Hoisted set: inline `default()` in output position double-escapes its fallback
+       (Tera bug); markdown(inline=true) renders the summary's *emphasis* properly. #}
+    {% set card_summary = (page.extra.card_summary or page.description) or page.extra.summary %}
+    <p class="article-card__summary">
+        {{ card_summary | markdown(inline=true) | safe }}
+    </p>
+    {% endif %}
+</article>
+{% endcomponent article.card_lead %}

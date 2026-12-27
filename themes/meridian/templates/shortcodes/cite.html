@@ -1,0 +1,41 @@
+{#- Inline citation marker. Whitespace-controlled throughout: the component
+    sits directly after punctuation in prose, so any emitted newline would
+    render as a visible gap before (or inside) the marker.
+
+    The number shown is the place of the entry in the page's reference list,
+    looked up here: `text="[3]"` in the prose says what the number was when
+    the sentence was written, and lists have been reordered since. A page
+    without such an entry links to the source's own page, if there is one.
+
+    `title` (who says it, where) becomes the preview: static/js/note-peek.js. -#}
+{% component cite(id="", text="", title="", @page = {}) -%}
+{%- set lang = <page_lang /> -%}
+{%- set ref_id = id -%}
+{%- set ref_text = text -%}
+{%- set ref_title = title -%}
+{%- if ref_id -%}
+{%- set found = 0 -%}
+{%- set anchor = "" -%}
+{%- for ref in page?.extra?.references or [] -%}
+{%- if found == 0 -%}
+{%- if ref.id and ref.id == ref_id or loop.index ~ "" == ref_id ~ "" -%}
+{%- set_global found = loop.index -%}
+{#- The lists name an entry by its id, on the wiki; elsewhere they count. -#}
+{%- if ref.id and page?.path is containing(pat="/wiki/") -%}{%- set_global anchor = ref.id -%}{%- else -%}{%- set_global anchor = loop.index -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if found > 0 -%}
+<sup class="wiki-cite" id="citeref-{{ anchor }}"><a href="#ref-{{ anchor }}" class="wiki-cite__link" title="{{ ref_title | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}">[{{ found }}]</a></sup>
+{%- else -%}
+{%- set by_id = load_data(path="data/sources/by-id.json", required=false) -%}
+{%- if by_id and by_id.sources and ref_id in by_id.sources -%}
+<sup class="wiki-cite" id="citeref-{{ ref_id }}"><a href="{% if lang != "en" %}/{{ lang }}{% endif %}/sources/{{ ref_id }}/" class="wiki-cite__link" title="{{ ref_title | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}">{{ ref_text or "[↗]" }}</a></sup>
+{%- else -%}
+<sup class="wiki-cite" id="citeref-{{ ref_id }}"><span class="wiki-cite__text" title="{{ ref_title | regex_replace(pattern=`\\*{1,2}([^*\\s]|[^*\\s][^*]*[^*\\s])\\*{1,2}`, rep=`$1`) }}">{{ ref_text or "[?]" }}</span></sup>
+{%- endif -%}
+{%- endif -%}
+{%- else -%}
+<sup class="wiki-cite"><span class="wiki-cite__text">{{ ref_text or "[?]" }}</span></sup>
+{%- endif -%}
+{%- endcomponent cite %}

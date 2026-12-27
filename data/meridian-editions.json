@@ -1,0 +1,6669 @@
+{
+  "the-book-which-tells-the-truth": {
+    "lines": 733,
+    "readings": {
+      "de": {
+        "de": 733
+      },
+      "en": {
+        "en": 733
+      },
+      "es": {
+        "es": 733
+      },
+      "fr": {
+        "fr": 733
+      },
+      "he": {
+        "he": 733
+      },
+      "ja": {
+        "ja": 733
+      },
+      "ko": {
+        "ko": 733
+      },
+      "ru": {
+        "ru": 733
+      },
+      "zh": {
+        "zh": 733
+      },
+      "zh-Hant": {
+        "zh-Hant": 733
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ]
+  },
+  "extraterrestrials-took-me-to-their-planet": {
+    "lines": 474,
+    "readings": {
+      "de": {
+        "de": 474
+      },
+      "en": {
+        "en": 474
+      },
+      "es": {
+        "es": 474
+      },
+      "fr": {
+        "fr": 474
+      },
+      "he": {
+        "he": 474
+      },
+      "ja": {
+        "ja": 474
+      },
+      "ko": {
+        "ko": 474
+      },
+      "ru": {
+        "ru": 474
+      },
+      "zh": {
+        "zh": 474
+      },
+      "zh-Hant": {
+        "zh-Hant": 474
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ]
+  },
+  "lets-welcome-the-extraterrestrials": {
+    "lines": 255,
+    "readings": {
+      "de": {
+        "fr": 255
+      },
+      "en": {
+        "en": 255
+      },
+      "es": {
+        "fr": 255
+      },
+      "fr": {
+        "fr": 255
+      },
+      "he": {
+        "fr": 255
+      },
+      "ja": {
+        "fr": 255
+      },
+      "ko": {
+        "fr": 255
+      },
+      "ru": {
+        "fr": 255
+      },
+      "zh": {
+        "fr": 255
+      },
+      "zh-Hant": {
+        "fr": 255
+      }
+    },
+    "texts": [
+      "en",
+      "fr"
+    ]
+  },
+  "genesis": {
+    "lines": 1533,
+    "readings": {
+      "de": {
+        "de": 1533
+      },
+      "en": {
+        "en": 1533
+      },
+      "es": {
+        "es": 1533
+      },
+      "fr": {
+        "fr": 1533
+      },
+      "he": {
+        "en": 1533
+      },
+      "ja": {
+        "ja": 1533
+      },
+      "ko": {
+        "ko": 1533
+      },
+      "ru": {
+        "ru": 1533
+      },
+      "zh": {
+        "zh": 1533
+      },
+      "zh-Hant": {
+        "zh-Hant": 1533
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "American Standard Version 1901",
+        "sourceUrl": "https://bible-api.com/",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Genèse",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/1_mose/",
+        "license": "Public Domain"
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://www.bible.com/ko/bible/88/GEN.1.KRV",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://raw.githubusercontent.com/seven1m/open-bibles/master/rus-synodal.zefania.xml",
+        "license": "Public Domain"
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/聖經_(和合本)/創世記",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/聖經_(和合本)/創世記",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "exodus": {
+    "lines": 1213,
+    "readings": {
+      "de": {
+        "de": 1213
+      },
+      "en": {
+        "en": 1213
+      },
+      "es": {
+        "es": 1213
+      },
+      "fr": {
+        "fr": 1208,
+        "en": 5
+      },
+      "he": {
+        "en": 1213
+      },
+      "ja": {
+        "ja": 1212,
+        "en": 1
+      },
+      "ko": {
+        "ko": 1213
+      },
+      "ru": {
+        "ru": 1208,
+        "en": 5
+      },
+      "zh": {
+        "zh": 1213
+      },
+      "zh-Hant": {
+        "zh-Hant": 1213
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/2_mose/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Exode",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/2/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%87%BA%E5%9F%83%E5%8F%8A%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%87%BA%E5%9F%83%E5%8F%8A%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "leviticus": {
+    "lines": 859,
+    "readings": {
+      "de": {
+        "de": 852,
+        "en": 7
+      },
+      "en": {
+        "en": 859
+      },
+      "es": {
+        "es": 859
+      },
+      "fr": {
+        "fr": 847,
+        "en": 12
+      },
+      "he": {
+        "en": 859
+      },
+      "ja": {
+        "ja": 859
+      },
+      "ko": {
+        "ko": 859
+      },
+      "ru": {
+        "ru": 852,
+        "en": 7
+      },
+      "zh": {
+        "zh": 859
+      },
+      "zh-Hant": {
+        "zh-Hant": 859
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/3_mose/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Lévitique",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/3/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%A9%E6%9C%AA%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%A9%E6%9C%AA%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "numbers": {
+    "lines": 1288,
+    "readings": {
+      "de": {
+        "de": 1288
+      },
+      "en": {
+        "en": 1288
+      },
+      "es": {
+        "es": 1286,
+        "en": 2
+      },
+      "fr": {
+        "fr": 1272,
+        "en": 16
+      },
+      "he": {
+        "en": 1288
+      },
+      "ja": {
+        "ja": 1286,
+        "en": 2
+      },
+      "ko": {
+        "ko": 1288
+      },
+      "ru": {
+        "ru": 1272,
+        "en": 16
+      },
+      "zh": {
+        "zh": 1288
+      },
+      "zh-Hant": {
+        "zh-Hant": 1288
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/4_mose/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Nombres",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/4/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%B0%91%E6%95%B8%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%B0%91%E6%95%B8%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "deuteronomy": {
+    "lines": 959,
+    "readings": {
+      "de": {
+        "de": 959
+      },
+      "en": {
+        "en": 959
+      },
+      "es": {
+        "es": 959
+      },
+      "fr": {
+        "fr": 956,
+        "en": 3
+      },
+      "he": {
+        "en": 959
+      },
+      "ja": {
+        "ja": 959
+      },
+      "ko": {
+        "ko": 959
+      },
+      "ru": {
+        "ru": 956,
+        "en": 3
+      },
+      "zh": {
+        "zh": 959
+      },
+      "zh-Hant": {
+        "zh-Hant": 959
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/5_mose/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Deutéronome",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/5/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%94%B3%E5%91%BD%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%94%B3%E5%91%BD%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "joshua": {
+    "lines": 658,
+    "readings": {
+      "de": {
+        "de": 658
+      },
+      "en": {
+        "en": 658
+      },
+      "es": {
+        "es": 658
+      },
+      "fr": {
+        "fr": 658
+      },
+      "he": {
+        "en": 658
+      },
+      "ja": {
+        "ja": 658
+      },
+      "ko": {
+        "ko": 658
+      },
+      "ru": {
+        "ru": 658
+      },
+      "zh": {
+        "zh": 658
+      },
+      "zh-Hant": {
+        "zh-Hant": 658
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/josua/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Josué",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/6/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E6%9B%B8%E4%BA%9E%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E6%9B%B8%E4%BA%9E%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "judges": {
+    "lines": 618,
+    "readings": {
+      "de": {
+        "de": 618
+      },
+      "en": {
+        "en": 618
+      },
+      "es": {
+        "es": 618
+      },
+      "fr": {
+        "fr": 618
+      },
+      "he": {
+        "en": 618
+      },
+      "ja": {
+        "ja": 618
+      },
+      "ko": {
+        "ko": 618
+      },
+      "ru": {
+        "ru": 618
+      },
+      "zh": {
+        "zh": 618
+      },
+      "zh-Hant": {
+        "zh-Hant": 618
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/richter/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Juges",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/7/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%A3%AB%E5%B8%AB%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%A3%AB%E5%B8%AB%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "ruth": {
+    "lines": 85,
+    "readings": {
+      "de": {
+        "de": 85
+      },
+      "en": {
+        "en": 85
+      },
+      "es": {
+        "es": 85
+      },
+      "fr": {
+        "fr": 85
+      },
+      "he": {
+        "en": 85
+      },
+      "ja": {
+        "ja": 85
+      },
+      "ko": {
+        "ko": 85
+      },
+      "ru": {
+        "ru": 85
+      },
+      "zh": {
+        "zh": 85
+      },
+      "zh-Hant": {
+        "zh-Hant": 85
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/rut/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Ruth",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/8/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%B7%AF%E5%BE%97%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%B7%AF%E5%BE%97%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "1-samuel": {
+    "lines": 810,
+    "readings": {
+      "de": {
+        "de": 809,
+        "en": 1
+      },
+      "en": {
+        "en": 810
+      },
+      "es": {
+        "es": 809,
+        "en": 1
+      },
+      "fr": {
+        "en": 810
+      },
+      "he": {
+        "en": 810
+      },
+      "ja": {
+        "ja": 810
+      },
+      "ko": {
+        "ko": 810
+      },
+      "ru": {
+        "ru": 809,
+        "en": 1
+      },
+      "zh": {
+        "zh": 810
+      },
+      "zh-Hant": {
+        "zh-Hant": 810
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/1_samuel/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/9/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%92%92%E6%AF%8D%E8%80%B3%E8%A8%98%E4%B8%8A",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%92%92%E6%AF%8D%E8%80%B3%E8%A8%98%E4%B8%8A",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "2-samuel": {
+    "lines": 695,
+    "readings": {
+      "de": {
+        "de": 695
+      },
+      "en": {
+        "en": 695
+      },
+      "es": {
+        "es": 694,
+        "en": 1
+      },
+      "fr": {
+        "en": 695
+      },
+      "he": {
+        "en": 695
+      },
+      "ja": {
+        "ja": 695
+      },
+      "ko": {
+        "ko": 695
+      },
+      "ru": {
+        "ru": 694,
+        "en": 1
+      },
+      "zh": {
+        "zh": 695
+      },
+      "zh-Hant": {
+        "zh-Hant": 695
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/2_samuel/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/10/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%92%92%E6%AF%8D%E8%80%B3%E8%A8%98%E4%B8%8B",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%92%92%E6%AF%8D%E8%80%B3%E8%A8%98%E4%B8%8B",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "1-kings": {
+    "lines": 816,
+    "readings": {
+      "de": {
+        "de": 816
+      },
+      "en": {
+        "en": 816
+      },
+      "es": {
+        "es": 816
+      },
+      "fr": {
+        "fr": 802,
+        "en": 14
+      },
+      "he": {
+        "en": 816
+      },
+      "ja": {
+        "ja": 816
+      },
+      "ko": {
+        "ko": 816
+      },
+      "ru": {
+        "ru": 802,
+        "en": 14
+      },
+      "zh": {
+        "zh": 816
+      },
+      "zh-Hant": {
+        "zh-Hant": 816
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/1_koenige/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/1_Rois",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/11/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%97%E7%8E%8B%E7%B4%80%E4%B8%8A",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%97%E7%8E%8B%E7%B4%80%E4%B8%8A",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "2-kings": {
+    "lines": 719,
+    "readings": {
+      "de": {
+        "de": 718,
+        "en": 1
+      },
+      "en": {
+        "en": 719
+      },
+      "es": {
+        "es": 719
+      },
+      "fr": {
+        "fr": 718,
+        "en": 1
+      },
+      "he": {
+        "en": 719
+      },
+      "ja": {
+        "ja": 719
+      },
+      "ko": {
+        "ko": 719
+      },
+      "ru": {
+        "ru": 718,
+        "en": 1
+      },
+      "zh": {
+        "zh": 719
+      },
+      "zh-Hant": {
+        "zh-Hant": 719
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/2_koenige/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/2_Rois",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/12/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%97%E7%8E%8B%E7%B4%80%E4%B8%8B",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%88%97%E7%8E%8B%E7%B4%80%E4%B8%8B",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "isaiah": {
+    "lines": 1292,
+    "readings": {
+      "de": {
+        "de": 1292
+      },
+      "en": {
+        "en": 1292
+      },
+      "es": {
+        "es": 1292
+      },
+      "fr": {
+        "fr": 1290,
+        "en": 2
+      },
+      "he": {
+        "en": 1292
+      },
+      "ja": {
+        "ja": 1290,
+        "en": 2
+      },
+      "ko": {
+        "ko": 1292
+      },
+      "ru": {
+        "ru": 1290,
+        "en": 2
+      },
+      "zh": {
+        "zh": 1292
+      },
+      "zh-Hant": {
+        "zh-Hant": 1292
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/jesaja/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Isaïe",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/23/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E8%B3%BD%E4%BA%9E%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E8%B3%BD%E4%BA%9E%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "jeremiah": {
+    "lines": 1364,
+    "readings": {
+      "de": {
+        "de": 1364
+      },
+      "en": {
+        "en": 1364
+      },
+      "es": {
+        "es": 1364
+      },
+      "fr": {
+        "fr": 1363,
+        "en": 1
+      },
+      "he": {
+        "en": 1364
+      },
+      "ja": {
+        "ja": 1364
+      },
+      "ko": {
+        "ko": 1364
+      },
+      "ru": {
+        "ru": 1363,
+        "en": 1
+      },
+      "zh": {
+        "zh": 1364
+      },
+      "zh-Hant": {
+        "zh-Hant": 1364
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/jeremia/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Jérémie",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/24/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%80%B6%E5%88%A9%E7%B1%B3%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%80%B6%E5%88%A9%E7%B1%B3%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "ezekiel": {
+    "lines": 1273,
+    "readings": {
+      "de": {
+        "de": 1268,
+        "en": 5
+      },
+      "en": {
+        "en": 1273
+      },
+      "es": {
+        "es": 1273
+      },
+      "fr": {
+        "fr": 1268,
+        "en": 5
+      },
+      "he": {
+        "en": 1273
+      },
+      "ja": {
+        "ja": 1273
+      },
+      "ko": {
+        "ko": 1273
+      },
+      "ru": {
+        "ru": 1268,
+        "en": 5
+      },
+      "zh": {
+        "zh": 1273
+      },
+      "zh-Hant": {
+        "zh-Hant": 1273
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/hesekiel/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Ézéchiel",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/26/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E8%A5%BF%E7%B5%90%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E8%A5%BF%E7%B5%90%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "psalms": {
+    "lines": 2461,
+    "readings": {
+      "de": {
+        "de": 2460,
+        "en": 1
+      },
+      "en": {
+        "en": 2461
+      },
+      "es": {
+        "es": 2461
+      },
+      "fr": {
+        "fr": 2449,
+        "en": 12
+      },
+      "he": {
+        "en": 2461
+      },
+      "ja": {
+        "ja": 2442,
+        "en": 19
+      },
+      "ko": {
+        "ko": 2461
+      },
+      "ru": {
+        "ru": 2461
+      },
+      "zh": {
+        "zh": 2461
+      },
+      "zh-Hant": {
+        "zh-Hant": 2461
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/psalm/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Psaumes_1; https://fr.wikisource.org/wiki/Bible_Crampon_1923/Psaumes_2; https://fr.wikisource.org/wiki/Bible_Crampon_1923/Psaumes_3; https://fr.wikisource.org/wiki/Bible_Crampon_1923/Psaumes_4; https://fr.wikisource.org/wiki/Bible_Crampon_1923/Psaumes_5",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/19/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%A9%A9%E7%AF%87",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%A9%A9%E7%AF%87",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "proverbs": {
+    "lines": 915,
+    "readings": {
+      "de": {
+        "de": 915
+      },
+      "en": {
+        "en": 915
+      },
+      "es": {
+        "es": 915
+      },
+      "fr": {
+        "fr": 915
+      },
+      "he": {
+        "en": 915
+      },
+      "ja": {
+        "ja": 913,
+        "en": 2
+      },
+      "ko": {
+        "ko": 915
+      },
+      "ru": {
+        "ru": 915
+      },
+      "zh": {
+        "zh": 915
+      },
+      "zh-Hant": {
+        "zh-Hant": 915
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/sprueche/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Proverbes",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/20/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%AE%B4%E8%A8%80",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%AE%B4%E8%A8%80",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "job": {
+    "lines": 1070,
+    "readings": {
+      "de": {
+        "de": 1061,
+        "en": 9
+      },
+      "en": {
+        "en": 1070
+      },
+      "es": {
+        "es": 1061,
+        "en": 9
+      },
+      "fr": {
+        "en": 1070
+      },
+      "he": {
+        "en": 1070
+      },
+      "ja": {
+        "ja": 1070
+      },
+      "ko": {
+        "ko": 1070
+      },
+      "ru": {
+        "ru": 1062,
+        "en": 8
+      },
+      "zh": {
+        "zh": 1070
+      },
+      "zh-Hant": {
+        "zh-Hant": 1070
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/hiob/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/18/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E4%BC%AF%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E4%BC%AF%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "song-of-solomon": {
+    "lines": 117,
+    "readings": {
+      "de": {
+        "de": 117
+      },
+      "en": {
+        "en": 117
+      },
+      "es": {
+        "es": 117
+      },
+      "fr": {
+        "fr": 116,
+        "en": 1
+      },
+      "he": {
+        "en": 117
+      },
+      "ja": {
+        "ja": 117
+      },
+      "ko": {
+        "ko": 117
+      },
+      "ru": {
+        "ru": 116,
+        "en": 1
+      },
+      "zh": {
+        "zh": 117
+      },
+      "zh-Hant": {
+        "zh-Hant": 117
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/hohelied/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Cantique",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/22/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%9B%85%E6%AD%8C",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%9B%85%E6%AD%8C",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "ecclesiastes": {
+    "lines": 222,
+    "readings": {
+      "de": {
+        "de": 221,
+        "en": 1
+      },
+      "en": {
+        "en": 222
+      },
+      "es": {
+        "es": 222
+      },
+      "fr": {
+        "fr": 221,
+        "en": 1
+      },
+      "he": {
+        "en": 222
+      },
+      "ja": {
+        "ja": 222
+      },
+      "ko": {
+        "ko": 222
+      },
+      "ru": {
+        "ru": 221,
+        "en": 1
+      },
+      "zh": {
+        "zh": 222
+      },
+      "zh-Hant": {
+        "zh-Hant": 222
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/prediger/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Ecclésiaste",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/21/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%82%B3%E9%81%93%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%82%B3%E9%81%93%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "lamentations": {
+    "lines": 154,
+    "readings": {
+      "de": {
+        "de": 154
+      },
+      "en": {
+        "en": 154
+      },
+      "es": {
+        "es": 154
+      },
+      "fr": {
+        "fr": 154
+      },
+      "he": {
+        "en": 154
+      },
+      "ja": {
+        "ja": 154
+      },
+      "ko": {
+        "ko": 154
+      },
+      "ru": {
+        "ru": 154
+      },
+      "zh": {
+        "zh": 154
+      },
+      "zh-Hant": {
+        "zh-Hant": 154
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/klagelieder/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Lamentations",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/25/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%80%B6%E5%88%A9%E7%B1%B3%E5%93%80%E6%AD%8C",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%80%B6%E5%88%A9%E7%B1%B3%E5%93%80%E6%AD%8C",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "esther": {
+    "lines": 167,
+    "readings": {
+      "de": {
+        "de": 167
+      },
+      "en": {
+        "en": 167
+      },
+      "es": {
+        "es": 167
+      },
+      "fr": {
+        "fr": 167
+      },
+      "he": {
+        "en": 167
+      },
+      "ja": {
+        "ja": 167
+      },
+      "ko": {
+        "ko": 167
+      },
+      "ru": {
+        "ru": 167
+      },
+      "zh": {
+        "zh": 167
+      },
+      "zh-Hant": {
+        "zh-Hant": 167
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/ester/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Esther",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/17/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E6%96%AF%E5%B8%96%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E6%96%AF%E5%B8%96%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "daniel": {
+    "lines": 357,
+    "readings": {
+      "de": {
+        "de": 356,
+        "en": 1
+      },
+      "en": {
+        "en": 357
+      },
+      "es": {
+        "es": 357
+      },
+      "fr": {
+        "fr": 353,
+        "en": 4
+      },
+      "he": {
+        "en": 357
+      },
+      "ja": {
+        "ja": 357
+      },
+      "ko": {
+        "ko": 357
+      },
+      "ru": {
+        "ru": 353,
+        "en": 4
+      },
+      "zh": {
+        "zh": 357
+      },
+      "zh-Hant": {
+        "zh-Hant": 357
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/daniel/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Daniel",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/27/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BD%86%E4%BB%A5%E7%90%86%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BD%86%E4%BB%A5%E7%90%86%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "ezra": {
+    "lines": 280,
+    "readings": {
+      "de": {
+        "de": 280
+      },
+      "en": {
+        "en": 280
+      },
+      "es": {
+        "es": 280
+      },
+      "fr": {
+        "fr": 280
+      },
+      "he": {
+        "en": 280
+      },
+      "ja": {
+        "ja": 280
+      },
+      "ko": {
+        "ko": 280
+      },
+      "ru": {
+        "ru": 280
+      },
+      "zh": {
+        "zh": 280
+      },
+      "zh-Hant": {
+        "zh-Hant": 280
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/esra/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Esdras",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/15/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E6%96%AF%E6%8B%89%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BB%A5%E6%96%AF%E6%8B%89%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "nehemiah": {
+    "lines": 406,
+    "readings": {
+      "de": {
+        "de": 406
+      },
+      "en": {
+        "en": 406
+      },
+      "es": {
+        "es": 406
+      },
+      "fr": {
+        "fr": 399,
+        "en": 7
+      },
+      "he": {
+        "en": 406
+      },
+      "ja": {
+        "ja": 406
+      },
+      "ko": {
+        "ko": 406
+      },
+      "ru": {
+        "ru": 399,
+        "en": 7
+      },
+      "zh": {
+        "zh": 406
+      },
+      "zh-Hant": {
+        "zh-Hant": 406
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/nehemia/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Néhémie",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/16/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%B0%BC%E5%B8%8C%E7%B1%B3%E8%A8%98",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%B0%BC%E5%B8%8C%E7%B1%B3%E8%A8%98",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "1-chronicles": {
+    "lines": 942,
+    "readings": {
+      "de": {
+        "de": 942
+      },
+      "en": {
+        "en": 942
+      },
+      "es": {
+        "es": 942
+      },
+      "fr": {
+        "fr": 927,
+        "en": 15
+      },
+      "he": {
+        "en": 942
+      },
+      "ja": {
+        "ja": 940,
+        "en": 2
+      },
+      "ko": {
+        "ko": 942
+      },
+      "ru": {
+        "ru": 927,
+        "en": 15
+      },
+      "zh": {
+        "zh": 941,
+        "en": 1
+      },
+      "zh-Hant": {
+        "zh-Hant": 941,
+        "en": 1
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/1_chronik/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/1_Chroniques",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/13/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%AD%B7%E4%BB%A3%E5%BF%97%E4%B8%8A",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%AD%B7%E4%BB%A3%E5%BF%97%E4%B8%8A",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "2-chronicles": {
+    "lines": 822,
+    "readings": {
+      "de": {
+        "de": 822
+      },
+      "en": {
+        "en": 822
+      },
+      "es": {
+        "es": 821,
+        "en": 1
+      },
+      "fr": {
+        "fr": 820,
+        "en": 2
+      },
+      "he": {
+        "en": 822
+      },
+      "ja": {
+        "ja": 822
+      },
+      "ko": {
+        "ko": 822
+      },
+      "ru": {
+        "ru": 820,
+        "en": 2
+      },
+      "zh": {
+        "zh": 822
+      },
+      "zh-Hant": {
+        "zh-Hant": 822
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/2_chronik/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/2_Chroniques",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/14/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%AD%B7%E4%BB%A3%E5%BF%97%E4%B8%8B",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E6%AD%B7%E4%BB%A3%E5%BF%97%E4%B8%8B",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "hosea": {
+    "lines": 197,
+    "readings": {
+      "de": {
+        "de": 196,
+        "en": 1
+      },
+      "en": {
+        "en": 197
+      },
+      "es": {
+        "es": 196,
+        "en": 1
+      },
+      "fr": {
+        "fr": 193,
+        "en": 4
+      },
+      "he": {
+        "en": 197
+      },
+      "ja": {
+        "ja": 197
+      },
+      "ko": {
+        "ko": 197
+      },
+      "ru": {
+        "ru": 193,
+        "en": 4
+      },
+      "zh": {
+        "zh": 197
+      },
+      "zh-Hant": {
+        "zh-Hant": 197
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/hosea/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Osée",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/28/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BD%95%E8%A5%BF%E9%98%BF%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BD%95%E8%A5%BF%E9%98%BF%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "joel": {
+    "lines": 73,
+    "readings": {
+      "de": {
+        "de": 73
+      },
+      "en": {
+        "en": 73
+      },
+      "es": {
+        "es": 73
+      },
+      "fr": {
+        "fr": 52,
+        "en": 21
+      },
+      "he": {
+        "en": 73
+      },
+      "ja": {
+        "ja": 73
+      },
+      "ko": {
+        "ko": 73
+      },
+      "ru": {
+        "ru": 52,
+        "en": 21
+      },
+      "zh": {
+        "zh": 73
+      },
+      "zh-Hant": {
+        "zh-Hant": 73
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/joel/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Joël",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/29/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E7%8F%A5%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E7%8F%A5%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "amos": {
+    "lines": 146,
+    "readings": {
+      "de": {
+        "de": 146
+      },
+      "en": {
+        "en": 146
+      },
+      "es": {
+        "es": 146
+      },
+      "fr": {
+        "fr": 146
+      },
+      "he": {
+        "en": 146
+      },
+      "ja": {
+        "ja": 146
+      },
+      "ko": {
+        "ko": 146
+      },
+      "ru": {
+        "ru": 146
+      },
+      "zh": {
+        "zh": 146
+      },
+      "zh-Hant": {
+        "zh-Hant": 146
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/amos/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Amos",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/30/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%98%BF%E6%91%A9%E5%8F%B8%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%98%BF%E6%91%A9%E5%8F%B8%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "obadiah": {
+    "lines": 21,
+    "readings": {
+      "de": {
+        "de": 21
+      },
+      "en": {
+        "en": 21
+      },
+      "es": {
+        "es": 21
+      },
+      "fr": {
+        "fr": 21
+      },
+      "he": {
+        "en": 21
+      },
+      "ja": {
+        "ja": 21
+      },
+      "ko": {
+        "ko": 21
+      },
+      "ru": {
+        "ru": 21
+      },
+      "zh": {
+        "zh": 21
+      },
+      "zh-Hant": {
+        "zh-Hant": 21
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/obadja/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Abdias",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/31/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BF%84%E5%B7%B4%E5%BA%95%E4%BA%9E%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E4%BF%84%E5%B7%B4%E5%BA%95%E4%BA%9E%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "jonah": {
+    "lines": 48,
+    "readings": {
+      "de": {
+        "de": 47,
+        "en": 1
+      },
+      "en": {
+        "en": 48
+      },
+      "es": {
+        "es": 47,
+        "en": 1
+      },
+      "fr": {
+        "fr": 47,
+        "en": 1
+      },
+      "he": {
+        "en": 48
+      },
+      "ja": {
+        "ja": 48
+      },
+      "ko": {
+        "ko": 48
+      },
+      "ru": {
+        "ru": 47,
+        "en": 1
+      },
+      "zh": {
+        "zh": 48
+      },
+      "zh-Hant": {
+        "zh-Hant": 48
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/jona/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain"
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Jonas",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/32/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E6%8B%BF%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E7%B4%84%E6%8B%BF%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "micah": {
+    "lines": 105,
+    "readings": {
+      "de": {
+        "de": 104,
+        "en": 1
+      },
+      "en": {
+        "en": 105
+      },
+      "es": {
+        "es": 105
+      },
+      "fr": {
+        "fr": 104,
+        "en": 1
+      },
+      "he": {
+        "en": 105
+      },
+      "ja": {
+        "ja": 105
+      },
+      "ko": {
+        "ko": 105
+      },
+      "ru": {
+        "ru": 104,
+        "en": 1
+      },
+      "zh": {
+        "zh": 105
+      },
+      "zh-Hant": {
+        "zh-Hant": 105
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/micha/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Michée",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/33/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%BD%8C%E8%BF%A6%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%BD%8C%E8%BF%A6%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "nahum": {
+    "lines": 47,
+    "readings": {
+      "de": {
+        "de": 47
+      },
+      "en": {
+        "en": 47
+      },
+      "es": {
+        "es": 47
+      },
+      "fr": {
+        "fr": 46,
+        "en": 1
+      },
+      "he": {
+        "en": 47
+      },
+      "ja": {
+        "ja": 47
+      },
+      "ko": {
+        "ko": 47
+      },
+      "ru": {
+        "ru": 46,
+        "en": 1
+      },
+      "zh": {
+        "zh": 47
+      },
+      "zh-Hant": {
+        "zh-Hant": 47
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/nahum/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Nahum",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/34/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%82%A3%E9%B4%BB%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E9%82%A3%E9%B4%BB%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "habakkuk": {
+    "lines": 56,
+    "readings": {
+      "de": {
+        "de": 56
+      },
+      "en": {
+        "en": 56
+      },
+      "es": {
+        "es": 56
+      },
+      "fr": {
+        "fr": 56
+      },
+      "he": {
+        "en": 56
+      },
+      "ja": {
+        "ja": 56
+      },
+      "ko": {
+        "ko": 56
+      },
+      "ru": {
+        "ru": 56
+      },
+      "zh": {
+        "zh": 56
+      },
+      "zh-Hant": {
+        "zh-Hant": 56
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/habakuk/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Habacuc",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/35/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%93%88%E5%B7%B4%E8%B0%B7%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E5%93%88%E5%B7%B4%E8%B0%B7%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "zephaniah": {
+    "lines": 53,
+    "readings": {
+      "de": {
+        "de": 53
+      },
+      "en": {
+        "en": 53
+      },
+      "es": {
+        "es": 53
+      },
+      "fr": {
+        "fr": 53
+      },
+      "ja": {
+        "ja": 53
+      },
+      "ko": {
+        "ko": 53
+      },
+      "ru": {
+        "ru": 53
+      },
+      "zh": {
+        "zh": 53
+      },
+      "zh-Hant": {
+        "zh-Hant": 53
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "credits": {
+      "en": {
+        "name": "ASV 1901",
+        "license": "Public Domain",
+        "year": 1901
+      },
+      "de": {
+        "name": "Elberfelder 1905",
+        "sourceUrl": "https://www.bibel-online.net/buch/elberfelder_1905/zephanja/",
+        "license": "Public Domain",
+        "year": 1905
+      },
+      "es": {
+        "name": "Reina-Valera 1909",
+        "sourceUrl": "https://ebible.org/spaRV1909/",
+        "license": "Public Domain",
+        "year": 1909
+      },
+      "fr": {
+        "name": "Crampon 1923",
+        "sourceUrl": "https://fr.wikisource.org/wiki/Bible_Crampon_1923/Sophonie",
+        "license": "Public Domain",
+        "year": 1923
+      },
+      "ja": {
+        "name": "口語訳 (Kougo-yaku) 1955",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/jpn-kougo.osis.xml",
+        "license": "Public Domain (moral rights apply — text must not be modified)",
+        "year": 1955
+      },
+      "ko": {
+        "name": "개역성경 1938 (Korean Revised Version)",
+        "sourceUrl": "https://bolls.life/get-chapter/KRV/36/",
+        "license": "Public Domain"
+      },
+      "ru": {
+        "name": "Synodal 1876",
+        "sourceUrl": "https://github.com/seven1m/open-bibles/blob/master/rus-synodal.zefania.xml",
+        "license": "Public Domain",
+        "year": 1876
+      },
+      "zh": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%A5%BF%E7%95%AA%E9%9B%85%E6%9B%B8",
+        "license": "Public Domain"
+      },
+      "zh-Hant": {
+        "name": "和合本 (Chinese Union Version) 1919",
+        "sourceUrl": "https://zh.wikisource.org/zh-hant/%E8%81%96%E7%B6%93%20%28%E5%92%8C%E5%90%88%E6%9C%AC%29/%E8%A5%BF%E7%95%AA%E9%9B%85%E6%9B%B8",
+        "license": "Public Domain"
+      }
+    },
+    "legacyPublicDomain": true
+  },
+  "book-of-enoch": {
+    "lines": 437,
+    "readings": {
+      "de": {
+        "en": 437
+      },
+      "en": {
+        "en": 437
+      },
+      "es": {
+        "en": 437
+      },
+      "fr": {
+        "en": 437
+      },
+      "he": {
+        "en": 437
+      },
+      "ja": {
+        "en": 437
+      },
+      "ko": {
+        "en": 437
+      },
+      "ru": {
+        "en": 437
+      },
+      "zh": {
+        "en": 437
+      },
+      "zh-Hant": {
+        "en": 437
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "matthew": {
+    "lines": 1071,
+    "readings": {
+      "de": {
+        "en": 1071
+      },
+      "en": {
+        "en": 1071
+      },
+      "es": {
+        "en": 1071
+      },
+      "fr": {
+        "en": 1071
+      },
+      "he": {
+        "en": 1071
+      },
+      "ja": {
+        "en": 1071
+      },
+      "ko": {
+        "en": 1071
+      },
+      "ru": {
+        "en": 1071
+      },
+      "zh": {
+        "en": 1071
+      },
+      "zh-Hant": {
+        "en": 1071
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "mark": {
+    "lines": 678,
+    "readings": {
+      "de": {
+        "en": 678
+      },
+      "en": {
+        "en": 678
+      },
+      "es": {
+        "en": 678
+      },
+      "fr": {
+        "en": 678
+      },
+      "he": {
+        "en": 678
+      },
+      "ja": {
+        "en": 678
+      },
+      "ko": {
+        "en": 678
+      },
+      "ru": {
+        "en": 678
+      },
+      "zh": {
+        "en": 678
+      },
+      "zh-Hant": {
+        "en": 678
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "luke": {
+    "lines": 1151,
+    "readings": {
+      "de": {
+        "en": 1151
+      },
+      "en": {
+        "en": 1151
+      },
+      "es": {
+        "en": 1151
+      },
+      "fr": {
+        "en": 1151
+      },
+      "he": {
+        "en": 1151
+      },
+      "ja": {
+        "en": 1151
+      },
+      "ko": {
+        "en": 1151
+      },
+      "ru": {
+        "en": 1151
+      },
+      "zh": {
+        "en": 1151
+      },
+      "zh-Hant": {
+        "en": 1151
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "john": {
+    "lines": 879,
+    "readings": {
+      "de": {
+        "en": 879
+      },
+      "en": {
+        "en": 879
+      },
+      "es": {
+        "en": 879
+      },
+      "fr": {
+        "en": 879
+      },
+      "he": {
+        "en": 879
+      },
+      "ja": {
+        "en": 879
+      },
+      "ko": {
+        "en": 879
+      },
+      "ru": {
+        "en": 879
+      },
+      "zh": {
+        "en": 879
+      },
+      "zh-Hant": {
+        "en": 879
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "acts": {
+    "lines": 1007,
+    "readings": {
+      "de": {
+        "en": 1007
+      },
+      "en": {
+        "en": 1007
+      },
+      "es": {
+        "en": 1007
+      },
+      "fr": {
+        "en": 1007
+      },
+      "he": {
+        "en": 1007
+      },
+      "ja": {
+        "en": 1007
+      },
+      "ko": {
+        "en": 1007
+      },
+      "ru": {
+        "en": 1007
+      },
+      "zh": {
+        "en": 1007
+      },
+      "zh-Hant": {
+        "en": 1007
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "romans": {
+    "lines": 433,
+    "readings": {
+      "de": {
+        "en": 433
+      },
+      "en": {
+        "en": 433
+      },
+      "es": {
+        "en": 433
+      },
+      "fr": {
+        "en": 433
+      },
+      "he": {
+        "en": 433
+      },
+      "ja": {
+        "en": 433
+      },
+      "ko": {
+        "en": 433
+      },
+      "ru": {
+        "en": 433
+      },
+      "zh": {
+        "en": 433
+      },
+      "zh-Hant": {
+        "en": 433
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-corinthians": {
+    "lines": 437,
+    "readings": {
+      "de": {
+        "en": 437
+      },
+      "en": {
+        "en": 437
+      },
+      "es": {
+        "en": 437
+      },
+      "fr": {
+        "en": 437
+      },
+      "he": {
+        "en": 437
+      },
+      "ja": {
+        "en": 437
+      },
+      "ko": {
+        "en": 437
+      },
+      "ru": {
+        "en": 437
+      },
+      "zh": {
+        "en": 437
+      },
+      "zh-Hant": {
+        "en": 437
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-corinthians": {
+    "lines": 257,
+    "readings": {
+      "de": {
+        "en": 257
+      },
+      "en": {
+        "en": 257
+      },
+      "es": {
+        "en": 257
+      },
+      "fr": {
+        "en": 257
+      },
+      "he": {
+        "en": 257
+      },
+      "ja": {
+        "en": 257
+      },
+      "ko": {
+        "en": 257
+      },
+      "ru": {
+        "en": 257
+      },
+      "zh": {
+        "en": 257
+      },
+      "zh-Hant": {
+        "en": 257
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "galatians": {
+    "lines": 149,
+    "readings": {
+      "de": {
+        "en": 149
+      },
+      "en": {
+        "en": 149
+      },
+      "es": {
+        "en": 149
+      },
+      "fr": {
+        "en": 149
+      },
+      "he": {
+        "en": 149
+      },
+      "ja": {
+        "en": 149
+      },
+      "ko": {
+        "en": 149
+      },
+      "ru": {
+        "en": 149
+      },
+      "zh": {
+        "en": 149
+      },
+      "zh-Hant": {
+        "en": 149
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "ephesians": {
+    "lines": 155,
+    "readings": {
+      "de": {
+        "en": 155
+      },
+      "en": {
+        "en": 155
+      },
+      "es": {
+        "en": 155
+      },
+      "fr": {
+        "en": 155
+      },
+      "he": {
+        "en": 155
+      },
+      "ja": {
+        "en": 155
+      },
+      "ko": {
+        "en": 155
+      },
+      "ru": {
+        "en": 155
+      },
+      "zh": {
+        "en": 155
+      },
+      "zh-Hant": {
+        "en": 155
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "philippians": {
+    "lines": 104,
+    "readings": {
+      "de": {
+        "en": 104
+      },
+      "en": {
+        "en": 104
+      },
+      "es": {
+        "en": 104
+      },
+      "fr": {
+        "en": 104
+      },
+      "he": {
+        "en": 104
+      },
+      "ja": {
+        "en": 104
+      },
+      "ko": {
+        "en": 104
+      },
+      "ru": {
+        "en": 104
+      },
+      "zh": {
+        "en": 104
+      },
+      "zh-Hant": {
+        "en": 104
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "colossians": {
+    "lines": 95,
+    "readings": {
+      "de": {
+        "en": 95
+      },
+      "en": {
+        "en": 95
+      },
+      "es": {
+        "en": 95
+      },
+      "fr": {
+        "en": 95
+      },
+      "he": {
+        "en": 95
+      },
+      "ja": {
+        "en": 95
+      },
+      "ko": {
+        "en": 95
+      },
+      "ru": {
+        "en": 95
+      },
+      "zh": {
+        "en": 95
+      },
+      "zh-Hant": {
+        "en": 95
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-thessalonians": {
+    "lines": 89,
+    "readings": {
+      "de": {
+        "en": 89
+      },
+      "en": {
+        "en": 89
+      },
+      "es": {
+        "en": 89
+      },
+      "fr": {
+        "en": 89
+      },
+      "he": {
+        "en": 89
+      },
+      "ja": {
+        "en": 89
+      },
+      "ko": {
+        "en": 89
+      },
+      "ru": {
+        "en": 89
+      },
+      "zh": {
+        "en": 89
+      },
+      "zh-Hant": {
+        "en": 89
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-thessalonians": {
+    "lines": 47,
+    "readings": {
+      "de": {
+        "en": 47
+      },
+      "en": {
+        "en": 47
+      },
+      "es": {
+        "en": 47
+      },
+      "fr": {
+        "en": 47
+      },
+      "he": {
+        "en": 47
+      },
+      "ja": {
+        "en": 47
+      },
+      "ko": {
+        "en": 47
+      },
+      "ru": {
+        "en": 47
+      },
+      "zh": {
+        "en": 47
+      },
+      "zh-Hant": {
+        "en": 47
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-timothy": {
+    "lines": 113,
+    "readings": {
+      "de": {
+        "en": 113
+      },
+      "en": {
+        "en": 113
+      },
+      "es": {
+        "en": 113
+      },
+      "fr": {
+        "en": 113
+      },
+      "he": {
+        "en": 113
+      },
+      "ja": {
+        "en": 113
+      },
+      "ko": {
+        "en": 113
+      },
+      "ru": {
+        "en": 113
+      },
+      "zh": {
+        "en": 113
+      },
+      "zh-Hant": {
+        "en": 113
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-timothy": {
+    "lines": 83,
+    "readings": {
+      "de": {
+        "en": 83
+      },
+      "en": {
+        "en": 83
+      },
+      "es": {
+        "en": 83
+      },
+      "fr": {
+        "en": 83
+      },
+      "he": {
+        "en": 83
+      },
+      "ja": {
+        "en": 83
+      },
+      "ko": {
+        "en": 83
+      },
+      "ru": {
+        "en": 83
+      },
+      "zh": {
+        "en": 83
+      },
+      "zh-Hant": {
+        "en": 83
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "titus": {
+    "lines": 46,
+    "readings": {
+      "de": {
+        "en": 46
+      },
+      "en": {
+        "en": 46
+      },
+      "es": {
+        "en": 46
+      },
+      "fr": {
+        "en": 46
+      },
+      "he": {
+        "en": 46
+      },
+      "ja": {
+        "en": 46
+      },
+      "ko": {
+        "en": 46
+      },
+      "ru": {
+        "en": 46
+      },
+      "zh": {
+        "en": 46
+      },
+      "zh-Hant": {
+        "en": 46
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "philemon": {
+    "lines": 25,
+    "readings": {
+      "de": {
+        "en": 25
+      },
+      "en": {
+        "en": 25
+      },
+      "es": {
+        "en": 25
+      },
+      "fr": {
+        "en": 25
+      },
+      "he": {
+        "en": 25
+      },
+      "ja": {
+        "en": 25
+      },
+      "ko": {
+        "en": 25
+      },
+      "ru": {
+        "en": 25
+      },
+      "zh": {
+        "en": 25
+      },
+      "zh-Hant": {
+        "en": 25
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "hebrews": {
+    "lines": 303,
+    "readings": {
+      "de": {
+        "en": 303
+      },
+      "en": {
+        "en": 303
+      },
+      "es": {
+        "en": 303
+      },
+      "fr": {
+        "en": 303
+      },
+      "he": {
+        "en": 303
+      },
+      "ja": {
+        "en": 303
+      },
+      "ko": {
+        "en": 303
+      },
+      "ru": {
+        "en": 303
+      },
+      "zh": {
+        "en": 303
+      },
+      "zh-Hant": {
+        "en": 303
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "james": {
+    "lines": 108,
+    "readings": {
+      "de": {
+        "en": 108
+      },
+      "en": {
+        "en": 108
+      },
+      "es": {
+        "en": 108
+      },
+      "fr": {
+        "en": 108
+      },
+      "he": {
+        "en": 108
+      },
+      "ja": {
+        "en": 108
+      },
+      "ko": {
+        "en": 108
+      },
+      "ru": {
+        "en": 108
+      },
+      "zh": {
+        "en": 108
+      },
+      "zh-Hant": {
+        "en": 108
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-peter": {
+    "lines": 105,
+    "readings": {
+      "de": {
+        "en": 105
+      },
+      "en": {
+        "en": 105
+      },
+      "es": {
+        "en": 105
+      },
+      "fr": {
+        "en": 105
+      },
+      "he": {
+        "en": 105
+      },
+      "ja": {
+        "en": 105
+      },
+      "ko": {
+        "en": 105
+      },
+      "ru": {
+        "en": 105
+      },
+      "zh": {
+        "en": 105
+      },
+      "zh-Hant": {
+        "en": 105
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-peter": {
+    "lines": 61,
+    "readings": {
+      "de": {
+        "en": 61
+      },
+      "en": {
+        "en": 61
+      },
+      "es": {
+        "en": 61
+      },
+      "fr": {
+        "en": 61
+      },
+      "he": {
+        "en": 61
+      },
+      "ja": {
+        "en": 61
+      },
+      "ko": {
+        "en": 61
+      },
+      "ru": {
+        "en": 61
+      },
+      "zh": {
+        "en": 61
+      },
+      "zh-Hant": {
+        "en": 61
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-john": {
+    "lines": 105,
+    "readings": {
+      "de": {
+        "en": 105
+      },
+      "en": {
+        "en": 105
+      },
+      "es": {
+        "en": 105
+      },
+      "fr": {
+        "en": 105
+      },
+      "he": {
+        "en": 105
+      },
+      "ja": {
+        "en": 105
+      },
+      "ko": {
+        "en": 105
+      },
+      "ru": {
+        "en": 105
+      },
+      "zh": {
+        "en": 105
+      },
+      "zh-Hant": {
+        "en": 105
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-john": {
+    "lines": 13,
+    "readings": {
+      "de": {
+        "en": 13
+      },
+      "en": {
+        "en": 13
+      },
+      "es": {
+        "en": 13
+      },
+      "fr": {
+        "en": 13
+      },
+      "he": {
+        "en": 13
+      },
+      "ja": {
+        "en": 13
+      },
+      "ko": {
+        "en": 13
+      },
+      "ru": {
+        "en": 13
+      },
+      "zh": {
+        "en": 13
+      },
+      "zh-Hant": {
+        "en": 13
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "3-john": {
+    "lines": 14,
+    "readings": {
+      "de": {
+        "en": 14
+      },
+      "en": {
+        "en": 14
+      },
+      "es": {
+        "en": 14
+      },
+      "fr": {
+        "en": 14
+      },
+      "he": {
+        "en": 14
+      },
+      "ja": {
+        "en": 14
+      },
+      "ko": {
+        "en": 14
+      },
+      "ru": {
+        "en": 14
+      },
+      "zh": {
+        "en": 14
+      },
+      "zh-Hant": {
+        "en": 14
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "jude": {
+    "lines": 25,
+    "readings": {
+      "de": {
+        "en": 25
+      },
+      "en": {
+        "en": 25
+      },
+      "es": {
+        "en": 25
+      },
+      "fr": {
+        "en": 25
+      },
+      "he": {
+        "en": 25
+      },
+      "ja": {
+        "en": 25
+      },
+      "ko": {
+        "en": 25
+      },
+      "ru": {
+        "en": 25
+      },
+      "zh": {
+        "en": 25
+      },
+      "zh-Hant": {
+        "en": 25
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "revelation": {
+    "lines": 404,
+    "readings": {
+      "de": {
+        "en": 404
+      },
+      "en": {
+        "en": 404
+      },
+      "es": {
+        "en": 404
+      },
+      "fr": {
+        "en": 404
+      },
+      "he": {
+        "en": 404
+      },
+      "ja": {
+        "en": 404
+      },
+      "ko": {
+        "en": 404
+      },
+      "ru": {
+        "en": 404
+      },
+      "zh": {
+        "en": 404
+      },
+      "zh-Hant": {
+        "en": 404
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "quran": {
+    "lines": 6236,
+    "readings": {
+      "de": {
+        "ar": 6236
+      },
+      "en": {
+        "ar": 6236
+      },
+      "es": {
+        "ar": 6236
+      },
+      "fr": {
+        "ar": 6236
+      },
+      "he": {
+        "ar": 6236
+      },
+      "ja": {
+        "ar": 6236
+      },
+      "ko": {
+        "ar": 6236
+      },
+      "ru": {
+        "ar": 6236
+      },
+      "zh": {
+        "ar": 6236
+      },
+      "zh-Hant": {
+        "ar": 6236
+      }
+    },
+    "texts": []
+  },
+  "chaldean-account-of-genesis": {
+    "lines": 2796,
+    "readings": {
+      "de": {
+        "en": 2796
+      },
+      "en": {
+        "en": 2796
+      },
+      "es": {
+        "en": 2796
+      },
+      "fr": {
+        "en": 2796
+      },
+      "he": {
+        "en": 2796
+      },
+      "ja": {
+        "en": 2796
+      },
+      "ko": {
+        "en": 2796
+      },
+      "ru": {
+        "en": 2796
+      },
+      "zh": {
+        "en": 2796
+      },
+      "zh-Hant": {
+        "en": 2796
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "1-nephi": {
+    "lines": 194,
+    "readings": {
+      "de": {
+        "en": 194
+      },
+      "en": {
+        "en": 194
+      },
+      "es": {
+        "en": 194
+      },
+      "fr": {
+        "en": 194
+      },
+      "he": {
+        "en": 194
+      },
+      "ja": {
+        "en": 194
+      },
+      "ko": {
+        "en": 194
+      },
+      "ru": {
+        "en": 194
+      },
+      "zh": {
+        "en": 194
+      },
+      "zh-Hant": {
+        "en": 194
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "2-nephi": {
+    "lines": 141,
+    "readings": {
+      "de": {
+        "en": 141
+      },
+      "en": {
+        "en": 141
+      },
+      "es": {
+        "en": 141
+      },
+      "fr": {
+        "en": 141
+      },
+      "he": {
+        "en": 141
+      },
+      "ja": {
+        "en": 141
+      },
+      "ko": {
+        "en": 141
+      },
+      "ru": {
+        "en": 141
+      },
+      "zh": {
+        "en": 141
+      },
+      "zh-Hant": {
+        "en": 141
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "jacob": {
+    "lines": 52,
+    "readings": {
+      "de": {
+        "en": 52
+      },
+      "en": {
+        "en": 52
+      },
+      "es": {
+        "en": 52
+      },
+      "fr": {
+        "en": 52
+      },
+      "he": {
+        "en": 52
+      },
+      "ja": {
+        "en": 52
+      },
+      "ko": {
+        "en": 52
+      },
+      "ru": {
+        "en": 52
+      },
+      "zh": {
+        "en": 52
+      },
+      "zh-Hant": {
+        "en": 52
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "enos": {
+    "lines": 7,
+    "readings": {
+      "de": {
+        "en": 7
+      },
+      "en": {
+        "en": 7
+      },
+      "es": {
+        "en": 7
+      },
+      "fr": {
+        "en": 7
+      },
+      "he": {
+        "en": 7
+      },
+      "ja": {
+        "en": 7
+      },
+      "ko": {
+        "en": 7
+      },
+      "ru": {
+        "en": 7
+      },
+      "zh": {
+        "en": 7
+      },
+      "zh-Hant": {
+        "en": 7
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "jarom": {
+    "lines": 6,
+    "readings": {
+      "de": {
+        "en": 6
+      },
+      "en": {
+        "en": 6
+      },
+      "es": {
+        "en": 6
+      },
+      "fr": {
+        "en": 6
+      },
+      "he": {
+        "en": 6
+      },
+      "ja": {
+        "en": 6
+      },
+      "ko": {
+        "en": 6
+      },
+      "ru": {
+        "en": 6
+      },
+      "zh": {
+        "en": 6
+      },
+      "zh-Hant": {
+        "en": 6
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "omni": {
+    "lines": 15,
+    "readings": {
+      "de": {
+        "en": 15
+      },
+      "en": {
+        "en": 15
+      },
+      "es": {
+        "en": 15
+      },
+      "fr": {
+        "en": 15
+      },
+      "he": {
+        "en": 15
+      },
+      "ja": {
+        "en": 15
+      },
+      "ko": {
+        "en": 15
+      },
+      "ru": {
+        "en": 15
+      },
+      "zh": {
+        "en": 15
+      },
+      "zh-Hant": {
+        "en": 15
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "words-of-mormon": {
+    "lines": 6,
+    "readings": {
+      "de": {
+        "en": 6
+      },
+      "en": {
+        "en": 6
+      },
+      "es": {
+        "en": 6
+      },
+      "fr": {
+        "en": 6
+      },
+      "he": {
+        "en": 6
+      },
+      "ja": {
+        "en": 6
+      },
+      "ko": {
+        "en": 6
+      },
+      "ru": {
+        "en": 6
+      },
+      "zh": {
+        "en": 6
+      },
+      "zh-Hant": {
+        "en": 6
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "mosiah": {
+    "lines": 135,
+    "readings": {
+      "de": {
+        "en": 135
+      },
+      "en": {
+        "en": 135
+      },
+      "es": {
+        "en": 135
+      },
+      "fr": {
+        "en": 135
+      },
+      "he": {
+        "en": 135
+      },
+      "ja": {
+        "en": 135
+      },
+      "ko": {
+        "en": 135
+      },
+      "ru": {
+        "en": 135
+      },
+      "zh": {
+        "en": 135
+      },
+      "zh-Hant": {
+        "en": 135
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "alma": {
+    "lines": 351,
+    "readings": {
+      "de": {
+        "en": 351
+      },
+      "en": {
+        "en": 351
+      },
+      "es": {
+        "en": 351
+      },
+      "fr": {
+        "en": 351
+      },
+      "he": {
+        "en": 351
+      },
+      "ja": {
+        "en": 351
+      },
+      "ko": {
+        "en": 351
+      },
+      "ru": {
+        "en": 351
+      },
+      "zh": {
+        "en": 351
+      },
+      "zh-Hant": {
+        "en": 351
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "helaman": {
+    "lines": 66,
+    "readings": {
+      "de": {
+        "en": 66
+      },
+      "en": {
+        "en": 66
+      },
+      "es": {
+        "en": 66
+      },
+      "fr": {
+        "en": 66
+      },
+      "he": {
+        "en": 66
+      },
+      "ja": {
+        "en": 66
+      },
+      "ko": {
+        "en": 66
+      },
+      "ru": {
+        "en": 66
+      },
+      "zh": {
+        "en": 66
+      },
+      "zh-Hant": {
+        "en": 66
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "3-nephi": {
+    "lines": 98,
+    "readings": {
+      "de": {
+        "en": 98
+      },
+      "en": {
+        "en": 98
+      },
+      "es": {
+        "en": 98
+      },
+      "fr": {
+        "en": 98
+      },
+      "he": {
+        "en": 98
+      },
+      "ja": {
+        "en": 98
+      },
+      "ko": {
+        "en": 98
+      },
+      "ru": {
+        "en": 98
+      },
+      "zh": {
+        "en": 98
+      },
+      "zh-Hant": {
+        "en": 98
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "4-nephi": {
+    "lines": 11,
+    "readings": {
+      "de": {
+        "en": 11
+      },
+      "en": {
+        "en": 11
+      },
+      "es": {
+        "en": 11
+      },
+      "fr": {
+        "en": 11
+      },
+      "he": {
+        "en": 11
+      },
+      "ja": {
+        "en": 11
+      },
+      "ko": {
+        "en": 11
+      },
+      "ru": {
+        "en": 11
+      },
+      "zh": {
+        "en": 11
+      },
+      "zh-Hant": {
+        "en": 11
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "mormon-book": {
+    "lines": 17,
+    "readings": {
+      "de": {
+        "en": 17
+      },
+      "en": {
+        "en": 17
+      },
+      "es": {
+        "en": 17
+      },
+      "fr": {
+        "en": 17
+      },
+      "he": {
+        "en": 17
+      },
+      "ja": {
+        "en": 17
+      },
+      "ko": {
+        "en": 17
+      },
+      "ru": {
+        "en": 17
+      },
+      "zh": {
+        "en": 17
+      },
+      "zh-Hant": {
+        "en": 17
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "ether": {
+    "lines": 35,
+    "readings": {
+      "de": {
+        "en": 35
+      },
+      "en": {
+        "en": 35
+      },
+      "es": {
+        "en": 35
+      },
+      "fr": {
+        "en": 35
+      },
+      "he": {
+        "en": 35
+      },
+      "ja": {
+        "en": 35
+      },
+      "ko": {
+        "en": 35
+      },
+      "ru": {
+        "en": 35
+      },
+      "zh": {
+        "en": 35
+      },
+      "zh-Hant": {
+        "en": 35
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "moroni": {
+    "lines": 13,
+    "readings": {
+      "de": {
+        "en": 13
+      },
+      "en": {
+        "en": 13
+      },
+      "es": {
+        "en": 13
+      },
+      "fr": {
+        "en": 13
+      },
+      "he": {
+        "en": 13
+      },
+      "ja": {
+        "en": 13
+      },
+      "ko": {
+        "en": 13
+      },
+      "ru": {
+        "en": 13
+      },
+      "zh": {
+        "en": 13
+      },
+      "zh-Hant": {
+        "en": 13
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "corpus-hermeticum": {
+    "lines": 649,
+    "readings": {
+      "de": {
+        "en": 649
+      },
+      "en": {
+        "en": 649
+      },
+      "es": {
+        "en": 649
+      },
+      "fr": {
+        "en": 649
+      },
+      "he": {
+        "en": 649
+      },
+      "ja": {
+        "en": 649
+      },
+      "ko": {
+        "en": 649
+      },
+      "ru": {
+        "en": 649
+      },
+      "zh": {
+        "en": 649
+      },
+      "zh-Hant": {
+        "en": 649
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "papyrus-of-ani": {
+    "lines": 396,
+    "readings": {
+      "de": {
+        "en": 396
+      },
+      "en": {
+        "en": 396
+      },
+      "es": {
+        "en": 396
+      },
+      "fr": {
+        "en": 396
+      },
+      "he": {
+        "en": 396
+      },
+      "ja": {
+        "en": 396
+      },
+      "ko": {
+        "en": 396
+      },
+      "ru": {
+        "en": 396
+      },
+      "zh": {
+        "en": 396
+      },
+      "zh-Hant": {
+        "en": 396
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "rig-veda-book-10": {
+    "lines": 3690,
+    "readings": {
+      "de": {
+        "en": 3690
+      },
+      "en": {
+        "en": 3690
+      },
+      "es": {
+        "en": 3690
+      },
+      "fr": {
+        "en": 3690
+      },
+      "he": {
+        "en": 3690
+      },
+      "ja": {
+        "en": 3690
+      },
+      "ko": {
+        "en": 3690
+      },
+      "ru": {
+        "en": 3690
+      },
+      "zh": {
+        "en": 3690
+      },
+      "zh-Hant": {
+        "en": 3690
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "enuma-elish": {
+    "lines": 285,
+    "readings": {
+      "de": {
+        "en": 285
+      },
+      "en": {
+        "en": 285
+      },
+      "es": {
+        "en": 285
+      },
+      "fr": {
+        "en": 285
+      },
+      "he": {
+        "en": 285
+      },
+      "ja": {
+        "en": 285
+      },
+      "ko": {
+        "en": 285
+      },
+      "ru": {
+        "en": 285
+      },
+      "zh": {
+        "en": 285
+      },
+      "zh-Hant": {
+        "en": 285
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "eridu-genesis": {
+    "lines": 257,
+    "readings": {
+      "de": {
+        "en": 257
+      },
+      "en": {
+        "en": 257
+      },
+      "es": {
+        "en": 257
+      },
+      "fr": {
+        "en": 257
+      },
+      "he": {
+        "en": 257
+      },
+      "ja": {
+        "en": 257
+      },
+      "ko": {
+        "en": 257
+      },
+      "ru": {
+        "en": 257
+      },
+      "zh": {
+        "en": 257
+      },
+      "zh-Hant": {
+        "en": 257
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "book-of-jubilees": {
+    "lines": 686,
+    "readings": {
+      "de": {
+        "en": 686
+      },
+      "en": {
+        "en": 686
+      },
+      "es": {
+        "en": 686
+      },
+      "fr": {
+        "en": 686
+      },
+      "he": {
+        "en": 686
+      },
+      "ja": {
+        "en": 686
+      },
+      "ko": {
+        "en": 686
+      },
+      "ru": {
+        "en": 686
+      },
+      "zh": {
+        "en": 686
+      },
+      "zh-Hant": {
+        "en": 686
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "genesis-woh": {
+    "lines": 1533,
+    "readings": {
+      "de": {
+        "he": 1234,
+        "de": 299
+      },
+      "en": {
+        "en": 1533
+      },
+      "es": {
+        "he": 1234,
+        "es": 299
+      },
+      "fr": {
+        "he": 1234,
+        "fr": 299
+      },
+      "he": {
+        "he": 1533
+      },
+      "ja": {
+        "he": 1234,
+        "ja": 299
+      },
+      "ko": {
+        "he": 1234,
+        "ko": 299
+      },
+      "ru": {
+        "he": 1234,
+        "ru": 299
+      },
+      "zh": {
+        "he": 1234,
+        "zh": 299
+      },
+      "zh-Hant": {
+        "he": 1234,
+        "zh-Hant": 299
+      }
+    },
+    "texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ]
+  },
+  "daniel-woh": {
+    "lines": 357,
+    "readings": {
+      "en": {
+        "en": 357
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "exodus-woh": {
+    "lines": 256,
+    "readings": {
+      "en": {
+        "en": 256
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "1-kings-woh": {
+    "lines": 382,
+    "readings": {
+      "en": {
+        "en": 382
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "2-kings-woh": {
+    "lines": 128,
+    "readings": {
+      "en": {
+        "en": 128
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "ezekiel-woh": {
+    "lines": 285,
+    "readings": {
+      "en": {
+        "en": 285
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "isaiah-woh": {
+    "lines": 1008,
+    "readings": {
+      "en": {
+        "en": 1008
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "job-woh": {
+    "lines": 175,
+    "readings": {
+      "en": {
+        "en": 175
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "matthew-woh": {
+    "lines": 750,
+    "readings": {
+      "en": {
+        "en": 750
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "revelation-woh": {
+    "lines": 208,
+    "readings": {
+      "en": {
+        "en": 208
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "mark-woh": {
+    "lines": 20,
+    "readings": {
+      "en": {
+        "en": 20
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "luke-woh": {
+    "lines": 38,
+    "readings": {
+      "en": {
+        "en": 38
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "acts-woh": {
+    "lines": 147,
+    "readings": {
+      "en": {
+        "en": 146,
+        "grc": 1
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "gilgamesh-woh": {
+    "lines": 308,
+    "readings": {
+      "en": {
+        "en": 308
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "quran-woh": {
+    "lines": 70,
+    "readings": {
+      "en": {
+        "en": 70
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "book-of-enoch-woh": {
+    "lines": 403,
+    "readings": {
+      "en": {
+        "en": 403
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "jubilees-woh": {
+    "lines": 376,
+    "readings": {
+      "en": {
+        "en": 376
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "shiur-qomah-woh": {
+    "lines": 67,
+    "readings": {
+      "en": {
+        "en": 67
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "zohar-woh": {
+    "lines": 72,
+    "readings": {
+      "en": {
+        "en": 72
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "enki-and-ninmah-woh": {
+    "lines": 141,
+    "readings": {
+      "en": {
+        "en": 141
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "flood-story-woh": {
+    "lines": 89,
+    "readings": {
+      "en": {
+        "en": 89
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "enki-and-ninhursag-woh": {
+    "lines": 256,
+    "readings": {
+      "en": {
+        "en": 256
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "adapa-woh": {
+    "lines": 79,
+    "readings": {
+      "en": {
+        "en": 79
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "baal-cycle-woh": {
+    "lines": 860,
+    "readings": {
+      "en": {
+        "en": 860
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "atrahasis-woh": {
+    "lines": 292,
+    "readings": {
+      "en": {
+        "en": 292
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "etana-woh": {
+    "lines": 330,
+    "readings": {
+      "en": {
+        "en": 330
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "sumerian-king-list-woh": {
+    "lines": 435,
+    "readings": {
+      "en": {
+        "en": 435
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "enuma-elish-woh": {
+    "lines": 286,
+    "readings": {
+      "en": {
+        "en": 286
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "song-of-emergence-woh": {
+    "lines": 239,
+    "readings": {
+      "en": {
+        "en": 239
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "song-of-ullikummi-woh": {
+    "lines": 633,
+    "readings": {
+      "en": {
+        "en": 633
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "illuyanka-woh": {
+    "lines": 167,
+    "readings": {
+      "en": {
+        "en": 167
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "telipinu-woh": {
+    "lines": 472,
+    "readings": {
+      "en": {
+        "en": 472
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "song-of-hedammu-woh": {
+    "lines": 410,
+    "readings": {
+      "en": {
+        "en": 410
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "song-of-silver-woh": {
+    "lines": 165,
+    "readings": {
+      "en": {
+        "en": 165
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "elkunirsha-woh": {
+    "lines": 201,
+    "readings": {
+      "en": {
+        "en": 201
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "appu-woh": {
+    "lines": 203,
+    "readings": {
+      "en": {
+        "en": 203
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "cow-and-fisherman-woh": {
+    "lines": 137,
+    "readings": {
+      "en": {
+        "en": 137
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "vendidad-woh": {
+    "lines": 41,
+    "readings": {
+      "en": {
+        "en": 41
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "theogony-woh": {
+    "lines": 1042,
+    "readings": {
+      "en": {
+        "en": 1042
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "works-and-days-woh": {
+    "lines": 96,
+    "readings": {
+      "en": {
+        "en": 96
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "berossus-woh": {
+    "lines": 110,
+    "readings": {
+      "en": {
+        "en": 110
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "book-of-the-heavenly-cow-woh": {
+    "lines": 102,
+    "readings": {
+      "en": {
+        "en": 102
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "memphite-theology-woh": {
+    "lines": 96,
+    "readings": {
+      "en": {
+        "en": 96
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "gospel-of-thomas-woh": {
+    "lines": 115,
+    "readings": {
+      "en": {
+        "en": 115
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "hidden-words-woh": {
+    "lines": 156,
+    "readings": {
+      "en": {
+        "en": 156
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "tablet-of-the-universe-woh": {
+    "lines": 49,
+    "readings": {
+      "en": {
+        "en": 49
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "thanh-ngon-hiep-tuyen-woh": {
+    "lines": 111,
+    "readings": {
+      "en": {
+        "en": 111
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "oomoto-shinyu-woh": {
+    "lines": 93,
+    "readings": {
+      "en": {
+        "en": 93
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "rig-veda-selections-woh": {
+    "lines": 85,
+    "readings": {
+      "en": {
+        "en": 85
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "shatapatha-flood-woh": {
+    "lines": 11,
+    "readings": {
+      "en": {
+        "en": 11
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "book-of-abraham": {
+    "lines": 139,
+    "readings": {
+      "en": {
+        "en": 139
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "book-of-moses": {
+    "lines": 356,
+    "readings": {
+      "en": {
+        "en": 356
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "joseph-smith-history": {
+    "lines": 75,
+    "readings": {
+      "en": {
+        "en": 75
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "doctrine-and-covenants-selections": {
+    "lines": 344,
+    "readings": {
+      "en": {
+        "en": 344
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "song-of-the-hoe-woh": {
+    "lines": 110,
+    "readings": {
+      "en": {
+        "en": 110
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "numbers-woh": {
+    "lines": 158,
+    "readings": {
+      "en": {
+        "en": 158
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "deuteronomy-woh": {
+    "lines": 49,
+    "readings": {
+      "en": {
+        "en": 49
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "joshua-woh": {
+    "lines": 102,
+    "readings": {
+      "en": {
+        "en": 102
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "judges-woh": {
+    "lines": 90,
+    "readings": {
+      "en": {
+        "en": 90
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "1-samuel-woh": {
+    "lines": 112,
+    "readings": {
+      "en": {
+        "en": 112
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "psalms-woh": {
+    "lines": 91,
+    "readings": {
+      "en": {
+        "en": 91
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "proverbs-woh": {
+    "lines": 68,
+    "readings": {
+      "en": {
+        "en": 68
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "ecclesiastes-woh": {
+    "lines": 22,
+    "readings": {
+      "en": {
+        "en": 22
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "jeremiah-woh": {
+    "lines": 25,
+    "readings": {
+      "en": {
+        "en": 25
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "amos-woh": {
+    "lines": 13,
+    "readings": {
+      "en": {
+        "en": 13
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "jonah-woh": {
+    "lines": 11,
+    "readings": {
+      "en": {
+        "en": 11
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "zephaniah-woh": {
+    "lines": 18,
+    "readings": {
+      "en": {
+        "en": 18
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "zechariah-woh": {
+    "lines": 42,
+    "readings": {
+      "en": {
+        "en": 42
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "wisdom-of-solomon-woh": {
+    "lines": 44,
+    "readings": {
+      "en": {
+        "en": 44
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "leviticus-woh": {
+    "lines": 71,
+    "readings": {
+      "en": {
+        "en": 71
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "2-samuel-woh": {
+    "lines": 23,
+    "readings": {
+      "en": {
+        "en": 23
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "micah-woh": {
+    "lines": 14,
+    "readings": {
+      "en": {
+        "en": 14
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "tobit-woh": {
+    "lines": 22,
+    "readings": {
+      "en": {
+        "en": 22
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "1-thessalonians-woh": {
+    "lines": 28,
+    "readings": {
+      "en": {
+        "en": 28
+      }
+    },
+    "texts": [
+      "en"
+    ]
+  },
+  "manichaean-hymnscroll-woh": {
+    "lines": 70,
+    "readings": {
+      "en": {
+        "en": 70
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "ofudesaki-woh": {
+    "lines": 134,
+    "readings": {
+      "en": {
+        "en": 134
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "kalpa-sutra-woh": {
+    "lines": 31,
+    "readings": {
+      "en": {
+        "en": 31
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "kojiki-woh": {
+    "lines": 17,
+    "readings": {
+      "en": {
+        "en": 17
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "donggyeong-daejeon-woh": {
+    "lines": 30,
+    "readings": {
+      "en": {
+        "en": 30
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "samguk-yusa-woh": {
+    "lines": 27,
+    "readings": {
+      "en": {
+        "en": 27
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "agganna-sutta": {
+    "lines": 34,
+    "readings": {
+      "en": {
+        "en": 34
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  },
+  "agganna-sutta-woh": {
+    "lines": 34,
+    "readings": {
+      "en": {
+        "en": 34
+      }
+    },
+    "texts": [
+      "en"
+    ],
+    "legacyPublicDomain": true
+  }
+}

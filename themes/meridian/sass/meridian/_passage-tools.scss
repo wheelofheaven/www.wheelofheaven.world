@@ -1,0 +1,321 @@
+// Source sheets and address lookup share the same source, transcription
+// and translation treatment. Preserve manuscript line and column markers.
+.sheet {
+  &__index {
+    margin: clamp(2.5rem, 5.6vw, 5.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__index-item {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: minmax(10rem, 25%) minmax(0, 1fr);
+    gap: var(--gap);
+    padding-block: clamp(1.7rem, 3.15vw, 3.6rem);
+    border-block-start: 1px solid var(--ink);
+    > div { max-width: 46rem; }
+  }
+  &__index-title {
+    text-decoration: none;
+    .m-arrow { display: inline-block; width: .74em; height: .74em; }
+    &:hover { text-decoration: underline; text-underline-offset: .13em; text-decoration-thickness: 1px; }
+  }
+  &__index-description { margin: 1.05rem 0 0; font-size: 1.28rem; line-height: 1.4; text-wrap: pretty; }
+  &__index-meta, &__address {
+    font: .82rem/1.45 var(--meta);
+    color: var(--soft);
+  }
+  &__browse {
+    grid-area: 1 / 2;
+    margin-block-start: 1.4rem;
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 2.8rem;
+      gap: 1rem;
+      padding-block: .55rem;
+      font-size: 1.14rem;
+      text-decoration: none;
+      &:first-child { border-block-start: 1px solid var(--rule); }
+      &:last-child { border-block-end: 1px solid var(--rule); }
+      &:hover { text-decoration: underline; text-underline-offset: .17em; }
+    }
+  }
+  &--index &__browse { margin-block-start: 0; }
+  &__passages {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  &__passage, &__closing {
+    margin-block-start: clamp(2.25rem, 3.7vw, 4rem);
+    border-block-start: 1px solid var(--ink);
+    padding-block-start: 1.4rem;
+  }
+  &__passage-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4rem 1.25rem;
+    margin-block-end: 1.25rem;
+    h2 { max-width: 30ch; font-size: clamp(1.65rem, 2.1vw, 2.3rem); }
+    .sheet__passage-label {
+      text-decoration: none;
+      bdi { white-space: nowrap; }
+      &:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    }
+  }
+  &__address {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    gap: .55rem;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+  &__note {
+    margin-block-start: 1.4rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 2px solid var(--rule);
+    color: var(--soft);
+    line-height: 1.54;
+    font-size: 1.14rem;
+  }
+  &__footer p { margin: 0; color: var(--soft); font-size: 1.1rem; }
+}
+
+// Keep titles, addresses and notes in the normal flow. Lay out distant
+// lines in other scripts as they approach the screen. Printing and direct
+// links always present the complete text. Remember actual measured heights.
+@media screen {
+  .sheet__text {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto clamp(6rem, 12rem - 10vw, 9rem);
+    overflow-clip-margin: 1.25rem;
+  }
+  .sheet__text:has(.sheet__original) {
+    contain-intrinsic-block-size: auto clamp(21rem, 46rem - 35vw, 36rem);
+  }
+  .sheet__passage:is(:target, :focus-within) .sheet__text {
+    content-visibility: visible;
+  }
+}
+
+:is(.sheet, .passage) {
+  :is(.sheet__original, .passage__original, .passage__witness, .passage__translit, .sheet__translation, .passage__translation) {
+    margin: 0;
+    font: 400 1.35rem/1.58 var(--quote);
+    white-space: pre-line;
+    letter-spacing: normal;
+    &:is(:lang(he), :lang(hbo), :lang(arc)) { font-family: var(--biblical-hebrew); font-size: 1.78rem; line-height: 1.89; }
+    &:is(:lang(ar), :lang(arb), :lang(ara)) { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; font-size: 1.7rem; line-height: 1.94; }
+    &:is(:lang(ja), :lang(ko), :lang(zh)) { line-height: 1.76; }
+  }
+  .passage__label {
+    display: block;
+    margin-block-end: .6rem;
+    color: var(--soft);
+    font: .84rem/1.5 var(--meta);
+  }
+  .passage__witness { padding-block-end: .5rem; }
+  .passage__translit[dir] {
+    font: italic 400 1.17rem/1.58 var(--quote);
+    color: var(--soft);
+    &:first-of-type { font-size: 1.35rem; color: var(--ink); }
+    &:not(:first-child) { margin-block-start: .65rem; }
+  }
+  :is(.sheet__translation, .passage__translation) {
+    background: none;
+    border: none;
+    padding: 0;
+    &:not(:first-child) { margin-block-start: 1rem; }
+  }
+  .passage__original:is(:lang(he), :lang(hbo), :lang(arc)), .sheet__original:is(:lang(he), :lang(hbo), :lang(arc)) {
+    font-size: clamp(1.86rem, 2.26vw, 2.3rem);
+  }
+}
+
+.passage {
+  min-height: calc(100svh - var(--mast-height));
+  &--opening {
+    .guide__lede, .passage__help { display: none; }
+    .passage__header { padding-block-start: 1.9rem; }
+  }
+  &__go-label { display: block; margin-block-end: .75rem; font: 500 1.3rem/1.3 var(--type); }
+  &__go-row {
+    display: flex;
+    gap: .5rem;
+    min-height: 3rem;
+    button { padding-inline: 1rem; }
+  }
+  &__go-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--soft);
+    border-radius: .42rem;
+    padding: .6rem .75rem;
+    font: 400 1.05rem/1.2 var(--font-family-body);
+    &::placeholder { color: var(--soft); opacity: 1; }
+  }
+  &__go-error { margin: .9rem 0; color: var(--ink); font-size: 1.08rem; line-height: 1.4; }
+  &__help code, &__help a { direction: ltr; unicode-bidi: isolate; }
+  &__help code { white-space: normal; }
+  &__examples { margin: .8rem 0; list-style: none; padding: 0; }
+  &__examples a { display: inline-block; padding-block: .42rem; }
+  &__address { text-transform: none; }
+  [dir=rtl] &__address { text-align: right; }
+  &__title { width: fit-content; max-width: 100%; }
+  &__title bdi { unicode-bidi: isolate; }
+  &__title bdi:last-child { display: inline-block; max-width: 100%; }
+  &__title bdi[lang=he] { line-height: 1.4; }
+  &__text .passage__label:not(:first-child) { margin-block-start: 1.5rem; }
+  &__text .passage__label + .passage__translation { margin-block-start: 0; }
+  &__notice, &__heading small, .sheet__browse small, .passage-connections small {
+    color: var(--soft);
+    font: 400 .93rem/1.5 var(--font-family-body);
+    letter-spacing: normal;
+  }
+  &__notice { margin-block: 1.25rem 0; }
+  &__heading small { display: inline-block; margin-inline-start: .25rem; }
+  // A deep link can take a moment to arrive over a mobile connection.
+  // Keep the footer below the fold until the first text is available.
+  .guide__body:has(.passage__root[hidden][aria-busy=true]) { min-height: max(26rem, 56svh); }
+  &__root[aria-busy=true] { cursor: progress; }
+  &__status {
+    margin: 0;
+    color: var(--soft);
+    &:not(:empty, .visually-hidden) {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      min-height: 3rem;
+      margin-block-end: 1rem;
+      &::before { content: ""; width: 1.25rem; height: 1.25rem; background: var(--accent); border-radius: 50%; }
+    }
+  }
+  &__langs, &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .22rem 1.1rem; }
+  &__langs {
+    margin-block: 1.25rem;
+    padding-block: .3rem;
+    border-block: 1px solid var(--rule);
+  }
+  &__lang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1.05rem;
+    color: var(--soft);
+    text-decoration: none;
+    &[aria-current] { background: var(--accent) no-repeat bottom .12rem left / 100% 3px; color: var(--ink); font-weight: 600; }
+    &:hover { text-decoration: underline; }
+  }
+  &__reference {
+    margin-block: 1.5rem 0;
+    color: var(--soft);
+    font: 400 1.14rem/1.55 var(--quote);
+  }
+  &__actions { margin-block-start: 1.7rem; }
+  a.passage__action { flex-wrap: wrap; gap: .3em; }
+  button.passage__action {
+    border: none;
+    padding: 0;
+    min-height: 2.75rem;
+    color: var(--ink);
+    background: none;
+    font: 1.08rem/1.3 var(--font-family-body);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .17em;
+  }
+  &__section {
+    margin-block-start: 3.2rem;
+    border-block-start: 1px solid var(--ink);
+    padding-block-start: 1.35rem;
+    > h2 { margin-block-end: 1.4rem; }
+  }
+  &__other {
+    margin-block-start: 1.35rem;
+    border-block: 1px solid var(--rule);
+    summary { padding-block: .8rem; font-size: 1.12rem; }
+    > div { padding-block-end: 1.4rem; }
+  }
+  &__alternative { margin: 0 0 1.1rem; font: italic 1.14rem/1.55 var(--quote); }
+  &__pager {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-block-start: 3.2rem;
+    border-block-start: 1px solid var(--rule);
+    padding-block-start: 1rem;
+    &:not(:has(a)) { display: none; }
+  }
+  &__pager-link {
+    display: inline-grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    bdi { overflow-wrap: anywhere; }
+    gap: .3rem;
+    font: 500 1.15rem/1.3 var(--type);
+    text-decoration: none;
+    span { color: var(--soft); font: .8rem/1.5 var(--meta); }
+    &[rel=next] { text-align: end; margin-inline-start: auto; }
+    &:hover bdi { text-decoration: underline; }
+  }
+  &__meta { color: var(--soft); font: .84rem/1.52 var(--meta); margin: 2rem 0 0; }
+}
+
+.passage .passage-connections {
+  &__heading {
+    font: 500 1.46rem/1.28 var(--type);
+    letter-spacing: -.02em;
+    text-transform: none;
+    margin-block-end: .8rem;
+  }
+  &__count { font: .85rem/1.4 var(--meta); color: var(--soft); opacity: 1; }
+  &__kind { font-size: .78rem; }
+  &__ref, &__page {
+    padding-block: .28rem;
+    display: inline-block;
+    font-size: 1.16rem;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    &:hover { text-decoration-color: currentColor; }
+  }
+  &__page .passage-connections__kind { display: inline-block; margin-inline-end: .8rem; }
+  &__group + .passage-connections__group { margin-block-start: 1.8rem; }
+  &__parallel-title { font: 500 1.3rem/1.28 var(--type); }
+  &__status { font-size: 1rem; }
+  &__text { font-size: 1.1rem; line-height: 1.55; }
+  &__text--differences { color: var(--soft); }
+}
+
+@media (max-width: 67.5rem) {
+  .sheet--index .sheet__browse { margin-block-start: 1.6rem; }
+  :is(.sheet__article, .passage) .sheet__browse {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    margin-block-start: .6rem;
+    a { border: 0; gap: .55rem; font-size: 1.04rem; }
+    .m-arrow { width: 1rem; height: 1rem; }
+  }
+}
+@media (max-width: 48rem) {
+  .sheet__index-item { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .sheet__index-description { font-size: 1.17rem; }
+  :is(.sheet, .passage) :is(.sheet__original, .sheet__translation, .passage__original, .passage__translation):not([dir=rtl]) {
+    font-size: 1.21rem;
+  }
+  .passage__actions { column-gap: .9rem; }
+}
+@media print {
+  .sheet__browse, .passage__go, .passage__actions, .passage__pager, .passage__langs { display: none; }
+  .sheet__passage-head { break-after: avoid; }
+  .sheet__text { break-inside: avoid; }
+}

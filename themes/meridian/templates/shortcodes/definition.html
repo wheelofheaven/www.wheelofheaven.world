@@ -1,0 +1,17 @@
+{# Definition Box Component for Wiki Terminology #}
+{% component definition(term="", type="standard") %}
+{% filter regex_replace(pattern=`\n\\s*\n`, rep="\n") %}
+{% set def_term = term %}
+{% set def_type = type %}
+
+<div class="wiki-definition-box wiki-definition-box--{{ def_type }}">
+    {% if def_term %}
+    <div class="wiki-definition-box__term">{{ def_term }}</div>
+    {% endif %}
+
+    <div class="wiki-definition-box__content">
+        {{ body | markdown | safe }}
+    </div>
+</div>
+{% endfilter %}
+{% endcomponent definition %}

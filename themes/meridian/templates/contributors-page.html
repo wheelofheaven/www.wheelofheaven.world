@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set profile = get_page(path="author/" ~ page.slug ~ ".md", lang=config.default_language, allow_missing=true) %}
+<article class="contributor guide" aria-labelledby="page-title">
+    {{ <guide.heading title={page.title} description={page.description or ""} role={page.extra.role or ""} block="contributor" id="page-title" lang={detected_lang} /> }}
+    <div class="guide__spread">
+        {% if profile and profile.extra.image %}
+        <div class="guide__rail">{{ <guide.portrait profile alt={page.title} /> }}</div>
+        {% endif %}
+        <div class="guide__body">
+            {% if page.content %}<div class="contributor__content guide__prose">{{ page.content | safe }}</div>{% endif %}
+            {% if page.extra.github %}
+            <a href="https://github.com/{{ page.extra.github | escape_xml | safe }}" class="contributor__github guide__go" rel="noopener noreferrer">
+                <bdi dir="ltr">@{{ page.extra.github }}</bdi>
+                {{ <meridian.arrow /> }}
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endblock content %}

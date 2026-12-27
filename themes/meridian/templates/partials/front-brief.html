@@ -1,0 +1,30 @@
+{# Retain the project's earlier introduction and its nine public link
+   targets. The opening, paths and latest writing are already on the page.
+   The other passages open together as a short illustrated reading. #}
+<details class="front__brief">
+    <summary>{{ _ui.brief }}<span aria-hidden="true"></span></summary>
+    <p class="front__lead">
+        <a href="{{ get_url(path='wiki/elohim',lang=detected_lang,trailing_slash=true) }}"><bdi lang="he" dir="rtl">אֱלֹהִים</bdi> <bdi dir="ltr">(Elohim)</bdi></a>
+        — {{ trans(key="landingS1SubLead",lang=detected_lang) }} —
+        {{ trans(key="landingS1SubTrail",lang=detected_lang) }}
+    </p>
+    {% set scenes = ["02-hypothesis", "03-arc", "04-clock", "05-now", "06-method"] %}
+    {% set further = ["start", "timeline/age-of-capricorn", "timeline/chronology", "timeline/age-of-aquarius", "method"] %}
+    {% for scene in scenes %}
+        {% set n = loop.index + 1 %}
+        {% set topic = "landingS" ~ n %}
+        {% set target = further | nth(n=loop.index0) %}
+        <section class="front__chapter" id="section-{{ n }}" tabindex="-1">
+            <img src="{{ config.extra.cdn_url }}/videos/landing/{{ scene }}-poster.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <div>
+                <a class="m-label" href="{{ get_url(path=target,lang=detected_lang,trailing_slash=true) }}{% if n == 2 %}#premise{% endif %}">{{ trans(key=topic ~ "Eyebrow",lang=detected_lang) }}{{ <meridian.arrow /> }}</a>
+                <h2>{{ trans(key=topic ~ "Heading",lang=detected_lang) }}</h2>
+                <p>{{ trans(key=topic ~ "Body",lang=detected_lang) | safe }}</p>
+            </div>
+        </section>
+    {% endfor %}
+    <figure id="section-9" class="front__coda" tabindex="-1">
+        <blockquote>{{ trans(key="landingCodaQuote",lang=detected_lang) | safe }}</blockquote>
+        <figcaption><a href="{{ get_url(path='timeline/age-of-aquarius',lang=detected_lang,trailing_slash=true) }}">{{ trans(key="landingCodaCite",lang=detected_lang) }}{{ <meridian.arrow /> }}</a></figcaption>
+    </figure>
+</details>

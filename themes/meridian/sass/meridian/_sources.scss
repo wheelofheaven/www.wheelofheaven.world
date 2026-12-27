@@ -1,0 +1,384 @@
+// The bibliography is a table of works at wide sizes. Its reading order
+// stays title, author, medium and preview on a phone or in an RTL edition.
+.bibliography,
+.record {
+  inline-size: var(--frame);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 5rem) var(--vspace);
+  overflow-wrap: anywhere;
+
+  :where(h1, h2, h3, h4, dl, dd, p, ul, ol) { margin: 0; }
+  :is(h1, h2, h3, h4) {
+    font-family: var(--type);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: var(--display-track);
+    text-wrap: pretty;
+  }
+  h1 { font-size: var(--headline); line-height: 1.08; }
+  :is(ul, ol) { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  small { font: 400 .78rem/1.5 var(--meta); color: var(--soft); letter-spacing: normal; }
+  :is(a, button) { scroll-margin-top: 3.25rem; }
+  :is(a:hover, .record__text a, .bib__open, .record__visit) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+  &__intro {
+    margin-block-end: clamp(2.65rem, 4vw, 4.5rem);
+    p {
+      margin-block-start: 1rem;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      max-inline-size: 53ch;
+      line-height: 1.3;
+      letter-spacing: -.01em;
+      text-wrap: pretty;
+    }
+  }
+}
+.bibliography {
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 23%);
+    align-items: end;
+    gap: var(--gap);
+    > div:first-child::after {
+      display: block;
+      content: "";
+      margin-block-start: 1.55rem;
+      inline-size: 5rem;
+      block-size: 4px;
+      background: var(--accent);
+    }
+  }
+
+  &__paths a, &__filters, &__search, &__status, &__status label, &__letters {
+    display: flex;
+    align-items: center;
+  }
+  &__paths a {
+    justify-content: space-between;
+    font-size: 1.12rem;
+    line-height: 1.25;
+    gap: 1rem;
+    padding-block: .75rem;
+    min-height: 44px;
+    border-top: 1px solid var(--rule);
+    &:last-child { border-bottom: 1px solid var(--rule); }
+  }
+  &__filters { gap: .75rem; flex-wrap: wrap; align-items: stretch; }
+  &__search, &__filters select {
+    min-width: 0;
+    min-height: 3rem;
+    font: 400 1.08rem/1.35 var(--font-family-body);
+    color: var(--ink);
+    background: var(--panel);
+    border-radius: .4rem;
+    border: 1px solid var(--rule);
+  }
+  &__filters select {
+    flex: 0 1 auto;
+    max-width: 30%;
+    padding: .5rem .9rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  &__search {
+    flex: 1 1 15rem;
+    gap: .875rem;
+    padding-inline: .9rem .2rem;
+    &:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+    svg { flex: none; }
+    input {
+      flex: 1;
+      padding: 0;
+      min-width: 0;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      box-shadow: none;
+      &:focus { outline: 0; }
+      &::placeholder { color: var(--soft); opacity: 1; }
+      &::-webkit-search-cancel-button { display: none; }
+    }
+  }
+
+  &__status, &__updated {
+    font: 400 .8rem/1.5 var(--meta);
+    color: var(--soft);
+  }
+  &__status {
+    min-height: 3.9rem;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    padding-block: .5rem;
+    label {
+      margin-inline-start: auto;
+      gap: .5rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input { width: 1rem; height: 1rem; accent-color: var(--ink); margin: 0; }
+  }
+  &__none, &__updated { padding-block-start: 2rem; }
+  &__none h2 { font-size: 1.65rem; margin-block-end: .75rem; }
+  &__status button, &__none button {
+    min-height: 44px;
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  &__none button { margin-block-start: .5rem; margin-inline-end: 1rem; }
+  &__letters {
+    position: sticky;
+    inset-block-start: var(--mast-height);
+    z-index: 2;
+    padding-block: .3rem;
+    overflow-x: auto;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    scrollbar-width: thin;
+    a {
+      display: grid;
+      place-items: center;
+      flex: 1 0 2.25rem;
+      min-height: 44px;
+      font: 400 1rem/1 var(--meta);
+      padding: 0;
+      border-radius: .25rem;
+      border: 0;
+      color: var(--ink);
+      background: none;
+      &[aria-disabled] { opacity: .35; cursor: default; }
+      &[href]:hover { background: var(--hover); }
+      &:focus-visible { outline-offset: -3px; }
+      &[aria-current] { background: var(--ink); color: var(--paper); }
+    }
+  }
+  &__letters[hidden] + span + &__list { border-top: 1px solid var(--ink); }
+  &__list { container: bibliography / inline-size; border-bottom: 1px solid var(--rule); }
+}
+html:not(.js) .bibliography__letters { inset-block-start: 0; }
+.bib {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, .72fr) 44px;
+  gap: 0 var(--gap);
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-block: 1.45rem;
+  scroll-margin-top: 3rem;
+
+  // Keep long lists fast without removing any link from the document.
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 4.5rem;
+
+  &__work h2 {
+    scroll-margin-block-start: 4rem;
+    font-size: clamp(1.25rem, 1.72vw, 2rem);
+    letter-spacing: -.027em;
+    line-height: 1.22;
+  }
+  &__byline { font-size: 1.06rem; line-height: 1.3; }
+  &__kind, &__byline span {
+    font: 400 .8rem/1.45 var(--meta);
+    color: var(--soft);
+  }
+  &__kind span, &__byline span, &__work p { display: block; margin-block-start: .3rem; }
+  &__work p { font-size: 1rem; line-height: 1.4; color: var(--soft); }
+  &__preview {
+    position: relative;
+    width: 44px;
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      width: 1.1rem;
+      height: 1.5px;
+      background: currentColor;
+    }
+    &::after { rotate: 90deg; }
+    &[aria-expanded=true] {
+      background: var(--hover);
+      &::after { display: none; }
+    }
+  }
+  &__body {
+    grid-column: 1 / -1;
+    max-inline-size: var(--measure);
+    margin-block-start: 1.5rem;
+    &:is([aria-busy=true]) { opacity: .75; }
+    .record__visit { margin-inline-end: 1rem; }
+  }
+  &__open { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; }
+}
+@media (hover: hover) {
+  .js .bib:hover { cursor: pointer; }
+  .bib:hover .bib__preview { background: var(--hover); }
+  .bib__body { cursor: auto; }
+}
+[dir=rtl] .bib :is(.bib__work, .bib__byline) { text-align: right; }
+
+// A source page identifies the work, provides the catalogue entry and
+// links back to the places in which it is cited.
+.record {
+  &__intro {
+    max-inline-size: 65rem;
+    margin-inline: auto;
+    text-align: center;
+    p { margin-inline: auto; font-size: clamp(1.24rem, 1.6vw, 1.55rem); color: var(--soft); }
+  }
+  &__back, &__visit, &__editions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 44px;
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+  &__back {
+    margin-block-end: 1rem;
+    svg { rotate: 180deg; }
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(14rem, 20rem);
+    gap: var(--gap) clamp(2rem, 6vw, 6rem);
+    justify-content: center;
+    &--compact { grid-template-columns: minmax(0, var(--measure)); }
+  }
+  &__main {
+    min-width: 0;
+    border-top: 1px solid var(--ink);
+    padding-block-start: 1.5rem;
+  }
+  &__text {
+    font: 400 clamp(1.15rem, 1.37vw, 1.32rem)/1.62 var(--font-family-body);
+    > * + * { margin-block-start: 1.1em; }
+    :is(h2, h3, h4) {
+      margin-block: 1.5em .65em;
+      font-size: clamp(1.6rem, 2.15vw, 2.15rem);
+      letter-spacing: -.028em;
+    }
+    :is(h3, h4) { font-size: 1.4rem; }
+    :is(ul, ol) { padding-inline-start: 1.4em; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    li + li { margin-block-start: .45em; }
+    a { color: var(--signal); }
+    a:hover { text-decoration-thickness: 2px; }
+    blockquote {
+      margin-inline: 0;
+      padding-inline-start: 1.3em;
+      border-inline-start: 2px solid var(--rule);
+      font-family: var(--quote);
+    }
+    picture, img { display: block; width: 100%; height: auto; }
+    picture { margin-block: 1.5rem; }
+    > :first-child { margin-block-start: 0; }
+  }
+  &__note { color: var(--soft); }
+  &__cited {
+    &:not(:first-child) { margin-block-start: 2.75rem; }
+    :is(h2, h3) { font-size: clamp(1.6rem, 2.15vw, 2.15rem); margin-block-end: 1.15rem; }
+    a {
+      display: grid;
+      grid-template-columns: minmax(5rem, 20%) 1fr auto;
+      align-items: center;
+      gap: var(--gap);
+      min-height: 44px;
+      padding-block: 1rem;
+      border-top: 1px solid var(--rule);
+      font: 500 clamp(1.2rem, 1.5vw, 1.55rem)/1.25 var(--type);
+      letter-spacing: -.02em;
+      &:hover { text-decoration: none; }
+      &:hover > bdi { text-decoration: underline 1px; text-underline-offset: .2em; }
+    }
+    li:last-child { border-bottom: 1px solid var(--rule); }
+  }
+  &__aside {
+    :is(section, dd, li) { min-inline-size: 0; }
+    section { border-top: 1px solid var(--ink); padding-block-start: 1.5rem; }
+    section + section { margin-block-start: 2rem; }
+    h2 {
+      font: 400 .8rem/1.5 var(--meta);
+      text-transform: uppercase;
+      letter-spacing: .085em;
+      margin-block-end: 1.05rem;
+      color: var(--soft);
+    }
+    dl > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: 1.02rem;
+      line-height: 1.35;
+      padding-block: .7rem;
+    }
+    dt { color: var(--soft); }
+    li { border-top: 1px solid var(--rule); }
+    .record__editions a { display: flex; justify-content: space-between; padding-block: .65rem; }
+  }
+}
+
+@media (max-width: 58rem) {
+  .bibliography {
+    &__intro { grid-template-columns: 1fr; }
+    &__paths { display: flex; gap: var(--gap); flex-wrap: wrap; }
+    &__paths a { flex: 1 1 13rem; }
+    &__paths a:first-child { border-bottom: 1px solid var(--rule); }
+    &__filters select { flex: 1; max-width: none; }
+    &__search { flex-basis: 100%; }
+  }
+  .bib { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .8fr) 44px; }
+  .record {
+    &__grid { grid-template-columns: minmax(0, var(--measure)); gap: 2.5rem; }
+    &__aside { order: -1; }
+    &__main { padding-block-start: 1.25rem; }
+  }
+}
+@media (max-width: 44rem) {
+  .bibliography {
+    &__intro { gap: 1.25rem; margin-block-end: 2rem; }
+    &__paths { display: block; }
+    &__paths a:first-child { border-bottom: none; }
+    &__status { column-gap: .75rem; }
+    &__status label { margin-inline-start: 0; }
+    &__letters a { flex-basis: 2.75rem; }
+  }
+  .bib {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: .4rem .75rem;
+    padding-block: 1.1rem;
+    contain-intrinsic-block-size: auto 8rem;
+    &__work, &__byline, &__kind { grid-column: 1; }
+    &__preview { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+    &__kind span { display: inline; margin-inline-start: .6rem; }
+    &__work:empty, &__byline:empty { display: none; }
+  }
+  .record {
+    &__intro { text-align: start; margin-block-end: 2.2rem; }
+    &__intro h1 { font-size: clamp(2.25rem, 7.5vw, 3rem); }
+    &__intro p { margin-inline: 0; }
+    &__cited a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .45rem .85rem;
+      svg { grid-row: 1 / span 2; grid-column: 2; }
+    }
+  }
+}
+@media (max-width: 26rem) {
+  .bibliography__filters select { flex-basis: 100%; }
+}
+
+// On a very narrow text measure, tall citations need more reserved space.
+// Keep the open control beside the title as further entries come into view.
+@container bibliography (max-width: 15rem) {
+  .bib { contain-intrinsic-block-size: auto 20rem; }
+}

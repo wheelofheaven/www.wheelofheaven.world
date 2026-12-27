@@ -1,0 +1,51 @@
+.offline, .not-found {
+  width: var(--frame);
+  margin-inline: auto;
+  padding-block: clamp(2rem,4vw,5rem) var(--vspace);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  > p, header { max-width: var(--measure); }
+}
+.offline {
+  // Reserve a two-line empty state while the worker opens the reader's cache.
+  &__shelf { min-block-size: 2lh; margin-block: 1.3rem; }
+  &__shelf p { margin: 0; max-width: var(--measure); }
+  ul { list-style: none; padding: 0; margin: 0; max-width: 56rem; }
+  li a {
+    display: flex;
+    gap: 1.4rem;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  li a:hover { text-decoration: underline; text-underline-offset: .16em; }
+  li small { font: 400 .82rem/1.5 var(--meta); color: var(--soft); flex: none; }
+  &__note { font-size: 1.12rem; line-height: 1.5; color: var(--soft); margin: 2rem 0; }
+  &__network { margin-block: 2.4rem; max-width: var(--measure); }
+  &__more { display: inline-flex; gap: .68rem; align-items: center; text-decoration: none; min-height: 44px; }
+}
+.not-found {
+  min-height: 51vh;
+  &__code { font: 400 .92rem/1.35 var(--meta); color: var(--soft); }
+  &__title { margin: 0; font: 500 var(--headline)/1.08 var(--type); letter-spacing: var(--display-track); }
+  &__body { margin: 1.35rem 0 0; font: 400 clamp(1.32rem,2vw,1.83rem)/1.4 var(--quote); }
+  &__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-block: 2.2rem; align-items: center; }
+  &__actions &__link {
+    padding: .7rem 1rem;
+    min-height: 44px;
+    text-decoration: none;
+    line-height: 1.15;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: .4rem;
+    font-size: 1.1rem;
+    &:hover { background: var(--hover); border-color: var(--ink); }
+  }
+  &__actions &__link--primary { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  &__actions &__link--primary:hover { color: var(--ink); }
+  &__note { color: var(--soft); font-size: 1.05rem; }
+}
+body[data-group=offline] .offline-indicator { display: none; }

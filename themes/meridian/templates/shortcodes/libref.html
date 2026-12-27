@@ -1,0 +1,42 @@
+{# Library inline-reference component.
+
+   Paired-tag form, body is the visible label:
+       {% <libref book="genesis-woh" chapter={1} verse={1}> %}Genesis 1:1{% </libref> %}
+       {% <libref book="zephaniah" chapter={1} verse={10}> %}Zephaniah 1:10{% </libref> %}
+       {% <libref book="acts"> %}the book of Acts{% </libref> %}
+
+   Renders an in-corpus inline link to the library entry in the current
+   language. This is the *inline* counterpart to the `<library>`
+   blockquote component — use libref when you want a small reference
+   tucked into prose, use library when you want to display the quoted
+   text as a pulled blockquote with a "Read in" button.
+
+   When `chapter` and `verse` are both set, appends the deep-link anchor
+   `#c<chapter>p<verse>` (matches the verse-anchor scheme rendered by
+   library-book.html). When only `chapter` is set, appends
+   `#chapter-<chapter>`. When neither is set, links to the book root.
+
+   Use this instead of writing markdown links manually:
+     bad:  [Genesis 1:1](/library/genesis-woh/#c1p1)
+     good: {% <libref book="genesis-woh" chapter={1} verse={1}> %}Genesis 1:1{% </libref> %}
+
+   The component form keeps the path centralised (a future move/rename
+   of /library/ doesn't require global content sweeps) and resolves to
+   the reader's language automatically. #}
+{% component libref(book, chapter=none, verse=none) -%}
+{%- set lang = <page_lang /> -%}
+{%- set _book = book | trim -%}
+{%- set _chapter = chapter -%}
+{%- set _verse = verse -%}
+{%- set _label = body | trim -%}
+{#- A label such as "2. Könige 1" would start a numbered list in Markdown
+    (German writes book numbers with a full stop): escape that full stop. -#}
+{%- set _label = _label | regex_replace(pattern=`^(\\d+)\\. `, rep=`${1}\\. `) -%}
+
+{%- set _href = <library.address book={_book} lang chapter={_chapter} verse={_verse} /> | trim -%}
+{%- if _href -%}
+<a class="libref" href="{{ _href | safe }}">{{ _label | markdown(inline=true) | safe }}</a>
+{%- else -%}
+<span class="libref-text">{{ _label | markdown(inline=true) | safe }}</span>
+{%- endif -%}
+{%- endcomponent libref %}

@@ -1,0 +1,521 @@
+// Single edition. The main column keeps the same measure as the essays.
+.library-book {
+  --reader-font-size: 1.25rem;
+  --meta-size: .88rem;
+  --reader-offset: calc(var(--mast-height) + 1.4rem);
+  --reader-action: color-mix(in srgb, var(--focus) 10%, var(--paper));
+  padding-block: clamp(2rem, 4vw, 5rem) var(--vspace);
+  color: var(--ink);
+  background-color: var(--paper);
+  overflow-wrap: anywhere;
+  :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; }
+  :is(h1, h2, h3) {
+    font-family: var(--type);
+    font-weight: 500;
+    letter-spacing: var(--display-track);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :is(a, summary, button) { color: inherit; }
+  a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  button:not(.listen-trigger, .social-share__button) { cursor: pointer; }
+  :is([hidden], .hidden) { display: none; }
+
+  // A reader can override the site's theme independently. Keep that
+  // preference on screen when printing a light document.
+  @media screen {
+    &--theme-sepia {
+      --paper: #f7efdd;
+      --panel: #fff9ec;
+      --band: #f1e6cc;
+      --ink: #3b3328;
+      --soft: #675741;
+      --rule: #c7b695;
+      --hover: #ebdfc3;
+      --focus: #215b9d;
+      color-scheme: light;
+    }
+    &--theme-dark {
+      --paper: #1b1f22;
+      --ink: #f8f9fa;
+      --soft: #c3cace;
+      --rule: #474d50;
+      --hover: #292e32;
+      --panel: #252b2e;
+      --focus: #9cdfff;
+      --band: #202629;
+      color-scheme: dark;
+    }
+    &--theme-light {
+      --paper: #faf9f5;
+      --ink: #212529;
+      --soft: #545c61;
+      --rule: #cccfc9;
+      --hover: #efeee8;
+      --panel: #fffefa;
+      --band: #f3f1e6;
+      --focus: #215b9d;
+      color-scheme: light;
+    }
+  }
+  &[data-reader-theme] {
+    --color-text: var(--ink);
+    --color-text-muted: var(--soft);
+    --color-text-subtle: var(--soft);
+    --color-background: var(--paper);
+    --color-background-secondary: var(--hover);
+    --color-navbar-bg: var(--paper);
+    --color-border: var(--rule);
+    --color-accent-primary: var(--ink);
+    --color-accent-secondary: var(--focus);
+    --color-hairline: var(--rule);
+    --color-focus: var(--focus);
+  }
+  .audio-player__play, .listen-trigger--featured { color: var(--paper); }
+  .audio-player__meta { text-align: start; }
+
+  &__container {
+    width: var(--frame);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(17.5rem, 21.25rem);
+    align-items: start;
+    column-gap: clamp(2.5rem, 6vw, 8.75rem);
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+  }
+  &__page-header, &__rail, &__article, &__sidebar { min-width: 0; }
+  &__title-row, &__head-actions, &__progress, &__edit-footer, &__resume {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem 1.2rem;
+  }
+  &__version, &__chapter-number, &__meta-label, &__progress,
+  &__original-title &__meta-label, &__segment-label, &__witness-role {
+    color: var(--soft);
+    font: 400 var(--meta-size)/1.42 var(--meta);
+    letter-spacing: .025em;
+  }
+  &__title-row { flex-wrap: nowrap; justify-content: space-between; gap: 1rem; }
+  &__title { font-size: var(--headline); line-height: 1.05; }
+  &__title-listen { flex: none; }
+  // Allow for the play button while its manifest is in flight. Prevent a
+  // late title wrap from moving a paragraph, annotation or focused link.
+  :root.js &__title-row:has(&__title-listen[hidden])::after {
+    content: "";
+    flex: 0 0 2.75rem;
+    block-size: 2.75rem;
+  }
+  &__page-header {
+    padding-block-end: 1.6rem;
+    &::after {
+      content: "";
+      display: block;
+      width: 5rem;
+      height: 4px;
+      background: var(--accent);
+      margin-block-start: 1.45rem;
+    }
+    :is(.library-book__subtitle, .library-book__version) { margin-block-start: .85rem; }
+  }
+  &__languages { margin-block-start: .8rem; color: var(--soft); font-size: 1.04rem; line-height: 1.45; }
+  &__subtitle {
+    font-size: clamp(1.35rem, 1.83vw, 1.8rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  &__head-actions {
+    margin-block-start: 1.45rem;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    :is(.lens-entry, a) {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 44px;
+      padding: .55rem 0;
+      text-decoration: none;
+      &:hover { text-decoration: underline 1px; }
+    }
+    .library-book__begin {
+      padding-inline: 1.05rem;
+      border-radius: .43rem;
+      background: var(--ink);
+      color: var(--paper);
+      &:hover { text-decoration: none; background: color-mix(in srgb, var(--ink) 85%, var(--paper)); }
+    }
+  }
+  &__glossary-link { color: var(--soft); }
+  &__intro, &__lede {
+    font-size: clamp(1.17rem, 1rem + .4vw, 1.34rem);
+    line-height: 1.54;
+    text-wrap: pretty;
+    p + p { margin-block-start: 1em; }
+    ul, ol { padding-inline-start: 1.3em; }
+  }
+  &__article .library-book__dataset {
+    font-size: 1.05rem;
+    line-height: 1.48;
+    margin-block-start: 1.3rem;
+    color: var(--soft);
+  }
+  &__article :is(.library-book__status, .library-book__related, .library-book__history) {
+    border-block-start: 1px solid var(--rule);
+    padding-block-start: 1.55rem;
+    margin-block-start: 2rem;
+  }
+  &__status :is(h2, .library-book__provenance-title), &__section-title {
+    font-size: clamp(1.55rem, 1.88vw, 2.1rem);
+    margin-block-end: 1.15rem;
+  }
+  &__provenance-item, &__meta-row, &__licensing-item {
+    display: flex;
+    gap: .7rem;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-block-start: .65rem;
+    > :first-child { flex: none; max-width: 44%; }
+    > :last-child { text-align: end; }
+  }
+  &__provenance-item {
+    font-size: 1.09rem;
+    line-height: 1.44;
+    dt { color: var(--soft); }
+    p + p { margin-block-start: .65em; }
+  }
+  &__status &__provenance-item {
+    display: grid;
+    grid-template-columns: minmax(6.4rem, 24%) 1fr;
+    column-gap: 1rem;
+    margin-block-start: .9rem;
+    dt { max-width: none; }
+    dd { text-align: start; }
+  }
+  &__edit-footer {
+    border-block-start: 1px solid var(--rule);
+    margin-block-start: 2.3rem;
+    padding-block-start: 1.25rem;
+    font-size: .98rem;
+    a { display: inline-flex; align-items: center; gap: .4rem; color: var(--soft); }
+  }
+  &__related &__link-list { list-style: none; padding: 0; }
+  &__link-item { margin-block-start: .75rem; }
+  &__link-meta { color: var(--soft); font-size: .98rem; margin-inline-start: .45rem; }
+
+  // The small screen toolbar occupies the same location as the title
+  // controls. On desktop, all controls and the edition record share a rail.
+  &__sidebar, &__rail {
+    font-size: 1.04rem;
+    line-height: 1.36;
+  }
+  &__rail {
+    @media (min-width: 1000px) {
+      grid-row: 1/3;
+      grid-column: 2;
+      position: sticky;
+      top: var(--reader-offset);
+      max-height: calc(100dvh - var(--reader-offset) - 1.25rem);
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule) transparent;
+      padding: 4px .75rem 1rem 4px;
+      margin: -4px;
+    }
+  }
+  &__toolbar {
+    font-size: 1.04rem;
+    line-height: 1.34;
+    border-block: 1px solid var(--ink);
+    padding-block-start: 1.15rem;
+  }
+  &__reading-section {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .9rem .6rem;
+    align-items: center;
+    > :is(.library-search, .library-book__actions) { grid-column: 1/-1; }
+    > .library-book__meta-label { font-weight: 500; }
+  }
+  &__progress { justify-content: flex-end; gap: .2rem .54rem; font-size: .82rem; }
+  &__actions, &__agent-buttons, &__settings-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    min-width: 0;
+    > * { min-width: 0; }
+  }
+  &__actions { margin-block-end: 1.15rem; }
+  &__interlinear { display: flex; align-items: stretch; position: relative; }
+  &__btn, &__agent-btn, &__settings-btn, &__resume button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .54rem .75rem;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    background: transparent;
+    border-radius: .4rem;
+    font: 400 1rem/1.18 var(--font-family-body);
+    text-align: start;
+    text-decoration: none;
+    &:hover { border-color: var(--ink); }
+    svg { flex: none; }
+    &.active, &.library-book__btn--active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+  }
+  &__interlinear-main:has(+ :not([hidden])) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  &__interlinear-caret {
+    min-width: 42px;
+    border-inline-start: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  &__interlinear-menu {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: calc(100% + .3rem);
+    inset-inline-start: 0;
+    background-color: var(--panel);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--rule);
+    border-radius: .45rem;
+    padding: .3rem;
+    width: min(16rem, 76vw);
+    list-style: none;
+    li {
+      padding: .7rem .8rem;
+      border-radius: .3rem;
+      cursor: pointer;
+      &[aria-selected=true] { font-weight: 600; }
+      &:hover, &:focus { background-color: var(--hover); }
+    }
+  }
+  &__settings { border-block-start: 1px solid var(--rule); }
+  &__settings-summary {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    &::-webkit-details-marker { display: none; }
+  }
+  &__settings[open] &__settings-chevron { transform: rotate(180deg); }
+  &__settings-section { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  &__settings-title { font-size: 1.13rem; padding-block: .5rem .75rem; }
+  &__settings-options { margin-block-end: .6rem; gap: .32rem; }
+  &__settings-btn {
+    padding-inline: .63rem;
+    min-width: 44px;
+    &[data-font-size=small] { font-size: .91rem; }
+    &[data-font-size=medium] { font-size: 1.09rem; }
+    &[data-font-size=large] { font-size: 1.26rem; }
+    &[data-font-size=x-large] { font-size: 1.43rem; }
+  }
+  &__settings-hint { font-size: .96rem; padding-block: .5rem 1.4rem; color: var(--soft); }
+  &__toc { border-block-start: 1px solid var(--rule); }
+  &__toc-title {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding-block: 1.1rem;
+    min-height: 48px;
+    list-style: none;
+    font: 500 1.32rem/1.2 var(--type);
+    bdi { font: .85rem/1.3 var(--meta); color: var(--soft); }
+    &::-webkit-details-marker { display: none; }
+    &::after {
+      content: "";
+      margin-inline-start: auto;
+      margin-inline-end: .2rem;
+      width: .5rem;
+      height: .5rem;
+      border-right: 1.5px solid;
+      border-bottom: 1.5px solid;
+      transform: translateY(-.15rem) rotate(45deg);
+    }
+  }
+  &__toc[open] &__toc-title::after { transform: translateY(.1rem) rotate(-135deg); }
+  &__toc-nav {
+    margin-block-end: 1rem;
+    max-height: min(33dvh, 20rem);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+    padding: 4px;
+  }
+  &__toc-list { list-style: none; padding: 0; }
+  &__toc-link {
+    display: flex;
+    gap: .6rem;
+    padding: .48rem .55rem;
+    border-inline-start: 2px solid transparent;
+    color: var(--soft);
+    text-decoration: none;
+    &:hover { color: var(--ink); background-color: var(--hover); }
+    &[aria-current] {
+      border-inline-start-color: var(--ink);
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+  &__toc-chapter-number { font: .92rem/1.45 var(--meta); min-width: 2.3ch; }
+  &__sidebar-header {
+    > * {
+      padding-block: 1.3rem;
+      border-block-end: 1px solid var(--rule);
+    }
+    :is(h2, h3) { font-size: 1.28rem; margin-block-end: 1rem; }
+    .library-book__provenance-item {
+      font-size: 1.02rem;
+      flex-wrap: wrap;
+      gap: .22rem;
+      > :first-child { max-width: 100%; }
+      > :last-child { text-align: start; }
+      &--stack { display: block; }
+    }
+  }
+  &__original-text { display: block; font: 1.42rem/1.35 var(--quote); margin-block-start: .55rem; }
+  &__portrait-list { display: grid; gap: 1rem; margin-block-start: .9rem; }
+  &__portrait { display: flex; gap: .8rem; align-items: center; text-decoration: none; }
+  &__portrait-image {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+  &__portrait-media { flex: none; }
+  &__portrait:hover &__portrait-name { text-decoration: underline; }
+  &__portrait-role { display: block; font-size: .94rem; color: var(--soft); }
+  &__meta-row:first-child { margin-block-start: 0; }
+  &__sidebar :is(.library-book__meta-value, .library-book__provenance-description, .library-book__licensing-value, a) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  &__meta-row--source { display: block; }
+  &__meta-row--source .library-book__meta-value {
+    display: block;
+    text-align: start;
+    margin-block-start: .4rem;
+    a { display: block; unicode-bidi: isolate; }
+  }
+  &__meta-row--languages &__meta-value { display: flex; flex-wrap: wrap; gap: .35rem .55rem; justify-content: end; }
+  &__licensing-note, &__license-attribution, &__translation-coverage, &__translation-tooltip {
+    color: var(--soft);
+    font-size: 1rem;
+    line-height: 1.48;
+  }
+  &__sidebar-header :is(.library-book__licensing-note, .library-book__license-attribution,
+    .library-book__translation-coverage) { margin-block-start: .7rem; }
+  &__provenance-list, &__witness-list { padding-inline-start: 0; list-style: none; }
+  &__witnesses, &__provenance-details, &__witness { margin-block-start: 1rem; }
+  &__witness-role, &__witness-language, &__witness-label, &__translation-tooltip { display: block; margin-block-start: .3rem; }
+  &__witness-role { font-weight: 500; color: var(--ink); }
+  &__witness-language { color: var(--soft); }
+  &__translation-info { display: none; }
+  &__listen-section:not(:has(.listen-trigger:not([hidden]))) { display: none; }
+  :is(.library-book__listen-section, .library-book__agent-section, .library-book__share-section) > .library-book__meta-label {
+    display: block;
+    margin-block-end: .72rem;
+  }
+  &__resume {
+    gap: .55rem;
+    font-size: 1rem;
+    margin-block: .5rem;
+    padding: .55rem .8rem;
+    border-radius: .45rem;
+    background: var(--band);
+    button { background: var(--panel); }
+    span { flex: 1; }
+  }
+
+  @media (max-width: 999px) {
+    &__container {
+      grid-template-columns: minmax(0, 1fr);
+      // Metadata arrives before this long document has finished parsing.
+      // Reserve the article row so it never flashes above the reading.
+      grid-template-rows: auto auto minmax(100dvh, auto) auto;
+      max-width: var(--measure);
+    }
+    &__rail { display: contents; }
+    &__toolbar { margin-block: .5rem 1.65rem; }
+    &__toc-title { font: .89rem/1.3 var(--meta); padding-block: .9rem; }
+    &__sidebar { grid-row: 4; margin-block-start: 3rem; }
+    &__progress { font-size: .8rem; }
+  }
+  @media (max-width: 38rem) {
+    &__head-actions { gap: .12rem .88rem; margin-block-start: 1.15rem; }
+    &__head-actions a { font-size: 1.02rem; }
+    &__head-actions .library-book__begin { padding-inline: .82rem; }
+    &__head-actions .library-book__lenses { gap: .38rem; }
+    &__page-header { padding-block-end: 1rem; &::after { margin-block-start: .9rem; } }
+    &__toolbar { margin-block-start: 0; }
+    &__status &__provenance-item {
+      display: block;
+      dt { font-size: 1rem; margin-block-end: .25rem; }
+    }
+    &__settings-hint { display: none; }
+    &__toc-nav { max-height: 50dvh; }
+  }
+}
+
+.book-glossary {
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1.45rem;
+  margin-block-start: 3rem;
+  summary { font: 500 1.75rem/1.18 var(--type); letter-spacing: -.025em; }
+  summary span { margin-inline-start: .5rem; font: .92rem/1.4 var(--meta); color: var(--soft); }
+  &__return {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    width: fit-content;
+    min-height: 44px;
+    margin-block-start: .5rem;
+    color: var(--focus);
+    text-decoration: underline;
+    text-underline-offset: .17em;
+    @media print { display: none; }
+  }
+  dl > div {
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--rule);
+    &:target { background: var(--band); box-shadow: -.9rem 0 var(--band), .9rem 0 var(--band); }
+  }
+  dt { display: flex; gap: .6rem 1.2rem; flex-wrap: wrap; align-items: baseline; }
+  bdi[lang=he] { font: 1.7rem/1.42 var(--biblical-hebrew); }
+  bdi[lang=he-Latn] { font: italic 1.2rem/1.45 var(--quote); }
+  dd {
+    line-height: 1.45;
+    font-size: 1.1rem;
+    > span:first-child { display: block; color: var(--soft); font: .9rem/1.4 var(--meta); padding-block: 1rem .18rem; }
+  }
+}
+
+// Without script the recording itself is still available from each book.
+:root:not(.js) .library-book :is(.audio-player, .listen-trigger, .library-book__listen-section) {
+  display: none;
+}
+.chapter-audio {
+  margin-block-start: 1.65rem;
+  border-block: 1px solid var(--rule);
+  padding-block: .45rem;
+  font: 400 1.1rem/1.4 var(--font-family-body);
+
+  summary { padding-block: .65rem; cursor: pointer; }
+  ul { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; padding: .25rem 0 .65rem; list-style: none; }
+  a { display: inline-flex; gap: .45rem; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: .22em; }
+  small { color: var(--soft); }
+}

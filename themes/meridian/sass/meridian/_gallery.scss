@@ -1,0 +1,143 @@
+// A pair of small plates balances a large one at the start of each set.
+// Preserve the wide composition of the original 2:1 prints.
+.gallery {
+  width: var(--frame);
+  margin-inline: auto;
+  padding: clamp(2.2rem,4vw,4.5rem) 0 var(--vspace);
+  color: var(--ink);
+
+  &__tools, html.js &__tools[hidden] {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    gap: .7rem var(--gap);
+    align-items: center;
+    justify-content: space-between;
+    margin-block: clamp(1.75rem,3vw,3.5rem) 1.4rem;
+    border-block: 1px solid var(--rule);
+    padding-block: 1.05rem;
+    input:placeholder-shown { direction: inherit; }
+  }
+  &__search { width: min(24rem,100%); container: gallery-search / inline-size; }
+  &__search-label { display: none; }
+  // At high text zoom the native placeholder can no longer fit on one line.
+  @container gallery-search (max-width: 17rem) {
+    &__search-label {
+      display: block;
+      line-height: 1.35;
+      margin-block-end: .4rem;
+      overflow-wrap: anywhere;
+    }
+    &__search .m-find input::placeholder { color: transparent; }
+  }
+  html.js &__tools[hidden] { display: flex !important; visibility: hidden; }
+  &__filters { display: flex; flex-wrap: wrap; gap: .38rem; }
+  &__chip {
+    flex: auto;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .7rem .92rem;
+    border: none;
+    border-radius: .45rem;
+    background: none;
+    color: var(--ink);
+    font: 500 1.2rem/1.25 var(--type);
+    cursor: pointer;
+    &:hover { background: var(--hover); }
+    &.is-active { color: var(--paper); background: var(--ink); }
+  }
+  &__chip-count { font: 400 .83rem/1 var(--meta); }
+  &__matches { color: var(--soft); font: 400 1rem/1.5 var(--meta); margin: 0 0 1.3rem; }
+  &__matches:empty { display: none; }
+  &__grid {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(.65rem,1.2vw,1.2rem);
+  }
+  &__item { margin: 0; aspect-ratio: 2; width: 100%; position: relative; }
+  &__item[hidden] { display: none; }
+  &__item:nth-child(1 of :not([hidden])) {
+    grid-column: span 2;
+    grid-row: span 2;
+    align-self: stretch;
+  }
+  &__tile {
+    position: absolute;
+    inset: 0;
+    border-radius: .48rem;
+    background: var(--hover);
+    overflow: hidden;
+    picture, img { display: block; width: 100%; height: 100%; }
+    img { object-fit: cover; }
+    &:is(:hover,:focus-visible)::after { opacity: 1; }
+    &:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  }
+  &__tile::after {
+    content: "↗" / "";
+    position: absolute;
+    inset: 1rem 1rem auto auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 50%;
+    font-size: 1.28rem;
+    opacity: 0;
+  }
+  html[dir="rtl"] &__tile::after { inset: 1rem auto auto 1rem; }
+  html.js &__caption, html.js &__item > &__publication { display: none; }
+  @media (prefers-reduced-motion:no-preference) {
+    &__tile::after { transition: opacity .16s; }
+    &__tile img { transition: transform .48s cubic-bezier(.22,.61,.36,1); }
+    &__tile:is(:hover,:focus-visible) img { transform: scale(1.034); }
+  }
+  @media (max-width:68rem) {
+    &__search, &__filters { width: 100%; }
+  }
+  @media (max-width:54rem) {
+    &__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    &__item:nth-child(1 of :not([hidden])) { grid-row: auto; }
+  }
+  @media (max-width:40rem) {
+    padding-block-start: 1.6rem;
+    &__tools { padding-block: .75rem; margin-block: 1.2rem 1rem; }
+    &__chip { font-size: 1rem; padding-inline: .3rem; gap: .25rem; flex-basis: max(40%, 8.25rem); }
+    &__header > p { font-size: clamp(1.1rem,5vw,1.28rem); }
+    &__item:not(:nth-child(1 of :not([hidden]))) { aspect-ratio: 1.48; }
+    &__grid { gap: .52rem; }
+  }
+}
+
+// Plain image links, captions and the pages that use each work stay readable
+// when scripting is disabled. The enhanced viewer reuses this exact text.
+html:not(.js) .gallery {
+  &__grid {
+    margin-top: 2rem;
+    row-gap: 2.25rem;
+    .gallery__item {
+      grid-column: auto;
+      grid-row: auto;
+      aspect-ratio: auto;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 40rem) { grid-template-columns: minmax(0,1fr); }
+  }
+  &__tile { position: relative; display: block; aspect-ratio: 2; }
+  &__caption { margin: .85rem 0 .5rem; font-size: 1rem; line-height: 1.5; }
+  &__publication {
+    display: block;
+    inline-size: fit-content;
+    max-width: 100%;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+  &__item:target > .gallery__tile, &__tile:target { outline: 2px solid var(--focus); outline-offset: 3px; }
+}

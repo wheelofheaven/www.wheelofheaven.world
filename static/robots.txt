@@ -19,5 +19,5 @@ User-agent: *
 Content-Signal: search=yes,ai-input=yes,ai-train=yes
 Allow: /
 
-# Sitemap (Zola generates a single sitemap with all language URLs)
+# Sitemap of pages eligible for indexing under the current publication policy.
 Sitemap: https://www.wheelofheaven.world/sitemap.xml

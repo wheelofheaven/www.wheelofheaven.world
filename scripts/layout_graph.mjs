@@ -231,7 +231,7 @@ for (const n of [...nodes.filter((m) => m.leaf), ...nodes.filter((m) => m.satell
 // ---- icons ---------------------------------------------------------------------------
 // The site's own icons (data/icons.json → theme partials) as outlines for the canvas:
 // a library book carries its tradition's, an entry its category's, a topic its own.
-const ICONS = join(ROOT, 'themes/bifrost/templates/partials/icons');
+const ICONS = join(ROOT, 'themes/meridian/templates/partials/icons');
 const bindings = read('data/icons.json').bindings;
 const catalog = read('data/library/catalog.json');
 const tradition = new Map(catalog.books.map((b) => [b.slug, b.tradition]));
