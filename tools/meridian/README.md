@@ -15,6 +15,16 @@ In another terminal run `mise run review-meridian` for [the local tour](http://1
 
 ## Check published data
 
+Check the content checkout first. Its validator uses Python 3.11 or
+later. It resolves Markdown links from published addresses and reads
+the slugs, aliases and explicit paths in each TOML header. The full site
+audit below also checks fragments and follows the host’s redirect rules.
+
+```sh
+mise exec -- python -m unittest discover -s content/scripts
+mise exec -- python content/scripts/validate.py --links --strict
+```
+
 ```sh
 mise exec -- uv run scripts/test_audit_meridian.py
 mise exec -- uv run scripts/audit_meridian.py public-meridian --origin http://127.0.0.1:18348 --strict
@@ -79,7 +89,7 @@ keyboard operation and changes to the visible results.
 GROUPS=alphabets,alphabets-noscript,bibliography,bibliography-noscript,directory,wiki WIDTHS=390,1440 THEMES=light,dark AXE=1 RUN=indexes mise exec -- node tools/meridian/controls.mjs
 ```
 
-The HTTP check sends four concurrent loopback HEAD requests at a time. It verifies every published route, advertised feeds, XML redirects, search indexes and manifest content types, and a missing URL. A file on disk can still be shadowed by an old redirect, which makes this a useful companion to the crawl.
+The HTTP check sends four concurrent loopback HEAD requests at a time. It verifies every published route, advertised feeds, XML and old Zechariah redirects, search indexes and manifest content types, and a missing URL. A file on disk can still be shadowed by an old redirect, which makes this a useful companion to the crawl.
 
 The survey and interaction checks also support the Firefox and WebKit builds for the pinned Playwright version. Choose a fresh cache for those optional downloads. These tests run standalone. A narrow Firefox run checks the viewport with touch input. Playwright does not support Firefox mobile emulation. Chrome remains the target for Lighthouse and the DevTools measurements. The WebKit tests on macOS use Option+Tab to reach links and checkboxes. `TOUCH=1` enables touch input on a wide screen. This is useful on headless systems where the WebKit mouse misses even an unstyled test button.
 

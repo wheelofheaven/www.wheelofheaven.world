@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {gzipSync} from 'node:zlib';
 import {site,locales,out,prefix} from './context.mjs';
+import {passagePaths} from './throttle.mjs';
 
 const safe = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const number = n => n.toLocaleString('en-US');
@@ -134,12 +135,13 @@ function measured(transfer,stream,opening,direct) {
         throw Error('Incomplete transfer test. Run transfer, stream and open-book before including these measurements.');
     if([...transfer.results,...stream.results,...opening.results].some(r=>r.failed.length || r.errors.length))
         throw Error('Transfer test reported an error');
-    if (direct && (direct.results.length!==5 || direct.results.some(r=>!r.passed) ||
+    if (direct && (direct.results.length!==passagePaths.length ||
+        passagePaths.some(path=>!direct.results.some(r=>r.path===path && r.passed)) ||
         direct.movement?.length!==2 || direct.movement.some(r=>!r.passed)))
-        throw Error('Complete the five direct passage checks before including them.');
+        throw Error('Complete all direct passage checks before including them.');
     const links=direct ?
-        note('Another five visits started with a link to a specific verse. Chrome checked the text on screen, watched for the verse leaving the viewport and verified the final selection. A later verse can only appear once that part of the book arrives.')+
-        table('Links to individual verses',['Address','Text in document','Passage on screen','HTML received','Correct final selection'],direct.results.map(r=>[
+        note('Chrome followed '+number(direct.results.length)+' direct links to verses and dialogue. It checked that the words stayed on screen and that the reader selected the right passage. A later passage can only appear once that part of the book arrives.')+
+        table('Links to individual passages',['Address','Text in document','Passage on screen','HTML received','Correct final selection'],direct.results.map(r=>[
             linkPage(r.path),seconds(r.parsed),seconds(r.readable),seconds(r.lastByte),r.selected===r.anchor && r.stillVisible?'Yes':'No'
         ]))+
         note('In two further visits, Chrome moved past Genesis 1:26 while the book was still downloading. After Page Down and a wheel scroll, the passage stayed within '+number(Math.max(...direct.movement.map(r=>Math.abs(r.after.top-r.moved.top))))+' pixels of the reader’s chosen position when loading finished.') : '';

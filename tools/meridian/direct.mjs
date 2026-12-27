@@ -3,17 +3,8 @@
 // leave the passage off screen or under the navigation controls.
 import {writeFileSync} from 'node:fs';
 import {launch,openPage,out,site} from './context.mjs';
-import {constrain,network,cpu} from './throttle.mjs';
+import {constrain,network,cpu,passagePaths as paths} from './throttle.mjs';
 
-const paths=[
-    '/library/genesis-woh/#c1p26',
-    '/he/library/genesis-woh/#c1p26',
-    '/library/quran/#c15p26',
-    '/de/library/genesis-woh/#c48p8',
-    '/library/genesis-woh/#c50p26',
-    '/library/the-book-which-tells-the-truth/#c5p65',
-    '/ja/library/extraterrestrials-took-me-to-their-planet/#c3p133',
-];
 const browser=await launch();
 const results=[];
 const movement=[];
