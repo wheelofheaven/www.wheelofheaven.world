@@ -229,7 +229,7 @@ export default function readerTests(test) {
         assert.equal(await one('#chapter-2 .library-book__verses').evaluate(el=>getComputedStyle(el).contentVisibility || 'visible'),'visible');
     });
 
-    test('speaker-targets',async ({page,assert,visit,one,visible,frame,check})=>{
+    test('speaker-targets',async ({page,assert,visit,one,visible,frame,check,width})=>{
         await page.route('**/audio/**/manifest.json',route=>route.fulfill({
             headers:{'Access-Control-Allow-Origin':'*'},json:{chapters:[]}
         }));
@@ -254,7 +254,7 @@ export default function readerTests(test) {
             assert.equal(targets.length,people.length);
             for (const [i,target] of targets.entries()) {
                 assert(target.path.endsWith('/wiki/'+people[i]+'/'));
-                assert(target.hit && target.width>=24 && target.height>=24,JSON.stringify(target));
+                assert(target.hit && target.width>=32 && target.height>=(width<=600?44:32),JSON.stringify(target));
             }
             await check(id);
         }
@@ -504,6 +504,11 @@ export default function readerTests(test) {
             if(focus.id==='c3p132'){reachedPrevious=true;break}
         }
         assert(reachedPrevious,'The preceding speaker was unreachable');
+        if(width<=600){
+            for(const box of await page.locator(pair+' a').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().toJSON()))) {
+                assert(box.width>=32 && box.height>=44,JSON.stringify(box));
+            }
+        }
         await check('portraits');
         await click(pair+' a[href="'+prefix+'/wiki/rael/"]');
         await page.waitForURL(site+prefix+'/wiki/rael/');

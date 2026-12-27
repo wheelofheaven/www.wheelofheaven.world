@@ -418,7 +418,12 @@ html[data-verse-arriving] { overflow-anchor: none; }
   }
   @media (max-width: 600px) {
     --number-width: 1.95rem;
-    --portrait-size: 1.4rem;
+    --portrait-size: 1.5rem;
+    // Keep a thumb-sized vertical target for each person in the gutter.
+    a.library-book__speaker, &__speaker-layer {
+      min-inline-size: max(32px, var(--portrait-size) + .25rem);
+      min-block-size: max(44px, var(--portrait-size) + .5rem);
+    }
     &__para-gutter { flex-direction: column; gap: .2rem; align-items: center; padding-inline-end: .4rem; }
     &__para-num {
       font-size: .78rem;

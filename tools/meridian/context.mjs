@@ -82,6 +82,12 @@ export async function openPage(browser, {width=1440, height=940, theme='light', 
         if (response.status() >= 400) failed.add(response.status() + ' ' + response.url());
     });
     const visit = async path => {
+        // Firefox may start another font load when a deferred passage or
+        // disclosure is measured after first paint. Let it finish before
+        // replacing this document. Aborted and failed requests still fail.
+        if (scripts && engine === 'firefox' && page.url() !== 'about:blank') {
+            await page.waitForFunction(()=>document.fonts.status === 'loaded');
+        }
         const response = await page.goto(site + path,{waitUntil: 'domcontentloaded', timeout: 30000});
         if (!response?.ok() && !(response?.status() === 404 && path === '/404.html')) {
             throw new Error('Unexpected ' + response?.status() + ' at ' + path);
