@@ -17,8 +17,11 @@ Inline scan:
     TOML frontmatter for `[extra].references = [...]` arrays.
   - New structured references with an `id` become backlinks against the
     matching source record.
-  - Legacy title/url references become either a new source or a backlink
-    against an existing one (matched by `follow_url`).
+  - References without an `id` become a backlink when their URL belongs to
+    a registered source (matched by `follow_url`). Others stay on their page
+    only. Pass --register-new to turn them into new source records: since
+    2026-12 wiki entries write most references out in full, and registering
+    them all would add thousands of source pages in ten languages.
 
 Output:
   - data/sources.json — single flat file consumed by
@@ -30,7 +33,7 @@ Output:
     source-page.html instead of the whole manifest.
   - content/sources/_generated/*.md — tiny page stubs for /sources/{id}/.
 
-Run: `python scripts/build_sources.py` (or `mise run sources`).
+Run: `python scripts/build_sources.py [--register-new]` (or `mise run sources`).
 """
 
 from __future__ import annotations
@@ -289,11 +292,12 @@ def page_path(md_path: Path) -> str:
     return "/" + "/".join(parts) + "/"
 
 
-def scan_pages(seeds: dict[str, dict]) -> int:
+def scan_pages(seeds: dict[str, dict], register_new: bool = False) -> int:
     """Walk SCAN_SECTIONS, merge any inline references into seeds (by
-    URL match) or insert new entries. Returns count of unique citations
-    recorded."""
+    URL match) or, with register_new, insert new entries. Returns count of
+    unique citations recorded."""
     cites_recorded = 0
+    unregistered = 0
     seed_by_url = {
         normalize_url(s["follow_url"]): sid
         for sid, s in seeds.items()
@@ -357,8 +361,8 @@ def scan_pages(seeds: dict[str, dict]) -> int:
                 url = ref.get("url") or ""
                 norm = normalize_url(url)
 
-                # Match against an existing seed by URL, else create a
-                # new lightweight record.
+                # Match against an existing seed by URL, else (register_new)
+                # create a new lightweight record.
                 target_id = seed_by_url.get(norm) if norm else None
                 if not target_id:
                     target_id = slugify(title)
@@ -366,6 +370,9 @@ def scan_pages(seeds: dict[str, dict]) -> int:
                     # with a different URL.
                     if target_id in seeds and seeds[target_id]["follow_url"] and norm and normalize_url(seeds[target_id]["follow_url"]) != norm:
                         target_id = f"{target_id}-{slugify(ref.get('author') or '')[:20]}"
+                    if target_id not in seeds and not register_new:
+                        unregistered += 1
+                        continue
                     if target_id not in seeds:
                         seeds[target_id] = {
                             "id": target_id,
@@ -405,6 +412,8 @@ def scan_pages(seeds: dict[str, dict]) -> int:
     for s in seeds.values():
         s["cited_by"].sort(key=lambda c: (c["section"], c["path"]))
         s["cite_count"] = len(s["cited_by"])
+    if unregistered:
+        print(f"{unregistered} reference(s) without a registered source left on their pages (--register-new adds them)")
     return cites_recorded
 
 
@@ -815,7 +824,7 @@ def main() -> None:
     for canonical_id, meta in CANONICAL_RECORDS.items():
         if canonical_id not in seeds:
             seeds[canonical_id] = {**_empty_record(canonical_id), **meta, "id": canonical_id}
-    cites = scan_pages(seeds)
+    cites = scan_pages(seeds, register_new="--register-new" in sys.argv[1:])
     merged = canonicalize(seeds)
     if merged:
         print(
