@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+{% set edition = page.extra %}
+{% set index_path = "data/publishing/" ~ page.slug ~ ".json" %}
+{% set proof = load_data(path="static/" ~ index_path) %}
+{% set artwork = "images/publishing/" ~ page.slug ~ "/" %}
+{% set hub = get_url(path="publishing", trailing_slash=true) %}
+<div class="m-frame presshouse" data-ai-section="print-edition">
+    <nav class="ph-trail" aria-label="Publishing">
+        <a href="{{ hub | safe }}">Publishing</a><span aria-hidden="true">/</span> {{ page.title }}
+    </nav>
+    <header class="ph-volume">
+        <div class="ph-pitch">
+            <h1>{{ edition.question }}</h1>
+            <div data-ai-summary="true">{{ page.content | safe }}</div>
+            <div class="ph-actions">
+                <a class="m-button" href="{{ get_url(path='timeline/preamble', trailing_slash=true) }}">Read online {{ <meridian.arrow /> }}</a>
+                <a class="ph-link" href="#companion">Find a page <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+        <figure class="ph-inside" id="inside" aria-labelledby="preview-title">
+            {% set first = edition.spreads | first %}
+            {% set sample = get_url(path=first.path, trailing_slash=true) ~ (first?.fragment or "") %}
+            <div class="ph-board">
+                <button class="ph-zoom" type="button" aria-label="Enlarge this spread" aria-haspopup="dialog" data-enlarge>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+                </button>
+                <div class="ph-spread" data-spread>
+                    {% for file in first.files %}
+                    <div>
+                        <img alt="{{ first.descriptions[loop.index0] }}" width="331" height="500"
+                             src="{{ get_url(path=artwork ~ file ~ '-small.webp') }}"
+                             srcset="{{ get_url(path=artwork ~ file ~ '-small.webp') }} 331w, {{ get_url(path=artwork ~ file ~ '-medium.webp') }} 662w"
+                             sizes="(max-width:784px) 39vw, min(22vw, 333px)">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <figcaption>
+                <div aria-live="polite" aria-atomic="true">
+                    <span class="m-label" id="preview-title">Inside the proof · 1 / {{ edition.spreads | length }}</span>
+                    <a href="{{ sample | safe }}" data-caption>{{ first.caption }}</a>
+                </div>
+                <div class="ph-turn">
+                    <button type="button" class="m-icon" data-turn="-1" aria-label="Previous spread">{{ <meridian.arrow /> }}</button>
+                    <button type="button" class="m-icon" data-turn="1" aria-label="Next spread">{{ <meridian.arrow /> }}</button>
+                </div>
+            </figcaption>
+            {# Keep a native link to every sample. Only the displayed pair downloads. #}
+            <ol class="ph-samples">
+                {% for spread in edition.spreads %}
+                <li>
+                    <a href="{{ get_url(path=spread.path, trailing_slash=true) }}{{ spread?.fragment or '' }}" data-section>{{ spread.caption }}</a>
+                    {% for file in spread.files %}
+                    <a href="{{ get_url(path=artwork ~ file ~ '.webp') }}" data-leaf
+                       data-src="{{ get_url(path=artwork ~ file ~ '-small.webp') }}"
+                       data-srcset="{{ get_url(path=artwork ~ file ~ '-small.webp') }} 331w, {{ get_url(path=artwork ~ file ~ '-medium.webp') }} 662w"
+                       data-description="{{ spread.descriptions[loop.index0] }}">{{ 'Left page' if loop.first else 'Right page' }}</a>
+                    {% endfor %}
+                </li>
+                {% endfor %}
+            </ol>
+        </figure>
+    </header>
+
+    <section class="ph-bridge ph-resolver" id="companion" aria-labelledby="finder-title">
+        <div>
+            <p class="m-label">Book companion</p>
+            <h2 id="finder-title">Find a page</h2>
+            <p>Enter the number printed on the page to find the section, its notes and the texts it draws on.</p>
+            <noscript><p>The contents list shows the opening page of each chapter in the English proof.</p>
+                <a class="ph-link" href="#contents">Browse chapters by page {{ <meridian.arrow /> }}</a>
+            </noscript>
+            <form action="#companion" method="get" id="page-form" data-index="{{ get_url(path=index_path, cachebust=true) | safe }}">
+                <div class="ph-field">
+                    <label for="folio">Page</label>
+                    <input type="number" inputmode="numeric" name="page" value="143" id="folio" min="1" max="{{ edition.last_page }}" required autocomplete="off" aria-label="Page number, 1 to {{ edition.last_page }}">
+                    <button class="m-button" type="submit">Find page {{ <meridian.arrow /> }}</button>
+                </div>
+            </form>
+            <p class="ph-eg">English proof · Pagination may change before printing.</p>
+            <div class="ph-quick" role="group" aria-label="Example pages">
+                <a href="?page=143#companion" data-page="143">143 · Genesis</a>
+                <a href="?page=205#companion" data-page="205">205 · The Flood</a>
+                <a href="?page=453#companion" data-page="453">453 · Notes</a>
+            </div>
+        </div>
+        <div class="ph-result" id="finder-result" aria-live="polite" aria-atomic="true">
+            <p class="m-label">Print notes and sources</p>
+            <a class="ph-link" href="#contents">Browse chapters by page {{ <meridian.arrow /> }}</a>
+        </div>
+    </section>
+
+    <div class="ph-details" id="edition">
+        <section class="ph-spec">
+            <p class="m-label">In preparation</p>
+            <h2>{{ page.title }}</h2>
+            <p class="ph-subtitle">{{ edition.subtitle }}</p>
+            <p class="ph-by">By <a href="{{ get_url(path='author/' ~ edition.author_slug, trailing_slash=true) }}">{{ edition.author }}</a></p>
+            <dl>
+                <div><dt>Publication</dt><dd>Self-published by the author</dd></div>
+                <div><dt>Edition</dt><dd>{{ edition.edition }}</dd></div>
+                <div><dt>Proof</dt><dd>{{ edition.proof }}</dd></div>
+                <div><dt>Illustrations</dt><dd>28 images in two colour sections</dd></div>
+                <div><dt>Reference</dt><dd>Notes, glossary, bibliography and two indexes</dd></div>
+                <div><dt>Cover</dt><dd>Adapted from the Apollo 17 photograph of Earth, NASA</dd></div>
+            </dl>
+            <a href="{{ hub | safe }}#orders" class="ph-link">Booksellers &amp; press {{ <meridian.arrow /> }}</a>
+        </section>
+        <section class="ph-catalog" id="contents" aria-labelledby="contents-title">
+            <h2 id="contents-title">Read online</h2>
+            <p>The chapters are available in the Timeline. Page numbers refer to the English proof.</p>
+            <ol>
+                {% for chapter in proof.chapters %}
+                <li>
+                    <a href="{{ get_url(path='timeline/' ~ chapter.slug, trailing_slash=true) }}">
+                        <span>{{ chapter.title }}</span><span>{{ chapter?.theme or "" }}</span>
+                        <span><span class="visually-hidden">Page </span>{{ chapter.first }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ol>
+            <a class="ph-link" href="{{ get_url(path='timeline/bibliography', trailing_slash=true) }}">Bibliography {{ <meridian.arrow /> }}</a>
+        </section>
+    </div>
+    <dialog id="proof" class="ph-modal" aria-labelledby="sheet-title">
+        <div class="ph-tool">
+            <h2 id="sheet-title">Inside the proof</h2>
+            <button class="m-icon" type="button" data-close aria-label="Close proof" autofocus>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14 M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="ph-sheet" role="region" aria-label="Enlarged book pages" tabindex="0" data-zoom></div>
+        <div class="ph-tool ph-turn">
+            <button type="button" class="m-icon" data-turn="-1" aria-label="Previous spread">{{ <meridian.arrow /> }}</button>
+            <a class="ph-link" href="{{ sample | safe }}" data-extended>Read this section online {{ <meridian.arrow /> }}</a>
+            <button type="button" class="m-icon" data-turn="1" aria-label="Next spread">{{ <meridian.arrow /> }}</button>
+        </div>
+    </dialog>
+</div>
+<script src="{{ get_url(path='js/meridian-publishing.js', cachebust=true) | safe }}" defer></script>
+{% endblock content %}

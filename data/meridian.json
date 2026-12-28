@@ -2,6 +2,7 @@
   "en": {
     "start": "Start here",
     "writing": "Writing",
+    "publishing": "Publishing",
     "question": "What if the gods of Genesis were a civilization?",
     "intro": "Wheel of Heaven reads ancient texts in their original languages and compares them with Raël’s account of human origins.",
     "verse": "Read Genesis 1:26",
@@ -45,6 +46,7 @@
   "de": {
     "start": "Einstieg",
     "writing": "Beiträge",
+    "publishing": "Verlag",
     "question": "Was, wenn die Götter der Genesis eine Zivilisation waren?",
     "intro": "Wheel of Heaven liest antike Texte in ihren Originalsprachen und vergleicht sie mit Raëls Bericht über die Herkunft des Menschen.",
     "verse": "Genesis 1,26 lesen",
@@ -88,6 +90,7 @@
   "es": {
     "start": "Guía inicial",
     "writing": "Publicaciones",
+    "publishing": "Ediciones",
     "question": "¿Y si los dioses del Génesis fueran una civilización?",
     "intro": "Wheel of Heaven lee textos antiguos en sus lenguas originales y los compara con el relato de Raël sobre el origen de la humanidad.",
     "verse": "Leer Génesis 1:26",
@@ -131,6 +134,7 @@
   "fr": {
     "start": "Commencer",
     "writing": "Publications",
+    "publishing": "Éditions",
     "question": "Et si les dieux de la Genèse formaient une civilisation ?",
     "intro": "Wheel of Heaven lit les textes anciens dans leur langue d’origine et les confronte au récit de Raël sur les origines de l’humanité.",
     "verse": "Lire Genèse 1,26",
@@ -174,6 +178,7 @@
   "ru": {
     "start": "С чего начать",
     "writing": "Публикации",
+    "publishing": "Издательство",
     "question": "Что, если боги Книги Бытия были цивилизацией?",
     "intro": "Wheel of Heaven изучает древние тексты на языках оригинала и сопоставляет их с рассказом Раэля о происхождении человека.",
     "verse": "Читать Бытие 1:26",
@@ -217,6 +222,7 @@
   "ja": {
     "start": "はじめに",
     "writing": "記事",
+    "publishing": "出版",
     "question": "もし『創世記』の神々が一つの文明を築いていたとしたら？",
     "intro": "Wheel of Heaven は古代の文献を原語で読み、人類の起源についてのラエルの記述と照らし合わせます。",
     "verse": "創世記1章26節を読む",
@@ -260,6 +266,7 @@
   "ko": {
     "start": "시작하기",
     "writing": "글",
+    "publishing": "출판",
     "question": "창세기의 신들이 하나의 문명이었다면 어떨까요?",
     "intro": "Wheel of Heaven은 고대 문헌을 원어로 읽고 인류의 기원에 관한 라엘의 이야기와 대조합니다.",
     "verse": "창세기 1장 26절 읽기",
@@ -303,6 +310,7 @@
   "zh": {
     "start": "从这里开始",
     "writing": "文章",
+    "publishing": "出版",
     "question": "如果《创世记》中的众神是一个文明呢？",
     "intro": "Wheel of Heaven 用原文研读古代文献，并与雷尔关于人类起源的叙述进行比较。",
     "verse": "阅读《创世记》1:26",
@@ -346,6 +354,7 @@
   "zh-Hant": {
     "start": "從這裡開始",
     "writing": "文章",
+    "publishing": "出版",
     "question": "如果《創世記》中的眾神是一個文明呢？",
     "intro": "Wheel of Heaven 用原文研讀古代文獻，並與雷爾關於人類起源的敘述進行比較。",
     "verse": "閱讀《創世記》1:26",
@@ -389,6 +398,7 @@
   "he": {
     "start": "מתחילים כאן",
     "writing": "פרסומים",
+    "publishing": "הוצאה לאור",
     "question": "מה אם האלים שבספר בראשית היו ציוויליזציה?",
     "intro": "ב־Wheel of Heaven קוראים כתבים עתיקים בשפות המקור ומשווים אותם לסיפורו של ראל על מוצא האדם.",
     "verse": "קריאת בראשית א׳, כ״ו",

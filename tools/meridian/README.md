@@ -13,6 +13,18 @@ mise run preview-meridian
 
 In another terminal run `mise run review-meridian` for [the local tour](http://127.0.0.1:18349/). It reads the generated directory, translation routes and public brand assets. The tour is deliberately outside `public/` and `public-meridian/`. Its English headings describe the samples. Choose any edition for real localized titles and destinations.
 
+## Check Publishing
+
+The book companion reads the English proof index in
+`static/data/publishing/wheel-of-heaven.json`. The site audit below
+checks its page ranges, section links, source links and both directions
+of the print-to-online note mapping. Try the spreads, page finder and
+script-free chapter list against the preview.
+
+```sh
+RUN=publishing GROUPS=publishing,publishing-noscript WIDTHS=390,1440 THEMES=light,dark AXE=1 mise exec -- node tools/meridian/controls.mjs
+```
+
 ## Check published data
 
 Check the content checkout first. Its validator uses Python 3.11 or

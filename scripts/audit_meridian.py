@@ -100,6 +100,7 @@ def required_entity(path: str) -> str | None:
         "wiki": "DefinedTerm",
         "timeline": "Event",
         "library": "Book",
+        "publishing": "Book",
         "datasets": "Dataset",
         "articles": "ScholarlyArticle",
         "news": "NewsArticle",
@@ -310,7 +311,12 @@ def audit_schema(page, tree, url, lang, path, meta):
                     page.issue("translation.notice")
             elif cue is not None or meta.get("ai.text_language") == "en":
                 page.issue("translation.empty")
-        if kind == "Book":
+        if kind == "Book" and path.startswith("/publishing/"):
+            if language != lang or node.get("bookFormat") != "https://schema.org/Paperback":
+                page.issue("jsonld.print-edition", (language, node.get("bookFormat")))
+            if not node.get("author") or not node.get("publisher"):
+                page.issue("jsonld.print-credits")
+        elif kind == "Book":
             slug = path.strip("/").split("/")[-1]
             spdx, link, primary = edition(slug, lang)
             if primary:
@@ -1104,6 +1110,56 @@ def audit_feed(file, dest, origin, routes, errors, stats):
         stats["feed_entries"] += 1
 
 
+def audit_companion(root, route, follow, stats, errors):
+    """Check each destination built by the page finder, including folded notes."""
+    tree = LexborHTMLParser((root / route.strip("/") / "index.html").read_bytes())
+    form = tree.css_first("#page-form[data-index]")
+    field = tree.css_first("#folio[max]")
+    if form is None or field is None:
+        errors["companion.form"].append([route])
+        return
+    url = form.attrs["data-index"]
+    follow(route, "asset", url)
+    try:
+        path = (root / urlsplit(url).path.lstrip("/")).resolve()
+        if not path.is_relative_to((root / "data/publishing").resolve()):
+            raise ValueError("Unexpected companion index path")
+        index = json.loads(path.read_bytes())
+        pages = Counter()
+        calls, notes = Counter(), Counter()
+        for i, chapter in enumerate(index["chapters"]):
+            base = "/timeline/" + chapter["slug"] + "/"
+            pages.update(range(chapter["first"], chapter["last"] + 1))
+            for _, anchor, _, _ in chapter["sections"]:
+                follow(route, "companion", base + "#" + anchor)
+                stats["print_sections"] += 1
+            for refs in chapter["sources"].values():
+                for _, href in refs:
+                    follow(route, "companion", href)
+                    stats["print_sources"] += 1
+            for refs in chapter["notes"].values():
+                for printed, online in refs:
+                    calls[i, printed, online] += 1
+                    follow(route, "companion", base + "#fn-" + str(online))
+        for page, refs in index["endnotes"].items():
+            pages[int(page)] += 1
+            for i, printed, online in refs:
+                notes[i, printed, online] += 1
+                follow(route, "companion", "/timeline/" + index["chapters"][i]["slug"] + "/#notes")
+        for part in index["backMatter"]:
+            pages.update(range(part["first"], part["last"] + 1))
+            follow(route, "companion", part["href"])
+        if calls != notes:
+            errors["companion.notes"].append([route, sum(calls.values()), sum(notes.values())])
+        expected = Counter(range(1, int(field.attrs["max"]) + 1))
+        if pages != expected:
+            errors["companion.pages"].append([route, sorted(expected - pages), sorted(pages - expected)])
+        stats["print_pages"] += len(pages)
+        stats["print_notes"] += sum(notes.values())
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        errors["companion.index"].append([route, str(exc)])
+
+
 def audit(
     root: Path, origin: str, jobs: int, assets: set[str] | None = None, api: Path | None = None
 ) -> dict:
@@ -1191,7 +1247,7 @@ def audit(
         if dest in routes:
             if kind == "href":
                 graph[route].add(dest)
-            if frag and kind in ("href", "search", "llms", "pwa") and frag.lower() != "top":
+            if frag and kind in ("href", "search", "llms", "pwa", "companion") and frag.lower() != "top":
                 fragments[dest, frag].add(route)
 
     items = ((f, r, origin) for r, f in sorted(routes.items()))
@@ -1251,6 +1307,8 @@ def audit(
         for route in sorted(english_bodies["prose"] ^ english_bodies[index]):
             errors["translation.index"].append([route, index])
     audit_discovery(root, origin, alternates, follow, errors)
+    if "/publishing/wheel-of-heaven/" in routes:
+        audit_companion(root, "/publishing/wheel-of-heaven/", follow, stats, errors)
     for name, file in files.items():
         if name.endswith(".css"):
             css = re.sub(r"/\*.*?\*/", "", file.read_text(encoding="utf-8"), flags=re.S)

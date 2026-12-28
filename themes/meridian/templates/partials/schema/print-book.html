@@ -1,0 +1,24 @@
+{# Use only confirmed details. The proof is paginated separately from a final edition. #}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": {{ current_url | json_encode | safe }},
+    "url": {{ current_url | json_encode | safe }},
+    "mainEntityOfPage": {"@id": {{ (current_url ~ "#webpage") | json_encode | safe }}},
+    "name": {{ page.title | json_encode | safe }},
+    "alternativeHeadline": {{ page.extra.subtitle | json_encode | safe }},
+    "description": {{ page.description | json_encode | safe }},
+    "bookFormat": "https://schema.org/Paperback",
+    "inLanguage": {{ detected_lang | json_encode | safe }},
+    "author": {% include "partials/schema/author.html" %},
+    "publisher": {% include "partials/schema/author.html" %},
+    "image": {{ get_url(path="images/publishing/" ~ page.slug ~ "/front.webp") | json_encode | safe }},
+    "workExample": {
+        "@type": "CreativeWork",
+        "name": "Wheel of Heaven Timeline",
+        "url": {{ get_url(path="timeline", trailing_slash=true) | json_encode | safe }},
+        "isAccessibleForFree": true
+    }
+}
+</script>

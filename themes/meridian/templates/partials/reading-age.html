@@ -25,6 +25,17 @@
     </a>
 </nav>
 
+{% if detected_lang == "en" %}
+    {% set proof = load_data(path="static/data/publishing/wheel-of-heaven.json") %}
+    {% for chapter in [it for it in proof.chapters if it.slug == page.slug] %}
+    <a class="print-link" href="{{ get_url(path='publishing/wheel-of-heaven', trailing_slash=true) }}?page={{ chapter.first }}#companion">
+        <img loading="lazy" src="{{ get_url(path='images/publishing/wheel-of-heaven/front-small.webp') }}" width="54" height="82" alt="">
+        <span><span class="m-label">Publishing</span><br>Find this chapter in the paperback</span>
+        {{ <meridian.arrow /> }}
+    </a>
+    {% endfor %}
+{% endif %}
+
 {% if neighbors %}
 {{ <reading.related pages={neighbors} id="read-next-title" title={trans(key="readNext", lang=detected_lang)} lang={detected_lang} /> }}
 {% endif %}

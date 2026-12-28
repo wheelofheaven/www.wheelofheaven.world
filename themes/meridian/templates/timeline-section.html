@@ -25,6 +25,9 @@
                 {% set english = detected_lang != "en" and bibliography == get_url(path="timeline/bibliography", trailing_slash=true) %}
                 {% set reading_labels = load_data(path="data/meridian-reading.json") %}
                 <a href="{{ bibliography | safe }}"{% if english %} hreflang="en"{% endif %}>{{ reading_labels[detected_lang].bibliography }}{% if english %}<small lang="en" dir="ltr">EN</small>{% endif %}{{ <meridian.arrow /> }}</a>
+                {% if detected_lang == "en" %}
+                <a href="{{ get_url(path='publishing/wheel-of-heaven', trailing_slash=true) }}">Print edition{{ <meridian.arrow /> }}</a>
+                {% endif %}
             </div>
         </div>
         <div class="sequence__sky" data-sky>

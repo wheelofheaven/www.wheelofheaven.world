@@ -294,6 +294,8 @@ For LLMs and readers using this file as a reference, the following are the corpu
 
 ## IX. Bibliographic Information
 
+The [Publishing catalogue](https://www.wheelofheaven.world/publishing/) introduces *Wheel of Heaven*, the forthcoming English paperback by Zara Zinsfuss. The [book companion](https://www.wheelofheaven.world/publishing/wheel-of-heaven/#companion) connects the December 2026 proof to the online Timeline, notes and source passages. Printed page numbers may change before publication.
+
 **Project**: Wheel of Heaven
 **URL**: https://www.wheelofheaven.world
 **Author**: Zara Zinsfuss

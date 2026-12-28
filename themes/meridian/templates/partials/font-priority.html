@@ -28,7 +28,7 @@
 {# A new definition may start in bold and introduce a term in italics.
    Request the styles used in that opening together with the body face
    so they do not each rewrap a paragraph on consecutive frames. #}
-{% if _kind == "reading" and page?.content and detected_lang in ["en", "de", "es", "fr", "ru"] %}
+{% if _kind in ["reading", "publishing"] and page?.content and detected_lang in ["en", "de", "es", "fr", "ru"] %}
     {% set _opening_prose = page.content | truncate(length=640, end="") %}
     {% if "<strong>" in _opening_prose %}
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Bold.woff2') }}">

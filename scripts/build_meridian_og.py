@@ -56,6 +56,10 @@ def exceptions(routes: dict[str, list[str]], assets: set[str]) -> dict[str, list
             continue
         if route.count("/") != 1 or route == "sources/tradition":
             continue
+        # Publishing ships the cover card with the site, alongside the samples.
+        # The site audit checks the actual rendered og:image destination.
+        if route.startswith("publishing/"):
+            continue
         section = route.partition("/")[0]
         for lang in sorted(langs):
             if f"{CARDS}{lang}/{route}.jpg" in assets:

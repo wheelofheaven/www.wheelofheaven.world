@@ -16,6 +16,9 @@
     {%- set names = [title] -%}
     {%- set title = labels[lang].writing -%}
     {%- set summary = labels[lang].intro -%}
+{%- elif route is starting_with(pat="publishing/") and entry.extra?.edition -%}
+    {%- set names = [...names, title] -%}
+    {%- set title = title ~ " · " ~ entry.extra.edition -%}
 {%- elif route == "sources" -%}
     {%- set labels = load_data(path="data/meridian-sources.json") -%}
     {%- set title = trans(key="navbarSources", lang=lang) -%}

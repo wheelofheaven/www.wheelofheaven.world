@@ -179,6 +179,9 @@ def collect() -> dict:
             title = edition["translations"]["navbarSources"]
         elif path == "articles":
             title = ui[lang]["writing"]
+        elif path.startswith("publishing/") and meta.get("extra", {}).get("edition"):
+            # A book can have the same title as the website itself.
+            title = f"{meta['title']} · {meta['extra']['edition']}"
         else:
             title = " ".join((meta.get("title") or "").split())
         if not title:

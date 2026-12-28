@@ -1,6 +1,6 @@
 {# Compose the OG image URL once and reuse it for og:image, twitter:image,
    and structured data. Order of precedence:
-     1. page.extra.image / page.extra.header_image — manual override
+     1. page.extra.image / page.extra.header_image or the Publishing cover
      2. generated OG on the CDN: {cdn_url}/images/og/{lang}/{section}/{slug}.jpg
         (rendered by data-images/og/scripts/generate_og.py, deployed via
          sync_og_to_cdn.py to assets.wheelofheaven.world)
@@ -68,6 +68,8 @@
     {% else %}
     {% set og_image_url = get_url(path=page?.extra?.header_image) %}
     {% endif %}
+{% elif group == "publishing" and section?.extra?.image %}
+    {% set og_image_url = get_url(path=section.extra.image) %}
 {% elif config.extra.cdn_url %}
     {# Keep new images enabled by default. Only use a section's card for
        confirmed misses in the inventory from scripts/build_meridian_og.py. #}
@@ -113,7 +115,7 @@
     {% set _type = "NewsArticle" %}{% set _entity = "dispatch" %}
 {% elif group == "timeline" and route != "timeline/chronology" %}
     {% set _type = "Event" %}{% set _entity = "historical_event" %}
-{% elif group == "library" %}
+{% elif group in ["library", "publishing"] %}
     {% set _type = "Book" %}{% set _entity = "book" %}
 {% elif group == "datasets" %}
     {% set _type = "Dataset" %}{% set _entity = "dataset" %}
@@ -164,7 +166,9 @@
 {# Distinguish homonymous subjects, reference pages and editions in tabs,
    previews and search results. Leave the manuscript's title unchanged. #}
 {% set _display_name = _seo_name %}
-{% if _type == "Book" %}
+{% if group == "publishing" and page %}
+    {% set _display_name = page.title ~ " · " ~ page.extra.subtitle %}
+{% elif _type == "Book" %}
     {% set _edition = _credit?.name or _lib_meta?.shortVersionTitles?[detected_lang] or _lib_meta?.shortVersionTitles?.en or _lib_meta?.code or trans(key="navbarLibrary", lang=detected_lang) %}
     {% set _display_name = _seo_name ~ " · " ~ _edition %}
 {% elif _type == "DefinedTerm" %}
@@ -189,11 +193,12 @@
 <meta property="og:title" content="{{ _display_name }}">
 <meta property="og:description" content="{{ _social_snippet }}">
 <meta property="og:image" content="{{ og_image_url | safe }}">
-{% if not page?.extra?.image and not page?.extra?.header_image %}
+{% if group == "publishing" or (not page?.extra?.image and not page?.extra?.header_image) %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {% endif %}
 {% set _og_alt = page?.extra?.image_alt or _seo_name %}
+{% if group == "publishing" and section %}{% set _og_alt = section?.extra?.image_alt or _og_alt %}{% endif %}
 {% if _og_fallback %}
     {% set _og_alt = config.title %}
     {% if group == "sources" %}{% set _og_alt = trans(key="navbarSources", lang=detected_lang) ~ " · " ~ config.title %}
@@ -328,7 +333,7 @@
 {%- set_global _ai_license = "CC0-1.0" -%}
 {%- if _type == "Dataset" and page?.extra?.license %}
     {% set_global _ai_license = page.extra.license %}
-{% elif page?.slug and _type == "Book" -%}
+{% elif page?.slug and _type == "Book" and group == "library" -%}
 {%- set _book_rights = _declared_rights -%}
 {%- if _book_rights == "Public Domain" %}
     {% set_global _ai_license = "LicenseRef-Public-Domain" %}
@@ -412,6 +417,8 @@
     {% include "partials/schema/scholarly-article.html" %}
 {% elif _type == "NewsArticle" %}
     {% include "partials/schema/news-article.html" %}
+{% elif group == "publishing" and page %}
+    {% include "partials/schema/print-book.html" %}
 {% elif page?.extra?.source_id %}
     {% include "partials/schema/source.html" %}
 {% endif %}

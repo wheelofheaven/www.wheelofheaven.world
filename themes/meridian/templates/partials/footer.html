@@ -16,6 +16,7 @@
                     {{ <meridian.link path="start" text={_ui.start} lang={detected_lang} /> }}
                     {{ <meridian.link path="library" text={trans(key="navbarLibrary",lang=detected_lang)} lang={detected_lang} /> }}
                     {{ <meridian.link path="articles" text={_ui.writing} lang={detected_lang} /> }}
+                    {{ <meridian.link path="publishing" text={_ui.publishing} lang={detected_lang} english={detected_lang not in _routes["publishing"]} /> }}
                     {{ <meridian.link path="news" text={trans(key="navbarNews",lang=detected_lang)} lang={detected_lang} /> }}
                     {{ <meridian.link path="listen" text={trans(key="navbarListen",lang=detected_lang)} lang={detected_lang} /> }}
                     {{ <meridian.link path="read" text={trans(key="readingPathsLabel",lang=detected_lang)} lang={detected_lang} /> }}

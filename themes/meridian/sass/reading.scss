@@ -9,3 +9,29 @@
 @use "components/relatedness-graph";
 @use "components/cite";
 @use "meridian/reading";
+
+// The Timeline shares its chapter boundaries with the English paperback.
+.print-link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 3rem auto 2rem;
+  max-width: var(--measure);
+  border-block: 1px solid var(--rule);
+  padding-block: 1.4rem;
+  color: var(--ink);
+  font-size: 1.18rem;
+  line-height: 1.38;
+  text-decoration: none;
+  img {
+    width: 3.35rem;
+    height: auto;
+    box-shadow: 0 3px 12px #1a2c4226;
+    transform: rotate(-4deg);
+  }
+  svg { margin-inline-start: auto; }
+  &:is(:hover, :focus-visible) > span {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}

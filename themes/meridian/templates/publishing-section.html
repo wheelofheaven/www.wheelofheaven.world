@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+{% set book = get_page(path="publishing/" ~ section.extra.featured ~ ".md") %}
+{% set artwork = "images/publishing/" ~ book.slug ~ "/" %}
+{% set author_url = get_url(path="author/" ~ book.extra.author_slug, trailing_slash=true) %}
+<div class="m-frame presshouse" data-ai-section="publishing">
+    <header class="ph-opening">
+        <h1>{{ section.title }}</h1>
+        <nav aria-label="Publishing">
+            <a href="#readers">For readers <span aria-hidden="true">↓</span></a>
+            <a href="#orders">Booksellers &amp; press <span aria-hidden="true">↓</span></a>
+        </nav>
+    </header>
+    <section class="ph-feature" aria-labelledby="first-book">
+        <a href="{{ book.permalink | safe }}" class="ph-studio" aria-label="Look inside {{ book.title }}">
+            <div class="ph-perspective">
+                <div class="ph-object">
+                    <div class="ph-backbone">
+                        <img width="145" height="999" alt="" src="{{ get_url(path=artwork ~ 'spine.webp') }}">
+                    </div>
+                    <div class="ph-cover">
+                        <img width="1323" height="1998" src="{{ get_url(path=artwork ~ 'front.webp') }}"
+                             srcset="{{ get_url(path=artwork ~ 'front-small.webp') }} 441w, {{ get_url(path=artwork ~ 'front-medium.webp') }} 882w, {{ get_url(path=artwork ~ 'front.webp') }} 1323w"
+                             sizes="(max-width:784px) min(40vw, 243px), (max-width:1040px) 24vw, min(21vw, 310px)"
+                             fetchpriority="high" alt="{{ book.extra.image_alt }}">
+                    </div>
+                    <div class="ph-pages"></div>
+                </div>
+            </div>
+        </a>
+        <div class="ph-info">
+            <p class="m-label ph-kicker">{{ book.extra.status }} <span>·</span> {{ book.extra.edition }}</p>
+            <h2 id="first-book">{{ book.title }}</h2>
+            <p class="ph-subtitle">{{ book.extra.subtitle }}</p>
+            <p class="ph-by">By <a href="{{ author_url | safe }}">{{ book.extra.author }}</a></p>
+            <p class="ph-synopsis" data-ai-summary="true">{{ book.extra.question }}<span> {{ book.extra.synopsis }}</span></p>
+            <div class="ph-actions">
+                <a class="m-button" href="{{ book.permalink | safe }}">Look inside {{ <meridian.arrow /> }}</a>
+                <a class="ph-link" href="{{ get_url(path='timeline/preamble', trailing_slash=true) }}">Read online {{ <meridian.arrow /> }}</a>
+            </div>
+        </div>
+    </section>
+    <section class="ph-bridge" id="readers" aria-labelledby="readers-head">
+        <div>
+            <p class="m-label">For readers</p>
+            <h2 id="readers-head">From page to source</h2>
+            <p>Start with a page in the paperback. Open the same section online, follow a note or read a passage in its original language.</p>
+        </div>
+        <div class="ph-entry">
+            <noscript><a class="ph-link" href="{{ book.permalink | safe }}#contents">Browse chapters by page {{ <meridian.arrow /> }}</a></noscript>
+            <form method="get" action="{{ book.permalink | safe }}#companion">
+                <label for="reader-page"><em>{{ book.title }}</em> · English proof</label>
+                <div class="ph-field">
+                    <span aria-hidden="true">Page</span>
+                    <input required autocomplete="off" type="number" min="1" max="{{ book.extra.last_page }}" inputmode="numeric" id="reader-page" name="page" placeholder="143" aria-label="Printed page number">
+                    <button type="submit" class="m-button">Find page {{ <meridian.arrow /> }}</button>
+                </div>
+            </form>
+            <p class="ph-eg">Try <a href="{{ book.permalink | safe }}?page=143#companion">page 143</a> for the Hebrew of Genesis 1:26.</p>
+        </div>
+    </section>
+    <section class="ph-desk" id="orders" aria-labelledby="orders-head">
+        <h2 id="orders-head">Booksellers &amp; press</h2>
+        <div>
+            <h3>Bookshops and libraries</h3>
+            <p>The English paperback is in preparation. Publication details and ordering information will appear here.</p>
+            <a href="{{ get_url(path='contact', trailing_slash=true) }}" class="ph-link">Contact Wheel of Heaven {{ <meridian.arrow /> }}</a>
+        </div>
+        <div>
+            <h3>Reviews and interviews</h3>
+            <p>Visit the <a href="{{ get_url(path='press', trailing_slash=true) }}">press kit</a> for artwork and background, or write to us about review copies and interviews with {{ book.extra.author }}.</p>
+            <a href="mailto:press@wheelofheaven.world" class="ph-link">press@wheelofheaven.world {{ <meridian.arrow /> }}</a>
+        </div>
+    </section>
+</div>
+{% endblock content %}

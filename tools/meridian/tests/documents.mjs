@@ -233,6 +233,57 @@ async function claim({page,one,assert,visible,hidden,press,focused,click,frame,c
 }
 
 export default function documents(test) {
+    const printBook = '/publishing/wheel-of-heaven/';
+    test('publishing',async ({page,site,visit,assert,one,click,press,visible,hidden,focused,check})=>{
+        await visit('/publishing/');
+        await check('publishing');
+        assert.equal(await page.locator('.endpaper__shelf a[href$="/publishing/"]').count(),1);
+        await click('.ph-actions .m-button');
+        await page.waitForURL(site+printBook);
+        await check('book');
+        await click('[data-turn="-1"]');
+        assert.equal(await one('[data-caption]').innerText(),'The twelve ages');
+        await click('[data-enlarge]');
+        await visible('#proof[open]');
+        await press('ArrowLeft');
+        await page.evaluate(()=>Promise.all([...document.querySelectorAll('.ph-sheet img')].map(img=>img.decode())));
+        assert.match(await one('#sheet-title').innerText(),/Colour plates/);
+        await check('plates');
+        await press('Escape');
+        await hidden('#proof');
+        await focused('[data-enlarge]');
+
+        await one('#folio').fill('205');
+        await click('#page-form button');
+        await page.waitForURL(site+printBook+'?page=205#companion');
+        await visible('#finder-result a[href$="#iii-the-warning"]');
+        await visible('#finder-result a[href$="#iv-the-ark"]');
+        await click('[data-page="453"]');
+        await visible('#finder-result a[href$="#fn-2"]');
+        await page.goBack();
+        await visible('#finder-result a[href$="#iv-the-ark"]');
+        assert.equal(await one('#folio').inputValue(),'205');
+
+        await visit('/publishing/');
+        await one('#reader-page').fill('143');
+        await click('.ph-field button');
+        await page.waitForURL(site+printBook+'?page=143#companion');
+        await visible('#finder-result a[href$="#c1p26"]');
+        await check('sources');
+        await click('#finder-result a[href$="#c1p26"]');
+        await visible('#c1p26.library-book__paragraph--selected');
+    });
+
+    test('publishing-noscript',async ({visit,assert,page,visible,hidden,check})=>{
+        await visit(printBook);
+        await hidden('#page-form');
+        await hidden('[data-enlarge]');
+        await visible('#companion a[href="#contents"]');
+        await visible('.ph-samples a[data-leaf]');
+        assert.equal(await page.locator('#contents li a').count(),15);
+        await check('print-chapters');
+    },{scripts:false,when:(_,theme)=>theme==='light'});
+
     test('copy-markdown',async ({page,width,theme,assert,visit,one,press,focused,check,failed})=>{
         // The remote file and clipboard are both local test doubles.
         const source='# Original script\n\nאֱלֹהִים';

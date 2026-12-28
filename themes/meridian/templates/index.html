@@ -54,6 +54,9 @@
                 <p>{{ _ui.agesNote }}</p>
                 <a href="{{ get_url(path='timeline',lang=detected_lang,trailing_slash=true) }}"><span>{{ _ui.follow }}</span>{{ <meridian.arrow /> }}</a>
                 <a href="{{ _obs | safe }}"><span>{{ trans(key="navbarObservatory",lang=detected_lang) }}</span>{{ <meridian.arrow /> }}</a>
+                {% if detected_lang == "en" %}
+                <a href="{{ get_url(path='publishing',trailing_slash=true) }}"><span>Wheel of Heaven in print</span>{{ <meridian.arrow /> }}</a>
+                {% endif %}
             </section>
         </div>
         {% include "partials/front-brief.html" %}

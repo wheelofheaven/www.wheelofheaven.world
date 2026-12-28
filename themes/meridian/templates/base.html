@@ -35,6 +35,8 @@
     {% set_global _kind = "stacks" %}
 {% elif route in ["articles", "news"] %}
     {% set_global _kind = "writing" %}
+{% elif group == "publishing" %}
+    {% set_global _kind = "publishing" %}
 {% elif route in ["timeline", "timeline/chronology"] %}
     {% set_global _kind = "ages" %}
 {% elif group in ["articles", "news", "timeline", "wiki"] %}

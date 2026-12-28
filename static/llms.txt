@@ -20,6 +20,7 @@ Key assertions are labelled where they occur. The labels distinguish a source re
 - [Start here](https://www.wheelofheaven.world/start/) introduces the project and its working hypothesis.
 - [Read](https://www.wheelofheaven.world/read/) offers paths into the chronology, vocabulary and primary texts. The [A–Z index](https://www.wheelofheaven.world/read/#index) lists the full collection, including entries outside the public sitemap.
 - [Timeline](https://www.wheelofheaven.world/timeline/) presents the project’s working chronology across twelve precessional ages. The [Observatory](https://www.wheelofheaven.world/timeline/chronology/) illustrates rotation, precession and the project’s proposed dates.
+- [Publishing](https://www.wheelofheaven.world/publishing/) presents the forthcoming English paperback by Zara Zinsfuss. The [book companion](https://www.wheelofheaven.world/publishing/wheel-of-heaven/#companion) connects the proof to the online chapters, notes and original texts.
 - [Wiki](https://www.wheelofheaven.world/wiki/) defines terms and identifies people, figures and places.
 - [Library](https://www.wheelofheaven.world/library/) presents primary texts, editions and commentary. [Listen](https://www.wheelofheaven.world/listen/) lists available audio editions.
 - [Writing](https://www.wheelofheaven.world/articles/) collects essays, explainers, comparisons and [news](https://www.wheelofheaven.world/news/).

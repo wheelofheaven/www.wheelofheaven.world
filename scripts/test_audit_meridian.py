@@ -42,6 +42,35 @@ class Fixture(unittest.TestCase):
             return translations.build_manifest()["paths"]
 
 
+class Publishing(Fixture):
+    def test_print_and_online_notes_may_differ_but_must_agree_in_both_directions(self):
+        route = "/publishing/sample/"
+        self.write("publishing/sample/index.html",
+                   '<form id="page-form" data-index="/data/publishing/sample.json?h=1">'
+                   '<input id="folio" max="3"></form>')
+        data = {
+            "chapters": [{"slug": "sample", "first": 1, "last": 1,
+                          "sections": [[1, "opening", "Opening", 1]],
+                          "sources": {"1": [["Genesis 1:26", "/library/genesis-woh/#c1p26"]]},
+                          "notes": {"1": [[2, 7]]}}],
+            "endnotes": {"2": [[0, 2, 7]]},
+            "backMatter": [{"first": 3, "last": 3, "href": "#edition"}],
+        }
+        dest = self.write("data/publishing/sample.json", json.dumps(data))
+        links, stats, errors = set(), Counter(), defaultdict(list)
+        audit.audit_companion(self.root, route, lambda path, kind, url: links.add(url), stats, errors)
+        self.assertFalse(errors)
+        self.assertEqual(stats["print_pages"], 3)
+        self.assertIn("/timeline/sample/#fn-7", links)
+        self.assertIn("/library/genesis-woh/#c1p26", links)
+        self.assertIn("/timeline/sample/#opening", links)
+        data["endnotes"]["2"][0][2] = 3
+        data["backMatter"][0]["first"] = 2
+        dest.write_text(json.dumps(data))
+        audit.audit_companion(self.root, route, lambda *args: None, stats, errors)
+        self.assertEqual(set(errors), {"companion.notes", "companion.pages"})
+
+
 class ReadingSource(Fixture):
     def inspect(self, route, rel, omit_history=False):
         url = audit.MARKDOWN_ROOT + rel
@@ -150,6 +179,10 @@ class TranslationManifest(Fixture):
 
 
 class AssetManifest(Fixture):
+    def test_print_cover_ships_with_the_site(self):
+        routes = {"_root": ["en"], "publishing": ["en"], "publishing/sample": ["en"]}
+        self.assertFalse(cards.exceptions(routes, {"images/og/en/default/index.jpg"}))
+
     def test_standalone_tool_uses_its_edition_brand_image_until_published(self):
         routes = {"_root": ["en", "de"], "graph": ["en", "de"]}
         assets = {"images/og/en/default/index.jpg", "images/og/de/default/index.jpg",
