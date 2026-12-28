@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-28T00:18:25+00:00",
-    "count": 1423
+    "generated_at": "2026-12-28T15:31:44+00:00",
+    "count": 1425
   },
   "paths": {
     "_root": [
@@ -14092,6 +14092,9 @@
     "wiki/erich-von-daniken": [
       "en"
     ],
+    "wiki/etana": [
+      "en"
+    ],
     "wiki/ezekiel": [
       "en"
     ],
@@ -15000,6 +15003,9 @@
       "ru",
       "zh",
       "zh-Hant"
+    ],
+    "wiki/sumerian-flood-story": [
+      "en"
     ],
     "wiki/sumerian-king-list": [
       "en"

@@ -50,5 +50,13 @@
   "song-of-ullikummi-woh": {
     "path": "wiki/kumarbi-cycle",
     "title": "Kumarbi Cycle"
+  },
+  "etana-woh": {
+    "path": "wiki/etana",
+    "title": "Etana"
+  },
+  "flood-story-woh": {
+    "path": "wiki/sumerian-flood-story",
+    "title": "Sumerian Flood Story"
   }
 }
