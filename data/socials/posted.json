@@ -419,6 +419,18 @@
         }
       }
     },
+    "news/meridian": {
+      "title": "Wheel of Heaven’s New Look",
+      "permalink": "https://www.wheelofheaven.world/news/meridian/",
+      "first_eligible_at": "2026-12-28T00:33:51Z",
+      "channels": {
+        "telegram": {
+          "post_id": "@wheelofheaven/68",
+          "url": "https://t.me/wheelofheaven/68",
+          "posted_at": "2026-12-28T00:33:51Z"
+        }
+      }
+    },
     "news/pursue-release-01-uap-files": {
       "title": "PURSUE Release 01: U.S. Opens UAP Files to the Public",
       "permalink": "https://www.wheelofheaven.world/news/pursue-release-01-uap-files/",
@@ -568,6 +580,18 @@
           "post_id": "@wheelofheaven/59",
           "url": "https://t.me/wheelofheaven/59",
           "posted_at": "2026-11-02T07:08:08Z"
+        }
+      }
+    },
+    "news/wheel-of-heaven-in-2026": {
+      "title": "Wheel of Heaven in 2026",
+      "permalink": "https://www.wheelofheaven.world/news/wheel-of-heaven-in-2026/",
+      "first_eligible_at": "2026-12-28T00:33:51Z",
+      "channels": {
+        "telegram": {
+          "post_id": "@wheelofheaven/69",
+          "url": "https://t.me/wheelofheaven/69",
+          "posted_at": "2026-12-28T00:33:51Z"
         }
       }
     }
