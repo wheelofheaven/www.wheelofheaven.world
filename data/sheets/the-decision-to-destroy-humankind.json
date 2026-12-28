@@ -1,9 +1,9 @@
 {
  "passages": [
   {
-   "ref": "ATRA-WOH-II:vii.5",
+   "ref": "ATRA-WOH-II:vii.391",
    "book": "atrahasis-woh",
-   "anchor": "c2pII-vii-5",
+   "anchor": "c2viip391",
    "titles": {
     "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
     "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
@@ -14,14 +14,15 @@
     "ru": "Атрахасис",
     "zh": "阿特拉哈西斯",
     "zh-Hant": "阿特拉哈西斯",
-    "akk": "Atra-ḫasīs"
+    "akk": "Atra-ḫasīs",
+    "he": "אתרחסיס (עלילת המבול הבבלית)"
    },
-   "suffix": "II:vii.5",
+   "suffix": "II:vii.391",
    "originalLang": "akk",
    "original": "",
-   "translit": "a-bu-ba-am lu-uš-ku-un a-na na-ap-ḫar ni-ši",
+   "translit": "a-bu-bu ša ta-qa₂-ab-bu-[…]",
    "translations": {
-    "en": "“Let me bring a flood upon the whole of humankind.”"
+    "en": "The Flood that you speak of […],"
    }
   },
   {
@@ -38,7 +39,8 @@
     "ru": "Сказание о потопе",
     "zh": "洪水故事",
     "zh-Hant": "洪水故事",
-    "sux": "(no Sumerian title preserved; ETCSL incipit-based heading)"
+    "sux": "(no Sumerian title preserved; ETCSL incipit-based heading)",
+    "he": "סיפור המבול"
    },
    "suffix": "C:23",
    "originalLang": "sux",
@@ -121,7 +123,13 @@
     "de": "Śatapatha-Brāhmaṇa: Manu und die Flut",
     "es": "Śatapatha Brāhmaṇa: Manu y el diluvio",
     "fr": "Śatapatha Brāhmaṇa : Manu et le Déluge",
-    "sa": "शतपथब्राह्मणम् १.८.१"
+    "sa": "शतपथब्राह्मणम् १.८.१",
+    "ru": "Шатапатха-брахмана: Ману и потоп",
+    "ja": "シャタパタ・ブラーフマナ：マヌと洪水",
+    "zh": "百道梵书：摩奴与洪水",
+    "zh-Hant": "百道梵書：摩奴與洪水",
+    "ko": "샤타파타 브라흐마나: 마누와 홍수",
+    "he": "שתפתה ברהמנה: מאנו והמבול"
    },
    "suffix": "1:2",
    "originalLang": "sa",

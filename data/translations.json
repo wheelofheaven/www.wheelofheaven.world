@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-28T00:12:37+00:00",
-    "count": 1423
+    "generated_at": "2026-12-28T00:17:38+00:00",
+    "count": 1550
   },
   "paths": {
     "_root": [
@@ -2530,6 +2530,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/a-hebrew-deluge-story-in-cuneiform": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/a-history-of-god": [
       "de",
       "en",
@@ -2555,6 +2567,18 @@
       "zh-Hant"
     ],
     "sources/a-new-look-at-the-babylonian-background-of-genesis-jts-16": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/a-plea-for-the-christians-chapters-24-25": [
       "de",
       "en",
       "es",
@@ -2626,6 +2650,42 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/a-water-rich-interior-in-the-temperate-sub-neptune-k2-18-b-revealed-by-jwst": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/accueillir-les-extra-terrestres-let-s-welcome-the-extra-terrestrials": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/accueillir-les-extra-terrestres-let-s-welcome-the-extraterrestrials": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/acts-of-the-apostles": [
       "de",
       "en",
@@ -2638,7 +2698,43 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/address-to-the-greeks-chapter-36": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/aesthetics-wiki-cyberparadism": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/against-apion-1-128-160": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/against-celsus-book-5-chapters-54-55": [
       "de",
       "en",
       "es",
@@ -2902,6 +2998,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/apkallu-livius": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/apocalyptic-and-merkavah-mysticism": [
       "de",
       "en",
@@ -2915,6 +3023,18 @@
       "zh-Hant"
     ],
     "sources/apparent-weight-of-photons-physical-review-letters-4-337-341-the-pound-rebka-gra": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/appu-m-rchen-und-edammu-mythus-studien-zu-den-bo-azk-y-texten-14": [
       "de",
       "en",
       "es",
@@ -3094,6 +3214,42 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/azazel-as-the-celestial-scapegoat": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/babyloniaca": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/babylonian-chronicles-livius": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/babylonian-creation-myths": [
       "de",
       "en",
@@ -3239,6 +3395,30 @@
       "zh-Hant"
     ],
     "sources/berossos-and-manetho-introduced-and-translated-native-traditions-in-ancient-meso": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/berossus-and-babylonian-eschatology-iraq-38": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/berossus-babyloniaca-fragments": [
       "de",
       "en",
       "es",
@@ -3430,6 +3610,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/book-of-job": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/book-of-jubilees": [
       "de",
       "en",
@@ -3455,6 +3647,18 @@
       "zh-Hant"
     ],
     "sources/book-of-moses": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/book-of-moses-6-8": [
       "de",
       "en",
       "es",
@@ -3682,6 +3886,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/challenging-erich-von-d-niken-on-the-bizarre-longevity-of-chariots-of-the-gods-a": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/chaos-making-a-new-science": [
       "de",
       "en",
@@ -3731,6 +3947,18 @@
       "zh-Hant"
     ],
     "sources/chronicle-of-akakor": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/chronicle-on-the-chaldaeans": [
       "de",
       "en",
       "es",
@@ -4126,7 +4354,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/damascus-document-2-17-21-compared-with-the-testament-of-reuben-5": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/daniel": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/daniel-4-13-17-and-23": [
       "de",
       "en",
       "es",
@@ -4498,6 +4750,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/direct-contact-among-galactic-civilizations-by-relativistic-interstellar-spacefl": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/directed-panspermia": [
       "de",
       "en",
@@ -4738,6 +5002,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/edict-of-telipinu-cth-19": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/edouard-dhorme-biography": [
       "de",
       "en",
@@ -4774,6 +5050,30 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/en-ma-eli-electronic-babylonian-library": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/en-ma-eli-tablet-i-and-passages-from-tablets-iv-vi": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/ending-aging-de-grey": [
       "de",
       "en",
@@ -4798,7 +5098,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/enmeduranki-and-related-matters-journal-of-cuneiform-studies-21": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/enoch-and-the-growth-of-an-apocalyptic-tradition-cbqms-16": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/enoch-s-walk-with-god-ends-badly-in-babylonia-thegemara-com": [
       "de",
       "en",
       "es",
@@ -4822,7 +5146,43 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/enuma-elish-the-babylonian-epic-of-creation": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/epic-of-gilgamesh": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/epic-of-gilgamesh-tablet-xi": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/epistle-of-barnabas-chapter-4": [
       "de",
       "en",
       "es",
@@ -4918,6 +5278,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/exodus-25-40-32-32-psalm-69-28-139-16-daniel-7-10-10-21-revelation-20-12": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/explaining-the-end-of-the-odyssey-zeus-law-xenia-and-the-guest-host-relationship": [
       "de",
       "en",
@@ -4954,6 +5326,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/extraterrestrials-took-me-to-their-planet-ra-l": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/ezekiel": [
       "de",
       "en",
@@ -4967,6 +5351,18 @@
       "zh-Hant"
     ],
     "sources/ezekiel-1-20-anchor-bible-22": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/fallen-angel-fallen-priest-the-problem-of-family-purity-in-1-enoch-6-16-hebrew-u": [
       "de",
       "en",
       "es",
@@ -5170,6 +5566,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/from-a-movement-of-dissent-to-a-distinct-form-of-judaism-the-heavenly-tablets-in": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/from-hittite-to-homer-the-anatolian-background-of-ancient-greek-epic": [
       "de",
       "en",
@@ -5290,6 +5698,30 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/genesis-and-ancient-near-eastern-stories-of-creation-and-flood": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/genesis-rabbah-26-on-genesis-6-2": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/genome-editing-of-human-embryos-broadening-the-ethical-debate": [
       "de",
       "en",
@@ -5338,7 +5770,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/giant-oil-fields-and-world-oil-resources": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/gibson-neuromancer": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/gilg-me-beyond-cuneiform": [
       "de",
       "en",
       "es",
@@ -5770,6 +6226,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/hanging-gardens-of-babylon-livius": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/hannah-greek-roman-calendars": [
       "de",
       "en",
@@ -5831,6 +6299,30 @@
       "zh-Hant"
     ],
     "sources/heaven-on-earth-helios-and-the-zodiac-cycle-in-ancient-palestinian-synagogues-du": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/heavenly-tablets-and-the-book-of-life-journal-of-the-ancient-near-eastern-societ": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/hebrews-11-5-jude-14-15": [
       "de",
       "en",
       "es",
@@ -6202,6 +6694,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/interpretation-as-primordial-writing-jubilees-and-its-authority-conferring-strat": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/introduction-to-the-tiberian-masorah": [
       "de",
       "en",
@@ -6322,7 +6826,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/is-there-indeed-a-coptic-2-enoch-scrinium-18": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/isaiah": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/james-bruce-and-his-copies-of-ethiopic-enoch-in-rediscovering-enoch-the-antedilu": [
       "de",
       "en",
       "es",
@@ -6347,6 +6875,18 @@
       "zh-Hant"
     ],
     "sources/jesus-criteria-and-the-demise-of-authenticity-the-collection-that-ended-the-crit": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/jewish-antiquities-1-93-1-107-1-158-10-219-228": [
       "de",
       "en",
       "es",
@@ -6455,6 +6995,30 @@
       "zh-Hant"
     ],
     "sources/journal-de-merer-tallet": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/jubilees-4-15-22-5-1-11-7-20-25-8-3-10-1-11": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/jubilees-book-of-in-the-anchor-bible-dictionary": [
       "de",
       "en",
       "es",
@@ -6671,6 +7235,18 @@
       "zh-Hant"
     ],
     "sources/kugel-how-to-read-bible": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/kumarbi-overview-of-the-god-his-cities-and-the-excavations-at-urkesh": [
       "de",
       "en",
       "es",
@@ -6922,6 +7498,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/les-antiquitates-d-annius-de-viterbe-doctoral-thesis-university-of-bologna": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/les-dieux-nous-sont-n-s-i-l-ge-ingrat-the-1966-sequel-sendy-s-postulate-on-joyou": [
       "de",
       "en",
@@ -7018,6 +7606,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/let-s-welcome-the-extraterrestrials": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/let-the-stones-speak": [
       "de",
       "en",
@@ -7103,6 +7703,18 @@
       "zh-Hant"
     ],
     "sources/leviticus-25-8-23-the-sabbath-of-years-the-jubilee-and-the-land-tenure-principle": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/library-1-6-3": [
       "de",
       "en",
       "es",
@@ -7211,6 +7823,18 @@
       "zh-Hant"
     ],
     "sources/lost-continent-of-mu": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/lost-version-of-the-epic-of-gilgamesh-reveals-a-noisy-forest-live-science": [
       "de",
       "en",
       "es",
@@ -7546,6 +8170,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/midrash-of-shemhazai-and-azael-from-bereshit-rabbati": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/miracles-and-the-pulp-press": [
       "de",
       "en",
@@ -7858,6 +8494,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/natural-history-7-123": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/natural-theology-or-evidences-of-the-existence-and-attributes-of-the-deity-the-w": [
       "de",
       "en",
@@ -7895,6 +8543,30 @@
       "zh-Hant"
     ],
     "sources/neugebauer-history-astronomy": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/new-book-claims-carl-sagan-was-an-ancient-astronaut-theorist": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/new-constraints-on-dms-and-dmds-in-the-atmosphere-of-k2-18-b-from-jwst-miri": [
       "de",
       "en",
       "es",
@@ -8158,7 +8830,55 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/on-architecture-9-2-9-6-9-8": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/on-gilgamesh-and-homer-ishtar-aphrodite-and-the-meaning-of-a-parallel-classical-": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/on-the-apparel-of-women-book-1-chapter-3": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/on-the-cave-of-the-nymphs-de-antro-nympharum-the-neoplatonist-report-that-the-mi": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/on-the-interpolations-in-the-book-of-jubilees-revue-de-qumr-n-24": [
       "de",
       "en",
       "es",
@@ -8326,6 +9046,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/orality-direct-speech-and-the-kumarbi-cycle-altorientalische-forschungen-36": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/order-out-of-chaos-man-s-new-dialogue-with-nature": [
       "de",
       "en",
@@ -8399,6 +9131,18 @@
       "zh-Hant"
     ],
     "sources/our-knowledge-of-the-past-a-philosophy-of-historiography-bayesian-historiography": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/oxyrhynchus-papyrus-2069-and-the-compositional-history-of-1-enoch-journal-of-bib": [
       "de",
       "en",
       "es",
@@ -8566,6 +9310,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/phoenician-history-fragments-in-eusebius-preparation-for-the-gospel-1-10": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/pillar-of-enoch-dot-com": [
       "de",
       "en",
@@ -8591,6 +9347,18 @@
       "zh-Hant"
     ],
     "sources/plaskow-standing-again-sinai": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/poem-of-atra-as-s-electronic-babylonian-library": [
       "de",
       "en",
       "es",
@@ -8806,6 +9574,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/psalms-74-13-17-and-89-9-12": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/pseudodoxia-epidemica": [
       "de",
       "en",
@@ -8854,6 +9634,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/questioning-categories-and-shifting-paradigms-in-the-study-of-second-temple-juda": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/qumran-cave-11-ii-11q2-18-11q20-31-discoveries-in-the-judaean-desert-xxiii-the-c": [
       "de",
       "en",
@@ -8867,6 +9659,30 @@
       "zh-Hant"
     ],
     "sources/qumran-cave-4-ix-deuteronomy-joshua-judges-kings-discoveries-in-the-judaean-dese": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/qumran-cave-4-viii-parabiblical-texts-part-1-discoveries-in-the-judaean-desert-1": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/qur-an-85-21-22": [
       "de",
       "en",
       "es",
@@ -8915,6 +9731,18 @@
       "zh-Hant"
     ],
     "sources/ra-lism-an-unconventional-religious-pathway-into-transhumanism-ilahiyat-studies-": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/radiocarbon-dating-of-scrolls-and-linen-fragments-from-the-judean-desert-radioca": [
       "de",
       "en",
       "es",
@@ -9023,6 +9851,18 @@
       "zh-Hant"
     ],
     "sources/reed-fallen-angels": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/reintroducing-the-myth-of-the-fallen-angels-into-judaism": [
       "de",
       "en",
       "es",
@@ -9155,6 +9995,30 @@
       "zh-Hant"
     ],
     "sources/review-of-nuclear-war-a-scenario-the-daily-telegraph-the-case-that-the-book-s-pr": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/revisiting-berossus-astronomical-fragments-greek-roman-and-byzantine-studies-66": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/rilke-and-the-epic-of-gilgamesh-yale-university-press": [
       "de",
       "en",
       "es",
@@ -9322,6 +10186,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/sanctuaries-and-villages-on-mt-hermon-during-the-roman-period": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/sandt-zangenberg-matthew-james-didache": [
       "de",
       "en",
@@ -9431,6 +10307,30 @@
       "zh-Hant"
     ],
     "sources/scientific-creationism-the-classic-attempt-to-present-young-earth-creationism-as": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/scrolls-from-the-dead-sea-enoch-4q201": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/second-apology-chapter-5": [
       "de",
       "en",
       "es",
@@ -9754,7 +10654,55 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/song-of-emergence-cth-344": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/song-of-hedammu-cth-348": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/song-of-silver-cth-364": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/song-of-songs-5-10-16-the-description-of-the-beloved-s-body-quoted-inside-the-sh": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/song-of-ullikummi-cth-345": [
       "de",
       "en",
       "es",
@@ -9862,6 +10810,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/sumerian-king-list": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/summa-theologiae": [
       "de",
       "en",
@@ -9923,6 +10883,18 @@
       "zh-Hant"
     ],
     "sources/takahashi-yamanaka-2006": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/tales-of-fire-and-flood-divine-destruction-stories-in-ancient-mesopotamia-and-th": [
       "de",
       "en",
       "es",
@@ -10006,6 +10978,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/testaments-of-the-twelve-patriarchs-reuben-5-naphtali-3": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/tester-western-astrology": [
       "de",
       "en",
@@ -10054,6 +11038,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/text-critical-edition-and-translation-of-1-enoch": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-12th-planet": [
       "de",
       "en",
@@ -10079,6 +11075,18 @@
       "zh-Hant"
     ],
     "sources/the-apportionment-of-human-diversity": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-aramaic-astronomical-book-4q208-4q211-from-qumran-text-translation-and-comme": [
       "de",
       "en",
       "es",
@@ -10127,6 +11135,18 @@
       "zh-Hant"
     ],
     "sources/the-babylonian-gilgamesh-epic-introduction-critical-edition-and-cuneiform-texts": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-bible-canonical-books": [
       "de",
       "en",
       "es",
@@ -10198,7 +11218,67 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-book-of-enoch-or-1-enoch": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-book-of-giants-from-qumran-texts-translation-and-commentary": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-book-of-jubilees-corpus-scriptorum-christianorum-orientalium-510-511": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-book-of-jubilees-rewritten-bible-redaction-ideology-and-theology": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-book-of-mormon": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-book-of-watchers-in-the-qur-an": [
       "de",
       "en",
       "es",
@@ -10270,6 +11350,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-chaldean-account-of-genesis-george-smith": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-church-of-jesus-latter-day-saints-scriptures": [
       "de",
       "en",
@@ -10295,6 +11387,18 @@
       "zh-Hant"
     ],
     "sources/the-circles-effect-meaden": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-city-of-god-15-23-and-18-38": [
       "de",
       "en",
       "es",
@@ -10378,6 +11482,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-date-of-the-parables-of-enoch-a-critical-review-new-testament-studies-25": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-dating-of-the-historical-buddha-die-datierung-des-historischen-buddha": [
       "de",
       "en",
@@ -10450,6 +11566,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-death-of-gilgamesh-electronic-text-corpus-of-sumerian-literature-1-8-1-3": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-death-of-gods-in-ancient-egypt-the-osiris-myth-as-record-of-precessional-los": [
       "de",
       "en",
@@ -10475,6 +11603,18 @@
       "zh-Hant"
     ],
     "sources/the-deepening-complexity-crop-circles": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-deification-and-demonization-of-t-h-m-from-deity-to-deep-dissertation-univer": [
       "de",
       "en",
       "es",
@@ -10654,6 +11794,42 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-enoch-metatron-tradition-texts-and-studies-in-ancient-judaism-107-chapter-2": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-enoch-metatron-tradition-texts-and-studies-in-ancient-judaism-107-chapter-2-": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-epic-of-gilgamesh-in-the-cambridge-companion-to-the-epic": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-epistle-to-the-hebrews": [
       "de",
       "en",
@@ -10691,6 +11867,30 @@
       "zh-Hant"
     ],
     "sources/the-eridu-genesis-journal-of-biblical-literature-100": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-eternal-hermes-from-greek-god-to-alchemical-magus": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-ethiopic-and-mta-commentary-on-ethiopic-enoch-2-1-enoch-6-9-journal-for-the-": [
       "de",
       "en",
       "es",
@@ -10750,7 +11950,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-flood-story-electronic-text-corpus-of-sumerian-literature-1-7-4": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-flood-story-the-eridu-genesis": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-flood-the-akkadian-sources": [
       "de",
       "en",
       "es",
@@ -10882,6 +12106,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-heavenly-tablets-in-the-book-of-jubilees-in-studies-in-the-book-of-jubilees": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-hebrew-and-aramaic-lexicon-of-the-old-testament": [
       "de",
       "en",
@@ -10943,6 +12179,18 @@
       "zh-Hant"
     ],
     "sources/the-history-of-al-tabari": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-hittite-song-of-going-forth-cth-344-a-reconsideration-of-the-narrative-die-w": [
       "de",
       "en",
       "es",
@@ -11230,6 +12478,30 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-mesopotamian-background-of-the-enochic-giants-and-evil-spirits-dead-sea-disc": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-mesopotamian-origin-of-the-biblical-flood-story-thetorah-com": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-message-of-the-scrolls-sukenik-s-purchases-and-the-diary-framing-of-the-part": [
       "de",
       "en",
@@ -11279,6 +12551,18 @@
       "zh-Hant"
     ],
     "sources/the-mystery-of-life-s-origin-the-continuing-controversy-expanded-ed-the-classic-": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-myth-of-a-sumerian-12th-planet": [
       "de",
       "en",
       "es",
@@ -11375,6 +12659,30 @@
       "zh-Hant"
     ],
     "sources/the-orientalizing-revolution-near-eastern-influence-on-greek-culture-in-the-earl": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-origin-of-continents-and-oceans": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-origin-of-evil-spirits-the-reception-of-genesis-6-1-4-in-early-jewish-litera": [
       "de",
       "en",
       "es",
@@ -11519,6 +12827,18 @@
       "zh-Hant"
     ],
     "sources/the-privileged-planet-how-our-place-in-the-cosmos-is-designed-for-discovery-the-": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-qumran-jubilees-manuscripts-as-evidence-for-the-literary-growth-of-the-book-": [
       "de",
       "en",
       "es",
@@ -11686,7 +13006,31 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-seven-tablets-of-creation-volume-i": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-shi-ur-qomah-liturgy-and-theurgy-in-pre-kabbalistic-jewish-mysticism": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-significance-of-the-cosmology-in-genesis-i-in-relation-to-ancient-near-easte": [
       "de",
       "en",
       "es",
@@ -11711,6 +13055,18 @@
       "zh-Hant"
     ],
     "sources/the-sky-people": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-so-called-theogony-or-kingship-in-heaven-the-name-of-the-song-studi-micenei-": [
       "de",
       "en",
       "es",
@@ -11758,7 +13114,55 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/the-story-of-w-itta-and-kumarbi-in-audias-fabulas-veteres": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/the-structural-study-of-myth-journal-of-american-folklore-68-the-mytheme-the-riv": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-sumerian-flood-story-eridu-genesis": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-sumerian-king-list-electronic-text-corpus-of-sumerian-literature-2-1-1": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-sumerian-king-list-electronic-text-corpus-of-sumerian-literature-2-1-1-untitled": [
       "de",
       "en",
       "es",
@@ -11927,6 +13331,18 @@
       "zh-Hant"
     ],
     "sources/the-wars-of-gods-and-men": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/the-watchers-of-satanail-the-fallen-angels-traditions-in-2-slavonic-enoch": [
       "de",
       "en",
       "es",
@@ -12169,6 +13585,18 @@
     "sources/tradition/second-temple": [
       "en"
     ],
+    "sources/translation-of-1q-genesis-apocryphon": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/travelling-heroes-greeks-and-their-myths-in-the-epic-age-of-homer": [
       "de",
       "en",
@@ -12193,6 +13621,18 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/trismegistos-59976-codex-panopolitanus": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/troy-and-homer-towards-a-solution-of-an-old-mystery": [
       "de",
       "en",
@@ -12206,6 +13646,30 @@
       "zh-Hant"
     ],
     "sources/tschopp-diplodocidae-revision-2015": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/two-middle-babylonian-atra-as-s-tablets-from-babylon-aula-orientalis-34": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/u-s-returns-stolen-ancient-artifacts-to-iraq-u-s-immigration-and-customs-enforce": [
       "de",
       "en",
       "es",
@@ -12254,6 +13718,18 @@
       "zh-Hant"
     ],
     "sources/unsealed-in-year-one": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/uruk-king-list-livius": [
       "de",
       "en",
       "es",
@@ -12445,6 +13921,30 @@
       "zh",
       "zh-Hant"
     ],
+    "sources/watchers-encyclopaedia-judaica": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/watchers-giants-and-forbidden-lore-41st-philadelphia-seminar-on-christian-origin": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
     "sources/wellhausen-prolegomena": [
       "de",
       "en",
@@ -12470,6 +13970,18 @@
       "zh-Hant"
     ],
     "sources/what-do-we-mean-by-jabneh-journal-of-bible-and-religion-32-2-the-article-that-di": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/what-the-babylonian-flood-stories-can-and-cannot-teach-us-about-the-genesis-floo": [
       "de",
       "en",
       "es",
@@ -12578,6 +14090,18 @@
       "zh-Hant"
     ],
     "sources/wonders-in-the-sky": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "he",
+      "ja",
+      "ko",
+      "ru",
+      "zh",
+      "zh-Hant"
+    ],
+    "sources/worthless-secrets-corruption-of-cosmological-knowledge-in-the-enochic-tradition-": [
       "de",
       "en",
       "es",

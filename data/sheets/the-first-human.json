@@ -1,9 +1,9 @@
 {
  "passages": [
   {
-   "ref": "ATRA-WOH-I:210",
+   "ref": "ATRA-WOH-I:o.iii.22",
    "book": "atrahasis-woh",
-   "anchor": "c1p210",
+   "anchor": "c1oiiip22",
    "titles": {
     "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
     "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
@@ -14,20 +14,21 @@
     "ru": "Атрахасис",
     "zh": "阿特拉哈西斯",
     "zh-Hant": "阿特拉哈西斯",
-    "akk": "Atra-ḫasīs"
+    "akk": "Atra-ḫasīs",
+    "he": "אתרחסיס (עלילת המבול הבבלית)"
    },
-   "suffix": "I:210",
+   "suffix": "I:o.iii.22",
    "originalLang": "akk",
    "original": "",
-   "translit": "i-lu iš-te-en li-iṭ-ṭa-bi-iḫ",
+   "translit": "DINGIR iš-te-en li-iṭ-bu-ḫu-ma",
    "translations": {
-    "en": "Let one god be slaughtered,"
+    "en": "Let them slaughter one god,"
    }
   },
   {
-   "ref": "ATRA-WOH-I:212",
+   "ref": "ATRA-WOH-I:o.iii.24",
    "book": "atrahasis-woh",
-   "anchor": "c1p212",
+   "anchor": "c1oiiip24",
    "titles": {
     "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
     "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
@@ -38,20 +39,21 @@
     "ru": "Атрахасис",
     "zh": "阿特拉哈西斯",
     "zh-Hant": "阿特拉哈西斯",
-    "akk": "Atra-ḫasīs"
+    "akk": "Atra-ḫasīs",
+    "he": "אתרחסיס (עלילת המבול הבבלית)"
    },
-   "suffix": "I:212",
+   "suffix": "I:o.iii.24",
    "originalLang": "akk",
    "original": "",
-   "translit": "i-na ši-ir i-li ù da-mi",
+   "translit": "i-na ši-ri-šu u₃ da-mi-šu",
    "translations": {
-    "en": "With the flesh of the god and (his) blood"
+    "en": "With his flesh and his blood"
    }
   },
   {
-   "ref": "ATRA-WOH-I:225",
+   "ref": "ATRA-WOH-AS:iv.5",
    "book": "atrahasis-woh",
-   "anchor": "c1p225",
+   "anchor": "c4ivp5",
    "titles": {
     "en": "Atra-ḫasīs (The Babylonian Flood Epic)",
     "de": "Atra-chasis (Das babylonische Sintflut-Epos)",
@@ -62,14 +64,15 @@
     "ru": "Атрахасис",
     "zh": "阿特拉哈西斯",
     "zh-Hant": "阿特拉哈西斯",
-    "akk": "Atra-ḫasīs"
+    "akk": "Atra-ḫasīs",
+    "he": "אתרחסיס (עלילת המבול הבבלית)"
    },
-   "suffix": "I:225",
+   "suffix": "AS:iv.5",
    "originalLang": "akk",
    "original": "",
-   "translit": "(d)nin-tu ú-ba-al-li-il ṭi-iṭ-ṭa",
+   "translit": "[14 ki-ir]-ṣi taq-ri-iṣ 7 ki-ir-ṣi a-na ZAG taš-ku-un",
    "translations": {
-    "en": "Nintu mixed the clay."
+    "en": "She pinched off [fourteen pieces]; seven pieces she set on the right,"
    }
   },
   {
@@ -81,7 +84,13 @@
     "de": "Enūma eliš (Das babylonische Weltschöpfungsepos)",
     "es": "Enūma eliš (La epopeya babilónica de la creación)",
     "fr": "Enūma eliš (L'épopée babylonienne de la création)",
-    "akk": "Enūma eliš"
+    "akk": "Enūma eliš",
+    "ru": "Энума элиш (Вавилонский эпос о творении)",
+    "ja": "エヌマ・エリシュ（バビロニア創世叙事詩）",
+    "zh": "埃努玛·埃利什（巴比伦创世史诗）",
+    "zh-Hant": "埃努瑪·埃利什（巴比倫創世史詩）",
+    "ko": "에누마 엘리시 (바빌로니아 창조 서사시)",
+    "he": "אנומה אליש (עלילת הבריאה הבבלית)"
    },
    "suffix": "VI:33",
    "originalLang": "akk",
@@ -137,7 +146,8 @@
     "ru": "Коран (выборка из ранних рукописей)",
     "zh": "古兰经（早期手稿节选）",
     "zh-Hant": "古蘭經（早期手稿節選）",
-    "arb": "القرآن"
+    "arb": "القرآن",
+    "he": "הקוראן (מבחר מכתבי יד קדומים)"
    },
    "suffix": "15:26",
    "originalLang": "arb",
@@ -161,7 +171,8 @@
     "ru": "Коран (выборка из ранних рукописей)",
     "zh": "古兰经（早期手稿节选）",
     "zh-Hant": "古蘭經（早期手稿節選）",
-    "arb": "القرآن"
+    "arb": "القرآن",
+    "he": "הקוראן (מבחר מכתבי יד קדומים)"
    },
    "suffix": "15:29",
    "originalLang": "arb",
