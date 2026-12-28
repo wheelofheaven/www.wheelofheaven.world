@@ -319,7 +319,7 @@ export default function readerTests(test) {
     },{when:(width,theme)=>width>=1024 && theme==='light'});
 
     test('cuneiform',async ({visit,one,press,assert,visible,hidden,focused,check})=>{
-        await visit('/library/adapa-woh/#c1p1');
+        await visit('/library/enuma-elish-woh/#c1p1');
         await visible('#c1p1.library-book__paragraph--selected');
         await press('o');
         const partial='#c1p1 .library-book__cuneiform-badge--partial';
@@ -336,7 +336,7 @@ export default function readerTests(test) {
         await hidden(warning);
         await focused(summary);
         await visible('#c1p1.library-book__paragraph--selected');
-        const low='#c1p9 .library-book__cuneiform-badge--low';
+        const low='#c1p26 .library-book__cuneiform-badge--low';
         await one(low+' > summary').focus();
         await press('Space');
         await visible(low+'[open]');
