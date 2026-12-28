@@ -75,7 +75,7 @@ RUN=small LOCALES=en,de,es,fr,he,ja,ko,ru,zh,zh-Hant WIDTHS=320 THEMES=dark ZOOM
 For the multilingual reader, follow a localized cross-reference to a verse and test both portrait links separately. The wiki preview check verifies a single on-demand request, title and definition, keyboard dismissal, pointer access and focus. The glossary check follows a Genesis note into its English term, then checks the saved passage, language switch and return link.
 
 ```sh
-RUN=reading-links GROUPS=reading-language,speaker-targets,wiki-preview,glossary,audio-arrival,listen,listen-noscript WIDTHS=390,1440 THEMES=light,dark AXE=1 mise exec -- node tools/meridian/controls.mjs
+RUN=reading-links GROUPS=reading-language,speaker-flow,speaker-targets,speaker-stack,portrait-stack,wiki-preview,glossary,audio-arrival,listen,listen-noscript WIDTHS=390,1440 THEMES=light,dark AXE=1 mise exec -- node tools/meridian/controls.mjs
 ```
 
 `titles.mjs` takes the titles a reader sees in each A–Z index, removes the

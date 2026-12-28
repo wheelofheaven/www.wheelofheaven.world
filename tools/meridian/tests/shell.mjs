@@ -746,6 +746,64 @@ export default function shell(test) {
         await page.waitForURL(url=>url.pathname==='/');
     });
 
+    test('phone-viewport',async ({page,assert,visit,one,click,visible,hidden,frame,focused,check})=>{
+        await visit('/');
+        // Device emulation does not supply a cutout or software keyboard.
+        const inset=async (top,side,bottom)=>{
+            await page.evaluate(values=>{
+                for (const [edge,px] of Object.entries(values)) {
+                    document.documentElement.style.setProperty('--safe-'+edge,px+'px');
+                }
+            },{top,side,bottom});
+            await frame();
+        };
+        await inset(62,0,34);
+        await page.evaluate(()=>scrollTo({top:330,behavior:'instant'}));
+        await frame();
+        const mast=await one('.mast').boundingBox();
+        assert(Math.abs(mast.y-62)<1,'Header slipped under the status area');
+        await click('.mast__toggle');
+        await click('.mast__explore summary');
+        const menu=await one('#mast-nav').boundingBox();
+        assert(menu.y>=mast.y+mast.height-1 && menu.y+menu.height<=page.viewportSize().height-33);
+        await click('.mast__toggle');
+
+        const button='.mast [data-search-toggle]';
+        const input='#site-search-input';
+        const viewport=async (height,offsetTop)=>{
+            await page.evaluate(({height,offsetTop})=>{
+                Object.defineProperties(visualViewport,{
+                    height:{value:height,configurable:true},
+                    offsetTop:{value:offsetTop,configurable:true}
+                });
+                visualViewport.dispatchEvent(new Event('resize'));
+                visualViewport.dispatchEvent(new Event('scroll'));
+            },{height,offsetTop});
+            await frame();
+            const panel=await one('.search-modal__container').boundingBox();
+            assert(Math.abs(panel.y-offsetTop)<1 && Math.abs(panel.height-height)<1,JSON.stringify(panel));
+        };
+        await click(button);
+        await visible('.search-modal--active');
+        await focused(input);
+        await viewport(345,10);
+        assert((await one(input).boundingBox()).y>=72);
+        await one(input).fill('Elohim');
+        await visible('.search-result[href*="/wiki/elohim/"]');
+        await check('keyboard');
+        await page.setViewportSize({width:812,height:375});
+        await inset(0,44,21);
+        await viewport(125,0);
+        const hit=await one('.search-result__title').boundingBox();
+        assert(hit.y>=0 && hit.y+hit.height<=125,'First search hit hidden by the landscape keyboard');
+        const close=await one('.search-modal__close').boundingBox();
+        assert(close.x+close.width<=812-44);
+        await click('.search-modal__close');
+        await hidden('.search-modal--active');
+        await focused(button);
+        assert.equal(await one('#search-modal').evaluate(el=>el.style.getPropertyValue('--search-height')),'');
+    },{height:667,when:width=>width<=430});
+
     test('search',async ({page,assert,visit,one,click,visible,hidden,press,focused,check})=>{
         await visit('/');
         const input='#site-search-input';

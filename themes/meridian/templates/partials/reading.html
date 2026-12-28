@@ -58,6 +58,15 @@
             {# Never clip interactive Markdown. The full definition stays in
                the document and flows normally for print and no-script users. #}
             {% set long_lead = kind in ["wiki", "timeline-page"] and lede | length > limit and '<a ' not in lead_html %}
+            {# A phone preview ends at a sentence boundary. Only split simple
+               paragraphs. Keep abbreviations, dates and markup intact. #}
+            {% if long_lead and lead_html | split(pat="<p>") | length == 2 %}
+                {% set marked_lead = lead_html | regex_replace(pattern=`(?s)^(<p>[^<>.!?。！？]{5,217}(?:\\p{L}{2}[.!?][”’"»]?\\s+|[。！？]))([\\p{Lu}\\p{Lo}“„«‘「『].*)(</p>\\s*)$`, rep=`$1<span class="reading__rest">$2</span>$3`) %}
+                {% set opening = marked_lead | split(pat='<span class="reading__rest">') | first %}
+                {% if opening | split(pat="(") | length == opening | split(pat=")") | length %}
+                    {% set lead_html = marked_lead %}
+                {% endif %}
+            {% endif %}
             <div id="reading-lede" class="reading__lede{% if kind == 'wiki' %} wiki__lede{% elif kind == 'timeline-page' %} timeline-page__interpretation{% endif %}" data-ai-summary="true" data-summary-label="{{ trans(key='summaryLabel', lang=detected_lang) }}">
                 {{ lead_html | safe }}
             </div>

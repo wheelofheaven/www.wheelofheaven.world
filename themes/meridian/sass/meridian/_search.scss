@@ -60,12 +60,81 @@ body .search-modal {
 .search-modal .search-result:hover { background: var(--hover); }
 .search-modal .search-result__title { font-family: var(--type); }
 .search-modal .search-result__description { font-family: var(--font-family-body); font-size: 1.08rem; }
-@media (max-width: 52rem) {
-  body .search-modal { top: 0; width: 100%; }
-  .search-modal .search-modal__container { border-radius: 0; max-height: 100dvh; }
-  .search-modal .search-modal__results { max-height: calc(100dvh - 5.4rem); }
+@media (max-width: 999px) {
+  // The software keyboard changes the visual viewport independently of dvh.
+  // Keep the input stationary and allow just the list underneath to scroll.
+  body .search-modal {
+    top: var(--search-top, 0px);
+    bottom: auto;
+    height: var(--search-height, 100dvh);
+    container: search / size;
+    width: 100%;
+    max-width: none;
+  }
+  .search-modal .search-modal__container {
+    border-radius: 0;
+    border: none;
+    max-height: none;
+    padding-inline: var(--safe-side);
+    padding-block-start: var(--safe-top);
+    padding-block-end: max(0px, var(--safe-bottom) - var(--search-covered, 0px));
+  }
+  .search-modal .search-modal__results {
+    max-height: none;
+    overscroll-behavior: contain;
+    scroll-padding-block: .75rem;
+  }
   .search-modal .search-modal__shortcut { display: none; }
-  .search-modal .search-modal__header { padding-inline: 1rem .5rem; gap: .55rem; }
+  .search-modal .search-modal__header {
+    padding: .7rem .55rem .7rem 1rem;
+    min-height: 0;
+    gap: .4rem;
+  }
+  [dir=rtl] .search-modal .search-modal__header { padding-inline: 1rem .55rem; }
+  .search-modal .navbar__search-input {
+    appearance: none;
+    font-size: max(16px, 1.14rem);
+    padding: .65rem .85rem;
+    min-height: 46px;
+    border-radius: .72rem;
+    &:focus-visible { outline-offset: -2px; box-shadow: none; }
+  }
+  .search-modal .search-modal__results > .search-filters { padding-block: .5rem; }
+  .search-modal .search-filters__chips {
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    overscroll-behavior-inline: contain;
+    gap: .42rem;
+  }
+  .search-modal .search-filter-chip { min-height: 44px; font-size: .86rem; }
+  .search-modal .search-suggestion { min-height: 44px; font-size: 1rem; }
+  .search-modal .search-result__body { font-size: 1rem; line-height: 1.4; }
+  .search-modal .search-result__title { font-size: 1.16rem; }
+  .search-modal .search-results-count { padding-block-start: .85rem; }
+}
+@media (max-height: 30rem) and (max-width: 999px) {
+  .search-modal .search-modal__header { padding-block: .25rem; }
+}
+// A landscape keyboard can leave just 125px. Put the first hit alongside
+// the section filters so it remains visible as the reader types.
+@container search (min-width: 32rem) and (max-height: 16rem) {
+  .search-modal .search-modal__results {
+    grid-template-columns: minmax(0, 1fr) 35%;
+    align-content: start;
+    > .search-filters {
+      grid-column: 2;
+      grid-row: 1;
+      padding-block: .35rem;
+      border: 0;
+    }
+    > .search-results-count { grid-column: 2; grid-row: 2; }
+  }
+  .search-modal .search-result {
+    padding-block: .5rem;
+    grid-template-areas: "title section" "body body" "url url";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   body .search-modal, body .search-modal--active { transition: none; }

@@ -377,15 +377,19 @@
     {%- set speaker_id = portrait_registry.speakerAliases | get(key=verse.speaker, default="") -%}
     {%- endif -%}
     {%- set speaker_portrait = false -%}
+    {%- set speaker_count = 0 -%}
     {%- if speaker_id and portrait_registry.portraits and portrait_registry.portraits?[speaker_id] -%}
     {%- set speaker_portrait = portrait_registry.portraits?[speaker_id] -%}
+    {%- if speaker_portrait.composite -%}
+    {%- set speaker_count = speaker_portrait.composite | length -%}
+    {%- endif -%}
     {%- endif -%}
     {%- if verse.headingBefore -%}
     <h3 class="library-book__subheading" id="{{ pid }}-heading">{% if verse.headingBefore?.i18n?[lang] %}{{ verse.headingBefore?.i18n?[lang] }}{% else %}{{ verse.headingBefore?.text }}{% endif %}</h3>
     {%- endif -%}
-    <div class="library-book__paragraph{% if kind != 'body' %} library-book__paragraph--{{ kind }}{% endif %}" id="{{ pid }}" data-ref-id="{{ verse.refId or '' }}"{% if kind != 'body' %} data-kind="{{ kind }}"{% endif %}{% if verse.speaker %} data-speaker="{{ verse.speaker }}"{% endif %}{% if speaker_id %} data-speaker-id="{{ speaker_id }}"{% endif %}>
-        {#- The gutter places portraits beside the numeral on desktop and
-           below it on narrow screens. -#}
+    <div class="library-book__paragraph{% if kind != 'body' %} library-book__paragraph--{{ kind }}{% endif %}" id="{{ pid }}" data-ref-id="{{ verse.refId or '' }}"{% if kind != 'body' %} data-kind="{{ kind }}"{% endif %}{% if verse.speaker %} data-speaker="{{ verse.speaker }}"{% endif %}{% if speaker_id %} data-speaker-id="{{ speaker_id }}"{% endif %}{% if speaker_count > 2 %} style="--speaker-count:{{ speaker_count }}"{% endif %}>
+        {#- Keep portrait links with the number so they remain available
+           even when layout of the speech itself is deferred. -#}
         <div class="library-book__para-gutter">
             {#- A merged quotation (`through`) holds a range of addresses:
                show it, and keep an anchor for each address it absorbed so
@@ -401,13 +405,13 @@
             {#- A dialogue repeats the same few thumbnails hundreds of times.
                Give each link the localized name. Keep the full portrait
                descriptions in the book's People section. -#}
-            {%- if speaker_portrait and speaker_portrait.composite -%}
+            {%- if speaker_count -%}
             {#- Keep the voice and the person speaking for it in that order,
                each with a separate link to the corresponding wiki page. -#}
-            <span class="library-book__speaker library-book__speaker--pair"
+            <span class="library-book__speaker{% if speaker_count > 2 %} library-book__speaker--stack{% elif speaker_count == 2 %} library-book__speaker--pair{% endif %}"
                   role="group"
-                  aria-label="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"
-                  title="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}">
+                  aria-label="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"{% if speaker_count <= 2 %}
+                  title="{{ copy.people?[speaker_id] or speaker_portrait.displayName or speaker_portrait.name }}"{% endif %}>
                 {%- for pid in speaker_portrait.composite | reverse -%}
                 {%- set p = portrait_registry.portraits?[pid] -%}
                 <a class="library-book__speaker-layer"

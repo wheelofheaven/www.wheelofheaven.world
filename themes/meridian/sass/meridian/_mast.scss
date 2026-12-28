@@ -2,9 +2,9 @@
 
 .mast {
   container: mast / inline-size;
-  --mast-room: calc(100dvh - var(--mast-height) - var(--notice-inset, 0px));
+  --mast-room: calc(100dvh - var(--mast-height) - var(--safe-bottom) - var(--notice-inset, 0px));
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: var(--safe-top);
   background: var(--paper);
   z-index: 55;
   color: var(--ink);
@@ -16,7 +16,7 @@
 // a streamed first paint it fades links from the browser's default blue.
 .mast * { transition: none; }
 .mast__inner {
-  height: calc(var(--mast-height) - 1px);
+  height: calc(var(--mast-row) - 1px);
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2.2vw, 2.25rem);
@@ -283,13 +283,13 @@
 .skip-links {
   position: fixed;
   z-index: 10000;
-  inset-block-start: 0;
+  inset-block-start: var(--safe-top);
   inset-inline: 0;
   margin-inline: auto;
   inline-size: max-content;
-  max-inline-size: calc(100% - 1rem);
+  max-inline-size: calc(100% - 2 * var(--safe-side) - 1rem);
   max-block-size: 95vh;
-  max-block-size: 95dvh;
+  max-block-size: min(95dvh, 100dvh - var(--safe-top) - var(--safe-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
@@ -343,7 +343,7 @@
   .mast .m-brand img:first-child { width: 2.24rem; }
 }
 html:has(.mast__toggle[aria-expanded=true]) { overflow: hidden; }
-html:not(.js) .mast { position: relative; }
+html:not(.js) .mast { position: relative; inset-block-start: auto; }
 @mixin compact {
 
   .mast__inner { gap: .35rem; }
@@ -434,20 +434,22 @@ html:not(.js) .mast { position: relative; }
   @media (max-width: 74rem) { @include compact; }
 }
 @media (max-width: 28rem) {
-  .mast__inner { gap: 0; }
-  .mast .m-brand { --brand-gap: .4rem; }
-  .mast .m-brand img:first-child { width: 2rem; }
-  .mast .m-brand img + img { width: min(35vw, 9rem); }
+  // The mark and the icon buttons have internal white space. Align the
+  // visible ink to the column, and give only the lettering room to flex.
+  .mast__inner {
+    --frame: calc(100% - 2 * (var(--gutter) - 5px));
+    gap: 0;
+  }
+  .mast .m-brand { --brand-gap: .38rem; padding-inline-end: 6px; }
+  .mast .m-brand img:first-child { width: min(2.125rem, 36px); flex: none; }
+  .mast .m-brand img + img { width: min(36vw, 9.5rem); }
+  .mast .m-icon { --side: 4px; }
+  .mast .m-icon svg { width: min(1.25rem, 26px); height: auto; }
+  .mast .m-languages__options { inset-inline-end: -39px; }
   .mast__tools .m-languages__trigger { min-width: 44px; justify-content: center; padding-inline: .15rem; font-size: .8rem; }
   .mast__atlas { gap: 0; display: block; }
   .mast__atlas > div + div { padding: 0; border: none; }
   .mast__atlas > div:first-child { padding: 0; }
-}
-@media (max-width: 28rem) {
-  .mast:has(.reader-fab) .m-brand img + img { width: min(26vw, 8rem); }
-}
-@media (max-width: 25rem) {
-  .mast:has(.reader-fab) .m-brand img + img { width: max(3rem, 88vw - 15.5rem); }
 }
 @container mast (max-width: 22rem) {
   .mast .m-brand img + img { display: none; }

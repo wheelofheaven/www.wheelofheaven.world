@@ -56,6 +56,7 @@ $_fab-mono: var(--meta);
         color: var(--color-text);
         font-family: var(--font-family-body);
         font-size: 0.875rem;
+        @media (max-width: 48rem), (pointer: coarse) { font-size: 1rem; }
         font-weight: 500;
         text-align: start;
         text-decoration: none;
@@ -247,6 +248,8 @@ $_fab-mono: var(--meta);
         width: 100%;
         max-height: 80vh;
         max-height: 80dvh;
+        padding-inline: var(--safe-side);
+        padding-block-end: var(--safe-bottom);
         display: flex;
         flex-direction: column;
         border-top: 1px solid var(--color-border);

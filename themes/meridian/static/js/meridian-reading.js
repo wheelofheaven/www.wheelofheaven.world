@@ -17,19 +17,28 @@
     const expand = reading.querySelector('.reading__expand');
     if (expand) {
         const lede = document.getElementById(expand.getAttribute('aria-controls'));
+        const compact = matchMedia('(max-width: 36rem)');
         const measure = () => {
-            if (expand.getAttribute('aria-expanded') === 'false') {
-                expand.hidden = lede.scrollHeight <= lede.clientHeight + 1;
-            }
+            if (expand.getAttribute('aria-expanded') !== 'false') return;
+            expand.hidden = false;
+            if (compact.matches) return;
+            // Engines disagree on scrollHeight for a line clamp. Measure
+            // both layouts so exactly five lines need no button.
+            const preview = lede.offsetHeight;
+            lede.classList.add('is-measuring');
+            expand.hidden = lede.offsetHeight <= preview;
+            lede.classList.remove('is-measuring');
         };
         expand.addEventListener('click', () => {
             const wasExpanded = expand.getAttribute('aria-expanded') === 'true';
             expand.setAttribute('aria-expanded', String(!wasExpanded));
             if (wasExpanded) {
                 measure();
-                lede.scrollIntoView({block: 'nearest'});
+                (lede.offsetHeight ? lede : expand).scrollIntoView({block: 'nearest'});
             }
         });
+        compact.addEventListener('change', measure);
+        document.fonts?.ready.then(measure);
         if ('ResizeObserver' in window) new ResizeObserver(measure).observe(lede);
         else {
             window.addEventListener('resize', measure);

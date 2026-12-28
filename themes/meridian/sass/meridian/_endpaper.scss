@@ -137,6 +137,14 @@
   .endpaper__shelf > summary .m-chevron { opacity: 1; }
   .endpaper__shelf > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .18rem .88rem; padding-bottom: 1rem; }
   .endpaper__shelf a, .endpaper__shelf button { min-height: 44px; padding-block: .65rem; }
+  .endpaper__links > div, .endpaper__legal > div { row-gap: 0; }
+  .endpaper__links > div > a, .endpaper__legal > div a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
   .endpaper__legal { font-size: .82rem; }
 }
 @media print { .endpaper { display: none; } }

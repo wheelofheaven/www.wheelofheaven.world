@@ -231,7 +231,7 @@ const LibraryReader = (function () {
             syncEditionLinks();
             return;
         }
-        if (target.closest('.library-book__resume, .library-book__cuneiform-badge')) return;
+        if (target.closest('.library-book__resume, .library-book__cuneiform-badge, [data-portrait-stack]')) return;
         const para = target.closest('.library-book__paragraph');
         const action = target.closest('[data-passage-action]')?.dataset.passageAction;
         if (para) {

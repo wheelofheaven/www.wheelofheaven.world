@@ -287,6 +287,13 @@ export default function documents(test) {
         const {visit,page,assert,one,click,hidden}=t;
         await visit('/articles/?type=comparison');
         await hidden('[data-lead]');
+        if (t.width <= 576) {
+            const filters = await page.locator('.writing__filters select:visible').all();
+            assert(filters.length, 'Missing writing filters');
+            for (const field of filters) {
+                assert((await field.boundingBox()).height>=44,'Filter too short for touch');
+            }
+        }
         const rows = page.locator(visibleRows);
         assert(await rows.count()>0);
         assert.equal(await page.locator('.writing__entry:not([data-type=comparison]):visible').count(),0);
@@ -506,6 +513,43 @@ export default function documents(test) {
             assert.equal(await one('.library-book__work-article a').getAttribute('href'),site+article);
             await check(book);
         }
+    });
+
+    test('reading-summary',async ({page,assert,visit,one,click,visible,hidden,check,width})=>{
+        await visit('/wiki/elohim/');
+        const summary='#reading-lede',button='.reading__expand';
+        await visible(button);
+        const text=(await one(summary).textContent()).trim();
+        if(width<=576) {
+            const preview=(await one(summary).innerText()).trim();
+            assert(preview.endsWith('.') && text.startsWith(preview) && preview.length<text.length);
+        }
+        await click(button);
+        assert.equal(await one(button).getAttribute('aria-expanded'),'true');
+        assert.equal((await one(summary).innerText()).trim(),text);
+        await click(button);
+        assert.equal(await one(button).getAttribute('aria-expanded'),'false');
+        await check('summary');
+        if(width>576) {
+            // No expander when all five desktop lines fit exactly.
+            await visit('/wiki/hekhalot-literature/');
+            await page.evaluate(()=>document.fonts.ready);
+            const clipped=await one(summary).evaluate(el=>{
+                const before=el.offsetHeight;
+                const control=el.nextElementSibling;
+                control.setAttribute('aria-expanded','true');
+                const full=el.offsetHeight;
+                control.setAttribute('aria-expanded','false');
+                return full>before;
+            });
+            assert.equal(await one(button).isVisible(),clipped);
+            return;
+        }
+        // No mid-abbreviation preview when the definition begins with U.S.
+        await visit('/wiki/us-space-force/');
+        await hidden(summary);
+        await click(button);
+        await visible(summary);
     });
 
     test('reading-layout',async t=>{

@@ -75,6 +75,7 @@ const bundles = {
     'library-labels.js',
     'book-fragment.js',
     'library-storage.js',
+    'library-portraits.js',
     'library-reader.js',
     'library-search.js',
     'library-study-tools.js',

@@ -229,6 +229,45 @@ export default function readerTests(test) {
         assert.equal(await one('#chapter-2 .library-book__verses').evaluate(el=>getComputedStyle(el).contentVisibility || 'visible'),'visible');
     });
 
+    test('speaker-flow',async ({page,assert,visit,one,visible,frame,check})=>{
+        await page.route('**/audio/**/manifest.json',route=>route.fulfill({
+            headers:{'Access-Control-Allow-Origin':'*'},json:{chapters:[]}
+        }));
+        // A single speaker, a pair and a quotation spanning two addresses.
+        for (const [path,id,count] of [
+            ['/library/the-book-which-tells-the-truth/','c1p40',1],
+            ['/library/extraterrestrials-took-me-to-their-planet/','c3p133',2],
+            ['/fr/library/extraterrestrials-took-me-to-their-planet/','c3p193',2]
+        ]) {
+            await visit(path+'#'+id);
+            const row='#'+id+'.library-book__paragraph--selected';
+            await visible(row);
+            await one(row+' .library-book__speaker').evaluate(el=>el.scrollIntoView({block:'center'}));
+            await frame();
+            const box=await one(row).evaluate(el=>{
+                const group=el.closest('.library-book__reading-paragraph');
+                const start=group ? group.getBoundingClientRect().left+parseFloat(getComputedStyle(group).paddingLeft)
+                    : el.querySelector('.library-book__para-content').getBoundingClientRect().left;
+                const images=[...el.querySelectorAll('.library-book__speaker-image')].map(img=>img.getBoundingClientRect());
+                // Measure the rendered words, not the paragraph's outer box.
+                const words=el.querySelector('.library-book__para-translation');
+                const text=document.createTreeWalker(words,NodeFilter.SHOW_TEXT);
+                const range=document.createRange(),rects=[];
+                while (text.nextNode()) {
+                    range.selectNodeContents(text.currentNode);
+                    rects.push(...[...range.getClientRects()].filter(r=>r.width>1));
+                }
+                const first=rects[0],second=rects.find(r=>r.top>first.top+first.height/2);
+                return {start,first:first.left,second:second?.left,people:images.length,
+                    end:images.at(-1).right,aligned:images.every(r=>r.top<first.bottom && r.bottom>first.top && r.bottom<=second?.top+2)};
+            });
+            assert.equal(box.people,count);
+            assert(box.aligned && box.first>=box.end-1,JSON.stringify(box));
+            assert(Math.abs(box.second-box.start)<=1,JSON.stringify(box));
+            await check(id);
+        }
+    },{when:(_,theme)=>theme==='light'});
+
     test('speaker-targets',async ({page,assert,visit,one,visible,frame,check,width})=>{
         await page.route('**/audio/**/manifest.json',route=>route.fulfill({
             headers:{'Access-Control-Allow-Origin':'*'},json:{chapters:[]}
@@ -259,6 +298,133 @@ export default function readerTests(test) {
             await check(id);
         }
     },{zoom:2,when:(_,theme)=>theme==='light'});
+
+    test('portrait-stack',async ({page,assert,visit,one,visible,frame,press,focused,check,touch})=>{
+        await page.route('**/audio/**/manifest.json',route=>route.fulfill({
+            headers:{'Access-Control-Allow-Origin':'*'},json:{chapters:[]}
+        }));
+        const toggle='#book-people .library-book__portrait-toggle';
+        const people=one('#book-people');
+        const faces=()=>people.locator('img').evaluateAll(images=>images.map(img=>{
+            const {x,y,width,height}=img.getBoundingClientRect();
+            const hit=document.elementFromPoint(x+width/2,y+height/2);
+            return {x,width,linked:img.closest('a').contains(hit),folded:!!hit?.closest('button')};
+        }));
+        for (const [path,n] of [
+            ['/library/the-book-which-tells-the-truth/',5],
+            ['/he/library/extraterrestrials-took-me-to-their-planet/',4]
+        ]) {
+            await visit(path+'#book-people');
+            await visible(toggle);
+            await one(toggle).evaluate(el=>el.scrollIntoView({block:'center'}));
+            await frame();
+            assert.equal(await page.locator('.library-book__speaker--pair .library-book__portrait-toggle').count(),0);
+            assert.equal(await one(toggle).getAttribute('aria-label'),await people.getAttribute('aria-label'));
+            const before=await faces();
+            assert.equal(before.length,n);
+            assert(before.every((p,i)=>p.folded && (!i || Math.abs(p.x-before[i-1].x)<p.width)),JSON.stringify(before));
+            const names=()=>people.locator('.library-book__portrait-text').evaluateAll(nodes=>
+                nodes.map(node=>[node.innerText,node.offsetLeft,node.offsetTop]));
+            const labels=await names();
+            assert.equal(labels.length,n);
+            if (touch) await one(toggle).tap();
+            else await one(toggle).hover();
+            await visible(toggle+'[aria-expanded=true]');
+            const after=await faces();
+            assert(after.every((p,i)=>p.linked && (!i || Math.abs(p.x-after[i-1].x)>p.width)),JSON.stringify(after));
+            assert.deepEqual(await names(),labels);
+            await check('open-'+n);
+            if (touch) await people.locator('.library-book__meta-label').tap();
+            else await page.mouse.move(2,2);
+            await visible(toggle+'[aria-expanded=false]');
+            await one(toggle).focus();
+            await press('Enter');
+            await visible(toggle+'[aria-expanded=true]');
+            await press('Tab');
+            await focused('#book-people a');
+            await press('Escape');
+            await focused(toggle);
+            await visible(toggle+'[aria-expanded=false]');
+            await check('closed-'+n);
+        }
+    });
+
+    test('speaker-stack',async ({page,assert,visit,one,visible,frame,press,click,check,site,touch})=>{
+        await page.route('**/audio/**/manifest.json',route=>route.fulfill({
+            headers:{'Access-Control-Allow-Origin':'*'},json:{chapters:[]}
+        }));
+        // The books currently have no three-speaker passages. Insert a
+        // separate test row before the deferred reader scripts initialise.
+        await page.addInitScript(()=>document.addEventListener('readystatechange',()=>{
+            const pair=document.querySelector('#c3p133 .library-book__speaker--pair');
+            if (!pair) return;
+            const row=document.createElement('div');
+            row.className='library-book__paragraph';
+            row.id='c3p9001';
+            row.style.setProperty('--speaker-count',3);
+            row.innerHTML='<div class="library-book__para-gutter"><a class="library-book__para-num" href="#c3p9001">1</a></div>'+
+                '<div class="library-book__para-content"><div class="library-book__para-translation">A separate test row for opening three portraits without moving the text or changing the selection.</div></div>';
+            const stack=pair.cloneNode(true);
+            stack.classList.replace('library-book__speaker--pair','library-book__speaker--stack');
+            stack.removeAttribute('title');
+            stack.setAttribute('aria-label','Three portraits');
+            const third=stack.firstElementChild.cloneNode(true);
+            third.href='/wiki/elohim/';
+            third.setAttribute('aria-label','The Elohim');
+            third.querySelector('img').src=document.querySelector('#book-people a[href="/wiki/elohim/"] img').src;
+            stack.append(third);
+            row.firstElementChild.append(stack);
+            pair.closest('.library-book__paragraph').before(row);
+        },{once:true}));
+        await visit('/library/extraterrestrials-took-me-to-their-planet/#c3p9001');
+        const selected='#c3p9001.library-book__paragraph--selected';
+        const toggle=selected+' .library-book__portrait-toggle';
+        await visible(toggle);
+        await one(toggle).evaluate(el=>el.scrollIntoView({block:'center'}));
+        await frame();
+        const lines=()=>one(selected+' .library-book__para-translation').evaluate(el=>{
+            const range=document.createRange();
+            range.selectNodeContents(el);
+            return [...range.getClientRects()].map(r=>[r.x,r.width,r.y-el.getBoundingClientRect().y].map(Math.round));
+        });
+        const before=await lines();
+        await one(toggle).focus();
+        await press('Space');
+        await visible(toggle+'[aria-expanded=true]');
+        assert.deepEqual(await lines(),before);
+        await press('Escape');
+        await visible(toggle+'[aria-expanded=false]');
+        await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+        await page.emulateMedia({media:'print'});
+        assert(await one(toggle).isHidden());
+        await page.emulateMedia({media:'screen'});
+        await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+        await visible(toggle);
+        // As in book-print, let the reader finish restoring the position
+        // before moving the mouse to a specific point in the text.
+        await page.evaluate(()=>document.fonts.ready);
+        await page.waitForTimeout(580);
+        await one(toggle).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        await frame();
+        // Measure in screen CSS pixels. WebKit's automation coordinates
+        // can still refer to the printed layout in a long chapter.
+        const centre=selector=>one(selector).evaluate(el=>{
+            const r=el.getBoundingClientRect();
+            const x=r.x+r.width/2, y=r.y+r.height/2;
+            if (!el.contains(document.elementFromPoint(x,y))) throw Error('Obscured portrait');
+            return [x,y];
+        });
+        if (touch) await click(toggle);
+        else await page.mouse.move(...await centre(toggle));
+        await visible(toggle+'[aria-expanded=true]');
+        await check('three-speakers');
+        // Desktop Safari can focus the enclosing chapter on mousedown.
+        // The destination must remain clickable through mouseup.
+        const third=selected+' a[href="/wiki/elohim/"]';
+        if (touch) await click(third);
+        else await page.mouse.click(...await centre(third));
+        await page.waitForURL(site+'/wiki/elohim/',{waitUntil:'domcontentloaded'});
+    },{when:(_,theme)=>theme==='light'});
 
     test('reader-selection',async ({page,assert,visit,one,visible,hidden,frame,click,press,focused,check,touch})=>{
         await visit('/library/exodus-woh/#c13p1');
@@ -374,13 +540,16 @@ export default function readerTests(test) {
         await visit(prefix+'/library/genesis-woh/#commentary-c20p2');
         const link='#commentary-c20p2 a[href="#'+term+'"]';
         await visible(link);
-        const first=await page.evaluate(()=>performance.timeOrigin);
+        // Compare the actual document. WebKit's timeOrigin can differ by
+        // a millisecond across same-document history entries.
+        const first=await page.evaluateHandle(()=>document);
+        const sameDocument=()=>page.evaluate(original=>document===original,first);
         await click(link);
         await page.waitForURL(book+'#'+term);
         await visible('.book-glossary[open] dl[lang="en"][dir="ltr"] #'+term);
         await hidden('#commentary-c20p2');
         await frame();
-        assert.equal(await page.evaluate(()=>performance.timeOrigin),first);
+        assert(await sameDocument(),'Glossary navigation replaced the book');
         await focused('#'+term);
         const position=await one('#'+term).boundingBox();
         assert(position.y>=-2 && position.y<page.viewportSize().height, JSON.stringify(position));
@@ -401,7 +570,7 @@ export default function readerTests(test) {
         await visible('#c20p2.library-book__paragraph--selected');
         const p=await one('#c20p2 .library-book__para-translation').boundingBox();
         assert(p.y+p.height>0 && p.y<page.viewportSize().height, JSON.stringify(p));
-        assert.equal(await page.evaluate(()=>performance.timeOrigin),first);
+        assert(await sameDocument(),'Returning from the glossary reloaded the book');
     },{when:(_,theme)=>theme==='light'});
 
     test('wiki-preview',async({page,visit,assert,one,visible,hidden,focused,press,frame,check,touch,width})=>{

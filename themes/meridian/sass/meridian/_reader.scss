@@ -395,8 +395,74 @@
     display: block;
   }
   &__portrait-media { flex: none; }
-  &__portrait:hover &__portrait-name { text-decoration: underline; }
+  &__portrait:is(:hover, :focus-visible) &__portrait-name { text-decoration: underline; }
   &__portrait-role { display: block; font-size: .94rem; color: var(--soft); }
+
+  // The same control opens the book's cast and multi-speaker passages.
+  // Without the enhancement every portrait is already a separate link.
+  &__portrait-toggle { display: none; }
+  @media screen {
+    &__portraits { scroll-margin-block-start: var(--reader-offset); }
+    &__portrait-toggle {
+      display: block;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      z-index: 1;
+      inline-size: 100%;
+      block-size: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 2rem;
+      background: transparent;
+      &[aria-expanded=true] { pointer-events: none; }
+    }
+    &__portrait-list[data-portrait-stack] {
+      --slot: min(52px, 100% / var(--portrait-count));
+      position: relative;
+      padding-block-start: calc(48px + .75rem);
+      gap: .75rem;
+      .library-book__portrait-toggle {
+        inline-size: calc(var(--portrait-count) * var(--slot));
+        block-size: 48px;
+      }
+      // Keep each picture inside its original link along with its name
+      // and role. Both the picture and the label lead to the same entry.
+      .library-book__portrait-media {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: calc(var(--portrait-index) * var(--slot));
+        display: grid;
+        grid-template-columns: 100%;
+        place-items: center;
+        inline-size: var(--slot);
+        block-size: 48px;
+      }
+      .library-book__portrait-image {
+        width: min(44px, 100% - 6px);
+        height: auto;
+        aspect-ratio: 1;
+        box-shadow: 0 0 0 2px var(--paper);
+      }
+      .library-book__portrait:is(:hover, :focus-visible) img {
+        outline: 2px solid var(--focus);
+        outline-offset: 1px;
+      }
+    }
+    [data-portrait-stack] {
+      --portrait-shift: -36%;
+      &:dir(rtl) { --portrait-shift: 36%; }
+    }
+    &__portrait-toggle[aria-expanded=false] ~ &__portrait &__portrait-media,
+    &__portrait-toggle[aria-expanded=false] ~ &__speaker-layer {
+      transform: translateX(calc(var(--portrait-shift) * var(--portrait-index)));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-portrait-stack] :is(.library-book__portrait-media, .library-book__speaker-layer) {
+        transition: transform .22s cubic-bezier(.22, .8, .2, 1);
+      }
+    }
+  }
   &__meta-row:first-child { margin-block-start: 0; }
   &__sidebar :is(.library-book__meta-value, .library-book__provenance-description, .library-book__licensing-value, a) {
     min-width: 0;

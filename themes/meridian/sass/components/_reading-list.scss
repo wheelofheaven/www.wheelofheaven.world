@@ -109,9 +109,10 @@
     position: fixed;
     margin: auto;
     padding: 0;
-    width: min(48rem,100% - 2rem);
+    width: min(48rem,100% - 2 * max(1rem, var(--safe-side) + 8px));
     max-width: none;
-    max-height: 90dvh;
+    --list-height: min(90dvh, 100dvh - 2 * max(var(--safe-top), var(--safe-bottom)) - 1rem);
+    max-height: var(--list-height);
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--rule);
@@ -126,7 +127,7 @@
         display: flex;
         flex-direction: column;
         width: 100%;
-        max-height: min(45rem,90dvh);
+        max-height: min(45rem,var(--list-height));
         border-radius: inherit;
         overflow: hidden;
     }

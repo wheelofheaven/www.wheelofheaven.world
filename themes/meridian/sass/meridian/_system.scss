@@ -21,12 +21,16 @@
   --bifrost-stops: #fde4cf, #f1c0e8, #cfbaf0, #a3c4f3, #90dbf4, #98f5e1, #b9fbc0;
   --accent: var(--accent-rainbow);
   --accent-vertical: linear-gradient(180deg, var(--bifrost-stops));
-  --gutter: min(7vw, clamp(1.25rem, 5.6vw, 6.25rem));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --gutter: max(var(--safe-side) + 8px, min(7vw, clamp(1.25rem, 5.6vw, 6.25rem)));
   --gap: clamp(1.25rem, 2.8vw, 3.375rem);
   --frame: min(84rem, 100% - 2 * var(--gutter));
   --measure: 44rem;
   --vspace: clamp(3.75rem, 7.1vw, 8rem);
-  --mast-height: min(5rem, 100px);
+  --mast-row: min(5rem, 100px);
+  --mast-height: calc(var(--safe-top) + var(--mast-row));
   --type: var(--font-family-lead);
   --meta: var(--font-family-tech);
   --quote: var(--font-family-citation);
@@ -92,7 +96,25 @@
   }
 }
 @media (max-width: 48rem) {
-  :root { --mast-height: min(4.25rem, 86px); }
+  :root { --mast-row: clamp(56px, 4rem, 86px); }
+}
+@media (max-height: 31rem) and (orientation: landscape) and (pointer: coarse) {
+  :root { --mast-row: clamp(52px, 3.5rem, 72px); }
+}
+// Keep the status bar clear even as the notice scrolls out and the mast
+// releases at the footer. A browser that already insets its view reports 0.
+@media screen {
+  body { padding-block-start: var(--safe-top); }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--safe-top);
+    z-index: 56;
+    background: var(--paper);
+    pointer-events: none;
+  }
+  .reading-progress { top: var(--safe-top); }
 }
 html { height: auto; background-color: var(--paper); }
 body {
@@ -115,6 +137,11 @@ body {
 .m-page > main:focus { outline: none; }
 :where(a, button, select, summary) { touch-action: manipulation; }
 :where(button, input, select) { font: inherit; color: inherit; min-width: 0; }
+// Native WebKit pickers can ignore min-height. Give single-row filters a
+// definite touch target without replacing the platform picker or its arrow.
+@media (max-width: 48rem), (pointer: coarse) {
+  main select:not([multiple], [size]) { block-size: max(44px, 3rem); }
+}
 button, summary { cursor: pointer; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid var(--focus);
@@ -195,7 +222,7 @@ html:not(.js) :is([data-theme-switch], [data-search-toggle], [data-toggle-readin
 }
 .m-play {
   position: absolute;
-  inset-inline-end: calc(var(--inset, 0px) + 1rem);
+  inset-inline-end: calc(max(var(--inset, 0px), var(--safe-side)) + 1rem);
   bottom: 1rem;
   color: white;
   background: #111820a8;

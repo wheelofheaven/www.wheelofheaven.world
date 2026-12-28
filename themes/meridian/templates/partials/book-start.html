@@ -16,7 +16,17 @@
     for (const name of ['wheel', 'touchmove', 'pointerdown', 'keydown']) {
         addEventListener(name, interrupt, {passive:true, signal});
     }
-    addEventListener('DOMContentLoaded', () => events.abort(), {once:true, signal});
+    // WebKit can apply the phone's safe area after the native fragment
+    // jump. Check the final position once, unless the reader took over.
+    addEventListener('load', () => {
+        events.abort();
+        if (location.hash !== initial || matchMedia('print').matches) return;
+        const row = document.getElementById(id);
+        const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        if (row && row.getBoundingClientRect().top < inset - 1) {
+            row.scrollIntoView({behavior:'instant', block:'start'});
+        }
+    }, {once:true, signal});
 
     function locate() {
         if (signal.aborted || document.readyState !== 'loading' || location.hash !== initial) return;

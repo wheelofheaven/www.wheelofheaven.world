@@ -997,6 +997,19 @@ function isolateSearch(modal, input) {
     visit(document.body);
 }
 
+// Only measure while the dialog is open. On iOS, focusing a field can
+// shrink and pan the visual viewport without resizing the layout viewport.
+function fitSearchViewport() {
+    const viewport = window.visualViewport;
+    if (!viewport || viewport.scale > 1.01) return;
+    const modal = document.getElementById("search-modal");
+    if (!modal?.classList.contains("search-modal--active")) return;
+    const top = Math.max(0, viewport.offsetTop);
+    modal.style.setProperty("--search-top", top + "px");
+    modal.style.setProperty("--search-height", viewport.height + "px");
+    modal.style.setProperty("--search-covered", Math.max(0, window.innerHeight - viewport.height - top) + "px");
+}
+
 // Show search modal
 function showSearchModal() {
     const modal = document.getElementById("search-modal");
@@ -1019,6 +1032,9 @@ function showSearchModal() {
         modal.inert = false;
         modal.classList.add("search-modal--active");
         body.classList.add("search-modal-open");
+        fitSearchViewport();
+        window.visualViewport?.addEventListener("resize", fitSearchViewport);
+        window.visualViewport?.addEventListener("scroll", fitSearchViewport);
         // Keep the field inside the dialog for screen readers and for
         // mobile keyboards. Its first focus also works before this file loads.
         const field = document.querySelector('.navbar__search');
@@ -1050,6 +1066,11 @@ function hideSearchModal() {
         if (!modal.classList.contains("search-modal--active")) return;
         modal.classList.remove("search-modal--active");
         body.classList.remove("search-modal-open");
+        window.visualViewport?.removeEventListener("resize", fitSearchViewport);
+        window.visualViewport?.removeEventListener("scroll", fitSearchViewport);
+        for (const prop of ["--search-top", "--search-height", "--search-covered"]) {
+            modal.style.removeProperty(prop);
+        }
         searchBackground.forEach(element => { element.inert = false; });
         searchBackground = [];
 

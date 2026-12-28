@@ -346,7 +346,7 @@
         counter-reset: part;
         > :first-child { margin-block-start: 0; }
         > p, > ul, > ol { margin-block: 0; }
-        > :is(p, ul, ol):not(:first-child) { margin-block-start: 1.18em; }
+        > :not(meta) ~ :is(p, ul, ol) { margin-block-start: 1.18em; }
         > :is(ul, ol) {
             padding-inline-start: 1.3em;
             li + li { margin-block-start: .75em; }
@@ -940,7 +940,11 @@
 
 @media (max-width: 36rem) {
     .reading {
+        padding-block-start: 1.45rem;
+        .reading__head { margin-block-end: 1.3rem; }
         .reading__head h1 { font-size: clamp(2.2rem, 10.8vw, 3.2rem); }
+        .reading__head .reading__dash { margin-block: 1rem; }
+        &__body { padding-block-start: 1.25rem; }
         &__lede { font-size: 1.34rem; }
         &__art { margin-block-end: 1rem; }
         &__abstract { margin-block-end: 1.5rem; }
@@ -1008,12 +1012,18 @@
 // A bounded preview keeps the opening and contents reachable on small
 // screens. The complete editorial lede is still rendered once in the HTML.
 @media screen {
-    .js .reading__lede:has(+ .reading__expand[aria-expanded=false]) {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 5;
-        line-clamp: 5;
-        overflow: hidden;
+    .js .reading__lede:not(.is-measuring):has(+ .reading__expand[aria-expanded=false]:not([hidden])) {
+        @media (max-width: 36rem) {
+            // If there is no safe break, the button opens the whole summary.
+            &:not(:has(.reading__rest)), .reading__rest { display: none; }
+        }
+        @media (width > 36rem) {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 5;
+            line-clamp: 5;
+            overflow: hidden;
+        }
     }
     .reading__expand {
         display: inline-flex;
@@ -1030,6 +1040,7 @@
         &[aria-expanded=true] .m-chevron { transform: rotate(180deg); }
         &[aria-expanded=true] .reading__more,
         &[aria-expanded=false] .reading__less { display: none; }
+        &[hidden] { display: none; }
     }
 }
 @media print { .reading__expand { display: none; } }

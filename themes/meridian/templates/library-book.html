@@ -397,7 +397,7 @@
                     {% endif %}
 
                     {% if portrait_registry and book_data.portraits %}
-                    <section class="library-book__portraits" aria-label="{{ L["People and figures in this book"] or "People and figures in this book" }}">
+                    <section class="library-book__portraits" id="book-people" aria-label="{{ L["People and figures in this book"] or "People and figures in this book" }}">
                         <div class="library-book__meta-label">{{ L["People"] or "People" }}</div>
                         <div class="library-book__portrait-list">
                             {% for portrait_ref in book_data.portraits %}
@@ -889,7 +889,7 @@
 
             {% set _dialogue = book_data.portraits or false %}
             <!-- Book Content -->
-            <div class="library-book__content">
+            <div class="library-book__content"{% if _dialogue %} data-dialogue{% endif %}>
                 {% include "partials/book-start.html" %}
                 {%- for chapter in book_chapters -%}
                 {#- For example, the first published Exodus chapter is 3. -#}
