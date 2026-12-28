@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-12-27T22:58:09+00:00",
-    "count": 1421
+    "generated_at": "2026-12-28T00:12:37+00:00",
+    "count": 1423
   },
   "paths": {
     "_root": [
@@ -2092,6 +2092,9 @@
     "news/library-six-new-traditions": [
       "en"
     ],
+    "news/meridian": [
+      "en"
+    ],
     "news/pursue-release-01-uap-files": [
       "de",
       "en",
@@ -2213,6 +2216,9 @@
       "zh-Hant"
     ],
     "news/the-bible-the-canon-quotes-translated": [
+      "en"
+    ],
+    "news/wheel-of-heaven-in-2026": [
       "en"
     ],
     "offline": [
