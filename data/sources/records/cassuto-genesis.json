@@ -13,19 +13,8 @@
     "Genesis",
     "Hebrew Bible"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "unverified",
   "name": "A Commentary on the Book of Genesis",
   "note": "",

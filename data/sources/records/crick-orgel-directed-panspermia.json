@@ -23,16 +23,21 @@
     },
     {
       "section": "wiki",
+      "title": "Astrobiology",
+      "path": "/wiki/astrobiology/"
+    },
+    {
+      "section": "wiki",
       "title": "Cosmic Chain",
       "path": "/wiki/cosmic-chain/"
     },
     {
       "section": "wiki",
-      "title": "Xenobiology",
-      "path": "/wiki/xenobiology/"
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 4,
   "licensing_status": "licensed",
   "name": "Directed Panspermia",
   "note": "",

@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Scrolls That Woke in Year One",
       "path": "/articles/the-scrolls-that-woke-in-year-one/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dead Sea Scrolls",
+      "path": "/wiki/dead-sea-scrolls/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "The Archaeology of Qumran and the Dead Sea Scrolls",
   "note": "The standard post-de Vaux account of the site",

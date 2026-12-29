@@ -22,8 +22,23 @@
     },
     {
       "section": "wiki",
-      "title": "Sumerian King List",
-      "path": "/wiki/sumerian-king-list/"
+      "title": "Book of Enoch",
+      "path": "/wiki/book-of-enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nephilim",
+      "path": "/wiki/nephilim/"
     },
     {
       "section": "wiki",
@@ -31,7 +46,7 @@
       "path": "/wiki/watchers/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 7,
   "licensing_status": "unverified",
   "name": "On the Origin of Watchers: A Comparative Study of the Antediluvian Wisdom in Mesopotamian and Jewish Traditions",
   "note": "Journal for the Study of the Pseudepigrapha 19.4 — the Apkallu ↔ Watchers demonstration",

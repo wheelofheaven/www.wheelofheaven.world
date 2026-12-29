@@ -22,26 +22,11 @@
     },
     {
       "section": "wiki",
-      "title": "Ezekiel",
-      "path": "/wiki/ezekiel/"
-    },
-    {
-      "section": "wiki",
-      "title": "Serpent",
-      "path": "/wiki/serpent/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tabernacle",
-      "path": "/wiki/tabernacle/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
+      "title": "Kabbalah",
+      "path": "/wiki/kabbalah/"
     }
   ],
-  "cite_count": 5,
+  "cite_count": 2,
   "licensing_status": "licensed",
   "name": "Major Trends in Jewish Mysticism",
   "note": "",

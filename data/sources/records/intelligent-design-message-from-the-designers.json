@@ -112,48 +112,53 @@
     },
     {
       "section": "wiki",
-      "title": "Ancient Astronaut Hypothesis",
-      "path": "/wiki/ancient-astronaut-hypothesis/"
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
     },
     {
       "section": "wiki",
-      "title": "Anunnaki",
-      "path": "/wiki/anunnaki/"
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
     },
     {
       "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
+      "title": "Crop Circles",
+      "path": "/wiki/crop-circles/"
     },
     {
       "section": "wiki",
-      "title": "Erich von Däniken",
-      "path": "/wiki/erich-von-daniken/"
+      "title": "Dhorme Bible translation",
+      "path": "/wiki/dhorme-bible-translation/"
     },
     {
       "section": "wiki",
-      "title": "Ezekiel",
-      "path": "/wiki/ezekiel/"
+      "title": "Embassy",
+      "path": "/wiki/embassy/"
     },
     {
       "section": "wiki",
-      "title": "Golden Age",
-      "path": "/wiki/golden-age/"
+      "title": "Four Levels",
+      "path": "/wiki/four-levels/"
     },
     {
       "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Hebrews",
+      "path": "/wiki/hebrews/"
     },
     {
       "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of prophets and religions",
+      "path": "/wiki/list-of-prophets-and-religions/"
     },
     {
       "section": "wiki",
@@ -162,8 +167,13 @@
     },
     {
       "section": "wiki",
-      "title": "Raël",
-      "path": "/wiki/rael/"
+      "title": "New Commandments",
+      "path": "/wiki/new-commandments/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raëlian Symbol of Infinity",
+      "path": "/wiki/raelian-symbol-of-infinity/"
     },
     {
       "section": "wiki",
@@ -177,31 +187,16 @@
     },
     {
       "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
     },
     {
       "section": "wiki",
-      "title": "Sumerian King List",
-      "path": "/wiki/sumerian-king-list/"
-    },
-    {
-      "section": "wiki",
-      "title": "Wheel of Heaven",
-      "path": "/wiki/wheel-of-heaven/"
-    },
-    {
-      "section": "wiki",
-      "title": "World Age",
-      "path": "/wiki/world-age/"
-    },
-    {
-      "section": "wiki",
-      "title": "Zecharia Sitchin",
-      "path": "/wiki/zecharia-sitchin/"
+      "title": "Third Temple",
+      "path": "/wiki/third-temple/"
     }
   ],
-  "cite_count": 38,
+  "cite_count": 37,
   "licensing_status": "unverified",
   "name": "Intelligent Design: Message from the Designers",
   "note": "",

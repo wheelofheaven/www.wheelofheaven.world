@@ -24,9 +24,14 @@
       "section": "articles",
       "title": "The World Behind the Odyssey",
       "path": "/articles/the-world-behind-the-odyssey/"
+    },
+    {
+      "section": "wiki",
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "From Hittite to Homer: The Anatolian Background of Ancient Greek Epic",
   "note": "",

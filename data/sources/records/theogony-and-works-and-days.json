@@ -37,8 +37,13 @@
     },
     {
       "section": "wiki",
-      "title": "Council of the Eternals",
-      "path": "/wiki/council-of-eternals/"
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
     },
     {
       "section": "wiki",
@@ -47,13 +52,18 @@
     },
     {
       "section": "wiki",
-      "title": "Great Year",
-      "path": "/wiki/great-year/"
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
     },
     {
       "section": "wiki",
-      "title": "Nephilim",
-      "path": "/wiki/nephilim/"
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     },
     {
       "section": "wiki",
@@ -61,7 +71,7 @@
       "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 10,
+  "cite_count": 12,
   "licensing_status": "unverified",
   "name": "Theogony and Works and Days",
   "note": "",

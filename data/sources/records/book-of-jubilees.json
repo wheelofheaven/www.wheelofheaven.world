@@ -14,9 +14,119 @@
       "section": "timeline",
       "title": "Age of Cancer",
       "path": "/timeline/age-of-cancer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dead Sea Scrolls",
+      "path": "/wiki/dead-sea-scrolls/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis",
+      "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrew",
+      "path": "/wiki/hebrew/"
+    },
+    {
+      "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Moses",
+      "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 23,
   "licensing_status": "unverified",
   "name": "Book of Jubilees",
   "note": "",

@@ -14,9 +14,14 @@
       "section": "timeline",
       "title": "Age of Scorpio",
       "path": "/timeline/age-of-scorpio/"
+    },
+    {
+      "section": "wiki",
+      "title": "Astrobiology",
+      "path": "/wiki/astrobiology/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "A Production of Amino Acids Under Possible Primitive Earth Conditions",
   "note": "",

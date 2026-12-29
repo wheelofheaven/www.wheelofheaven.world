@@ -19,9 +19,19 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "How to Kill a Dragon: Aspects of Indo-European Poetics",
   "note": "The reconstructed formula *’hero SLAY serpent’ — the strongest case that some motif recurrence is genetic inheritance within a language family",

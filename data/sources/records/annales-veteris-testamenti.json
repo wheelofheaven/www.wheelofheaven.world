@@ -19,9 +19,14 @@
       "section": "wiki",
       "title": "Antediluvian",
       "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis",
+      "path": "/wiki/genesis/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "public_domain",
   "name": "Annales Veteris Testamenti",
   "note": "",

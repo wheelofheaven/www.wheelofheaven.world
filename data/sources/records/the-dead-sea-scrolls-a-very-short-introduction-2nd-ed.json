@@ -14,9 +14,19 @@
       "section": "articles",
       "title": "The Scrolls That Woke in Year One",
       "path": "/articles/the-scrolls-that-woke-in-year-one/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dead Sea Scrolls",
+      "path": "/wiki/dead-sea-scrolls/"
+    },
+    {
+      "section": "wiki",
+      "title": "Masoretic Text",
+      "path": "/wiki/masoretic-text/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "The Dead Sea Scrolls: A Very Short Introduction, 2nd ed.",
   "note": "",

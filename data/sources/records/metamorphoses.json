@@ -17,11 +17,26 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Golden Age",
+      "path": "/wiki/golden-age/"
+    },
+    {
+      "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 4,
   "licensing_status": "public_domain",
   "name": "Metamorphoses",
   "note": "",

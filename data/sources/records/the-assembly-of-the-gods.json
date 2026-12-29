@@ -14,8 +14,14 @@
     "Hebrew Bible",
     "Comparative literature"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    }
+  ],
+  "cite_count": 1,
   "licensing_status": "unverified",
   "name": "The Assembly of the Gods: The Divine Council in Canaanite and Early Hebrew Literature",
   "note": "",

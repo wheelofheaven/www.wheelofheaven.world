@@ -17,11 +17,21 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Cosmic pluralism",
+      "path": "/wiki/cosmic-pluralism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Infinity",
+      "path": "/wiki/infinity/"
+    },
+    {
+      "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "public_domain",
   "name": "Summa Theologiae",
   "note": "",

@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Book Closest to the Truth",
       "path": "/articles/the-book-closest-to-the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hekhalot Literature",
+      "path": "/wiki/hekhalot-literature/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "From Martyr to Mystic: Rabbinic Martyrology and the Making of Merkavah Mysticism",
   "note": "",

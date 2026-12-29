@@ -35,18 +35,18 @@
     },
     {
       "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
+      "title": "Babel",
+      "path": "/wiki/babel/"
     },
     {
       "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
     },
     {
       "section": "wiki",
@@ -55,11 +55,36 @@
     },
     {
       "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sendy's Conditions of Coherence",
+      "path": "/wiki/sendys-conditions-of-coherence/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     }
   ],
-  "cite_count": 9,
+  "cite_count": 14,
   "licensing_status": "unverified",
   "name": "Ces dieux qui firent le ciel et la terre",
   "note": "",

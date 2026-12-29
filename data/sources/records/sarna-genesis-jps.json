@@ -14,39 +14,8 @@
     "Jewish Exegesis",
     "Eden"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Adam and Eve",
-      "path": "/wiki/adam-and-eve/"
-    },
-    {
-      "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
-    },
-    {
-      "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrews",
-      "path": "/wiki/hebrews/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
-    }
-  ],
-  "cite_count": 6,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "licensed",
   "name": "Genesis: The JPS Torah Commentary",
   "note": "",

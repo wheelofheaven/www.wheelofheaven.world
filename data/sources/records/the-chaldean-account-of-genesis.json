@@ -15,12 +15,27 @@
   ],
   "cited_by": [
     {
+      "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
       "section": "wiki",
-      "title": "Genesis",
-      "path": "/wiki/genesis/"
+      "title": "Anunnaki",
+      "path": "/wiki/anunnaki/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Epic of Gilgamesh",
+      "path": "/wiki/epic-of-gilgamesh/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 4,
   "licensing_status": "public_domain",
   "name": "The Chaldean Account of Genesis",
   "note": "",

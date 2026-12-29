@@ -19,9 +19,14 @@
       "section": "articles",
       "title": "The World Behind the Odyssey",
       "path": "/articles/the-world-behind-the-odyssey/"
+    },
+    {
+      "section": "wiki",
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Hittite Myths",
   "note": "",

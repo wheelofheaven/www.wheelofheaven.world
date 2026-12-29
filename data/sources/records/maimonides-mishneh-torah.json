@@ -24,9 +24,19 @@
       "section": "wiki",
       "title": "Embassy",
       "path": "/wiki/embassy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
+    },
+    {
+      "section": "wiki",
+      "title": "Third Temple",
+      "path": "/wiki/third-temple/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 4,
   "licensing_status": "public_domain",
   "name": "Mishneh Torah, Hilchot Melachim",
   "note": "",

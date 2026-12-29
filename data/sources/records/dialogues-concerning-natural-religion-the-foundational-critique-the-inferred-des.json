@@ -14,9 +14,19 @@
       "section": "articles",
       "title": "The Signature and the Designers",
       "path": "/articles/the-signature-and-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic Chain",
+      "path": "/wiki/cosmic-chain/"
+    },
+    {
+      "section": "wiki",
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Dialogues Concerning Natural Religion",
   "note": "The foundational critique: the inferred designer may be limited, plural, or unlike the traditional God",

@@ -15,24 +15,8 @@
     "Lilith",
     "Adam Kadmon"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Adam and Eve",
-      "path": "/wiki/adam-and-eve/"
-    },
-    {
-      "section": "wiki",
-      "title": "Serpent",
-      "path": "/wiki/serpent/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
-    }
-  ],
-  "cite_count": 3,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "licensed",
   "name": "The Zohar (Pritzker Edition)",
   "note": "",

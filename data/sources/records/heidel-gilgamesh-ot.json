@@ -16,11 +16,36 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Epic of Gilgamesh",
+      "path": "/wiki/epic-of-gilgamesh/"
+    },
+    {
+      "section": "wiki",
       "title": "Great Flood",
       "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "The Gilgamesh Epic and Old Testament Parallels",
   "note": "",

@@ -17,6 +17,11 @@
     },
     {
       "section": "wiki",
+      "title": "Hanafiyya",
+      "path": "/wiki/hanafiyya/"
+    },
+    {
+      "section": "wiki",
       "title": "Idolatry",
       "path": "/wiki/idolatry/"
     },
@@ -26,7 +31,7 @@
       "path": "/wiki/mecca/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "The Idea of Idolatry and the Emergence of Islam: From Polemic to History",
   "note": "",

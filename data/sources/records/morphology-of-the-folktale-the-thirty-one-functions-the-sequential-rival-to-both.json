@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mytheme",
+      "path": "/wiki/mytheme/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Morphology of the Folktale",
   "note": "The thirty-one functions — the sequential rival to both Thompson and Lévi-Strauss",

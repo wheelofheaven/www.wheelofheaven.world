@@ -19,9 +19,24 @@
       "section": "timeline",
       "title": "Age of Aquarius",
       "path": "/timeline/age-of-aquarius/"
+    },
+    {
+      "section": "wiki",
+      "title": "Life engineering",
+      "path": "/wiki/life-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic biology",
+      "path": "/wiki/synthetic-biology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic genomics",
+      "path": "/wiki/synthetic-genomics/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "Design and synthesis of a minimal bacterial genome",
   "note": "",

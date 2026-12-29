@@ -12,19 +12,8 @@
     "Hebrew Bible",
     "Documentary Hypothesis"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tabernacle",
-      "path": "/wiki/tabernacle/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "unverified",
   "name": "Who Wrote the Bible?",
   "note": "",

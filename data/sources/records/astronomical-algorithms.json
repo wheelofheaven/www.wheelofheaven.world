@@ -19,19 +19,9 @@
       "section": "timeline",
       "title": "Age of Libra",
       "path": "/timeline/age-of-libra/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hamlet's Mill",
-      "path": "/wiki/hamlets-mill/"
-    },
-    {
-      "section": "wiki",
-      "title": "Precession",
-      "path": "/wiki/precession/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Astronomical Algorithms",
   "note": "",

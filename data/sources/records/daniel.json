@@ -42,11 +42,26 @@
     },
     {
       "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
+    },
+    {
+      "section": "wiki",
+      "title": "Golden Age",
+      "path": "/wiki/golden-age/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 7,
+  "cite_count": 10,
   "licensing_status": "unverified",
   "name": "Daniel",
   "note": "",

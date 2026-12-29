@@ -27,11 +27,31 @@
     },
     {
       "section": "wiki",
+      "title": "Elijah",
+      "path": "/wiki/elijah/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
       "title": "Mazzaroth",
       "path": "/wiki/mazzaroth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Monotheism",
+      "path": "/wiki/monotheism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 7,
   "licensing_status": "unverified",
   "name": "2 Kings",
   "note": "",

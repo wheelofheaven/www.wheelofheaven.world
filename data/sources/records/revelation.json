@@ -22,16 +22,36 @@
     },
     {
       "section": "wiki",
-      "title": "Golden Age",
-      "path": "/wiki/golden-age/"
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
     },
     {
       "section": "wiki",
-      "title": "Yahweh",
-      "path": "/wiki/yahweh/"
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Number of Man",
+      "path": "/wiki/number-of-man/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 8,
   "licensing_status": "unverified",
   "name": "Revelation",
   "note": "",

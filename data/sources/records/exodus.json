@@ -37,6 +37,21 @@
     },
     {
       "section": "wiki",
+      "title": "Ark of the Covenant",
+      "path": "/wiki/ark-of-the-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
       "title": "Hebrews",
       "path": "/wiki/hebrews/"
     },
@@ -44,6 +59,16 @@
       "section": "wiki",
       "title": "Idolatry",
       "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Menorah",
+      "path": "/wiki/menorah/"
     },
     {
       "section": "wiki",
@@ -57,6 +82,11 @@
     },
     {
       "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
       "title": "Tabernacle",
       "path": "/wiki/tabernacle/"
     },
@@ -66,7 +96,7 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 11,
+  "cite_count": 17,
   "licensing_status": "unverified",
   "name": "Exodus",
   "note": "",

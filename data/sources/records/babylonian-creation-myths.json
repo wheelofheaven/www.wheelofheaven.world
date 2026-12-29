@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enūma eliš",
+      "path": "/wiki/enuma-elish/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Babylonian Creation Myths",
   "note": "",

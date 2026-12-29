@@ -17,11 +17,51 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
+    },
+    {
+      "section": "wiki",
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
       "title": "Serpent",
       "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of Life",
+      "path": "/wiki/tree-of-life/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 9,
   "licensing_status": "public_domain",
   "name": "The Apocrypha and Pseudepigrapha of the Old Testament",
   "note": "",

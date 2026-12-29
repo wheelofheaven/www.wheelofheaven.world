@@ -35,21 +35,76 @@
     },
     {
       "section": "wiki",
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
+    },
+    {
+      "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Month",
+      "path": "/wiki/great-month/"
+    },
+    {
+      "section": "wiki",
       "title": "Hamlet's Mill",
       "path": "/wiki/hamlets-mill/"
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Jean Sendy",
+      "path": "/wiki/jean-sendy/"
     },
     {
       "section": "wiki",
-      "title": "Jean Sendy",
-      "path": "/wiki/jean-sendy/"
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raëlian Symbol of Infinity",
+      "path": "/wiki/raelian-symbol-of-infinity/"
+    },
+    {
+      "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sendy's Conditions of Coherence",
+      "path": "/wiki/sendys-conditions-of-coherence/"
+    },
+    {
+      "section": "wiki",
+      "title": "Star of David",
+      "path": "/wiki/star-of-david/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 7,
+  "cite_count": 18,
   "licensing_status": "unverified",
   "name": "L’ère du Verseau",
   "note": "",

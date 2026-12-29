@@ -44,66 +44,21 @@
     },
     {
       "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
     },
     {
       "section": "wiki",
-      "title": "Elohim",
-      "path": "/wiki/elohim/"
-    },
-    {
-      "section": "wiki",
-      "title": "Ezekiel",
-      "path": "/wiki/ezekiel/"
-    },
-    {
-      "section": "wiki",
-      "title": "Genesis",
-      "path": "/wiki/genesis/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    },
-    {
-      "section": "wiki",
-      "title": "Jean Sendy",
-      "path": "/wiki/jean-sendy/"
-    },
-    {
-      "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
-    },
-    {
-      "section": "wiki",
-      "title": "Mauro Biglino",
-      "path": "/wiki/mauro-biglino/"
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
     },
     {
       "section": "wiki",
       "title": "Paul Wallis",
       "path": "/wiki/paul-wallis/"
-    },
-    {
-      "section": "wiki",
-      "title": "Raëlism",
-      "path": "/wiki/raelism/"
-    },
-    {
-      "section": "wiki",
-      "title": "Wheel of Heaven",
-      "path": "/wiki/wheel-of-heaven/"
-    },
-    {
-      "section": "wiki",
-      "title": "Yahweh",
-      "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 17,
+  "cite_count": 8,
   "licensing_status": "unknown",
   "name": "Escaping from Eden: Does Genesis teach that the human race was created by God or engineered by ETs?",
   "note": "",

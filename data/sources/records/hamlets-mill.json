@@ -69,18 +69,13 @@
     },
     {
       "section": "wiki",
-      "title": "Ancient Astronaut Hypothesis",
-      "path": "/wiki/ancient-astronaut-hypothesis/"
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
     },
     {
       "section": "wiki",
-      "title": "Carl Jung",
-      "path": "/wiki/carl-jung/"
-    },
-    {
-      "section": "wiki",
-      "title": "Göbekli Tepe",
-      "path": "/wiki/gobekli-tepe/"
+      "title": "Golden Age",
+      "path": "/wiki/golden-age/"
     },
     {
       "section": "wiki",
@@ -89,13 +84,8 @@
     },
     {
       "section": "wiki",
-      "title": "Great Sphinx",
-      "path": "/wiki/great-sphinx/"
-    },
-    {
-      "section": "wiki",
-      "title": "Great Year",
-      "path": "/wiki/great-year/"
+      "title": "Great Month",
+      "path": "/wiki/great-month/"
     },
     {
       "section": "wiki",
@@ -109,23 +99,8 @@
     },
     {
       "section": "wiki",
-      "title": "Jean Sendy",
-      "path": "/wiki/jean-sendy/"
-    },
-    {
-      "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
-    },
-    {
-      "section": "wiki",
-      "title": "John Anthony West",
-      "path": "/wiki/john-anthony-west/"
-    },
-    {
-      "section": "wiki",
-      "title": "Orion Correlation",
-      "path": "/wiki/orion-correlation/"
+      "title": "Neo-Euhemerism",
+      "path": "/wiki/neo-euhemerism/"
     },
     {
       "section": "wiki",
@@ -139,8 +114,8 @@
     },
     {
       "section": "wiki",
-      "title": "Tauroctony",
-      "path": "/wiki/tauroctony/"
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
     },
     {
       "section": "wiki",
@@ -149,16 +124,11 @@
     },
     {
       "section": "wiki",
-      "title": "World Age",
-      "path": "/wiki/world-age/"
-    },
-    {
-      "section": "wiki",
       "title": "Zodiac",
       "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 28,
+  "cite_count": 22,
   "licensing_status": "unknown",
   "name": "Hamlet’s Mill: An Essay Investigating the Origins of Human Knowledge and Its Transmission Through Myth",
   "note": "",

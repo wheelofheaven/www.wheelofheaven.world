@@ -52,6 +52,16 @@
     },
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
       "title": "Golden Age",
       "path": "/wiki/golden-age/"
     },
@@ -62,8 +72,13 @@
     },
     {
       "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Lucifer",
+      "path": "/wiki/lucifer/"
     },
     {
       "section": "wiki",
@@ -72,11 +87,21 @@
     },
     {
       "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
       "title": "Yahweh",
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 13,
+  "cite_count": 18,
   "licensing_status": "unverified",
   "name": "Isaiah",
   "note": "",

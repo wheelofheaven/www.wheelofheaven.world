@@ -22,11 +22,26 @@
     },
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
       "title": "Mecca",
       "path": "/wiki/mecca/"
+    },
+    {
+      "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
+    },
+    {
+      "section": "wiki",
+      "title": "Petra",
+      "path": "/wiki/petra/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "From Petra back to Makka — From ‘Pibla’ back to Qibla",
   "note": "",

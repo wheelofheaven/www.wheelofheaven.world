@@ -31,13 +31,8 @@
     },
     {
       "section": "wiki",
-      "title": "Nephilim",
-      "path": "/wiki/nephilim/"
-    },
-    {
-      "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
     },
     {
       "section": "wiki",
@@ -45,7 +40,7 @@
       "path": "/wiki/watchers/"
     }
   ],
-  "cite_count": 6,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "1 Enoch 1: A Commentary on the Book of 1 Enoch, Chapters 1-36; 81-108",
   "note": "",

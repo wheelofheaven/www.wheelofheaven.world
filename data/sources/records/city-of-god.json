@@ -22,8 +22,58 @@
     },
     {
       "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis",
+      "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Year",
+      "path": "/wiki/great-year/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrew",
+      "path": "/wiki/hebrew/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
+    },
+    {
+      "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Neo-Euhemerism",
+      "path": "/wiki/neo-euhemerism/"
     },
     {
       "section": "wiki",
@@ -32,11 +82,51 @@
     },
     {
       "section": "wiki",
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
+    },
+    {
+      "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
       "title": "Tree of Life",
       "path": "/wiki/tree-of-life/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 22,
   "licensing_status": "public_domain",
   "name": "The City of God",
   "note": "",

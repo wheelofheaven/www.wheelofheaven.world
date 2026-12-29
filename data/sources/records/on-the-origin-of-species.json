@@ -19,9 +19,19 @@
       "section": "timeline",
       "title": "Age of Scorpio",
       "path": "/timeline/age-of-scorpio/"
+    },
+    {
+      "section": "wiki",
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of Life",
+      "path": "/wiki/tree-of-life/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "On the Origin of Species",
   "note": "",

@@ -32,8 +32,13 @@
     },
     {
       "section": "wiki",
-      "title": "Ancient Builders",
-      "path": "/wiki/ancient-builders/"
+      "title": "Ancient Astronaut Hypothesis",
+      "path": "/wiki/ancient-astronaut-hypothesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Ark of the Covenant",
+      "path": "/wiki/ark-of-the-covenant/"
     },
     {
       "section": "wiki",
@@ -47,13 +52,8 @@
     },
     {
       "section": "wiki",
-      "title": "Jean Sendy",
-      "path": "/wiki/jean-sendy/"
-    },
-    {
-      "section": "wiki",
-      "title": "Paul Wallis",
-      "path": "/wiki/paul-wallis/"
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
     }
   ],
   "cite_count": 8,

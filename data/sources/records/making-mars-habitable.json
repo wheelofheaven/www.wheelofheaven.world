@@ -14,9 +14,14 @@
       "section": "timeline",
       "title": "Age of Sagittarius",
       "path": "/timeline/age-of-sagittarius/"
+    },
+    {
+      "section": "wiki",
+      "title": "Terraforming",
+      "path": "/wiki/terraforming/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Making Mars Habitable",
   "note": "",

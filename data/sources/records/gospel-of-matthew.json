@@ -22,11 +22,21 @@
     },
     {
       "section": "wiki",
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
+    },
+    {
+      "section": "wiki",
       "title": "Jesus",
       "path": "/wiki/jesus/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "Gospel of Matthew",
   "note": "",

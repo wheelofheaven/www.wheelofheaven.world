@@ -14,8 +14,14 @@
     "David",
     "Temple"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    }
+  ],
+  "cite_count": 1,
   "licensing_status": "unverified",
   "name": "1 Chronicles",
   "note": "",

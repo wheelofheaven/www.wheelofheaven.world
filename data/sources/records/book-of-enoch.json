@@ -46,36 +46,56 @@
     },
     {
       "section": "wiki",
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
+    },
+    {
+      "section": "wiki",
       "title": "Book of Enoch",
       "path": "/wiki/book-of-enoch/"
     },
     {
       "section": "wiki",
-      "title": "Reference corpus of the Raëlian canon",
-      "path": "/wiki/reference-corpus-of-the-raelian-canon/"
+      "title": "Elijah",
+      "path": "/wiki/elijah/"
     },
     {
       "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
     },
     {
       "section": "wiki",
-      "title": "Serpent",
-      "path": "/wiki/serpent/"
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
     },
     {
       "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
     },
     {
       "section": "wiki",
       "title": "Watchers",
       "path": "/wiki/watchers/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 12,
+  "cite_count": 16,
   "licensing_status": "public_domain",
   "name": "Book of Enoch",
   "note": "",
@@ -94,7 +114,6 @@
         "zh": "以诺一书",
         "zh-Hant": "以諾一書",
         "gez": "መጽሐፈ ሄኖክ",
-        "arc": "ספר חנוך",
         "grc": "ΕΝΩΧ",
         "he": "חנוך א (חנוך האתיופי)"
       },

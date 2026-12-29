@@ -22,8 +22,23 @@
     },
     {
       "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
       "title": "Masoretic Text",
       "path": "/wiki/masoretic-text/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nephilim",
+      "path": "/wiki/nephilim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
     },
     {
       "section": "wiki",
@@ -31,7 +46,7 @@
       "path": "/wiki/septuagint/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 7,
   "licensing_status": "unverified",
   "name": "Deuteronomy 32:8 and the Sons of God",
   "note": "Bibliotheca Sacra 158 — the 4QDeutj evidence and the case that the Masoretic ‘sons of Israel’ is secondary",

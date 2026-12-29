@@ -35,23 +35,18 @@
     },
     {
       "section": "wiki",
+      "title": "Ancient Astronaut Hypothesis",
+      "path": "/wiki/ancient-astronaut-hypothesis/"
+    },
+    {
+      "section": "wiki",
       "title": "Anunnaki",
       "path": "/wiki/anunnaki/"
     },
     {
       "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
-    },
-    {
-      "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
     },
     {
       "section": "wiki",
@@ -64,7 +59,7 @@
       "path": "/wiki/zecharia-sitchin/"
     }
   ],
-  "cite_count": 10,
+  "cite_count": 9,
   "licensing_status": "unverified",
   "name": "The 12th Planet",
   "note": "",

@@ -9,8 +9,14 @@
   "description": "",
   "medium": "religious-text",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Watchers",
+      "path": "/wiki/watchers/"
+    }
+  ],
+  "cite_count": 1,
   "licensing_status": "unverified",
   "name": "3 Enoch, or The Hebrew Book of Enoch",
   "note": "",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T12:10:37+00:00",
+  "generated_at": "2026-12-29T00:47:59+00:00",
   "generator": "scripts/build_sources.py",
   "schema_version": 1,
   "total": 866,
@@ -3269,7 +3269,7 @@
       "authored_by": [
         "David A. King"
       ],
-      "publish_date": ""
+      "publish_date": "2020"
     },
     "qibla-accuracy-schumm-goldstein": {
       "id": "qibla-accuracy-schumm-goldstein",

@@ -62,6 +62,21 @@
     },
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
+    },
+    {
+      "section": "wiki",
       "title": "Ancient Astronaut Hypothesis",
       "path": "/wiki/ancient-astronaut-hypothesis/"
     },
@@ -72,8 +87,48 @@
     },
     {
       "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
+    },
+    {
+      "section": "wiki",
       "title": "Buddha",
       "path": "/wiki/buddha/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic Chain",
+      "path": "/wiki/cosmic-chain/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic pluralism",
+      "path": "/wiki/cosmic-pluralism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
     },
     {
       "section": "wiki",
@@ -82,8 +137,43 @@
     },
     {
       "section": "wiki",
+      "title": "Elohim Home Planet",
+      "path": "/wiki/elohim-home-planet/"
+    },
+    {
+      "section": "wiki",
       "title": "Elohim",
       "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Embassy",
+      "path": "/wiki/embassy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Erich von Däniken",
+      "path": "/wiki/erich-von-daniken/"
+    },
+    {
+      "section": "wiki",
+      "title": "Four Levels",
+      "path": "/wiki/four-levels/"
+    },
+    {
+      "section": "wiki",
+      "title": "Fractal Cosmology",
+      "path": "/wiki/fractal-cosmology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
+    },
+    {
+      "section": "wiki",
+      "title": "Geniocracy",
+      "path": "/wiki/geniocracy/"
     },
     {
       "section": "wiki",
@@ -97,13 +187,33 @@
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
     },
     {
       "section": "wiki",
       "title": "Hebrews",
       "path": "/wiki/hebrews/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hekhalot Literature",
+      "path": "/wiki/hekhalot-literature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "Infinity",
+      "path": "/wiki/infinity/"
+    },
+    {
+      "section": "wiki",
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
     },
     {
       "section": "wiki",
@@ -117,8 +227,113 @@
     },
     {
       "section": "wiki",
+      "title": "Life engineering",
+      "path": "/wiki/life-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of megalithic sites",
+      "path": "/wiki/list-of-megalithic-sites/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of prophets and religions",
+      "path": "/wiki/list-of-prophets-and-religions/"
+    },
+    {
+      "section": "wiki",
+      "title": "Lucifer",
+      "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Macrobiology",
+      "path": "/wiki/macrobiology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mass Effect",
+      "path": "/wiki/mass-effect/"
+    },
+    {
+      "section": "wiki",
       "title": "Message from the Designers",
       "path": "/wiki/message-from-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Military cover-up of exobiology",
+      "path": "/wiki/military-cover-up-of-exobiology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Monotheism",
+      "path": "/wiki/monotheism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nephilim",
+      "path": "/wiki/nephilim/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Commandments",
+      "path": "/wiki/new-commandments/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
+    },
+    {
+      "section": "wiki",
+      "title": "Number of Man",
+      "path": "/wiki/number-of-man/"
+    },
+    {
+      "section": "wiki",
+      "title": "Pangaea",
+      "path": "/wiki/pangaea/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paradism",
+      "path": "/wiki/paradism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
+    },
+    {
+      "section": "wiki",
+      "title": "Puy-de-Lassolas Encounter",
+      "path": "/wiki/puy-de-lassolas-encounter/"
     },
     {
       "section": "wiki",
@@ -137,18 +352,53 @@
     },
     {
       "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
+    },
+    {
+      "section": "wiki",
       "title": "Satan",
       "path": "/wiki/satan/"
     },
     {
       "section": "wiki",
-      "title": "Wheel of Heaven",
-      "path": "/wiki/wheel-of-heaven/"
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
     },
     {
       "section": "wiki",
-      "title": "Xenobiology",
-      "path": "/wiki/xenobiology/"
+      "title": "Synthetic biology",
+      "path": "/wiki/synthetic-biology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic genomics",
+      "path": "/wiki/synthetic-genomics/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     },
     {
       "section": "wiki",
@@ -156,7 +406,7 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 27,
+  "cite_count": 77,
   "licensing_status": "licensed",
   "name": "Let’s Welcome The Extraterrestrials",
   "note": "",

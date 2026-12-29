@@ -14,9 +14,14 @@
       "section": "timeline",
       "title": "Age of Cancer",
       "path": "/timeline/age-of-cancer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Septuagint (Greek translation of the Hebrew Bible)",
   "note": "",

@@ -20,11 +20,16 @@
     },
     {
       "section": "wiki",
-      "title": "Reference corpus of the Raëlian canon",
-      "path": "/wiki/reference-corpus-of-the-raelian-canon/"
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Mahābhārata",
   "note": "",

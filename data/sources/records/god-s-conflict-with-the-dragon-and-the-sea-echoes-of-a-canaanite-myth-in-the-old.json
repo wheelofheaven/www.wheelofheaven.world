@@ -19,9 +19,24 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "God’s Conflict with the Dragon and the Sea: Echoes of a Canaanite Myth in the Old Testament",
   "note": "The demonstration that the biblical dragon material is Canaanite rather than Babylonian; the Isaiah 27:1 / KTU 1.5 parallel; the historicization and eschatologization of the combat myth",

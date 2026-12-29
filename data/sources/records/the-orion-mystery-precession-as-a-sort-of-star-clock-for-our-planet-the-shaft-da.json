@@ -17,13 +17,8 @@
     },
     {
       "section": "wiki",
-      "title": "Great Sphinx",
-      "path": "/wiki/great-sphinx/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hamlet's Mill",
-      "path": "/wiki/hamlets-mill/"
+      "title": "Jane Sellers",
+      "path": "/wiki/jane-sellers/"
     },
     {
       "section": "wiki",
@@ -31,7 +26,7 @@
       "path": "/wiki/orion-correlation/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "The Orion Mystery",
   "note": "Precession as ‘a sort of star-clock for our planet’; the shaft datings of c. 2450 BC; the First Time of Orion’s Belt at c. 10,450 BC",

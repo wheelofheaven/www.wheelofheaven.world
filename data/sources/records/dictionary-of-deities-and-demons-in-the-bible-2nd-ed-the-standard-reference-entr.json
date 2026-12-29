@@ -32,16 +32,66 @@
     },
     {
       "section": "wiki",
-      "title": "Nephilim",
-      "path": "/wiki/nephilim/"
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paul Wallis",
+      "path": "/wiki/paul-wallis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tabernacle",
+      "path": "/wiki/tabernacle/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     },
     {
       "section": "wiki",
       "title": "Watchers",
       "path": "/wiki/watchers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Yahweh",
+      "path": "/wiki/yahweh/"
+    },
+    {
+      "section": "wiki",
+      "title": "Zecharia Sitchin",
+      "path": "/wiki/zecharia-sitchin/"
     }
   ],
-  "cite_count": 6,
+  "cite_count": 16,
   "licensing_status": "unverified",
   "name": "Dictionary of Deities and Demons in the Bible, 2nd ed.",
   "note": "The standard reference entries ‘Yahweh,’ ‘El,’ ‘Eloah,’ ‘Leviathan’",

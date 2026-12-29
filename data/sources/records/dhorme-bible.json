@@ -26,8 +26,13 @@
     },
     {
       "section": "wiki",
-      "title": "Ezekiel",
-      "path": "/wiki/ezekiel/"
+      "title": "Dhorme Bible translation",
+      "path": "/wiki/dhorme-bible-translation/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
     },
     {
       "section": "wiki",
@@ -40,7 +45,7 @@
       "path": "/wiki/reference-corpus-of-the-raelian-canon/"
     }
   ],
-  "cite_count": 5,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "La Bible (traduction Dhorme)",
   "note": "",

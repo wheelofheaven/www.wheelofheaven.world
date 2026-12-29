@@ -17,11 +17,51 @@
     },
     {
       "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrew",
+      "path": "/wiki/hebrew/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrews",
+      "path": "/wiki/hebrews/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mazzaroth",
+      "path": "/wiki/mazzaroth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nephilim",
+      "path": "/wiki/nephilim/"
+    },
+    {
+      "section": "wiki",
       "title": "Yahweh",
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 10,
   "licensing_status": "unverified",
   "name": "A Hebrew and English Lexicon of the Old Testament",
   "note": "",

@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Jubilee and the Machine",
       "path": "/articles/the-jubilee-and-the-machine/"
+    },
+    {
+      "section": "wiki",
+      "title": "Humanitarianism",
+      "path": "/wiki/humanitarianism/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Progress and Poverty: An Inquiry into the Cause of Industrial Depressions and of Increase of Want with Increase of Wealth",
   "note": "",

@@ -17,11 +17,26 @@
     },
     {
       "section": "wiki",
-      "title": "Xenobiology",
-      "path": "/wiki/xenobiology/"
+      "title": "Genetic engineering",
+      "path": "/wiki/genetic-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "Life engineering",
+      "path": "/wiki/life-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic biology",
+      "path": "/wiki/synthetic-biology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic genomics",
+      "path": "/wiki/synthetic-genomics/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "Creation of a bacterial cell controlled by a chemically synthesized genome",
   "note": "",

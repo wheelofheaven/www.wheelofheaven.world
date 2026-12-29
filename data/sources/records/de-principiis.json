@@ -17,11 +17,21 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Ezekiel",
+      "path": "/wiki/ezekiel/"
+    },
+    {
+      "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "public_domain",
   "name": "On First Principles (De Principiis)",
   "note": "",

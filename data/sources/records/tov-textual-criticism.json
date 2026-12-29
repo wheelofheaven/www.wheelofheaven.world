@@ -20,11 +20,6 @@
     },
     {
       "section": "wiki",
-      "title": "Dead Sea Scrolls",
-      "path": "/wiki/dead-sea-scrolls/"
-    },
-    {
-      "section": "wiki",
       "title": "Hebrew Bible",
       "path": "/wiki/hebrew-bible/"
     },
@@ -39,7 +34,7 @@
       "path": "/wiki/septuagint/"
     }
   ],
-  "cite_count": 5,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "Textual Criticism of the Hebrew Bible",
   "note": "",

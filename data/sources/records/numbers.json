@@ -27,8 +27,23 @@
     },
     {
       "section": "wiki",
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
+    },
+    {
+      "section": "wiki",
       "title": "Moses",
       "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
     },
     {
       "section": "wiki",
@@ -36,7 +51,7 @@
       "path": "/wiki/tabernacle/"
     }
   ],
-  "cite_count": 5,
+  "cite_count": 8,
   "licensing_status": "unverified",
   "name": "Numbers",
   "note": "",

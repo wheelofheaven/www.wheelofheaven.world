@@ -32,6 +32,11 @@
     },
     {
       "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
+      "section": "timeline",
       "title": "Age of Leo",
       "path": "/timeline/age-of-leo/"
     },
@@ -67,6 +72,11 @@
     },
     {
       "section": "timeline",
+      "title": "In the Beginning",
+      "path": "/timeline/in-the-beginning/"
+    },
+    {
+      "section": "timeline",
       "title": "Preamble",
       "path": "/timeline/preamble/"
     },
@@ -74,14 +84,9 @@
       "section": "timeline",
       "title": "The Wheel Keeps Turning",
       "path": "/timeline/the-wheel-keeps-turning/"
-    },
-    {
-      "section": "wiki",
-      "title": "Cyberparadism",
-      "path": "/wiki/cyberparadism/"
     }
   ],
-  "cite_count": 14,
+  "cite_count": 15,
   "licensing_status": "unverified",
   "name": "Les Extra-terrestres m’ont emmené sur leur planète",
   "note": "",

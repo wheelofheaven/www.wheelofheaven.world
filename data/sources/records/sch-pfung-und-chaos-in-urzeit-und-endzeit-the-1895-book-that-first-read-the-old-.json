@@ -19,9 +19,19 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "Schöpfung und Chaos in Urzeit und Endzeit",
   "note": "The 1895 book that first read the Old Testament’s dragon fragments as inherited myth — the opening move of the case study in this article",

@@ -4,13 +4,24 @@
   "authored_by": [
     "David A. King"
   ],
-  "publish_date": "",
+  "publish_date": "2020",
   "follow_url": "",
   "description": "",
   "medium": "academic-paper",
   "topics": [],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
+    },
+    {
+      "section": "wiki",
+      "title": "Petra",
+      "path": "/wiki/petra/"
+    }
+  ],
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "How Accurately Could Early (622–900 C.E.) Muslims Determine the Direction of Prayers (Qibla)?",
   "note": "",

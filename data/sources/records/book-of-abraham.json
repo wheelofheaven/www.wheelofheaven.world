@@ -16,11 +16,36 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim Home Planet",
+      "path": "/wiki/elohim-home-planet/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
       "title": "Joseph Smith",
       "path": "/wiki/joseph-smith/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 6,
   "licensing_status": "public_domain",
   "name": "Book of Abraham",
   "note": "",

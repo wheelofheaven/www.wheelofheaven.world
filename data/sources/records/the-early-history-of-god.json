@@ -23,11 +23,46 @@
     },
     {
       "section": "wiki",
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
       "title": "Elohim",
       "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "Monotheism",
+      "path": "/wiki/monotheism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paul Wallis",
+      "path": "/wiki/paul-wallis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of Life",
+      "path": "/wiki/tree-of-life/"
+    },
+    {
+      "section": "wiki",
+      "title": "Yahweh",
+      "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 9,
   "licensing_status": "unverified",
   "name": "The Early History of God: Yahweh and the Other Deities in Ancient Israel",
   "note": "",

@@ -56,11 +56,46 @@
     },
     {
       "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
       "title": "Monotheism",
       "path": "/wiki/monotheism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Wheel of Heaven",
+      "path": "/wiki/wheel-of-heaven/"
+    },
+    {
+      "section": "wiki",
+      "title": "Yahweh",
+      "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 9,
+  "cite_count": 16,
   "licensing_status": "unverified",
   "name": "Psalms",
   "note": "",

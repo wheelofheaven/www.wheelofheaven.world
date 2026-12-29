@@ -27,6 +27,11 @@
     },
     {
       "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
       "title": "Golden Age",
       "path": "/wiki/golden-age/"
     },
@@ -39,11 +44,6 @@
       "section": "wiki",
       "title": "Sampo",
       "path": "/wiki/sampo/"
-    },
-    {
-      "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
     }
   ],
   "cite_count": 6,

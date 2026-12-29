@@ -22,24 +22,9 @@
       "section": "articles",
       "title": "The Mill That Grinds the Ages",
       "path": "/articles/the-mill-that-grinds-the-ages/"
-    },
-    {
-      "section": "wiki",
-      "title": "Mazzaroth",
-      "path": "/wiki/mazzaroth/"
-    },
-    {
-      "section": "wiki",
-      "title": "Precession",
-      "path": "/wiki/precession/"
-    },
-    {
-      "section": "wiki",
-      "title": "Zodiac",
-      "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 1,
   "licensing_status": "public_domain",
   "name": "The Gospel in the Stars",
   "note": "",

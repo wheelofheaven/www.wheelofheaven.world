@@ -22,21 +22,11 @@
     },
     {
       "section": "wiki",
-      "title": "Book of Enoch",
-      "path": "/wiki/book-of-enoch/"
-    },
-    {
-      "section": "wiki",
-      "title": "Nephilim",
-      "path": "/wiki/nephilim/"
-    },
-    {
-      "section": "wiki",
-      "title": "Watchers",
-      "path": "/wiki/watchers/"
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
     }
   ],
-  "cite_count": 5,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Enoch and the Growth of an Apocalyptic Tradition (CBQMS 16)",
   "note": "",

@@ -14,9 +14,19 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mytheme",
+      "path": "/wiki/mytheme/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Motif-Index of Folk-Literature: A Classification of Narrative Elements in Folktales, Ballads, Myths, Fables, Mediaeval Romances, Exempla, Fabliaux, Jest-Books and Local Legends",
   "note": "6 vols., revised and enlarged edition — the A-numbers cited throughout this article",

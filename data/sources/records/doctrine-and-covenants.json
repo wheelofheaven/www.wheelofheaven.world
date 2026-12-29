@@ -17,16 +17,31 @@
   "cited_by": [
     {
       "section": "wiki",
-      "title": "Adam and Eve",
-      "path": "/wiki/adam-and-eve/"
+      "title": "Joseph Smith",
+      "path": "/wiki/joseph-smith/"
     },
     {
       "section": "wiki",
-      "title": "Joseph Smith",
-      "path": "/wiki/joseph-smith/"
+      "title": "List of prophets and religions",
+      "path": "/wiki/list-of-prophets-and-religions/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Pangaea",
+      "path": "/wiki/pangaea/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "public_domain",
   "name": "Doctrine and Covenants",
   "note": "",

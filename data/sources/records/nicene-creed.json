@@ -19,9 +19,14 @@
       "section": "wiki",
       "title": "Jesus",
       "path": "/wiki/jesus/"
+    },
+    {
+      "section": "wiki",
+      "title": "Monotheism",
+      "path": "/wiki/monotheism/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Nicene Creed",
   "note": "",

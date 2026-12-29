@@ -14,9 +14,19 @@
       "section": "articles",
       "title": "The Filing Cabinet of the Gods",
       "path": "/articles/the-filing-cabinet-of-the-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mytheme",
+      "path": "/wiki/mytheme/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "The Folktale",
   "note": "The working definition of the motif: ‘the smallest element in a tale having a power to persist in tradition,’ p. 415",

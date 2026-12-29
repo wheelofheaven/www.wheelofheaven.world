@@ -12,19 +12,8 @@
     "Great Flood",
     "Mesopotamian"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
-    },
-    {
-      "section": "wiki",
-      "title": "Sumerian King List",
-      "path": "/wiki/sumerian-king-list/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "unverified",
   "name": "The Epic of Gilgamesh: The Babylonian Epic Poem and Other Texts in Akkadian and Sumerian",
   "note": "",

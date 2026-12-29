@@ -157,8 +157,18 @@
     },
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
       "title": "Adam and Eve",
       "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
     },
     {
       "section": "wiki",
@@ -182,8 +192,53 @@
     },
     {
       "section": "wiki",
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
+    },
+    {
+      "section": "wiki",
+      "title": "Archaeoastronomy",
+      "path": "/wiki/archaeoastronomy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Ark of the Covenant",
+      "path": "/wiki/ark-of-the-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Astrobiology",
+      "path": "/wiki/astrobiology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Atra-ḫasīs",
+      "path": "/wiki/atrahasis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Berossus",
+      "path": "/wiki/berossus/"
+    },
+    {
+      "section": "wiki",
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
+    },
+    {
+      "section": "wiki",
       "title": "Book of Enoch",
       "path": "/wiki/book-of-enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
     },
     {
       "section": "wiki",
@@ -197,8 +252,23 @@
     },
     {
       "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
       "title": "Cosmic Chain",
       "path": "/wiki/cosmic-chain/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic pluralism",
+      "path": "/wiki/cosmic-pluralism/"
     },
     {
       "section": "wiki",
@@ -212,13 +282,48 @@
     },
     {
       "section": "wiki",
+      "title": "Cyberparadism",
+      "path": "/wiki/cyberparadism/"
+    },
+    {
+      "section": "wiki",
       "title": "Dead Sea Scrolls",
       "path": "/wiki/dead-sea-scrolls/"
     },
     {
       "section": "wiki",
+      "title": "Dhorme Bible translation",
+      "path": "/wiki/dhorme-bible-translation/"
+    },
+    {
+      "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Drake Equation",
+      "path": "/wiki/drake-equation/"
+    },
+    {
+      "section": "wiki",
       "title": "Eden",
       "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elijah",
+      "path": "/wiki/elijah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim Home Planet",
+      "path": "/wiki/elohim-home-planet/"
     },
     {
       "section": "wiki",
@@ -232,8 +337,48 @@
     },
     {
       "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enūma eliš",
+      "path": "/wiki/enuma-elish/"
+    },
+    {
+      "section": "wiki",
+      "title": "Epic of Gilgamesh",
+      "path": "/wiki/epic-of-gilgamesh/"
+    },
+    {
+      "section": "wiki",
+      "title": "Erich von Däniken",
+      "path": "/wiki/erich-von-daniken/"
+    },
+    {
+      "section": "wiki",
+      "title": "Etana",
+      "path": "/wiki/etana/"
+    },
+    {
+      "section": "wiki",
       "title": "Ezekiel",
       "path": "/wiki/ezekiel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Forerunners",
+      "path": "/wiki/forerunners/"
+    },
+    {
+      "section": "wiki",
+      "title": "Fractal Cosmology",
+      "path": "/wiki/fractal-cosmology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
     },
     {
       "section": "wiki",
@@ -242,8 +387,13 @@
     },
     {
       "section": "wiki",
-      "title": "Göbekli Tepe",
-      "path": "/wiki/gobekli-tepe/"
+      "title": "Genetic engineering",
+      "path": "/wiki/genetic-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "Geniocracy",
+      "path": "/wiki/geniocracy/"
     },
     {
       "section": "wiki",
@@ -262,8 +412,13 @@
     },
     {
       "section": "wiki",
-      "title": "Great Sphinx",
-      "path": "/wiki/great-sphinx/"
+      "title": "Great Month",
+      "path": "/wiki/great-month/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
     },
     {
       "section": "wiki",
@@ -277,8 +432,18 @@
     },
     {
       "section": "wiki",
+      "title": "Hanafiyya",
+      "path": "/wiki/hanafiyya/"
+    },
+    {
+      "section": "wiki",
       "title": "Hebrew Bible",
       "path": "/wiki/hebrew-bible/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrew",
+      "path": "/wiki/hebrew/"
     },
     {
       "section": "wiki",
@@ -287,8 +452,23 @@
     },
     {
       "section": "wiki",
+      "title": "Hekhalot Literature",
+      "path": "/wiki/hekhalot-literature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Humanitarianism",
+      "path": "/wiki/humanitarianism/"
+    },
+    {
+      "section": "wiki",
       "title": "Idolatry",
       "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
     },
     {
       "section": "wiki",
@@ -317,8 +497,78 @@
     },
     {
       "section": "wiki",
+      "title": "Kabbalah",
+      "path": "/wiki/kabbalah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
+    },
+    {
+      "section": "wiki",
+      "title": "Life engineering",
+      "path": "/wiki/life-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of close encounters",
+      "path": "/wiki/list-of-close-encounters/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of etymological readings",
+      "path": "/wiki/list-of-etymological-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of megalithic sites",
+      "path": "/wiki/list-of-megalithic-sites/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of prophets and religions",
+      "path": "/wiki/list-of-prophets-and-religions/"
+    },
+    {
+      "section": "wiki",
+      "title": "Living Earth",
+      "path": "/wiki/living-earth/"
+    },
+    {
+      "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Macrobiology",
+      "path": "/wiki/macrobiology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Masoretic Text",
+      "path": "/wiki/masoretic-text/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mass Effect",
+      "path": "/wiki/mass-effect/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mauro Biglino",
+      "path": "/wiki/mauro-biglino/"
     },
     {
       "section": "wiki",
@@ -327,13 +577,18 @@
     },
     {
       "section": "wiki",
-      "title": "Mecca",
-      "path": "/wiki/mecca/"
+      "title": "Menorah",
+      "path": "/wiki/menorah/"
     },
     {
       "section": "wiki",
       "title": "Message from the Designers",
       "path": "/wiki/message-from-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Military cover-up of exobiology",
+      "path": "/wiki/military-cover-up-of-exobiology/"
     },
     {
       "section": "wiki",
@@ -347,18 +602,93 @@
     },
     {
       "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mytheme",
+      "path": "/wiki/mytheme/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nabataeans",
+      "path": "/wiki/nabataeans/"
+    },
+    {
+      "section": "wiki",
+      "title": "Neo-Euhemerism",
+      "path": "/wiki/neo-euhemerism/"
+    },
+    {
+      "section": "wiki",
       "title": "Nephilim",
       "path": "/wiki/nephilim/"
     },
     {
       "section": "wiki",
-      "title": "Orion Correlation",
-      "path": "/wiki/orion-correlation/"
+      "title": "New Commandments",
+      "path": "/wiki/new-commandments/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
+    },
+    {
+      "section": "wiki",
+      "title": "Pangaea",
+      "path": "/wiki/pangaea/"
+    },
+    {
+      "section": "wiki",
+      "title": "Pantropy",
+      "path": "/wiki/pantropy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paradism",
+      "path": "/wiki/paradism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paul Wallis",
+      "path": "/wiki/paul-wallis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Petra",
+      "path": "/wiki/petra/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
     },
     {
       "section": "wiki",
       "title": "Precession",
       "path": "/wiki/precession/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
+    },
+    {
+      "section": "wiki",
+      "title": "PURSUE",
+      "path": "/wiki/pursue/"
     },
     {
       "section": "wiki",
@@ -372,6 +702,11 @@
     },
     {
       "section": "wiki",
+      "title": "Raëlian Symbol of Infinity",
+      "path": "/wiki/raelian-symbol-of-infinity/"
+    },
+    {
+      "section": "wiki",
       "title": "Raëlism",
       "path": "/wiki/raelism/"
     },
@@ -379,6 +714,16 @@
       "section": "wiki",
       "title": "Reference corpus of the Raëlian canon",
       "path": "/wiki/reference-corpus-of-the-raelian-canon/"
+    },
+    {
+      "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sacred Geometry",
+      "path": "/wiki/sacred-geometry/"
     },
     {
       "section": "wiki",
@@ -392,6 +737,11 @@
     },
     {
       "section": "wiki",
+      "title": "Sendy's Conditions of Coherence",
+      "path": "/wiki/sendys-conditions-of-coherence/"
+    },
+    {
+      "section": "wiki",
       "title": "Septuagint",
       "path": "/wiki/septuagint/"
     },
@@ -402,8 +752,43 @@
     },
     {
       "section": "wiki",
+      "title": "Shi'ur Qomah",
+      "path": "/wiki/shiur-qomah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Star of David",
+      "path": "/wiki/star-of-david/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sumerian Flood Story",
+      "path": "/wiki/sumerian-flood-story/"
+    },
+    {
+      "section": "wiki",
       "title": "Sumerian King List",
       "path": "/wiki/sumerian-king-list/"
+    },
+    {
+      "section": "wiki",
+      "title": "Swastika",
+      "path": "/wiki/swastika/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic biology",
+      "path": "/wiki/synthetic-biology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Synthetic genomics",
+      "path": "/wiki/synthetic-genomics/"
     },
     {
       "section": "wiki",
@@ -412,13 +797,53 @@
     },
     {
       "section": "wiki",
-      "title": "Tauroctony",
-      "path": "/wiki/tauroctony/"
+      "title": "Terraforming",
+      "path": "/wiki/terraforming/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Third Temple",
+      "path": "/wiki/third-temple/"
     },
     {
       "section": "wiki",
       "title": "Tree of Life",
       "path": "/wiki/tree-of-life/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
+    },
+    {
+      "section": "wiki",
+      "title": "Ufology",
+      "path": "/wiki/ufology/"
+    },
+    {
+      "section": "wiki",
+      "title": "U.S. Space Force",
+      "path": "/wiki/us-space-force/"
     },
     {
       "section": "wiki",
@@ -449,9 +874,14 @@
       "section": "wiki",
       "title": "Zecharia Sitchin",
       "path": "/wiki/zecharia-sitchin/"
+    },
+    {
+      "section": "wiki",
+      "title": "Zodiac",
+      "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 86,
+  "cite_count": 172,
   "licensing_status": "licensed",
   "name": "The Book Which Tells The Truth",
   "note": "",

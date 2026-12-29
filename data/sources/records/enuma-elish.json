@@ -47,26 +47,46 @@
     },
     {
       "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
+      "section": "timeline",
       "title": "Preamble",
       "path": "/timeline/preamble/"
     },
     {
       "section": "wiki",
-      "title": "Anunnaki",
-      "path": "/wiki/anunnaki/"
-    },
-    {
-      "section": "wiki",
-      "title": "Council of the Eternals",
-      "path": "/wiki/council-of-eternals/"
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
     },
     {
       "section": "wiki",
       "title": "Genesis",
       "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
+    },
+    {
+      "section": "wiki",
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 11,
+  "cite_count": 15,
   "licensing_status": "unverified",
   "name": "Enuma Elish",
   "note": "",

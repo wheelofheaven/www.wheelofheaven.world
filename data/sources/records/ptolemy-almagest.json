@@ -21,16 +21,31 @@
     },
     {
       "section": "wiki",
+      "title": "Great Month",
+      "path": "/wiki/great-month/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Year",
+      "path": "/wiki/great-year/"
+    },
+    {
+      "section": "wiki",
       "title": "Hamlet's Mill",
       "path": "/wiki/hamlets-mill/"
     },
     {
       "section": "wiki",
-      "title": "Tauroctony",
-      "path": "/wiki/tauroctony/"
+      "title": "Precession",
+      "path": "/wiki/precession/"
+    },
+    {
+      "section": "wiki",
+      "title": "Zodiac",
+      "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "Almagest",
   "note": "",

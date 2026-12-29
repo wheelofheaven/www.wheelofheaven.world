@@ -14,8 +14,24 @@
     "Pangaea",
     "Continental Drift"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Pangaea",
+      "path": "/wiki/pangaea/"
+    }
+  ],
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "This Dynamic Earth: The Story of Plate Tectonics",
   "note": "",

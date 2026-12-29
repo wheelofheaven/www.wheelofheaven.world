@@ -15,16 +15,51 @@
   "cited_by": [
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis",
+      "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Moses",
+      "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
     },
     {
       "section": "wiki",
       "title": "Tabernacle",
       "path": "/wiki/tabernacle/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 9,
   "licensing_status": "unverified",
   "name": "Prolegomena to the History of Israel",
   "note": "",

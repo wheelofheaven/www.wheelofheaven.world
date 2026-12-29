@@ -14,19 +14,8 @@
     "Hebrew Bible",
     "Eden"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Adam and Eve",
-      "path": "/wiki/adam-and-eve/"
-    },
-    {
-      "section": "wiki",
-      "title": "Serpent",
-      "path": "/wiki/serpent/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "licensed",
   "name": "Genesis: A Commentary",
   "note": "",

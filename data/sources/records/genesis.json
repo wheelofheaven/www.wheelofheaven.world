@@ -87,6 +87,11 @@
     },
     {
       "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
+      "section": "timeline",
       "title": "Age of Leo",
       "path": "/timeline/age-of-leo/"
     },
@@ -122,18 +127,83 @@
     },
     {
       "section": "wiki",
-      "title": "Anunnaki",
-      "path": "/wiki/anunnaki/"
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
     },
     {
       "section": "wiki",
-      "title": "Dead Sea Scrolls",
-      "path": "/wiki/dead-sea-scrolls/"
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Atra-ḫasīs",
+      "path": "/wiki/atrahasis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Enoch",
+      "path": "/wiki/book-of-enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
     },
     {
       "section": "wiki",
       "title": "Elohim",
       "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Epic of Gilgamesh",
+      "path": "/wiki/epic-of-gilgamesh/"
+    },
+    {
+      "section": "wiki",
+      "title": "Etana",
+      "path": "/wiki/etana/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
     },
     {
       "section": "wiki",
@@ -147,8 +217,8 @@
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Hebrew",
+      "path": "/wiki/hebrew/"
     },
     {
       "section": "wiki",
@@ -157,33 +227,73 @@
     },
     {
       "section": "wiki",
-      "title": "Joseph Smith",
-      "path": "/wiki/joseph-smith/"
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
     },
     {
       "section": "wiki",
-      "title": "Mazzaroth",
-      "path": "/wiki/mazzaroth/"
+      "title": "Nephilim",
+      "path": "/wiki/nephilim/"
     },
     {
       "section": "wiki",
-      "title": "Raëlism",
-      "path": "/wiki/raelism/"
+      "title": "Noah",
+      "path": "/wiki/noah/"
     },
     {
       "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
     },
     {
       "section": "wiki",
-      "title": "Wheel of Heaven",
-      "path": "/wiki/wheel-of-heaven/"
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
     },
     {
       "section": "wiki",
-      "title": "Xenobiology",
-      "path": "/wiki/xenobiology/"
+      "title": "Pangaea",
+      "path": "/wiki/pangaea/"
+    },
+    {
+      "section": "wiki",
+      "title": "Septuagint",
+      "path": "/wiki/septuagint/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sumerian Flood Story",
+      "path": "/wiki/sumerian-flood-story/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sumerian King List",
+      "path": "/wiki/sumerian-king-list/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of Life",
+      "path": "/wiki/tree-of-life/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
+    },
+    {
+      "section": "wiki",
+      "title": "Watchers",
+      "path": "/wiki/watchers/"
     },
     {
       "section": "wiki",
@@ -191,7 +301,7 @@
       "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 36,
+  "cite_count": 58,
   "licensing_status": "unverified",
   "name": "Genesis",
   "note": "",

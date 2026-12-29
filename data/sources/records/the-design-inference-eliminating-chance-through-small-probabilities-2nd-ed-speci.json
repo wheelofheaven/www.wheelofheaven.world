@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Signature and the Designers",
       "path": "/articles/the-signature-and-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Intelligent Design",
+      "path": "/wiki/intelligent-design/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "The Design Inference: Eliminating Chance Through Small Probabilities, 2nd ed.",
   "note": "Specified complexity, the explanatory filter, the Law of Small Probability",

@@ -17,18 +17,13 @@
   "cited_by": [
     {
       "section": "wiki",
-      "title": "Ancient Builders",
-      "path": "/wiki/ancient-builders/"
+      "title": "Anunnaki",
+      "path": "/wiki/anunnaki/"
     },
     {
       "section": "wiki",
-      "title": "Cosmic Chain",
-      "path": "/wiki/cosmic-chain/"
-    },
-    {
-      "section": "wiki",
-      "title": "Wheel of Heaven",
-      "path": "/wiki/wheel-of-heaven/"
+      "title": "Enūma eliš",
+      "path": "/wiki/enuma-elish/"
     },
     {
       "section": "wiki",
@@ -36,7 +31,7 @@
       "path": "/wiki/zecharia-sitchin/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 3,
   "licensing_status": "licensed",
   "name": "The 12th Planet",
   "note": "",

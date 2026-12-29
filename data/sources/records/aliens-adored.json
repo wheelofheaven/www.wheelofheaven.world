@@ -56,18 +56,93 @@
     },
     {
       "section": "wiki",
-      "title": "Buddha",
-      "path": "/wiki/buddha/"
+      "title": "Ancient Astronaut Hypothesis",
+      "path": "/wiki/ancient-astronaut-hypothesis/"
     },
     {
       "section": "wiki",
-      "title": "Hebrews",
-      "path": "/wiki/hebrews/"
+      "title": "Cosmic Chain",
+      "path": "/wiki/cosmic-chain/"
     },
     {
       "section": "wiki",
-      "title": "Joseph Smith",
-      "path": "/wiki/joseph-smith/"
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Council of the Eternals",
+      "path": "/wiki/council-of-eternals/"
+    },
+    {
+      "section": "wiki",
+      "title": "Crop Circles",
+      "path": "/wiki/crop-circles/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim Home Planet",
+      "path": "/wiki/elohim-home-planet/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim",
+      "path": "/wiki/elohim/"
+    },
+    {
+      "section": "wiki",
+      "title": "Embassy",
+      "path": "/wiki/embassy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
+    },
+    {
+      "section": "wiki",
+      "title": "Geniocracy",
+      "path": "/wiki/geniocracy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
+    },
+    {
+      "section": "wiki",
+      "title": "Humanitarianism",
+      "path": "/wiki/humanitarianism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Jean Sendy",
+      "path": "/wiki/jean-sendy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Jesus",
+      "path": "/wiki/jesus/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of close encounters",
+      "path": "/wiki/list-of-close-encounters/"
+    },
+    {
+      "section": "wiki",
+      "title": "Message from the Designers",
+      "path": "/wiki/message-from-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "New Commandments",
+      "path": "/wiki/new-commandments/"
+    },
+    {
+      "section": "wiki",
+      "title": "Paradism",
+      "path": "/wiki/paradism/"
     },
     {
       "section": "wiki",
@@ -76,11 +151,41 @@
     },
     {
       "section": "wiki",
-      "title": "Tabernacle",
-      "path": "/wiki/tabernacle/"
+      "title": "Raël",
+      "path": "/wiki/rael/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raëlism",
+      "path": "/wiki/raelism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Reference corpus of the Raëlian canon",
+      "path": "/wiki/reference-corpus-of-the-raelian-canon/"
+    },
+    {
+      "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Ufology",
+      "path": "/wiki/ufology/"
     }
   ],
-  "cite_count": 13,
+  "cite_count": 34,
   "licensing_status": "unverified",
   "name": "Aliens Adored: Raël’s UFO Religion",
   "note": "",

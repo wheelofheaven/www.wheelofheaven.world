@@ -20,21 +20,11 @@
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    },
-    {
-      "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
-    },
-    {
-      "section": "wiki",
-      "title": "Watchers",
-      "path": "/wiki/watchers/"
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "The Dead Sea Scrolls Today",
   "note": "",

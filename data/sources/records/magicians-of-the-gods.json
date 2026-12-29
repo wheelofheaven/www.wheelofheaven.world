@@ -23,16 +23,6 @@
     },
     {
       "section": "wiki",
-      "title": "Ancient Builders",
-      "path": "/wiki/ancient-builders/"
-    },
-    {
-      "section": "wiki",
-      "title": "Antediluvian",
-      "path": "/wiki/antediluvian/"
-    },
-    {
-      "section": "wiki",
       "title": "Göbekli Tepe",
       "path": "/wiki/gobekli-tepe/"
     },
@@ -40,19 +30,9 @@
       "section": "wiki",
       "title": "Graham Hancock",
       "path": "/wiki/graham-hancock/"
-    },
-    {
-      "section": "wiki",
-      "title": "Great Sphinx",
-      "path": "/wiki/great-sphinx/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hamlet's Mill",
-      "path": "/wiki/hamlets-mill/"
     }
   ],
-  "cite_count": 7,
+  "cite_count": 3,
   "licensing_status": "licensed",
   "name": "Magicians of the Gods: The Forgotten Wisdom of Earth’s Lost Civilisation",
   "note": "",

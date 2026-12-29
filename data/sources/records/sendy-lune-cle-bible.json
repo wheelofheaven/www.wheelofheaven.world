@@ -45,21 +45,26 @@
     },
     {
       "section": "wiki",
-      "title": "Ezekiel",
-      "path": "/wiki/ezekiel/"
+      "title": "Ancient Astronaut Hypothesis",
+      "path": "/wiki/ancient-astronaut-hypothesis/"
     },
     {
       "section": "wiki",
-      "title": "Great Flood",
-      "path": "/wiki/great-flood/"
+      "title": "Dhorme Bible translation",
+      "path": "/wiki/dhorme-bible-translation/"
     },
     {
       "section": "wiki",
       "title": "Jean Sendy",
       "path": "/wiki/jean-sendy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sendy's Conditions of Coherence",
+      "path": "/wiki/sendys-conditions-of-coherence/"
     }
   ],
-  "cite_count": 9,
+  "cite_count": 10,
   "licensing_status": "unverified",
   "name": "La lune, clé de la Bible",
   "note": "",

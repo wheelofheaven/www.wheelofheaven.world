@@ -18,14 +18,8 @@
     "Cell Biology",
     "Senescence"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Tree of Life",
-      "path": "/wiki/tree-of-life/"
-    }
-  ],
-  "cite_count": 1,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "licensed",
   "name": "The Hallmarks of Aging",
   "note": "",

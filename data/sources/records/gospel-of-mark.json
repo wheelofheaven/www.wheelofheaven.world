@@ -14,8 +14,19 @@
     "Jesus",
     "Synoptic problem"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Forerunners",
+      "path": "/wiki/forerunners/"
+    },
+    {
+      "section": "wiki",
+      "title": "Jesus",
+      "path": "/wiki/jesus/"
+    }
+  ],
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Gospel of Mark",
   "note": "",

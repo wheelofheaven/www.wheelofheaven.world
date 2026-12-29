@@ -42,26 +42,46 @@
     },
     {
       "section": "wiki",
+      "title": "Ancient Astronaut Hypothesis",
+      "path": "/wiki/ancient-astronaut-hypothesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Biglino Method",
+      "path": "/wiki/biglino-method/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
       "title": "Ezekiel",
       "path": "/wiki/ezekiel/"
     },
     {
       "section": "wiki",
-      "title": "Puy-de-Lassolas Encounter",
-      "path": "/wiki/puy-de-lassolas-encounter/"
+      "title": "New Jerusalem",
+      "path": "/wiki/new-jerusalem/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Third Temple",
+      "path": "/wiki/third-temple/"
     },
     {
       "section": "wiki",
       "title": "Wheel of Heaven",
       "path": "/wiki/wheel-of-heaven/"
-    },
-    {
-      "section": "wiki",
-      "title": "Yahweh",
-      "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 10,
+  "cite_count": 14,
   "licensing_status": "unverified",
   "name": "Ezekiel",
   "note": "",

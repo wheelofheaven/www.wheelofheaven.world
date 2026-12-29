@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "The Infinite in Both Directions",
       "path": "/articles/the-infinite-in-both-directions/"
+    },
+    {
+      "section": "wiki",
+      "title": "Fractal Cosmology",
+      "path": "/wiki/fractal-cosmology/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "The WiggleZ Dark Energy Survey: the transition to large-scale cosmic homogeneity (MNRAS 425: 116–134)",
   "note": "",

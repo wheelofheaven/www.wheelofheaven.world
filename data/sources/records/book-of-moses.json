@@ -12,8 +12,29 @@
     "mormonism",
     "joseph-smith"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Cosmic Competition",
+      "path": "/wiki/cosmic-competition/"
+    },
+    {
+      "section": "wiki",
+      "title": "Joseph Smith",
+      "path": "/wiki/joseph-smith/"
+    },
+    {
+      "section": "wiki",
+      "title": "Moses",
+      "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
+    }
+  ],
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "Book of Moses",
   "note": "",

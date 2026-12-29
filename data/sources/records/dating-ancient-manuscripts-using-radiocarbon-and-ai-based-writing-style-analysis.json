@@ -14,9 +14,14 @@
       "section": "articles",
       "title": "Unsealed in Year One",
       "path": "/articles/unsealed-in-year-one/"
+    },
+    {
+      "section": "wiki",
+      "title": "Dead Sea Scrolls",
+      "path": "/wiki/dead-sea-scrolls/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Dating Ancient Manuscripts Using Radiocarbon and AI-Based Writing Style Analysis",
   "note": "PLOS One — the ‘Enoch’ model redating; some scrolls older than palaeography assumed",

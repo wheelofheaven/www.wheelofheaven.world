@@ -42,11 +42,6 @@
     },
     {
       "section": "wiki",
-      "title": "Dead Sea Scrolls",
-      "path": "/wiki/dead-sea-scrolls/"
-    },
-    {
-      "section": "wiki",
       "title": "Hebrews",
       "path": "/wiki/hebrews/"
     },
@@ -64,9 +59,29 @@
       "section": "wiki",
       "title": "Moses",
       "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Plurality of Gods",
+      "path": "/wiki/plurality-of-gods/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
+    },
+    {
+      "section": "wiki",
+      "title": "Septuagint",
+      "path": "/wiki/septuagint/"
+    },
+    {
+      "section": "wiki",
+      "title": "Yahweh",
+      "path": "/wiki/yahweh/"
     }
   ],
-  "cite_count": 10,
+  "cite_count": 13,
   "licensing_status": "unverified",
   "name": "Deuteronomy",
   "note": "",

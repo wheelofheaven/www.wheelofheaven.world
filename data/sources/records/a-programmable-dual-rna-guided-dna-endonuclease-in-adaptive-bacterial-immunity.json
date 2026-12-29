@@ -14,9 +14,19 @@
       "section": "timeline",
       "title": "Age of Leo",
       "path": "/timeline/age-of-leo/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genetic engineering",
+      "path": "/wiki/genetic-engineering/"
+    },
+    {
+      "section": "wiki",
+      "title": "Life engineering",
+      "path": "/wiki/life-engineering/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity",
   "note": "",

@@ -35,26 +35,16 @@
     },
     {
       "section": "wiki",
-      "title": "Eden",
-      "path": "/wiki/eden/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hamlet's Mill",
-      "path": "/wiki/hamlets-mill/"
-    },
-    {
-      "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
-    },
-    {
-      "section": "wiki",
       "title": "Jean Sendy",
       "path": "/wiki/jean-sendy/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
     }
   ],
-  "cite_count": 8,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "Les cahiers de cours de Moïse",
   "note": "",

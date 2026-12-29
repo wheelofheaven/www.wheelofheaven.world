@@ -14,9 +14,14 @@
       "section": "timeline",
       "title": "Age of Leo",
       "path": "/timeline/age-of-leo/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Mitochondrial DNA and Human Evolution",
   "note": "",

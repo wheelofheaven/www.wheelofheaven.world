@@ -29,19 +29,9 @@
       "section": "timeline",
       "title": "Preamble",
       "path": "/timeline/preamble/"
-    },
-    {
-      "section": "wiki",
-      "title": "Reference corpus of the Raëlian canon",
-      "path": "/wiki/reference-corpus-of-the-raelian-canon/"
-    },
-    {
-      "section": "wiki",
-      "title": "World Age",
-      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 6,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "Popol Vuh",
   "note": "",

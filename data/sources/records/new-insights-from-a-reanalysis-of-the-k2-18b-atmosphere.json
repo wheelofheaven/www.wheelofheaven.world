@@ -9,14 +9,8 @@
   "description": "JPL-led reanalysis that tempered the initial DMS biosignature interpretation.",
   "medium": "academic-paper",
   "topics": [],
-  "cited_by": [
-    {
-      "section": "timeline",
-      "title": "Age of Capricorn",
-      "path": "/timeline/age-of-capricorn/"
-    }
-  ],
-  "cite_count": 1,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "unverified",
   "name": "New Insights From a Reanalysis of the K2-18b Atmosphere",
   "note": "",

@@ -17,6 +17,11 @@
     },
     {
       "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
       "title": "Hamlet's Mill",
       "path": "/wiki/hamlets-mill/"
     },
@@ -26,7 +31,7 @@
       "path": "/wiki/tauroctony/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "The Origins of the Mithraic Mysteries: Cosmology and Salvation in the Ancient World",
   "note": "The tauroctony as star map; Mithras as the power that ends the Age of Taurus; Hipparchus’s discovery as the cult’s trigger; the note filing Hamlet’s Mill under revived Pan-Babylonianism",

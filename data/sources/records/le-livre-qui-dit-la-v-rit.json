@@ -32,6 +32,11 @@
     },
     {
       "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
+      "section": "timeline",
       "title": "Age of Leo",
       "path": "/timeline/age-of-leo/"
     },
@@ -67,6 +72,11 @@
     },
     {
       "section": "timeline",
+      "title": "In the Beginning",
+      "path": "/timeline/in-the-beginning/"
+    },
+    {
+      "section": "timeline",
       "title": "Preamble",
       "path": "/timeline/preamble/"
     },
@@ -76,7 +86,7 @@
       "path": "/timeline/the-wheel-keeps-turning/"
     }
   ],
-  "cite_count": 13,
+  "cite_count": 15,
   "licensing_status": "unverified",
   "name": "Le Livre qui dit la vérité",
   "note": "",

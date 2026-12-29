@@ -24,9 +24,24 @@
       "section": "wiki",
       "title": "Lucifer",
       "path": "/wiki/lucifer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Wheel of Heaven",
+      "path": "/wiki/wheel-of-heaven/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 5,
   "licensing_status": "public_domain",
   "name": "Paradise Lost",
   "note": "",

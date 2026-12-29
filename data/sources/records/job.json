@@ -33,11 +33,21 @@
     },
     {
       "section": "wiki",
-      "title": "Mazzaroth",
-      "path": "/wiki/mazzaroth/"
+      "title": "Dragons",
+      "path": "/wiki/dragons/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "Job",
   "note": "",

@@ -24,21 +24,36 @@
     },
     {
       "section": "wiki",
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
       "title": "Genesis",
       "path": "/wiki/genesis/"
     },
     {
       "section": "wiki",
-      "title": "Hebrew Bible",
-      "path": "/wiki/hebrew-bible/"
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
     },
     {
       "section": "wiki",
-      "title": "Jesus",
-      "path": "/wiki/jesus/"
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Star of David",
+      "path": "/wiki/star-of-david/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 7,
   "licensing_status": "unknown",
   "name": "Sefaria: A Living Library of Torah",
   "note": "",

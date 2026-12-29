@@ -24,9 +24,24 @@
       "section": "articles",
       "title": "The World Behind the Odyssey",
       "path": "/articles/the-world-behind-the-odyssey/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Kumarbi Cycle",
+      "path": "/wiki/kumarbi-cycle/"
+    },
+    {
+      "section": "wiki",
+      "title": "Theomachy",
+      "path": "/wiki/theomachy/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "The East Face of Helicon: West Asiatic Elements in Greek Poetry and Myth",
   "note": "",

@@ -16,8 +16,14 @@
     "Current affairs",
     "Neo-Euhemerism"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "List of exegetic readings",
+      "path": "/wiki/list-of-exegetic-readings/"
+    }
+  ],
+  "cite_count": 1,
   "licensing_status": "unknown",
   "name": "The Sky People",
   "note": "",

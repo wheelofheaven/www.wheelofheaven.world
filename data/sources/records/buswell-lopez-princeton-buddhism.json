@@ -15,19 +15,8 @@
     "Cosmology",
     "Reference"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Buddha",
-      "path": "/wiki/buddha/"
-    },
-    {
-      "section": "wiki",
-      "title": "Cosmic Chain",
-      "path": "/wiki/cosmic-chain/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "licensed",
   "name": "The Princeton Dictionary of Buddhism",
   "note": "",

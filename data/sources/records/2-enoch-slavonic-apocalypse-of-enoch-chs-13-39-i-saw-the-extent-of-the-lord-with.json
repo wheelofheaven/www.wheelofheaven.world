@@ -14,9 +14,19 @@
       "section": "articles",
       "title": "The Book Closest to the Truth",
       "path": "/articles/the-book-closest-to-the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Lucifer",
+      "path": "/wiki/lucifer/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "2 Enoch",
   "note": "(Slavonic Apocalypse of Enoch), chs. 13, 39 (‘I saw the extent of the Lord, without measure’)",

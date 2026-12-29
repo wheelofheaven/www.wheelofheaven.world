@@ -18,9 +18,19 @@
       "section": "wiki",
       "title": "Buddha",
       "path": "/wiki/buddha/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Return",
+      "path": "/wiki/great-return/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raël",
+      "path": "/wiki/rael/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "The Wheel-Turning Monarch (Cakkavatti Sutta, Dīgha Nikāya 26)",
   "note": "",

@@ -33,11 +33,21 @@
     },
     {
       "section": "wiki",
+      "title": "Hanafiyya",
+      "path": "/wiki/hanafiyya/"
+    },
+    {
+      "section": "wiki",
       "title": "Mecca",
       "path": "/wiki/mecca/"
+    },
+    {
+      "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "The Life of Muhammad: A Translation of Ibn Isḥāq’s Sīrat Rasūl Allāh",
   "note": "",

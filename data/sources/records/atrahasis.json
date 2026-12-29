@@ -6,7 +6,7 @@
   ],
   "publish_date": "c. 17th c. BCE",
   "follow_url": "",
-  "description": "",
+  "description": "The Old Babylonian flood narrative; closest pre-biblical parallel to Genesis 6–9.",
   "medium": "religious-text",
   "topics": [],
   "cited_by": [
@@ -32,8 +32,23 @@
     },
     {
       "section": "timeline",
+      "title": "Age of Gemini",
+      "path": "/timeline/age-of-gemini/"
+    },
+    {
+      "section": "timeline",
       "title": "Preamble",
       "path": "/timeline/preamble/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
     },
     {
       "section": "wiki",
@@ -42,11 +57,31 @@
     },
     {
       "section": "wiki",
+      "title": "Genesis Toolbox",
+      "path": "/wiki/genesis-toolbox/"
+    },
+    {
+      "section": "wiki",
       "title": "Genesis",
       "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "List of mythemes and mythological motifs",
+      "path": "/wiki/list-of-mythemes-and-mythological-motifs/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
     }
   ],
-  "cite_count": 7,
+  "cite_count": 14,
   "licensing_status": "unverified",
   "name": "Atrahasis",
   "note": "",

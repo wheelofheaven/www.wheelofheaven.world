@@ -14,9 +14,14 @@
       "section": "timeline",
       "title": "Age of Pisces",
       "path": "/timeline/age-of-pisces/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "The Book of Mormon",
   "note": "",

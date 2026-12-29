@@ -17,11 +17,16 @@
     },
     {
       "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
       "title": "Monotheism",
       "path": "/wiki/monotheism/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 3,
   "licensing_status": "unverified",
   "name": "Divine Unicity (tawhid)",
   "note": "",

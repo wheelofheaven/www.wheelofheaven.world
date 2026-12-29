@@ -24,9 +24,19 @@
       "section": "articles",
       "title": "The World Behind the Odyssey",
       "path": "/articles/the-world-behind-the-odyssey/"
+    },
+    {
+      "section": "wiki",
+      "title": "Message from the Designers",
+      "path": "/wiki/message-from-the-designers/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raëlism",
+      "path": "/wiki/raelism/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "New Religious Movements and Science: Rael’s Progressive Patronizing Parasitism",
   "note": "",

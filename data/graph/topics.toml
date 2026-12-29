@@ -412,7 +412,7 @@ exclude = ["/wiki/abraham/", "/wiki/muhammad/", "/wiki/nabataeans/"]
 [rael]
 name = "Raël"
 kind = "figure"
-description = "Claude Vorilhon, the recipient of the 1973 Messages and the last of the prophets in the canon's line."
+description = "Claude Vorilhon, the recipient of the Messages from 1973 onward and the last of the prophets in the canon's line."
 broader = ["raelism", "prophets-and-messengers"]
 page = "rael"
 match = ["raël", "rael", "claude vorilhon", "vorilhon"]

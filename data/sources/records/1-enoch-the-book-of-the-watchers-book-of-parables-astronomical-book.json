@@ -14,9 +14,64 @@
       "section": "timeline",
       "title": "Age of Cancer",
       "path": "/timeline/age-of-cancer/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Apocalypse",
+      "path": "/wiki/apocalypse/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Enoch",
+      "path": "/wiki/book-of-enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Book of Jubilees",
+      "path": "/wiki/book-of-jubilees/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Heavenly Tablets",
+      "path": "/wiki/heavenly-tablets/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of Life",
+      "path": "/wiki/tree-of-life/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 12,
   "licensing_status": "unverified",
   "name": "1 Enoch (The Book of the Watchers, Book of Parables, Astronomical Book)",
   "note": "",

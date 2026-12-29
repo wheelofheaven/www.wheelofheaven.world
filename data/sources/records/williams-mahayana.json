@@ -12,19 +12,8 @@
     "Comparative Religion",
     "Buddhism"
   ],
-  "cited_by": [
-    {
-      "section": "wiki",
-      "title": "Buddha",
-      "path": "/wiki/buddha/"
-    },
-    {
-      "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
-    }
-  ],
-  "cite_count": 2,
+  "cited_by": [],
+  "cite_count": 0,
   "licensing_status": "unverified",
   "name": "Mahāyāna Buddhism: The Doctrinal Foundations",
   "note": "",

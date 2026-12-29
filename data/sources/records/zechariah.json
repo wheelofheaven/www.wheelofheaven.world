@@ -14,8 +14,19 @@
     "Satan",
     "Apocalyptic"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Menorah",
+      "path": "/wiki/menorah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Satan",
+      "path": "/wiki/satan/"
+    }
+  ],
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Zechariah",
   "note": "",

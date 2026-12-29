@@ -47,11 +47,21 @@
     },
     {
       "section": "wiki",
-      "title": "Mecca",
-      "path": "/wiki/mecca/"
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
+    },
+    {
+      "section": "wiki",
+      "title": "Petra",
+      "path": "/wiki/petra/"
     }
   ],
-  "cite_count": 7,
+  "cite_count": 9,
   "licensing_status": "unverified",
   "name": "Early Islamic Qiblas",
   "note": "",

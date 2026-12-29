@@ -22,11 +22,16 @@
     },
     {
       "section": "wiki",
+      "title": "Enoch",
+      "path": "/wiki/enoch/"
+    },
+    {
+      "section": "wiki",
       "title": "Watchers",
       "path": "/wiki/watchers/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "The Books of Enoch: Aramaic Fragments of Qumrân Cave 4",
   "note": "The edition that proved 1 Enoch circulated in Aramaic at Qumran",

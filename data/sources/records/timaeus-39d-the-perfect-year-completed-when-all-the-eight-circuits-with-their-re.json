@@ -14,9 +14,24 @@
       "section": "articles",
       "title": "The Mill That Grinds the Ages",
       "path": "/articles/the-mill-that-grinds-the-ages/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Month",
+      "path": "/wiki/great-month/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Year",
+      "path": "/wiki/great-year/"
+    },
+    {
+      "section": "wiki",
+      "title": "Precession",
+      "path": "/wiki/precession/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "Timaeus 39d",
   "note": "The ‘Perfect Year’ completed ‘when all the eight circuits, with their relative speeds, finish together and come to a head’ — a planetary cycle later conflated with the precessional one",

@@ -14,9 +14,24 @@
       "section": "timeline",
       "title": "Age of Capricorn",
       "path": "/timeline/age-of-capricorn/"
+    },
+    {
+      "section": "wiki",
+      "title": "Astrobiology",
+      "path": "/wiki/astrobiology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Cosmic pluralism",
+      "path": "/wiki/cosmic-pluralism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elohim Home Planet",
+      "path": "/wiki/elohim-home-planet/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 4,
   "licensing_status": "unverified",
   "name": "NASA Exoplanet Archive",
   "note": "",

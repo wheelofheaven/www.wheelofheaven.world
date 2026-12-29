@@ -37,8 +37,53 @@
     },
     {
       "section": "wiki",
-      "title": "Golden Age",
-      "path": "/wiki/golden-age/"
+      "title": "Abraham",
+      "path": "/wiki/abraham/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adam and Eve",
+      "path": "/wiki/adam-and-eve/"
+    },
+    {
+      "section": "wiki",
+      "title": "Adamites",
+      "path": "/wiki/adamites/"
+    },
+    {
+      "section": "wiki",
+      "title": "Antediluvian",
+      "path": "/wiki/antediluvian/"
+    },
+    {
+      "section": "wiki",
+      "title": "Eden",
+      "path": "/wiki/eden/"
+    },
+    {
+      "section": "wiki",
+      "title": "Elijah",
+      "path": "/wiki/elijah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Genesis",
+      "path": "/wiki/genesis/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Flood",
+      "path": "/wiki/great-flood/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hanafiyya",
+      "path": "/wiki/hanafiyya/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hebrew Bible",
+      "path": "/wiki/hebrew-bible/"
     },
     {
       "section": "wiki",
@@ -52,6 +97,11 @@
     },
     {
       "section": "wiki",
+      "title": "List of prophets and religions",
+      "path": "/wiki/list-of-prophets-and-religions/"
+    },
+    {
+      "section": "wiki",
       "title": "Mecca",
       "path": "/wiki/mecca/"
     },
@@ -62,6 +112,41 @@
     },
     {
       "section": "wiki",
+      "title": "Moses",
+      "path": "/wiki/moses/"
+    },
+    {
+      "section": "wiki",
+      "title": "Muhammad",
+      "path": "/wiki/muhammad/"
+    },
+    {
+      "section": "wiki",
+      "title": "Nabataeans",
+      "path": "/wiki/nabataeans/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah",
+      "path": "/wiki/noah/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noahic Covenant",
+      "path": "/wiki/noahic-covenant/"
+    },
+    {
+      "section": "wiki",
+      "title": "Noah's Ark",
+      "path": "/wiki/noahs-ark/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
+    },
+    {
+      "section": "wiki",
       "title": "Reference corpus of the Raëlian canon",
       "path": "/wiki/reference-corpus-of-the-raelian-canon/"
     },
@@ -69,9 +154,34 @@
       "section": "wiki",
       "title": "Satan",
       "path": "/wiki/satan/"
+    },
+    {
+      "section": "wiki",
+      "title": "Serpent",
+      "path": "/wiki/serpent/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sodom and Gomorrah",
+      "path": "/wiki/sodom-and-gomorrah/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Alliance",
+      "path": "/wiki/the-alliance/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Truth",
+      "path": "/wiki/the-truth/"
+    },
+    {
+      "section": "wiki",
+      "title": "Tree of the Knowledge of Good and Evil",
+      "path": "/wiki/tree-of-the-knowledge-of-good-and-evil/"
     }
   ],
-  "cite_count": 12,
+  "cite_count": 34,
   "licensing_status": "unverified",
   "name": "The Qur’an",
   "note": "",

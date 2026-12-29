@@ -24,9 +24,24 @@
       "section": "articles",
       "title": "The World Behind the Odyssey",
       "path": "/articles/the-world-behind-the-odyssey/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Mytheme",
+      "path": "/wiki/mytheme/"
+    },
+    {
+      "section": "wiki",
+      "title": "Neo-Euhemerism",
+      "path": "/wiki/neo-euhemerism/"
     }
   ],
-  "cite_count": 3,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "The Structural Study of Myth",
   "note": "Journal of American Folklore 68 — the mytheme, the rival relational unit to Thompson’s content-based motif",

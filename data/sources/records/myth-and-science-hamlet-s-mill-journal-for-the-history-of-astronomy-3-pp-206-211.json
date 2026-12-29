@@ -17,11 +17,41 @@
     },
     {
       "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Golden Age",
+      "path": "/wiki/golden-age/"
+    },
+    {
+      "section": "wiki",
       "title": "Hamlet's Mill",
       "path": "/wiki/hamlets-mill/"
+    },
+    {
+      "section": "wiki",
+      "title": "Precession",
+      "path": "/wiki/precession/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sampo",
+      "path": "/wiki/sampo/"
+    },
+    {
+      "section": "wiki",
+      "title": "World Age",
+      "path": "/wiki/world-age/"
+    },
+    {
+      "section": "wiki",
+      "title": "Zodiac",
+      "path": "/wiki/zodiac/"
     }
   ],
-  "cite_count": 2,
+  "cite_count": 8,
   "licensing_status": "unverified",
   "name": "Myth and Science: Hamlet’s Mill",
   "note": "Journal for the History of Astronomy 3, pp. 206–211 — the astronomer’s review: erudition conceded, the central claim of ancient precessional knowledge judged unproven",

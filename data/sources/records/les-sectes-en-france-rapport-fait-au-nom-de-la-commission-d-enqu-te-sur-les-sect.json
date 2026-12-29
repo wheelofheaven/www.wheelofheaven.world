@@ -14,9 +14,29 @@
       "section": "articles",
       "title": "The Religion of Religions",
       "path": "/articles/the-religion-of-religions/"
+    },
+    {
+      "section": "wiki",
+      "title": "Geniocracy",
+      "path": "/wiki/geniocracy/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raël",
+      "path": "/wiki/rael/"
+    },
+    {
+      "section": "wiki",
+      "title": "Raëlism",
+      "path": "/wiki/raelism/"
+    },
+    {
+      "section": "wiki",
+      "title": "Religion",
+      "path": "/wiki/religion/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 5,
   "licensing_status": "unverified",
   "name": "Les sectes en France",
   "note": "Rapport fait au nom de la commission d’enquête sur les sectes, Assemblée nationale, no. 2468, the ‘Guyard report’",

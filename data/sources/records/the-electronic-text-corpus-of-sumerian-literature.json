@@ -19,11 +19,21 @@
   "cited_by": [
     {
       "section": "wiki",
+      "title": "Anunnaki",
+      "path": "/wiki/anunnaki/"
+    },
+    {
+      "section": "wiki",
+      "title": "Babel",
+      "path": "/wiki/babel/"
+    },
+    {
+      "section": "wiki",
       "title": "Sumerian King List",
       "path": "/wiki/sumerian-king-list/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 3,
   "licensing_status": "public_domain",
   "name": "The Electronic Text Corpus of Sumerian Literature",
   "note": "",

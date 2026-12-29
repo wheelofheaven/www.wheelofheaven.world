@@ -13,8 +13,19 @@
     "Prophecy",
     "Divine Council"
   ],
-  "cited_by": [],
-  "cite_count": 0,
+  "cited_by": [
+    {
+      "section": "wiki",
+      "title": "Idolatry",
+      "path": "/wiki/idolatry/"
+    },
+    {
+      "section": "wiki",
+      "title": "Prophet",
+      "path": "/wiki/prophet/"
+    }
+  ],
+  "cite_count": 2,
   "licensing_status": "unverified",
   "name": "Jeremiah",
   "note": "",

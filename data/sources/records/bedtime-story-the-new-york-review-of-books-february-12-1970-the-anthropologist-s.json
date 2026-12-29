@@ -14,9 +14,39 @@
       "section": "articles",
       "title": "The Mill That Grinds the Ages",
       "path": "/articles/the-mill-that-grinds-the-ages/"
+    },
+    {
+      "section": "wiki",
+      "title": "Comparative Mythology",
+      "path": "/wiki/comparative-mythology/"
+    },
+    {
+      "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Hamlet's Mill",
+      "path": "/wiki/hamlets-mill/"
+    },
+    {
+      "section": "wiki",
+      "title": "Precession",
+      "path": "/wiki/precession/"
+    },
+    {
+      "section": "wiki",
+      "title": "Sampo",
+      "path": "/wiki/sampo/"
+    },
+    {
+      "section": "wiki",
+      "title": "The Tradition",
+      "path": "/wiki/the-tradition/"
     }
   ],
-  "cite_count": 1,
+  "cite_count": 7,
   "licensing_status": "unverified",
   "name": "Bedtime Story",
   "note": "The New York Review of Books, February 12, 1970 — the anthropologist’s dismissal of the reconstruction as fantasy and of the comparative method as a game",

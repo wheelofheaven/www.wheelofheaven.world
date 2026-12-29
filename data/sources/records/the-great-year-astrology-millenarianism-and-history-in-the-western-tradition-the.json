@@ -22,16 +22,26 @@
     },
     {
       "section": "wiki",
+      "title": "Doubled Signature",
+      "path": "/wiki/doubled-signature/"
+    },
+    {
+      "section": "wiki",
+      "title": "Great Year",
+      "path": "/wiki/great-year/"
+    },
+    {
+      "section": "wiki",
       "title": "Hamlet's Mill",
       "path": "/wiki/hamlets-mill/"
     },
     {
       "section": "wiki",
-      "title": "Sumerian King List",
-      "path": "/wiki/sumerian-king-list/"
+      "title": "World Age",
+      "path": "/wiki/world-age/"
     }
   ],
-  "cite_count": 4,
+  "cite_count": 6,
   "licensing_status": "unverified",
   "name": "The Great Year: Astrology, Millenarianism and History in the Western Tradition",
   "note": "The scholarly history of the Great Year from Berossus to the New Age; the Age of Aquarius as a belief ‘current since around 1890’; the verdict that archaic knowledge of precession rests on evidence too scant to build on",

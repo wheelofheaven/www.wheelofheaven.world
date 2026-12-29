@@ -32,36 +32,21 @@
     },
     {
       "section": "wiki",
-      "title": "Book of Enoch",
-      "path": "/wiki/book-of-enoch/"
-    },
-    {
-      "section": "wiki",
-      "title": "Council of the Eternals",
-      "path": "/wiki/council-of-eternals/"
-    },
-    {
-      "section": "wiki",
-      "title": "Dead Sea Scrolls",
-      "path": "/wiki/dead-sea-scrolls/"
-    },
-    {
-      "section": "wiki",
       "title": "Nephilim",
       "path": "/wiki/nephilim/"
     },
     {
       "section": "wiki",
-      "title": "Satan",
-      "path": "/wiki/satan/"
+      "title": "Watchers",
+      "path": "/wiki/watchers/"
     },
     {
       "section": "wiki",
-      "title": "Watchers",
-      "path": "/wiki/watchers/"
+      "title": "Wheel of Heaven",
+      "path": "/wiki/wheel-of-heaven/"
     }
   ],
-  "cite_count": 10,
+  "cite_count": 7,
   "licensing_status": "unverified",
   "name": "1 Enoch (The Book of the Watchers)",
   "note": "",
