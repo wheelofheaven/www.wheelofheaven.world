@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:47:59+00:00",
+  "generated_at": "2026-12-29T10:29:54+00:00",
   "generator": "scripts/build_sources.py",
   "schema_version": 1,
   "sources": [
@@ -8341,6 +8341,11 @@
       "id": "how-accurately-could-early-622-900-c-e-muslims-determine-the-direction-of-prayer",
       "cited_by": [
         {
+          "section": "articles",
+          "title": "The First Mosques Faced Petra, Not Mecca",
+          "path": "/articles/the-first-mosques-faced-petra-not-mecca/"
+        },
+        {
           "section": "wiki",
           "title": "Muhammad",
           "path": "/wiki/muhammad/"
@@ -8351,18 +8356,12 @@
           "path": "/wiki/petra/"
         }
       ],
-      "cite_count": 2
+      "cite_count": 3
     },
     {
       "id": "qibla-accuracy-schumm-goldstein",
-      "cited_by": [
-        {
-          "section": "articles",
-          "title": "The First Mosques Faced Petra, Not Mecca",
-          "path": "/articles/the-first-mosques-faced-petra-not-mecca/"
-        }
-      ],
-      "cite_count": 1
+      "cited_by": [],
+      "cite_count": 0
     },
     {
       "id": "how-life-works-a-user-s-guide-to-the-new-biology",
@@ -9389,17 +9388,12 @@
       "id": "kalevala-runos-10-and-38-43-the-forging-of-the-sampo-with-its-many-colored-cover",
       "cited_by": [
         {
-          "section": "articles",
-          "title": "The Mill That Grinds the Ages",
-          "path": "/articles/the-mill-that-grinds-the-ages/"
-        },
-        {
           "section": "wiki",
           "title": "Sampo",
           "path": "/wiki/sampo/"
         }
       ],
-      "cite_count": 2
+      "cite_count": 1
     },
     {
       "id": "katha-upanishad-1-3-14-the-razor-s-edge-as-carried-into-english-by-w-somerset-ma",
@@ -10523,14 +10517,8 @@
     },
     {
       "id": "mass-effect-wheel-of-heaven-wiki-the-law-of-masstime-the-two-equivalent-formulat",
-      "cited_by": [
-        {
-          "section": "articles",
-          "title": "The Infinite in Both Directions",
-          "path": "/articles/the-infinite-in-both-directions/"
-        }
-      ],
-      "cite_count": 1
+      "cited_by": [],
+      "cite_count": 0
     },
     {
       "id": "mathematics-and-the-unexpected",
@@ -13325,14 +13313,8 @@
     },
     {
       "id": "sa-s-ra-wheel-of-heaven-wiki-the-civilizational-rereading-of-the-cycle-rise-to-s",
-      "cited_by": [
-        {
-          "section": "articles",
-          "title": "The Shape of Humanity",
-          "path": "/articles/the-shape-of-humanity/"
-        }
-      ],
-      "cite_count": 1
+      "cited_by": [],
+      "cite_count": 0
     },
     {
       "id": "kelly-satan-biography",
