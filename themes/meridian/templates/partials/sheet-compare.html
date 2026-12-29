@@ -1,0 +1,35 @@
+{# This view is an enhancement of the complete, addressable sheet below.
+   Defaults are passage addresses so a reordering cannot change the comparison. #}
+<section class="pair" id="compare" aria-labelledby="compare-title" hidden
+    {% if page.slug == "the-decision-to-destroy-humankind" %}data-default="GEN-WOH-6:13,SBFL-WOH-1:2"
+    {% elif page.slug == "the-first-human" %}data-default="GEN-WOH-2:7,QUR-WOH-15:26"{% endif %}>
+    <div class="pair__tools">
+        <h2 id="compare-title">Compare passages</h2>
+        <div class="pair__actions">
+            <button type="button" id="pair-english" aria-pressed="false" aria-controls="pair-texts">English</button>
+            <button type="button" id="pair-copy">Copy link</button>
+            <a href="#full-sheet">Read all {{ sheet.passages | length }} <span aria-hidden="true">↓</span></a>
+        </div>
+    </div>
+    <input id="pair-url" type="text" aria-label="Link to this comparison" dir="ltr" readonly hidden>
+    <div class="pair__fields">
+        <label><span class="visually-hidden">First passage</span><select id="pair-first" aria-controls="pair-left"></select></label>
+        <button type="button" id="pair-swap" aria-label="Swap the two passages" title="Swap the two passages">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg>
+        </button>
+        <label><span class="visually-hidden">Second passage</span><select id="pair-second" aria-controls="pair-right"></select></label>
+    </div>
+    <div class="pair__texts" id="pair-texts">
+        {% for side in ["left", "right"] %}
+        <div id="pair-{{ side }}">
+            <h3><span class="pair__name">{% if loop.first %}First passage{% else %}Second passage{% endif %}</span><bdi dir="ltr"></bdi></h3>
+            <div class="pair__lines"></div>
+            <div class="pair__links">
+                <a class="pair__note" href="#full-sheet">In the sheet <span aria-hidden="true">↓</span></a>
+                <a class="pair__book" href="{{ <i18n_url.content path='library' lang={detected_lang} /> | safe }}">In the Library {{ <meridian.arrow /> }}</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="visually-hidden" id="pair-status" role="status"></p>
+</section>

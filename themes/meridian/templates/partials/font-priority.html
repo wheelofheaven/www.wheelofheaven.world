@@ -6,11 +6,14 @@
 {% elif detected_lang == "ru" and _is_landing %}
 <link rel="preload" href="{{ get_url(path='fonts/vendor/firmament-sans/0.1/FirmamentSans-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% elif detected_lang in ["en","de","es","fr"] %}
-{% if _is_landing %}
+{% if _is_landing or route in ["articles/anunnaki-and-the-elohim", "articles/the-flood-was-a-reset-not-a-punishment"] %}
 <link rel="preload" href="{{ get_url(path='fonts/vendor/space-grotesk/space-grotesk-v21-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% else %}
 <link rel="preload" href="{{ get_url(path='fonts/vendor/space-grotesk/space-grotesk-v21-latin-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% endif %}
+{% endif %}
+{% if detected_lang in ["en","de","es","fr"] and route in ["articles/anunnaki-and-the-elohim", "articles/the-flood-was-a-reset-not-a-punishment"] %}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ get_url(path='fonts/vendor/ibm-plex-serif/ibm-plex-serif-v20-latin-regular.woff2') }}">
 {% endif %}
 {% if _is_landing %}
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="{{ get_url(path='images/meridian/sky.webp') }}">

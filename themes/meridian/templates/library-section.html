@@ -5,6 +5,8 @@
 {% set recordings = load_data(path="data/audioplays.json") %}
 {% set labels = load_data(path="themes/meridian/data/meridian-library.json") %}
 {% set copy = labels[detected_lang] %}
+{% set discovery = load_data(path="themes/meridian/data/meridian-discovery.json") %}
+{% set explore = discovery[detected_lang] %}
 {% set book_map = load_data(path="data/meridian-editions.json") %}
 {% set books = [it for it in catalog.books if it.status == "complete" or it.status == "partial"] %}
 {% set plans = [it for it in catalog.books if it.status == "planned"] | sort(attribute="slug") %}
@@ -28,40 +30,6 @@
         <p data-ai-summary="true" data-speakable="true">{{ copy.intro }}</p>
     </header>
 
-    {% if selected %}
-    <section class="catalogue__selection" id="library-featured" aria-labelledby="library-featured-heading">
-        <div class="catalogue__heading">
-            <h2 id="library-featured-heading">{{ copy.featured }}</h2>
-            <a class="catalogue__action" href="{{ <i18n_url.content path="datasets/woh-parallel-corpus" lang={detected_lang} /> | safe }}">
-                {{ trans(key="libraryDatasetsTitle", lang=detected_lang) }}
-                <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
-            </a>
-        </div>
-        <div class="catalogue__shelves">
-        {% for entry in selected %}
-            {% set meta = load_data(path="data/library/" ~ entry.slug ~ "/_meta.json", required=false) %}
-            {% if not meta %}{% set meta = load_data(path="data/library/" ~ entry.slug ~ ".json", required=false) %}{% endif %}
-            {% if meta %}
-            {% set tradition = [it for it in catalog.traditions if it.id == entry.tradition] | first %}
-            {% set lens_data = load_data(path="data/library/" ~ entry.slug ~ "/lenses/_lenses.json", required=false) %}
-            {% set chapters = [it.chapter for it in (lens_data?.chapters or []) if it.status == "stable"] | sort %}
-            <a class="catalogue__pick" {% if chapters %}id="library-lenses" href="{{ <i18n_url.content path={"library/" ~ entry.slug ~ "/lenses/" ~ (chapters | first)} lang={detected_lang} /> | safe }}"{% else %}href="{{ <i18n_url.content path={"library/" ~ entry.slug} lang={detected_lang} /> | safe }}"{% endif %}>
-                <h3{% if chapters %} id="library-lenses-heading"{% endif %}>
-                    <span{{ <fallback.attrs map={meta.titles or false} lang={detected_lang} /> }}>{{ <library.get_book_title book_data={meta} lang={detected_lang} /> }}</span>
-                    <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
-                </h3>
-                {% set original = <library.lang_name code={entry.originalLang} lang={detected_lang} /> | trim %}
-                <p>{{ copy.originalLanguage | replace(from="{language}", to=original) }} ·
-                    {% if chapters %}{{ trans(key="libraryLensesBadge", lang=detected_lang) }} <bdi dir="ltr">{{ chapters | first }}–{{ chapters | last }}</bdi>{% if detected_lang != "en" %} · {{ copy.english }}{% endif %}
-                    {% else %}{{ tradition.name?[detected_lang] or tradition.name.en }}{% endif %}
-                </p>
-            </a>
-            {% endif %}
-        {% endfor %}
-        </div>
-    </section>
-    {% endif %}
-
     {# Every published work and its edition information is available as HTML.
        The script only filters, groups or rearranges those same links. #}
     <section class="catalogue__archive" id="catalogue" aria-labelledby="catalogue-title" data-show-more="{{ trans(key='searchShowMore', lang=detected_lang) }}">
@@ -69,8 +37,9 @@
         <div class="catalogue__controls" role="search" aria-label="{{ copy.catalogue }}">
             <label class="catalogue__find">
                 <span aria-hidden="true">{% include "partials/icons/feather-search.html" %}</span>
-                <input type="search" id="library-search" placeholder="{{ copy.search }}" aria-label="{{ copy.search }}" aria-describedby="catalogue-hint" autocomplete="off" spellcheck="false">
+                <input type="search" id="library-search" placeholder="{{ explore.all | replace(from='{n}', to=books | length ~ '') }}" aria-label="{{ copy.search }}" aria-describedby="catalogue-hint" autocomplete="off" spellcheck="false">
             </label>
+            <button type="button" class="catalogue__adjust" aria-controls="library-tradition-filter library-status-filter library-sort library-options" aria-expanded="false" hidden>{{ explore.filter }} <span aria-hidden="true">+</span></button>
             <select id="library-tradition-filter" aria-label="{{ trans(key='libraryTradition', lang=detected_lang) | trim_end(pat=':') }}">
                 <option value="">{{ trans(key="libraryFilterAllTraditions", lang=detected_lang) }}</option>
                 {% for family in catalog.groups %}
@@ -98,7 +67,7 @@
         </div>
         <div class="catalogue__display">
             <span class="catalogue__status" id="library-count" role="status" aria-atomic="true"><bdi>{{ books | length }}</bdi> {{ trans(key="libraryCountSuffix", lang=detected_lang) }}</span>
-            <div class="catalogue__options">
+            <div class="catalogue__options" id="library-options">
                 <label><input type="checkbox" id="library-curation-toggle">{{ trans(key="libraryCurationLabel", lang=detected_lang) }}</label>
                 <label><input type="checkbox" id="library-audioplay-toggle"><span>{{ trans(key="libraryAudioPlayFilterLabel", lang=detected_lang) }} · <bdi lang="{{ detected_lang }}">{{ <meridian.locale code={detected_lang} /> }}</bdi></span></label>
                 <button type="button" id="random-book-btn">{{ trans(key="filterRandom", lang=detected_lang) }}</button>
@@ -109,6 +78,66 @@
                     <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
                 </button>
             </div>
+        </div>
+        <div class="catalogue__suggestions" id="library-suggestions">
+            <div class="catalogue__heading">
+                {% if selected %}
+                <div class="catalogue__choose" role="group" aria-label="{{ trans(key='readNext', lang=detected_lang) }}" hidden>
+                    <button type="button" aria-pressed="true" aria-controls="library-comparisons">{{ explore.side }}</button>
+                    <button type="button" aria-pressed="false" aria-controls="library-featured">{{ copy.featured }}</button>
+                </div>
+                {% endif %}
+                <a class="catalogue__action" href="{{ <i18n_url.content path="datasets/woh-parallel-corpus" lang={detected_lang} /> | safe }}">
+                    {{ trans(key="libraryDatasetsTitle", lang=detected_lang) }}
+                    <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+                </a>
+            </div>
+            <section id="library-comparisons" aria-labelledby="library-compare-heading">
+                <h2 class="visually-hidden" id="library-compare-heading">{{ explore.side }}</h2>
+                <div class="catalogue__shelves catalogue__comparisons">
+                    {% set genesis = load_data(path="data/library/genesis-woh/_meta.json") %}
+                    {% set readings = [
+                        { "path": "library/genesis-woh/lenses/1", "title": genesis.titles?[detected_lang] or genesis.titles.en, "label": explore.four, "question": explore.word },
+                        { "path": "sheets/the-first-human", "title": explore.human, "label": explore.eight, "question": explore.humanQuestion },
+                        { "path": "sheets/the-decision-to-destroy-humankind", "title": explore.flood, "label": explore.six, "question": explore.floodQuestion }
+                    ] %}
+                    {% for choice in readings %}
+                    {% set en = detected_lang not in _routes?[choice.path] %}
+                    <a class="catalogue__pick" href="{{ <i18n_url.content path={choice.path} lang={detected_lang} /> | safe }}{% if loop.first %}?view=verse#v26{% endif %}"{% if en %} hreflang="en"{% endif %}>
+                        <span class="catalogue__label">{{ choice.label }}{% if en %} <small lang="en">EN</small>{% endif %}</span>
+                        <h3><span>{{ choice.title }}{% if loop.first %} <bdi dir="ltr">1:26</bdi>{% endif %}</span>{{ <meridian.arrow /> }}</h3>
+                        <p>{{ choice.question }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+            {% if selected %}
+            <section class="catalogue__selection" id="library-featured" aria-labelledby="library-featured-heading">
+                <h2 id="library-featured-heading" class="visually-hidden">{{ copy.featured }}</h2>
+                <div class="catalogue__shelves">
+                {% for entry in selected %}
+                    {% set meta = load_data(path="data/library/" ~ entry.slug ~ "/_meta.json", required=false) %}
+                    {% if not meta %}{% set meta = load_data(path="data/library/" ~ entry.slug ~ ".json", required=false) %}{% endif %}
+                    {% if meta %}
+                    {% set tradition = [it for it in catalog.traditions if it.id == entry.tradition] | first %}
+                    {% set lens_data = load_data(path="data/library/" ~ entry.slug ~ "/lenses/_lenses.json", required=false) %}
+                    {% set chapters = [it.chapter for it in (lens_data?.chapters or []) if it.status == "stable"] | sort %}
+                    <a class="catalogue__pick" {% if chapters %}id="library-lenses" href="{{ <i18n_url.content path={"library/" ~ entry.slug ~ "/lenses/" ~ (chapters | first)} lang={detected_lang} /> | safe }}"{% else %}href="{{ <i18n_url.content path={"library/" ~ entry.slug} lang={detected_lang} /> | safe }}"{% endif %}>
+                        <h3{% if chapters %} id="library-lenses-heading"{% endif %}>
+                            <span{{ <fallback.attrs map={meta.titles or false} lang={detected_lang} /> }}>{{ <library.get_book_title book_data={meta} lang={detected_lang} /> }}</span>
+                            <span aria-hidden="true">{% include "partials/icons/arrow-right.html" %}</span>
+                        </h3>
+                        {% set original = <library.lang_name code={entry.originalLang} lang={detected_lang} /> | trim %}
+                        <p>{{ copy.originalLanguage | replace(from="{language}", to=original) }} ·
+                            {% if chapters %}{{ trans(key="libraryLensesBadge", lang=detected_lang) }} <bdi dir="ltr">{{ chapters | first }}–{{ chapters | last }}</bdi>{% if detected_lang != "en" %} · {{ copy.english }}{% endif %}
+                            {% else %}{{ tradition.name?[detected_lang] or tradition.name.en }}{% endif %}
+                        </p>
+                    </a>
+                    {% endif %}
+                {% endfor %}
+                </div>
+            </section>
+            {% endif %}
         </div>
         <div class="catalogue__filtered">
             <button type="button" id="library-expand-toggle" hidden data-open="{{ trans(key='faqExpandAll', lang=detected_lang) }}" data-close="{{ trans(key='faqCollapseAll', lang=detected_lang) }}">{{ trans(key="faqExpandAll", lang=detected_lang) }}</button>

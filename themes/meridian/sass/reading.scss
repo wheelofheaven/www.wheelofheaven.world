@@ -9,6 +9,7 @@
 @use "components/relatedness-graph";
 @use "components/cite";
 @use "meridian/reading";
+@use "meridian/reading-sources";
 
 // The Timeline shares its chapter boundaries with the English paperback.
 .print-link {

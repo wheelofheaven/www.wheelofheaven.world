@@ -21,6 +21,9 @@
    "originalLang": "akk",
    "original": "",
    "translit": "DINGIR iš-te-en li-iṭ-bu-ḫu-ma",
+   "witness_primary": "BM 78257 (Bu. 91-5-9, 269), front — Old Babylonian; Pinches 1898 (CT VI 5), Langdon 1915 (PBS X/1 pl. III)",
+   "cuneiform": "𒀭 𒅖𒋼𒂗 𒇷𒀉𒁍𒄷𒈠",
+   "cuneiform_confidence": "full",
    "translations": {
     "en": "Let them slaughter one god,"
    }
@@ -46,6 +49,9 @@
    "originalLang": "akk",
    "original": "",
    "translit": "i-na ši-ri-šu u₃ da-mi-šu",
+   "witness_primary": "BM 78257 (Bu. 91-5-9, 269), front — Old Babylonian; Pinches 1898 (CT VI 5), Langdon 1915 (PBS X/1 pl. III)",
+   "cuneiform": "𒄿𒈾 𒅆𒊑𒋗 𒅇 𒁕𒈪𒋗",
+   "cuneiform_confidence": "full",
    "translations": {
     "en": "With his flesh and his blood"
    }
@@ -71,6 +77,9 @@
    "originalLang": "akk",
    "original": "",
    "translit": "[14 ki-ir]-ṣi taq-ri-iṣ 7 ki-ir-ṣi a-na ZAG taš-ku-un",
+   "witness_primary": "K. 3399+3934 — Nineveh, 7th century BCE; CT XV 49 (1902), Clay 1922",
+   "cuneiform": "[𒌋𒐉 𒆠𒅕]𒍢 𒋳𒊑𒄑 𒐌 𒆠𒅕𒍢 𒀀𒈾 𒍠 𒌨𒆪𒌦",
+   "cuneiform_confidence": "partial",
    "translations": {
     "en": "She pinched off [fourteen pieces]; seven pieces she set on the right,"
    }
@@ -96,6 +105,9 @@
    "originalLang": "akk",
    "original": "",
    "translit": "ina da-me-šu ib-[x] a-me-lu-tu",
+   "witness_primary": "VAT 9676 (KAR 164) obv. 26a — Aššur, Neo-Assyrian (9th–7th c. BCE) — Ebeling, KAR I (1919) pp. 285–289",
+   "cuneiform": "𒀸 𒁕𒈨𒋗 𒅁[…] 𒀀𒈨𒇻𒌅",
+   "cuneiform_confidence": "partial",
    "translations": {
     "en": "From his blood he […] humankind;"
    }
@@ -153,6 +165,8 @@
    "originalLang": "arb",
    "original": "وَلَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ مِن صَلْصَـٰلࣲ مِّنْ حَمَإࣲ مَّسْنُونࣲ",
    "translit": "wa-la-qad ḫalaqnā l-insāna min ṣalṣālin min ḥamaʾin masnūnin (26)",
+   "witness_primary": "BnF328a",
+   "rasm": "ولڡد حلڡٮا الاٮسں | مں صلصل مں حما مسٮوں ⁝",
    "translations": {
     "en": "And indeed We created the human being from ringing clay, from black mud altered."
    }
@@ -178,6 +192,8 @@
    "originalLang": "arb",
    "original": "فَإِذَا سَوَّيْتُهُۥ وَنَفَخْتُ فِيهِ مِن رُّوحِى فَقَعُوا۟ لَهُۥ سَـٰجِدِينَ",
    "translit": "fa-iḏā sawwaytuhū wa-nafaḫtu fīhi min rūḥī fa-qaʿū lahū sājidīna (29)",
+   "witness_primary": "BnF328a",
+   "rasm": "ڡادا سوٮٮه وٮڡحٮ ڡٮه مں روحى ڡڡعوا له | سحدٮں ⁝",
    "translations": {
     "en": "So when I have fashioned him and breathed into him of My spirit, fall down before him in prostration.\""
    }

@@ -10,8 +10,12 @@ each get_section() call — every sibling page including its rendered HTML — s
 on the 148-entry wiki that cost roughly 150 ms of CPU per page, half of the
 build. A lookup in a small per-locale JSON file costs nothing measurable.
 
-Selection rule (unchanged from the template it replaces)
---------------------------------------------------------
+Selection rule
+--------------
+For essays, rank by shared editorial topics, references and keywords plus
+links between the texts. Compute this once from the original edition, then
+select from each language's own published siblings. For ties, new pages
+without signals and all other sections, use the original rule:
 Walk the section's pages in Zola's order for that section (`sort_by` in its
 _index.md); take siblings that share the page's `extra.category` first, then
 fill the remaining slots with the next siblings in section order, up to
@@ -38,9 +42,11 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import re
 import tomllib
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -229,22 +235,52 @@ def collect_sections(lang_root: Path) -> dict[Path, list[Page]]:
 
 # --- selection -------------------------------------------------------------
 
-def related_for(page: Page, ordered: list[Page]) -> list[Page]:
-    related: list[Page] = []
-    for sib in ordered:
-        if len(related) >= MAX_ITEMS:
-            break
-        if sib.path == page.path:
+Scores = dict[str, dict[str, float]]
+
+
+def essay_scores() -> Scores:
+    """Compare stable slugs, never translated titles or prose."""
+    topics = json.loads((ROOT / "data/graph/topics.json").read_text(encoding="utf-8"))["by_page"]
+    tags = {}
+    links = {}
+    directory = CONTENT / "articles"
+    for md in sorted(directory.rglob("*.md")):
+        if md.name == "_index.md" or not (page := load_page(md, directory)):
             continue
-        if page.category and sib.category and page.category == sib.category:
-            related.append(sib)
-    for sib in ordered:
-        if len(related) >= MAX_ITEMS:
-            break
-        if sib.path == page.path or any(r.path == sib.path for r in related):
-            continue
-        related.append(sib)
-    return related
+        extra = frontmatter(md).get("extra", {})
+        tags[page.slug] = (
+            {("topic", topic) for topic in topics.get(page.path, [])}
+            | {("source", ref["id"]) for ref in extra.get("references", []) if ref.get("id")}
+            | {("keyword", fold(word)) for word in extra.get("keywords", []) if word}
+        )
+        links[page.slug] = set(re.findall(r"/articles/([\w-]+)/", md.read_text(encoding="utf-8")))
+
+    # A topic is curated, while a keyword can be very broad. Discount
+    # ubiquitous tags (including sources cited by every essay) and normalise
+    # by both lists' lengths so a large bibliography cannot dominate.
+    weights = {"topic": 5, "source": 2, "keyword": 1}
+    counts = Counter(tag for group in tags.values() for tag in group)
+    values = {tag: weights[tag[0]] * math.log2(len(tags) / n) for tag, n in counts.items()}
+    totals = {slug: math.fsum(values[t] for t in group) for slug, group in tags.items()}
+
+    def score(a: str, b: str) -> float:
+        overlap = math.fsum(values[t] for t in tags[a] & tags[b])
+        norm = math.sqrt(totals[a] * totals[b])
+        similarity = overlap / norm if norm else 0
+        # Following a citation is a stronger signal than an incoming link.
+        return similarity + .10 * (b in links[a]) + .03 * (a in links[b])
+
+    return {a: {b: score(a, b) for b in tags if b != a} for a in tags}
+
+
+def related_for(page: Page, ordered: list[Page], scores: Scores | None = None) -> list[Page]:
+    ranks = (scores or {}).get(page.slug, {})
+    siblings = (p for p in ordered if p.path != page.path)
+    # Python's stable sort preserves the section order within each tie.
+    return sorted(siblings, key=lambda p: (
+        -ranks.get(p.slug, 0),
+        not (page.category and p.category == page.category),
+    ))[:MAX_ITEMS]
 
 
 def card(p: Page) -> dict:
@@ -256,7 +292,7 @@ def card(p: Page) -> dict:
     return entry
 
 
-def build_lang(lang: str, lang_root: Path) -> dict[str, list[dict]]:
+def build_lang(lang: str, lang_root: Path, essays: Scores) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for section_dir, pages in collect_sections(lang_root).items():
         sort_by = str(frontmatter(section_dir / "_index.md").get("sort_by", "none"))
@@ -264,7 +300,7 @@ def build_lang(lang: str, lang_root: Path) -> dict[str, list[dict]]:
         if len(ordered) < 2 and len(pages) < 2:
             continue
         for page in pages:
-            related = related_for(page, ordered)
+            related = related_for(page, ordered, essays if section_dir == lang_root / "articles" else None)
             if related:
                 out[page.path.strip("/")] = [card(r) for r in related]
     return out
@@ -272,9 +308,10 @@ def build_lang(lang: str, lang_root: Path) -> dict[str, list[dict]]:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    essays = essay_scores()
     roots = [(DEFAULT_LANG, CONTENT)] + [(loc, CONTENT / loc) for loc in LOCALES if (CONTENT / loc).is_dir()]
     for lang, root in roots:
-        pages = build_lang(lang, root)
+        pages = build_lang(lang, root, essays)
         payload = {
             "generator": "scripts/build_related.py",
             "schema_version": 1,

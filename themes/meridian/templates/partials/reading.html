@@ -1,6 +1,37 @@
 {% set reading_labels = load_data(path="data/meridian-reading.json") %}
 {% set words = reading_labels[detected_lang] or reading_labels.en %}
 {% set feature = kind == "article" and page.slug == "the-reporter-at-the-razors-edge" %}
+{% set flood_essay = kind == "article" and page.slug == "the-flood-was-a-reset-not-a-punishment" %}
+{% set has_sheet = flood_essay or (kind == "article" and detected_lang == "en" and page.slug == "anunnaki-and-the-elohim") %}
+{% if has_sheet %}
+    {% set discovery = load_data(path="themes/meridian/data/meridian-discovery.json") %}
+    {% set explore = discovery[detected_lang] %}
+    {% if flood_essay %}
+        {% set sheet_path = "sheets/the-decision-to-destroy-humankind" %}
+        {% set verse_ref = "GEN-WOH-6:13" %}
+        {% set excerpt_length = 3 %}
+        {% set companion_ref = "FLS-WOH-iv:8" %}
+        {% set companion_label = explore.sumerian %}
+        {% set plate = "ark-in-orbit" %}
+        {% set plate_caption = explore.ark %}
+        {% set compare_text = explore.six %}
+        {% set question = explore.floodQuestion %}
+    {% else %}
+        {% set sheet_path = "sheets/the-first-human" %}
+        {% set verse_ref = "GEN-WOH-2:7" %}
+        {% set excerpt_length = 4 %}
+        {% set companion_ref = "ATRA-WOH-I:o.iii.24" %}
+        {% set companion_label = "Read the Akkadian account" %}
+        {% set plate = "elohim-collective-v2" %}
+        {% set plate_caption = "Illustration · The Elohim" %}
+        {% set compare_text = explore.eight %}
+        {% set question = explore.humanQuestion %}
+    {% endif %}
+    {% set sheet_en = detected_lang not in _routes?[sheet_path] %}
+    {% set sheet_url = <i18n_url.content path={sheet_path} lang={detected_lang} /> %}
+    {% set sheet_page = get_page(path=sheet_path ~ ".md") %}
+    {% set sheet_title = sheet_page.title %}
+{% endif %}
 {% set english_body = detected_lang != "en" and page.extra?.translation_status == "metadata_only" and page.content %}
 {% set ref_heading = "references" %}
 {% set ref_label = trans(key="sectionReferences", lang=detected_lang) %}
@@ -28,6 +59,7 @@
 
 <div class="{{ kind }} reading{% if feature %} reading--feature{% endif %}" data-reading="{{ kind }}" data-source="{{ trans(key='sourcesOpen', lang=detected_lang) }}" data-close="{{ trans(key='close', lang=detected_lang) }}">
     <article class="{{ kind }}__article" aria-labelledby="{{ heading }}">
+        {% if has_sheet %}<div class="reading-plate">{% endif %}
         <header class="reading__head">
             <h1 class="{{ kind }}__title" id="{{ heading }}">{{ page.title }}</h1>
             <div class="reading__dash" aria-hidden="true"></div>
@@ -82,6 +114,20 @@
             <p class="reading__language">{{ trans(key="translationStatusMetadataOnlyDesc", lang=detected_lang) }}</p>
             {% endif %}
         </header>
+        {% if has_sheet %}
+            <figure{% if not flood_essay %} class="reading-plate__group"{% endif %}>
+                {% set plate_url = get_url(path="images/meridian/" ~ plate) %}
+                <img src="{{ plate_url | safe }}.avif" fetchpriority="high" alt=""
+                     {% if flood_essay %}width="1024" height="512"{% else %}width="1254" height="1254"
+                     srcset="{{ plate_url | safe }}_thumb.avif 400w, {{ plate_url | safe }}.avif 1254w"
+                     sizes="(max-width: 57rem) 89vw, 44vw"{% endif %}>
+                <figcaption>
+                    <span>{{ plate_caption }}</span>
+                    <a href="{{ sheet_url | safe }}"{% if sheet_en %} hreflang="en"{% endif %}>{{ compare_text }}{% if sheet_en %} <small lang="en">EN</small>{% endif %}{{ <meridian.arrow /> }}</a>
+                </figcaption>
+            </figure>
+        </div>
+        {% endif %}
 
         <a class="reading__skip" href="#reading-body">{{ trans(key="skipToContent", lang=detected_lang) }}</a>
         <div class="reading__spread">

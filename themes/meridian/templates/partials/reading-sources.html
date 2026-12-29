@@ -1,0 +1,43 @@
+{# Reuse the exact Library readings in the corresponding sheet. Links remain
+   ordinary anchors, including when an essay is printed or scripting is off. #}
+{% set source_data = load_data(path="data/" ~ sheet_path ~ ".json") %}
+{% set verse = [p for p in source_data.passages if p.ref == verse_ref] | first %}
+{% set second = [p for p in source_data.passages if p.ref == companion_ref] | first %}
+{% set original = verse.original | split(pat=" ") %}
+{% set roman = verse.translit | split(pat=" ") %}
+<p class="reading-sources__question">{{ question }}</p>
+<a class="reading-sources__verse" href="{{ <i18n_url.content path={"library/" ~ verse.book} lang={detected_lang} /> | safe }}#{{ verse.anchor }}">
+    <span lang="he" dir="rtl">{{ original[:excerpt_length] | join(sep=" ") }}</span>
+    <i lang="he-Latn" dir="ltr">{{ roman[:excerpt_length] | join(sep=" ") }}</i>
+    <span class="reading-sources__ref">{{ verse.titles?[detected_lang] or verse.titles.en }} <bdi dir="ltr">{{ verse.suffix }}</bdi> {{ <meridian.arrow /> }}</span>
+</a>
+<div class="reading-sources__links">
+    <a href="{{ sheet_url | safe }}"{% if sheet_en %} hreflang="en"{% endif %}>
+        <span>{{ compare_text }}{% if sheet_en %} <small lang="en">EN</small>{% endif %}
+            <span lang="en" dir="ltr">{{ sheet_title }}</span>
+        </span>{{ <meridian.arrow /> }}
+    </a>
+    {% set book_path = "library/" ~ second.book %}
+    {% set book_en = detected_lang not in _routes?[book_path] %}
+    <a href="{{ <i18n_url.content path={book_path} lang={detected_lang} /> | safe }}#{{ second.anchor }}"{% if book_en %} hreflang="en"{% endif %}>
+        <span>{{ companion_label }}{% if book_en %} <small lang="en">EN</small>{% endif %}
+            <span><bdi>{{ second.titles?[detected_lang] or second.titles.en }}</bdi> · <bdi dir="ltr">{{ second.suffix }}</bdi></span>
+        </span>{{ <meridian.arrow /> }}
+    </a>
+    {% if flood_essay %}
+    {% set concordance = "datasets/flood-myths" %}
+    <a href="{{ <i18n_url.content path={concordance} lang={detected_lang} /> | safe }}"{% if detected_lang not in _routes?[concordance] %} hreflang="en"{% endif %}>
+        <span>{{ explore.concordance }}{% if detected_lang not in _routes?[concordance] %} <small lang="en">EN</small>{% endif %}</span>{{ <meridian.arrow /> }}
+    </a>
+    {% if 'id="' ~ explore.objectionAnchor ~ '"' in page.content %}
+    <a href="#{{ explore.objectionAnchor }}"><span>{{ explore.objections }}</span>{{ <meridian.arrow /> }}</a>
+    {% endif %}
+    {% else %}
+    <a href="{{ get_url(path='wiki/elohim', trailing_slash=true) }}#form-agreement-and-reference">
+        <span>Does the plural settle the question?<span>Elohim · Form and agreement</span></span>{{ <meridian.arrow /> }}
+    </a>
+    {% if 'id="the-two-records-at-a-glance"' in page.content %}
+    <a href="#the-two-records-at-a-glance"><span>Return to the two records</span>{{ <meridian.arrow /> }}</a>
+    {% endif %}
+    {% endif %}
+</div>

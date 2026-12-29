@@ -11,7 +11,14 @@
 {% set _obs = get_url(path="timeline/chronology",lang=detected_lang,trailing_slash=true) %}
 {% set _lens = get_url(path="library/genesis-woh/lenses",trailing_slash=true) %}
 {% set _genesis = get_url(path="library/genesis-woh",lang=detected_lang,trailing_slash=true) ~ "#c1p26" %}
-{% if detected_lang == "en" %}{% set _genesis = _lens ~ "1/?view=verse#v26" %}{% endif %}
+{% set _full_verse = _genesis %}
+{% set _compare = _lens ~ "1/?view=verse#v26" %}
+{% if detected_lang == "en" %}{% set _genesis = _compare %}{% endif %}
+{% set _chapter = load_data(path="data/library/genesis-woh/chapter-1.json") %}
+{% set _line = [p for p in _chapter.paragraphs if p.refId == "GEN-WOH-1:26"] | first %}
+{% set _original = _line.text | split(pat=" ") %}
+{% set _roman = _line.translit | split(pat=" ") %}
+{% set _discovery = load_data(path="themes/meridian/data/meridian-discovery.json") %}
 <div class="front">
     <header class="m-frame front__opening" id="section-1">
         <h1>{{ _ui.question }}</h1> <p data-ai-summary="true" data-speakable="true">{{ _ui.intro }}</p>
@@ -22,8 +29,8 @@
             <video muted playsinline loop preload="none" aria-hidden="true" data-film="{{ config.extra.cdn_url }}/videos/landing/01-question.webm?v=ef3c4713216e"></video>
         </div>
         <div class="front__verse">
-            <h2 lang="he" dir="rtl" data-ai-cite="true">וַיֹּ֣אמֶר אֱלֹהִ֔ים נַֽעֲשֶׂ֥ה אָדָ֛ם</h2>
-            <p lang="he-Latn" dir="ltr">wayyōʾmer ʾĕlōhīm naʿăśeh ʾādām</p>
+            <h2 lang="he" dir="rtl" data-ai-cite="true">{{ _original[:4] | join(sep=" ") }}</h2>
+            <p lang="he-Latn" dir="ltr">{{ _roman[:4] | join(sep=" ") }}</p>
             <div class="front__actions">
                 <a href="{{ _genesis | safe }}" class="m-button">{{ _ui.verse }}{{ <meridian.arrow /> }}</a>
                 <a href="{{ _start | safe }}">{{ trans(key="startHereLink", lang=detected_lang) }}</a>
@@ -33,31 +40,30 @@
     </section>
     <div class="m-frame">
         <div class="front__continue" data-continue-chip></div>
-        <div class="front__routes" id="section-7">
-            <section>
-                <span class="m-label">{{ trans(key="navbarLibrary",lang=detected_lang) }}</span>
-                <h2>{{ _ui.textHeading }}</h2>
-                <p>{{ _ui.textNote }}</p>
+        <div class="front__paths" id="section-7">
+            <section class="front__word" aria-labelledby="word-heading">
+                <a href="{{ _compare | safe }}" hreflang="en">
+                    <span lang="he" dir="rtl">{{ _original[2] }}</span>
+                    <i lang="he-Latn" dir="ltr">{{ _roman[2] }}</i>
+                    <span><bdi dir="ltr">GEN-WOH-1:26</bdi>{% if detected_lang != "en" %} <small lang="en" dir="ltr">EN</small>{% endif %} {{ <meridian.arrow /> }}</span>
+                </a>
+                <div>
+                    <h2 id="word-heading">{{ _discovery[detected_lang].word }}</h2>
+                    <a href="{{ _full_verse | safe }}"><span>{{ _ui.verse }}</span>{{ <meridian.arrow /> }}</a>
+                    <a href="{{ _compare | safe }}" hreflang="en"><span>{{ _discovery[detected_lang].four }}{% if detected_lang != "en" %} <small lang="en" dir="ltr">EN</small>{% endif %}</span>{{ <meridian.arrow /> }}</a>
+                    <a href="{{ _start | safe }}#against"><span>{{ _ui.against }}</span>{{ <meridian.arrow /> }}</a>
+                </div>
+            </section>
+            <nav class="front__routes" aria-label="{{ trans(key='navbarGroupExplore', lang=detected_lang) }}">
                 <a href="{{ _lens | safe }}" hreflang="en"><span>{{ trans(key="navbarReadLenses",lang=detected_lang) }}{% if detected_lang != "en" %} <small lang="en">EN</small>{% endif %}</span>{{ <meridian.arrow /> }}</a>
                 <a href="{{ get_url(path='library',lang=detected_lang,trailing_slash=true) }}"><span>{{ _ui.browse | replace(from="{n}",to=_count ~ "") }}</span>{{ <meridian.arrow /> }}</a>
-            </section>
-            <section>
-                <span class="m-label">{{ trans(key="navbarMethod",lang=detected_lang) }}</span>
-                <h2>{{ _ui.hypothesis }}</h2>
-                <p>{{ _ui.hypothesisNote }}</p>
                 <a href="{{ _start | safe }}#premise"><span>{{ _ui.premise }}</span>{{ <meridian.arrow /> }}</a>
-                <a href="{{ _start | safe }}#against"><span>{{ _ui.against }}</span>{{ <meridian.arrow /> }}</a>
-            </section>
-            <section>
-                <span class="m-label">{{ trans(key="navbarTimeline",lang=detected_lang) }}</span>
-                <h2>{{ _ui.ages }}</h2>
-                <p>{{ _ui.agesNote }}</p>
                 <a href="{{ get_url(path='timeline',lang=detected_lang,trailing_slash=true) }}"><span>{{ _ui.follow }}</span>{{ <meridian.arrow /> }}</a>
                 <a href="{{ _obs | safe }}"><span>{{ trans(key="navbarObservatory",lang=detected_lang) }}</span>{{ <meridian.arrow /> }}</a>
                 {% if detected_lang == "en" %}
                 <a href="{{ get_url(path='publishing',trailing_slash=true) }}"><span>Wheel of Heaven in print</span>{{ <meridian.arrow /> }}</a>
                 {% endif %}
-            </section>
+            </nav>
         </div>
         {% include "partials/front-brief.html" %}
         {% if _latest %}

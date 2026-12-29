@@ -6,158 +6,158 @@
   "pages": {
     "ko/articles/monotheism-is-the-wrong-question": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "최초의 모스크들은 메카가 아니라 페트라를 향했다",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "초기 키블라, 프톨레마이오스의 침묵, 알아즈라키가 기록한 불규칙한 카바, 그리고 쿠란의 나바테아적 문법을 하나의 논증으로 읽습니다: 이슬람이 페트라에서 하니피야, 곧 되찾은 아브라함의 종교로 시작되었다는 것."
       },
       {
         "path": "/ko/articles/the-forty-chairs/",
         "title": "마흔 개의 의자",
         "category": "Comparative",
         "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+      },
+      {
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
+        "category": "Comparative",
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
+        "category": "Comparative",
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
       }
     ],
     "ko/articles/sendy-and-the-raelian-messages": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/the-dragon-curve/",
+        "title": "드래곤 곡선",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-religion-of-religions/",
+        "title": "종교들의 종교",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "야훼는 1975년에 스스로 그 범주에 이름을 붙였습니다. '종교들의 종교… 무신론적 종교.' 오십 년의 학문이 그 이름표를 시험해 왔습니다."
       }
     ],
     "ko/articles/six-mornings-six-years": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
         "path": "/ko/articles/the-forty-chairs/",
         "title": "마흔 개의 의자",
         "category": "Comparative",
         "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+      },
+      {
+        "path": "/ko/articles/the-religion-of-religions/",
+        "title": "종교들의 종교",
+        "category": "Comparative",
+        "description": "야훼는 1975년에 스스로 그 범주에 이름을 붙였습니다. '종교들의 종교… 무신론적 종교.' 오십 년의 학문이 그 이름표를 시험해 왔습니다."
+      },
+      {
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
+        "category": "Comparative",
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
+      },
+      {
+        "path": "/ko/articles/the-book-closest-to-the-truth/",
+        "title": "진실에 가장 가까운 책",
+        "category": "Comparative",
+        "description": "야훼는 카발라를 진실에 가장 가까운 책이라 부르며 두 측정치를 인용합니다. 그 구절은 실재합니다 — 시우르 코마 — 그리고 그 자취는 추적될 수 있습니다."
       }
     ],
     "ko/articles/the-archdeacon-and-the-dragon": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
+      },
+      {
+        "path": "/ko/articles/monotheism-is-the-wrong-question/",
+        "title": "일신교는 잘못된 물음이다",
+        "category": "Hermeneutics",
+        "description": "우상을 둘러싼 고대의 전쟁은 흔히 신적 존재의 수를 헤아리는 산술이 아니라, 충절과 중재와 기억을 둘러싼 다툼이었습니다. Wheel of Heaven의 엄정한 재독해."
       },
       {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
         "title": "신들의 서류함",
         "category": "Comparative",
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
       }
     ],
     "ko/articles/the-book-closest-to-the-truth": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/sendy-and-the-raelian-messages/",
+        "title": "상디와 라엘리안 메시지",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "장 상디의 책들과 첫 번째 라엘리안 메시지를 구절 단위로 비교합니다. 창세기에 대한 공통된 독해, 창세기 너머의 주석, 그리고 차용 가설을 검토합니다."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-dragon-curve/",
+        "title": "드래곤 곡선",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
       }
     ],
     "ko/articles/the-dragon-curve": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/sendy-and-the-raelian-messages/",
+        "title": "상디와 라엘리안 메시지",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "장 상디의 책들과 첫 번째 라엘리안 메시지를 구절 단위로 비교합니다. 창세기에 대한 공통된 독해, 창세기 너머의 주석, 그리고 차용 가설을 검토합니다."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
       }
     ],
     "ko/articles/the-east-face-of-homer": [
@@ -174,68 +174,68 @@
         "description": "크리스토퍼 놀런이 오디세우스를 스크린으로 되불러 왔습니다. 호메로스의 서사시 뒤에는 신들과 괴물들과 기억으로 이루어진 더 오래된 세계가 놓여 있으며, 이 해설은 그 세계를 발굴합니다."
       },
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "대홍수는 처벌이 아니라 재설정이었다",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      }
-    ],
-    "ko/articles/the-filing-cabinet-of-the-gods": [
-      {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
-      },
-      {
-        "path": "/ko/articles/the-dragon-curve/",
-        "title": "드래곤 곡선",
-        "category": "Comparative",
-        "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
-      }
-    ],
-    "ko/articles/the-first-mosques-faced-petra-not-mecca": [
-      {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "수메르, 바빌로니아, 히브리, 에녹 문헌의 홍수 기록을 면밀히 읽습니다. 회의에서 내려진 결정, 종자 계통을 보존하도록 설계된 생존자, 그리고 그것을 계획한 자들이 후회한 방법."
       },
       {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
         "title": "신들의 서류함",
         "category": "Comparative",
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+      }
+    ],
+    "ko/articles/the-filing-cabinet-of-the-gods": [
+      {
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
+        "category": "Comparative",
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "대홍수는 처벌이 아니라 재설정이었다",
+        "category": "Comparative",
+        "description": "수메르, 바빌로니아, 히브리, 에녹 문헌의 홍수 기록을 면밀히 읽습니다. 회의에서 내려진 결정, 종자 계통을 보존하도록 설계된 생존자, 그리고 그것을 계획한 자들이 후회한 방법."
+      },
+      {
+        "path": "/ko/articles/the-rain-over-helicon/",
+        "title": "헬리콘에 내린 비",
+        "category": "Comparative Mythology",
+        "description": "M. L. 웨스트는 그리스 신화를 동쪽으로 추적했습니다. 헤시오도스와 호메로스와 길가메시, 신들의 전투, 시작(詩作)의 기예, 그리고 에게해에서 차용이 지니는 한계에 대한 엄정한 감사(監査)."
+      },
+      {
+        "path": "/ko/articles/the-mill-that-grinds-the-ages/",
+        "title": "시대를 갈아내는 맷돌",
+        "category": "Comparative",
+        "description": "세계의 시대들이 도는 일이 어떻게 신화 속에 기록되었는가 — 햄릿의 맷돌, 황도대의 열두 시각, 히브리어 마자로트, 그리고 가장 오래된 행운의 표징."
+      }
+    ],
+    "ko/articles/the-first-mosques-faced-petra-not-mecca": [
+      {
+        "path": "/ko/articles/monotheism-is-the-wrong-question/",
+        "title": "일신교는 잘못된 물음이다",
+        "category": "Hermeneutics",
+        "description": "우상을 둘러싼 고대의 전쟁은 흔히 신적 존재의 수를 헤아리는 산술이 아니라, 충절과 중재와 기억을 둘러싼 다툼이었습니다. Wheel of Heaven의 엄정한 재독해."
       },
       {
         "path": "/ko/articles/the-forty-chairs/",
         "title": "마흔 개의 의자",
         "category": "Comparative",
         "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+      },
+      {
+        "path": "/ko/articles/unsealed-in-year-one/",
+        "title": "원년에 봉인이 풀리다",
+        "category": "Comparative",
+        "description": "새 시대의 원년에, 한 베두인 목자가 사해의 어느 동굴에서 항아리 하나를 깨뜨렸습니다. 그 안의 책들은 종말의 때를 열아홉 세기 동안 기다려 왔습니다."
+      },
+      {
+        "path": "/ko/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "원년에 깨어난 두루마리들",
+        "category": "Comparative",
+        "description": "정경 달력의 원년, 곧 히로시마 이듬해에 한 목자의 돌멩이가 사해 위 절벽에서 항아리를 깨뜨렸습니다. 그 두루마리들이 벗겨 낸 것 — 그리고 그 시점이 어째서 들어맞는가."
       }
     ],
     "ko/articles/the-flood-was-a-reset-not-a-punishment": [
@@ -246,140 +246,140 @@
         "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
         "title": "신들의 서류함",
         "category": "Comparative",
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "원년에 깨어난 두루마리들",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "정경 달력의 원년, 곧 히로시마 이듬해에 한 목자의 돌멩이가 사해 위 절벽에서 항아리를 깨뜨렸습니다. 그 두루마리들이 벗겨 낸 것 — 그리고 그 시점이 어째서 들어맞는가."
+      },
+      {
+        "path": "/ko/articles/the-east-face-of-homer/",
+        "title": "호메로스의 동쪽 면",
+        "category": "Comparative Mythology",
+        "description": "바빌론에 대한 호메로스의 빚은 문서로 입증된 학문입니다. 그 차용이 증명하는 것과 증명할 수 없는 것, 그리고 정경이 엘로힘의 영역 안에서 그리스를 읽는 방식."
       }
     ],
     "ko/articles/the-forty-chairs": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-religion-of-religions/",
+        "title": "종교들의 종교",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "야훼는 1975년에 스스로 그 범주에 이름을 붙였습니다. '종교들의 종교… 무신론적 종교.' 오십 년의 학문이 그 이름표를 시험해 왔습니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "path": "/ko/articles/monotheism-is-the-wrong-question/",
+        "title": "일신교는 잘못된 물음이다",
+        "category": "Hermeneutics",
+        "description": "우상을 둘러싼 고대의 전쟁은 흔히 신적 존재의 수를 헤아리는 산술이 아니라, 충절과 중재와 기억을 둘러싼 다툼이었습니다. Wheel of Heaven의 엄정한 재독해."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "최초의 모스크들은 메카가 아니라 페트라를 향했다",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "초기 키블라, 프톨레마이오스의 침묵, 알아즈라키가 기록한 불규칙한 카바, 그리고 쿠란의 나바테아적 문법을 하나의 논증으로 읽습니다: 이슬람이 페트라에서 하니피야, 곧 되찾은 아브라함의 종교로 시작되었다는 것."
       },
       {
-        "path": "/ko/articles/the-dragon-curve/",
-        "title": "드래곤 곡선",
+        "path": "/ko/articles/six-mornings-six-years/",
+        "title": "여섯 아침, 여섯 해",
         "category": "Comparative",
-        "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
+        "description": "세 창설 서적을 하나의 연출된 받아쓰기로 읽습니다. 계시의 지리(地理), 유보된 공개의 역학, 그리고 위조자라면 통과하지 못할 감사(監査)."
       }
     ],
     "ko/articles/the-infinite-in-both-directions": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
-      }
-    ],
-    "ko/articles/the-jubilee-and-the-machine": [
-      {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "path": "/ko/articles/the-signature-and-the-designers/",
+        "title": "서명과 설계자들",
+        "category": "Science & Technology",
+        "description": "스티븐 마이어는 생명 배후의 지성이 초월적이어야 한다고 말합니다. 그 설계 논쟁을 라엘 정경을 통해 읽으면, 설계자는 몸을 지니며 — 자신을 만든 이 또한 지닙니다."
       },
       {
         "path": "/ko/articles/the-dragon-curve/",
         "title": "드래곤 곡선",
         "category": "Comparative",
         "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
+      },
+      {
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
+        "category": "Comparative",
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
+      },
+      {
+        "path": "/ko/articles/the-shape-of-humanity/",
+        "title": "인류의 형상",
+        "category": "Macro-History",
+        "description": "정경은 인류를 잉태 중인 하나의 유기체라, 사람 저마다를 하나의 세포라 부릅니다. 이 해설은 그것을 연구할 분과를 제안합니다: 문명 형태학입니다."
+      }
+    ],
+    "ko/articles/the-jubilee-and-the-machine": [
+      {
+        "path": "/ko/articles/the-signature-and-the-designers/",
+        "title": "서명과 설계자들",
+        "category": "Science & Technology",
+        "description": "스티븐 마이어는 생명 배후의 지성이 초월적이어야 한다고 말합니다. 그 설계 논쟁을 라엘 정경을 통해 읽으면, 설계자는 몸을 지니며 — 자신을 만든 이 또한 지닙니다."
+      },
+      {
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
+        "category": "Comparative",
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-mill-that-grinds-the-ages/",
+        "title": "시대를 갈아내는 맷돌",
+        "category": "Comparative",
+        "description": "세계의 시대들이 도는 일이 어떻게 신화 속에 기록되었는가 — 햄릿의 맷돌, 황도대의 열두 시각, 히브리어 마자로트, 그리고 가장 오래된 행운의 표징."
+      },
+      {
+        "path": "/ko/articles/the-shape-of-humanity/",
+        "title": "인류의 형상",
+        "category": "Macro-History",
+        "description": "정경은 인류를 잉태 중인 하나의 유기체라, 사람 저마다를 하나의 세포라 부릅니다. 이 해설은 그것을 연구할 분과를 제안합니다: 문명 형태학입니다."
       }
     ],
     "ko/articles/the-man-who-bet-the-bible-on-the-moon": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/sendy-and-the-raelian-messages/",
+        "title": "상디와 라엘리안 메시지",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "장 상디의 책들과 첫 번째 라엘리안 메시지를 구절 단위로 비교합니다. 창세기에 대한 공통된 독해, 창세기 너머의 주석, 그리고 차용 가설을 검토합니다."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-mill-that-grinds-the-ages/",
+        "title": "시대를 갈아내는 맷돌",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "세계의 시대들이 도는 일이 어떻게 신화 속에 기록되었는가 — 햄릿의 맷돌, 황도대의 열두 시각, 히브리어 마자로트, 그리고 가장 오래된 행운의 표징."
       }
     ],
     "ko/articles/the-mill-that-grinds-the-ages": [
       {
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
+        "category": "Comparative",
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
+      },
+      {
         "path": "/ko/articles/the-reporter-at-the-razors-edge/",
         "title": "면도날 끝에 선 기자",
         "category": "Comparative",
         "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
       },
       {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
@@ -388,10 +388,10 @@
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/sendy-and-the-raelian-messages/",
+        "title": "상디와 라엘리안 메시지",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "장 상디의 책들과 첫 번째 라엘리안 메시지를 구절 단위로 비교합니다. 창세기에 대한 공통된 독해, 창세기 너머의 주석, 그리고 차용 가설을 검토합니다."
       }
     ],
     "ko/articles/the-rain-over-helicon": [
@@ -408,128 +408,134 @@
         "description": "크리스토퍼 놀런이 오디세우스를 스크린으로 되불러 왔습니다. 호메로스의 서사시 뒤에는 신들과 괴물들과 기억으로 이루어진 더 오래된 세계가 놓여 있으며, 이 해설은 그 세계를 발굴합니다."
       },
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
+        "title": "신들의 서류함",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "대홍수는 처벌이 아니라 재설정이었다",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "수메르, 바빌로니아, 히브리, 에녹 문헌의 홍수 기록을 면밀히 읽습니다. 회의에서 내려진 결정, 종자 계통을 보존하도록 설계된 생존자, 그리고 그것을 계획한 자들이 후회한 방법."
       }
     ],
     "ko/articles/the-religion-of-religions": [
       {
+        "path": "/ko/articles/the-forty-chairs/",
+        "title": "마흔 개의 의자",
+        "category": "Comparative",
+        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+      },
+      {
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
+        "category": "Comparative",
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
+      },
+      {
         "path": "/ko/articles/the-reporter-at-the-razors-edge/",
         "title": "면도날 끝에 선 기자",
         "category": "Comparative",
         "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/sendy-and-the-raelian-messages/",
+        "title": "상디와 라엘리안 메시지",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "장 상디의 책들과 첫 번째 라엘리안 메시지를 구절 단위로 비교합니다. 창세기에 대한 공통된 독해, 창세기 너머의 주석, 그리고 차용 가설을 검토합니다."
       }
     ],
     "ko/articles/the-reporter-at-the-razors-edge": [
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "대홍수는 처벌이 아니라 재설정이었다",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "수메르, 바빌로니아, 히브리, 에녹 문헌의 홍수 기록을 면밀히 읽습니다. 회의에서 내려진 결정, 종자 계통을 보존하도록 설계된 생존자, 그리고 그것을 계획한 자들이 후회한 방법."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "원년에 깨어난 두루마리들",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "정경 달력의 원년, 곧 히로시마 이듬해에 한 목자의 돌멩이가 사해 위 절벽에서 항아리를 깨뜨렸습니다. 그 두루마리들이 벗겨 낸 것 — 그리고 그 시점이 어째서 들어맞는가."
       },
       {
-        "path": "/ko/articles/the-dragon-curve/",
-        "title": "드래곤 곡선",
+        "path": "/ko/articles/unsealed-in-year-one/",
+        "title": "원년에 봉인이 풀리다",
         "category": "Comparative",
-        "description": "첫 번째 라엘리안 메시지는 공룡을 새 곁에 놓으면서도 창세기 1:21을 결코 인용하지 않습니다. 라엘 자신의 성경에서 거대한 용들을 명시하는 바로 그 구절입니다."
+        "description": "새 시대의 원년에, 한 베두인 목자가 사해의 어느 동굴에서 항아리 하나를 깨뜨렸습니다. 그 안의 책들은 종말의 때를 열아홉 세기 동안 기다려 왔습니다."
       }
     ],
     "ko/articles/the-scrolls-that-woke-in-year-one": [
       {
+        "path": "/ko/articles/unsealed-in-year-one/",
+        "title": "원년에 봉인이 풀리다",
+        "category": "Comparative",
+        "description": "새 시대의 원년에, 한 베두인 목자가 사해의 어느 동굴에서 항아리 하나를 깨뜨렸습니다. 그 안의 책들은 종말의 때를 열아홉 세기 동안 기다려 왔습니다."
+      },
+      {
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
+        "category": "Comparative",
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "최초의 모스크들은 메카가 아니라 페트라를 향했다",
+        "category": "Comparative",
+        "description": "초기 키블라, 프톨레마이오스의 침묵, 알아즈라키가 기록한 불규칙한 카바, 그리고 쿠란의 나바테아적 문법을 하나의 논증으로 읽습니다: 이슬람이 페트라에서 하니피야, 곧 되찾은 아브라함의 종교로 시작되었다는 것."
+      },
+      {
         "path": "/ko/articles/the-reporter-at-the-razors-edge/",
         "title": "면도날 끝에 선 기자",
         "category": "Comparative",
         "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      },
-      {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
-        "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
       }
     ],
     "ko/articles/the-shape-of-humanity": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "path": "/ko/articles/the-infinite-in-both-directions/",
+        "title": "두 방향의 무한",
+        "category": "Cosmology",
+        "description": "야훼는 라엘에게 우주가 위로도 아래로도 무한하며, 시간은 질량에 반비례해 흐른다고 말했습니다. 이 해설은 그 존재론을 프랙탈 우주론으로 읽습니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/six-mornings-six-years/",
+        "title": "여섯 아침, 여섯 해",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "세 창설 서적을 하나의 연출된 받아쓰기로 읽습니다. 계시의 지리(地理), 유보된 공개의 역학, 그리고 위조자라면 통과하지 못할 감사(監査)."
+      },
+      {
+        "path": "/ko/articles/the-religion-of-religions/",
+        "title": "종교들의 종교",
+        "category": "Comparative",
+        "description": "야훼는 1975년에 스스로 그 범주에 이름을 붙였습니다. '종교들의 종교… 무신론적 종교.' 오십 년의 학문이 그 이름표를 시험해 왔습니다."
       },
       {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
         "title": "신들의 서류함",
         "category": "Comparative",
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
       }
     ],
     "ko/articles/the-signature-and-the-designers": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-infinite-in-both-directions/",
+        "title": "두 방향의 무한",
+        "category": "Cosmology",
+        "description": "야훼는 라엘에게 우주가 위로도 아래로도 무한하며, 시간은 질량에 반비례해 흐른다고 말했습니다. 이 해설은 그 존재론을 프랙탈 우주론으로 읽습니다."
       },
       {
         "path": "/ko/articles/the-jubilee-and-the-machine/",
@@ -538,42 +544,36 @@
         "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/the-religion-of-religions/",
+        "title": "종교들의 종교",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
-      },
-      {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "야훼는 1975년에 스스로 그 범주에 이름을 붙였습니다. '종교들의 종교… 무신론적 종교.' 오십 년의 학문이 그 이름표를 시험해 왔습니다."
       }
     ],
     "ko/articles/the-translators-wager": [
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
+        "path": "/ko/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "성경을 달에 건 남자",
         "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "장 상디는 창세기를 우주비행사 식민화의 항해 일지로 읽었고, 그 독해 전체를 반증 가능한 달의 예언에 걸었습니다 — 라엘보다 10년 앞서서."
       },
       {
-        "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
-        "title": "신들의 서류함",
+        "path": "/ko/articles/unsealed-in-year-one/",
+        "title": "원년에 봉인이 풀리다",
         "category": "Comparative",
-        "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+        "description": "새 시대의 원년에, 한 베두인 목자가 사해의 어느 동굴에서 항아리 하나를 깨뜨렸습니다. 그 안의 책들은 종말의 때를 열아홉 세기 동안 기다려 왔습니다."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
-        "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "path": "/ko/articles/monotheism-is-the-wrong-question/",
+        "title": "일신교는 잘못된 물음이다",
+        "category": "Hermeneutics",
+        "description": "우상을 둘러싼 고대의 전쟁은 흔히 신적 존재의 수를 헤아리는 산술이 아니라, 충절과 중재와 기억을 둘러싼 다툼이었습니다. Wheel of Heaven의 엄정한 재독해."
       }
     ],
     "ko/articles/the-world-behind-the-odyssey": [
@@ -590,42 +590,42 @@
         "description": "바빌론에 대한 호메로스의 빚은 문서로 입증된 학문입니다. 그 차용이 증명하는 것과 증명할 수 없는 것, 그리고 정경이 엘로힘의 영역 안에서 그리스를 읽는 방식."
       },
       {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
         "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
-      }
-    ],
-    "ko/articles/unsealed-in-year-one": [
-      {
-        "path": "/ko/articles/the-reporter-at-the-razors-edge/",
-        "title": "면도날 끝에 선 기자",
-        "category": "Comparative",
-        "description": "Annie Jacobsen은 20년 동안 1945년 이후에 세워진 기계 장치의 기밀을 벗겨 왔습니다. 정경을 통해 읽으면, 그녀의 책들은 묵시라 불리는 시대의 지도를 그립니다."
-      },
-      {
-        "path": "/ko/articles/the-jubilee-and-the-machine/",
-        "title": "희년과 기계",
-        "category": "Comparative",
-        "description": "게젤의 썩는 돈, 조지의 단일세, 헤르츠카의 프라이란트, 프레스코의 사이버네이션, 오픈소스, 테크노 낙관주의 — 그리고 정경의 마흔아홉 해 임대."
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
       },
       {
         "path": "/ko/articles/the-filing-cabinet-of-the-gods/",
         "title": "신들의 서류함",
         "category": "Comparative",
         "description": "스티스 톰프슨은 세계의 이야기들을 십진 부호 아래 분류했습니다. 선입견 없이 읽으면 그의 색인은 같은 여덟 장면으로 거듭 돌아가며, 정경은 그 장면들에 이름을 붙입니다."
+      }
+    ],
+    "ko/articles/unsealed-in-year-one": [
+      {
+        "path": "/ko/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "원년에 깨어난 두루마리들",
+        "category": "Comparative",
+        "description": "정경 달력의 원년, 곧 히로시마 이듬해에 한 목자의 돌멩이가 사해 위 절벽에서 항아리를 깨뜨렸습니다. 그 두루마리들이 벗겨 낸 것 — 그리고 그 시점이 어째서 들어맞는가."
       },
       {
-        "path": "/ko/articles/the-forty-chairs/",
-        "title": "마흔 개의 의자",
+        "path": "/ko/articles/the-translators-wager/",
+        "title": "번역가의 내기",
         "category": "Comparative",
-        "description": "1975년 야훼의 식탁에는 마흔 명가량의 손님이 앉았으나, 정경은 그 모두의 이름을 밝히지 않습니다. 어떤 전통이 그 자리에 있었을 수 있는지 비교하기 위한 말뭉치 자체의 발견법을 정식화합니다."
+        "description": "마우로 빌리노는 바티칸 공인 출판사를 위해 히브리 성경 열아홉 권을 번역했습니다 — 그런 뒤 그 책들을 문자 그대로 읽는 데 자신의 경력을 걸었습니다."
+      },
+      {
+        "path": "/ko/articles/the-archdeacon-and-the-dragon/",
+        "title": "부주교와 용",
+        "category": "Comparative",
+        "description": "폴 월리스는 창세기를 문자 그대로 읽기 위해 33년의 성공회 성직을 떠났습니다. 그의 여섯 권의 에덴 책들은 오직 문헌학만으로 이 정경의 바로 옆집에 다다릅니다."
+      },
+      {
+        "path": "/ko/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "최초의 모스크들은 메카가 아니라 페트라를 향했다",
+        "category": "Comparative",
+        "description": "초기 키블라, 프톨레마이오스의 침묵, 알아즈라키가 기록한 불규칙한 카바, 그리고 쿠란의 나바테아적 문법을 하나의 논증으로 읽습니다: 이슬람이 페트라에서 하니피야, 곧 되찾은 아브라함의 종교로 시작되었다는 것."
       }
     ],
     "ko/news/library-hebrew-bible-nine-languages": [

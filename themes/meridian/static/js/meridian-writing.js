@@ -25,6 +25,28 @@
             .map(el => el.textContent).join(' ')),
     }));
 
+    // Series follow the publication slug across languages. Keep them
+    // independent of the reader's free-text query and sort order.
+    const series = root.querySelector('.writing__series [role="group"]');
+    const choices = [...root.querySelectorAll('[data-series]')];
+    const belongs = (row, key) => row.dataset.path.startsWith('/news/' + key + '-');
+    let selected = '';
+    if (series) {
+        for (const choice of choices) {
+            const key = choice.dataset.series;
+            if (key && !entries.some(({row}) => belongs(row, key))) {
+                choice.hidden = true;
+                continue;
+            }
+            if (params.get('series') === key) selected = key;
+            choice.addEventListener('click', () => {
+                selected = key;
+                selectFilter();
+            });
+        }
+        series.hidden = !choices.some(choice => choice.dataset.series && !choice.hidden);
+    }
+
     for (const [name, field] of Object.entries(selects)) {
         const desired = (name === 'kind' && params.get('type') || params.get(name) || '').trim();
         field.value = [...field.options].find(o => normalize(o.value) === normalize(desired))?.value || '';
@@ -95,6 +117,7 @@
         for (const { row, text } of entries) {
             const data = row.dataset;
             row.hidden = Boolean((kind && kind !== data.kind && kind !== data.type) ||
+                (selected && !belongs(row, selected)) ||
                 (category && category !== data.category) || (year && year !== data.year) ||
                 !words.every(word => text.includes(word)));
             if (!row.hidden) shown++;
@@ -102,11 +125,16 @@
         if (selects.category) selects.category.disabled = kind === 'news';
         count.textContent = String(shown);
         empty.hidden = shown > 0;
-        reset.hidden = !(search || kind || year || category || sort);
+        for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.series === selected));
+        reset.hidden = !(selected || search || kind || year || category || sort);
         list.classList.toggle('writing__list--expanded', summaries.checked);
     }
 
     function selectFilter() {
+        if (series) {
+            if (selected) params.set('series', selected);
+            else params.delete('series');
+        }
         if (selects.kind?.value === 'news' && selects.category) selects.category.value = '';
         for (const [name, field] of Object.entries(selects)) {
             params.delete(name);
@@ -120,6 +148,7 @@
     }
 
     function clear() {
+        selected = '';
         query.value = '';
         for (const field of Object.values(selects)) field.value = '';
         if (lead) lead.hidden = false;

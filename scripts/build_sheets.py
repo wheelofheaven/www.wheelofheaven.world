@@ -36,6 +36,18 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "sheets"
 
 
+def witness_fields(unit: dict) -> dict:
+    """Keep the Library's witness, script and reliability flags together.
+
+    Use the unit selected by canonical address. A reader anchor can contain
+    column letters (c1oiiip24), so splitting it at "p" loses the chapter.
+    A back-rendering must stay distinct from an attested original.
+    """
+    return {key: unit[key] for key in (
+        "witness_primary", "rasm", "cuneiform", "cuneiform_confidence",
+    ) if unit.get(key)}
+
+
 def main() -> int:
     lib = Library()
     sheets = sorted(p for p in (CONTENT / "sheets").glob("*.md") if p.name != "_index.md") if (CONTENT / "sheets").exists() else []
@@ -75,6 +87,7 @@ def main() -> int:
                 # sign and its numerals, which most fonts draw as a broken circle.
                 "original": re.sub(r"\s*\u06DD\s*[\u0660-\u0669\u06F0-\u06F9]*", "", original or "").strip(),
                 "translit": u.get("translit") or "",
+                **witness_fields(u),
                 "translations": translations,
             })
         (OUT / f"{slug}.json").write_text(json.dumps({"passages": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

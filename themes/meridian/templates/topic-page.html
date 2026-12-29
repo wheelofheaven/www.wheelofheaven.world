@@ -28,6 +28,16 @@
                 <p data-ai-summary>{{ t.description }}</p>
             </div>
             <div class="research__actions">
+                {% if slug in ["flood", "creation"] %}
+                {% set discovery = load_data(path="themes/meridian/data/meridian-discovery.json") %}
+                {% set sheet = "sheets/the-first-human" %}
+                {% if slug == "flood" %}{% set sheet = "sheets/the-decision-to-destroy-humankind" %}{% endif %}
+                {% set en = detected_lang not in _routes?[sheet] %}
+                <a class="research__action" href="{{ <i18n_url.content path={sheet} lang={detected_lang} /> | safe }}"{% if en %} hreflang="en"{% endif %}>
+                    <span>{% if slug == "flood" %}{{ discovery[detected_lang].six }}{% else %}{{ discovery[detected_lang].eight }}{% endif %}{% if en %} <small lang="en">EN</small>{% endif %}</span>
+                    {{ <meridian.arrow /> }}
+                </a>
+                {% endif %}
                 {% if t.page %}
                 {% set en = detected_lang != "en" and not t.page is starting_with(pat=prefix) %}
                 <a class="research__action" href="{{ get_url(path=t.page | trim_start(pat='/'), trailing_slash=true) }}"{% if en %} hreflang="en"{% endif %}>
