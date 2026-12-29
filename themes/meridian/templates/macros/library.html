@@ -346,6 +346,10 @@
     {%- set preserve_lines = verse.preserveLineBreaks or false -%}
     {%- set alignment = (verse.alignment[lang] or false) if verse.alignment is map else false -%}
     {%- set has_cuneiform = (verse.cuneiform or "") | trim != "" -%}
+    {#- Egyptian: hieroglyphs converted from the recorded sign codes. They are
+       grouped by the scribe's sign groups, not by word, so the whole line
+       stands above its transliteration. -#}
+    {%- set has_hieroglyphs = (verse.hieroglyphs or "") | trim != "" -%}
     {%- set has_hebrew_pair = (verse.he or "") | trim != "" and (verse.translit or "") | trim != "" -%}
     {#- CJK scripts have no space-delimited word boundaries, so the word-pair
        alignment used for Greek/Arabic/Hebrew doesn't apply — render the whole
@@ -527,7 +531,9 @@
                    53,000 elements that most readers never see.
                    Words are divided at the space; Ugaritic (data-pairs="uga")
                    at the word divider 𐎟 and, in the transliteration, at " . ". -#}
-                {%- if has_cuneiform or has_hebrew_pair or has_text_translit_pair -%}
+                {%- if has_hieroglyphs -%}
+                <div class="library-book__interlinear-row" data-whole-line><span class="library-book__interlinear-cun" lang="egy-Egyp" dir="ltr">{{ verse.hieroglyphs }}</span> <span class="library-book__interlinear-translit" dir="ltr">{{ verse.translit or source_text }}</span></div>
+                {%- elif has_cuneiform or has_hebrew_pair or has_text_translit_pair -%}
                 {%- if has_cuneiform %}{% set pair_top = verse.cuneiform %}{% set pair_below = source_text %}{% if original_lang == "uga" %}{% set pair_lang = "uga-Ugar" %}{% else %}{% set pair_lang = original_lang ~ "-Xsux" %}{% endif -%}
                 {%- elif has_hebrew_pair %}{% set pair_top = verse.he %}{% set pair_below = verse.translit %}{% set pair_lang = "he" -%}
                 {%- else %}{% set pair_top = orig_text %}{% set pair_below = verse.translit %}{% set pair_lang = line_lang %}{% endif -%}

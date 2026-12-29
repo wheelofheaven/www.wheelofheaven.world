@@ -588,6 +588,13 @@
                             </div>
                             {% endif %}
                         </dl>
+                        {# What the marks in the original line mean (`interlinearLegend` in _meta). #}
+                        {% if book_data.interlinearLegend %}
+                        <details class="library-book__licensing-note">
+                            <summary>{{ L["About the original line"] or "About the original line" }}</summary>
+                            <p lang="en" dir="ltr">{{ book_data.interlinearLegend }}</p>
+                        </details>
+                        {% endif %}
                         {% if lic and lic.note %}
                         <details class="library-book__licensing-note">
                             <summary>{{ L["About this licence"] or "About this licence" }}</summary>

@@ -487,6 +487,16 @@ $firmament-range: U+0000-045F, U+1E00-1EF3, U+2010-20BD, U+2122-215E,
 }
 
 @font-face {
+    font-family: "Noto Sans Egyptian Hieroglyphs";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/vendor/noto-sans-egyptian-hieroglyphs/noto-sans-egyptian-hieroglyphs-regular.woff2")
+        format("woff2");
+    unicode-range: U+13000-1342E, U+13379-1337A;
+}
+
+@font-face {
     font-family: "Noto Sans Avestan";
     font-style: normal;
     font-weight: 400;

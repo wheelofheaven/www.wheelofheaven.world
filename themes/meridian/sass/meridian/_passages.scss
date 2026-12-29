@@ -277,7 +277,7 @@ html[data-verse-arriving] { overflow-anchor: none; }
   &__interlinear-cun {
     font-size: 1.12em;
     line-height: 1.48;
-    &:is([lang$="-Xsux"], [lang="uga-Ugar"]) {
+    &:is([lang$="-Xsux"], [lang="uga-Ugar"], [lang="egy-Egyp"]) {
       font-family: typo.$font-family-cuneiform;
       font-size: 1.32em;
     }
