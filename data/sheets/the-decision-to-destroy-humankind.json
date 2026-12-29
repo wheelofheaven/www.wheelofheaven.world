@@ -21,6 +21,9 @@
    "originalLang": "akk",
    "original": "",
    "translit": "a-bu-bu ša ta-qa₂-ab-bu-[…]",
+   "witness_primary": "MLC 1889 — Old Babylonian, year 11 of Ammi-ṣaduqa; Clay 1922",
+   "cuneiform": "𒀀𒁍𒁍 𒊭 𒋫𒂵𒀊𒁍[…]",
+   "cuneiform_confidence": "partial",
    "translations": {
     "en": "The Flood that you speak of […],"
    }
@@ -46,6 +49,9 @@
    "originalLang": "sux",
    "original": "",
    "translit": "numun nam-lu2-ulu3 ḫa-lam-e-d[e3 …]",
+   "witness_primary": "CBS 10673 + 10867 — Nippur, Old Babylonian; Poebel 1914 (PBS V, no. 1)",
+   "cuneiform": "𒆰 𒉆𒇽𒍇 𒄩𒇴𒂊𒉈[ …]",
+   "cuneiform_confidence": "partial",
    "translations": {
     "en": "“to destroy the seed of humankind […]."
    }

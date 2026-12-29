@@ -4,7 +4,7 @@
    This partial used to call get_section() and scan every sibling twice for
    every page; Zola serialises the whole section, every page with its rendered
    HTML, on each call, which made this partial half of the build's CPU time.
-   The selection rule is unchanged: same category first, then section order. #}
+   Essays use the graph and bibliography. Other sections keep category order. #}
 {% if page and page?.path %}
 {% set rc_key = page?.path | trim_start(pat="/") | trim_end(pat="/") %}
 {% set rc_all = load_data(path="data/related/" ~ detected_lang ~ ".json", required=false) %}
@@ -15,10 +15,15 @@
 
 {# Render the related content section if we have items #}
 {% if related_pages | length > 0 %}
-<aside class="related-content" role="complementary" aria-labelledby="related-content-title">
+<aside class="related-content{% if has_sheet %} reading-sources{% endif %}" role="complementary" aria-labelledby="related-content-title">
     <h2 class="related-content__title" id="related-content-title">
         {{ trans(key="readNext", lang=detected_lang) }}
     </h2>
+    {% if has_sheet %}
+    {% include "partials/reading-sources.html" %}
+    <details class="reading-sources__more">
+        <summary>{{ explore.more }} <span aria-hidden="true">+</span></summary>
+    {% endif %}
     <div class="related-content__grid">
         {% for related in related_pages %}
         <a href="{{ get_url(path=related.path, trailing_slash=true) | escape_xml | safe }}" class="related-content__card">
@@ -39,6 +44,7 @@
         </a>
         {% endfor %}
     </div>
+    {% if has_sheet %}</details>{% endif %}
 </aside>
 {% endif %}
 

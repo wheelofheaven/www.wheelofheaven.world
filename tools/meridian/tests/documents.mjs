@@ -366,6 +366,13 @@ export default function documents(test) {
     test('newsroom',async t=>{
         await t.visit('/news/');
         t.assert.equal(await t.page.locator('.writing__entry:not([data-kind=news])').count(),0);
+        for (const series of ['library','pursue']) {
+            await t.click('[data-series="'+series+'"]');
+            t.assert.equal(new URL(t.page.url()).searchParams.get('series'),series);
+            const visible=await t.page.locator(visibleRows).evaluateAll(rows=>rows.map(row=>row.dataset.path));
+            t.assert(visible.length && visible.every(path=>path.startsWith('/news/'+series+'-')));
+        }
+        await t.click('[data-series=""]');
         await archive(t,'/news/library-genesis-in-four-lenses/');
     });
 
@@ -693,6 +700,38 @@ export default function documents(test) {
         assert.equal(await one('.reading__search-label').innerText(),await input.getAttribute('placeholder'));
         await check('large-label');
     },{zoom:2,when:width=>width<=390});
+
+    test('compare',async ({visit,page,one,click,hidden,visible,assert,check})=>{
+        await visit('/sheets/the-decision-to-destroy-humankind/?pair=invalid,invalid');
+        const first=one('#pair-first');
+        const second=one('#pair-second');
+        assert.equal(await first.inputValue(),'GEN-WOH-6:13');
+        assert.equal(await second.inputValue(),'SBFL-WOH-1:2');
+        await hidden('#pair-left .sheet__translation');
+        await visible('#pair-left .sheet__original[lang=he][dir=rtl]');
+        await first.selectOption('ATRA-WOH-II:vii.391');
+        await visible('#pair-left .sheet__signs');
+        assert.match(await one('#pair-left .sheet__rendering').innerText(),/Partial/);
+        await second.selectOption('ATRA-WOH-II:vii.391');
+        assert.equal(await first.inputValue(),'SBFL-WOH-1:2');
+        await click('#pair-swap');
+        await click('#pair-english');
+        await visible('#pair-right .sheet__translation');
+        await check('translated-pair');
+        await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{
+            configurable:true,value:{writeText:async value=>{window.copiedPair=value;}}
+        }));
+        await click('#pair-copy');
+        const url=new URL(await page.evaluate(()=>window.copiedPair));
+        assert.equal(url.searchParams.get('pair'),'ATRA-WOH-II:vii.391,SBFL-WOH-1:2');
+        await visit('/sheets/');
+        await visit(url.pathname+url.search+url.hash);
+        await visible('#pair-left .sheet__translation');
+        assert.equal(await first.inputValue(),'ATRA-WOH-II:vii.391');
+        await click('#pair-left .pair__note');
+        await page.waitForURL(url=>url.hash==='#p1');
+        assert.equal(await one('#p1 .sheet__signs').textContent(),await one('#pair-left .sheet__signs').textContent());
+    });
 
     test('sheets',async t=>{
         const {visit,page,assert,one,visible,click,check}=t;

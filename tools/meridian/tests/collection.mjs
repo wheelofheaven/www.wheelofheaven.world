@@ -1,6 +1,46 @@
 import {readFileSync} from 'node:fs';
 
 export default function collection(test) {
+    test('library-discovery', async ({visit, one, click, assert, visible, hidden, width, check}) => {
+        await visit('/library/');
+        await visible('#library-comparisons');
+        await hidden('#library-featured');
+        if (width <= 768) {
+            await hidden('#library-sort');
+            await click('.catalogue__adjust');
+            await visible('#library-sort');
+            await click('.catalogue__adjust');
+        }
+        await click('button[aria-controls=library-featured]');
+        await visible('#library-featured .catalogue__pick');
+        await hidden('#library-comparisons');
+        await one('#library-search').fill('gilgamesh');
+        await hidden('#library-suggestions');
+        await visible('#library-books a[data-book]:visible');
+        await one('#library-search').fill('');
+        await visible('#library-featured .catalogue__pick');
+        await check('selected');
+        await visit('/library/genesis-woh/lenses/');
+        await visit('/library/#library-lenses');
+        await visible('#library-lenses');
+        await click('button[aria-controls=library-comparisons]');
+        await click('#library-comparisons a[href$="/sheets/the-first-human/"]');
+        await visible('#compare');
+        assert.equal(await one('#pair-first').inputValue(),'GEN-WOH-2:7');
+    });
+
+    test('discovery-noscript', async ({visit, visible, hidden}) => {
+        await visit('/library/');
+        await visible('#library-featured a');
+        await visible('#library-comparisons a');
+        await hidden('.catalogue__choose');
+        await visit('/sheets/the-decision-to-destroy-humankind/#p2');
+        await hidden('#compare');
+        await visible('#p2 .sheet__signs[lang="sux-Xsux"]');
+        await visible('#p2 .passage__translit');
+        await visible('#p2 .sheet__translation');
+    }, {scripts:false});
+
     test('catalogue',async ({page,site,visit,assert,one,click,visible,hidden,focused,check})=>{
         await visit('/sources/tradition/hebrew/');
         await click('.tradition-hub__shelf');

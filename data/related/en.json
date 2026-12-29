@@ -6,16 +6,10 @@
   "pages": {
     "articles/anunnaki-and-the-elohim": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "The Flood Was a Reset, Not a Punishment",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Reading the Sumerian, Babylonian, Hebrew, and Enochic flood accounts closely: a decree taken in council, a survivor engineered to carry a seed-line, a method it"
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
@@ -24,192 +18,198 @@
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
+      },
+      {
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
+        "category": "Comparative",
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
       }
     ],
     "articles/lucifer-and-satan": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/watchers-and-the-nephilim/",
+        "title": "Are the Watchers and the Nephilim the Same?",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "The Watchers and Nephilim are often conflated. Genesis and 1 Enoch keep them distinct: the Watchers are the fathers; the Nephilim are the offspring."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
+      },
+      {
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
+        "category": "Comparative",
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
         "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
       }
     ],
     "articles/monotheism-is-the-wrong-question": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "The First Mosques Faced Petra, Not Mecca",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Reading the early qibla, Ptolemy's silence, al-Azraqī's irregular Ka'ba, and the Nabataean grammar of the Qur'an as one argument: that Islam began as the Hanafi"
       },
       {
         "path": "/articles/the-forty-chairs/",
         "title": "The Forty Chairs",
         "category": "Comparative",
         "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+      },
+      {
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
+        "category": "Comparative",
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
+      },
+      {
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
+        "category": "Comparative",
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       }
     ],
     "articles/sendy-and-the-raelian-messages": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-dragon-curve/",
+        "title": "The Dragon Curve",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-religion-of-religions/",
+        "title": "The Religion of Religions",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Yahweh named the category himself in 1975: 'the religion of religions… an atheistic religion.' Fifty years of scholarship has been testing that label."
       }
     ],
     "articles/six-mornings-six-years": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
-        "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
         "path": "/articles/the-forty-chairs/",
         "title": "The Forty Chairs",
         "category": "Comparative",
         "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+      },
+      {
+        "path": "/articles/the-religion-of-religions/",
+        "title": "The Religion of Religions",
+        "category": "Comparative",
+        "description": "Yahweh named the category himself in 1975: 'the religion of religions… an atheistic religion.' Fifty years of scholarship has been testing that label."
+      },
+      {
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
+        "category": "Comparative",
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
+      },
+      {
+        "path": "/articles/the-book-closest-to-the-truth/",
+        "title": "The Book Closest to the Truth",
+        "category": "Comparative",
+        "description": "Yahweh calls the Kabbalah the book closest to the truth and quotes two measurements. The passage is real — the Shi'ur Qomah — and its trail can be followed."
       }
     ],
     "articles/the-archdeacon-and-the-dragon": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
+      },
+      {
+        "path": "/articles/monotheism-is-the-wrong-question/",
+        "title": "Monotheism Is the Wrong Question",
+        "category": "Hermeneutics",
+        "description": "Ancient wars on idols were often contests of allegiance, mediation, and memory, not arithmetic about divine beings. A rigorous Wheel of Heaven rereading."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
         "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
       }
     ],
     "articles/the-book-closest-to-the-truth": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/sendy-and-the-raelian-messages/",
+        "title": "Sendy and the Raëlian Messages",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Jean Sendy’s books and the first Raëlian Message compared passage by passage: shared readings of Genesis, the commentary beyond it, and the case for borrowing."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-dragon-curve/",
+        "title": "The Dragon Curve",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
       }
     ],
     "articles/the-dragon-curve": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/sendy-and-the-raelian-messages/",
+        "title": "Sendy and the Raëlian Messages",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Jean Sendy’s books and the first Raëlian Message compared passage by passage: shared readings of Genesis, the commentary beyond it, and the case for borrowing."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       }
     ],
     "articles/the-east-face-of-homer": [
@@ -226,82 +226,82 @@
         "description": "Christopher Nolan has returned Odysseus to the screen. Behind Homer's epic lies an older world of gods, monsters, and memory — this Explainer excavates it."
       },
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/anunnaki-and-the-elohim/",
+        "title": "Are the Anunnaki the Elohim?",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "The Anunnaki and Elohim are two names for the same physical creator-civilization. Wheel of Heaven affirms that identity while rejecting Sitchin's Nibiru."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "The Flood Was a Reset, Not a Punishment",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Reading the Sumerian, Babylonian, Hebrew, and Enochic flood accounts closely: a decree taken in council, a survivor engineered to carry a seed-line, a method it"
       }
     ],
     "articles/the-filing-cabinet-of-the-gods": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "The Flood Was a Reset, Not a Punishment",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Reading the Sumerian, Babylonian, Hebrew, and Enochic flood accounts closely: a decree taken in council, a survivor engineered to carry a seed-line, a method it"
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "path": "/articles/the-rain-over-helicon/",
+        "title": "The Rain Over Helicon",
+        "category": "Comparative Mythology",
+        "description": "M. L. West traced Greek myth eastward. A rigorous audit of Hesiod, Homer, Gilgamesh, divine combat, poetic craft, and the limits of borrowing in the Aegean."
       },
       {
-        "path": "/articles/the-dragon-curve/",
-        "title": "The Dragon Curve",
+        "path": "/articles/the-mill-that-grinds-the-ages/",
+        "title": "The Mill That Grinds the Ages",
         "category": "Comparative",
-        "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
+        "description": "How the turning of the world ages was written into myth — Hamlet's Mill, the zodiac's twelve hours, the Hebrew Mazzaroth, and the oldest sign of good luck."
       }
     ],
     "articles/the-first-mosques-faced-petra-not-mecca": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
-        "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "path": "/articles/monotheism-is-the-wrong-question/",
+        "title": "Monotheism Is the Wrong Question",
+        "category": "Hermeneutics",
+        "description": "Ancient wars on idols were often contests of allegiance, mediation, and memory, not arithmetic about divine beings. A rigorous Wheel of Heaven rereading."
       },
       {
         "path": "/articles/the-forty-chairs/",
         "title": "The Forty Chairs",
         "category": "Comparative",
         "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+      },
+      {
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
+        "category": "Comparative",
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
+      },
+      {
+        "path": "/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "The Scrolls That Woke in Year One",
+        "category": "Comparative",
+        "description": "A shepherd's stone broke a jar above the Dead Sea as year one of the canon's calendar was ending. What the scrolls unveiled, and why the timing fits the age."
       }
     ],
     "articles/the-flood-was-a-reset-not-a-punishment": [
       {
+        "path": "/articles/anunnaki-and-the-elohim/",
+        "title": "Are the Anunnaki the Elohim?",
+        "category": "Comparative",
+        "description": "The Anunnaki and Elohim are two names for the same physical creator-civilization. Wheel of Heaven affirms that identity while rejecting Sitchin's Nibiru."
+      },
+      {
         "path": "/articles/the-reporter-at-the-razors-edge/",
         "title": "The Reporter at the Razor's Edge",
         "category": "Comparative",
         "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
@@ -310,128 +310,128 @@
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/watchers-and-the-nephilim/",
+        "title": "Are the Watchers and the Nephilim the Same?",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "The Watchers and Nephilim are often conflated. Genesis and 1 Enoch keep them distinct: the Watchers are the fathers; the Nephilim are the offspring."
       }
     ],
     "articles/the-forty-chairs": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-religion-of-religions/",
+        "title": "The Religion of Religions",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Yahweh named the category himself in 1975: 'the religion of religions… an atheistic religion.' Fifty years of scholarship has been testing that label."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "path": "/articles/monotheism-is-the-wrong-question/",
+        "title": "Monotheism Is the Wrong Question",
+        "category": "Hermeneutics",
+        "description": "Ancient wars on idols were often contests of allegiance, mediation, and memory, not arithmetic about divine beings. A rigorous Wheel of Heaven rereading."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "The First Mosques Faced Petra, Not Mecca",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Reading the early qibla, Ptolemy's silence, al-Azraqī's irregular Ka'ba, and the Nabataean grammar of the Qur'an as one argument: that Islam began as the Hanafi"
       },
       {
-        "path": "/articles/the-dragon-curve/",
-        "title": "The Dragon Curve",
+        "path": "/articles/six-mornings-six-years/",
+        "title": "Six Mornings, Six Years",
         "category": "Comparative",
-        "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
+        "description": "The three source books read as one staged dictation: the geography of the revelation, the mechanics of withheld disclosure, and the audit a forger should fail."
       }
     ],
     "articles/the-infinite-in-both-directions": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
-        "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
-      }
-    ],
-    "articles/the-jubilee-and-the-machine": [
-      {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
-        "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "path": "/articles/the-signature-and-the-designers/",
+        "title": "The Signature and the Designers",
+        "category": "Science & Technology",
+        "description": "Stephen Meyer says the mind behind life must be transcendent. Read the design debate through the Raëlian canon and the designer has a body — and a maker."
       },
       {
         "path": "/articles/the-dragon-curve/",
         "title": "The Dragon Curve",
         "category": "Comparative",
         "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
+      },
+      {
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
+        "category": "Comparative",
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
+      },
+      {
+        "path": "/articles/the-shape-of-humanity/",
+        "title": "The Shape of Humanity",
+        "category": "Macro-History",
+        "description": "The canon calls humanity a single organism in gestation, each person a cell. This Explainer proposes the discipline to study it: civilizational morphology."
+      }
+    ],
+    "articles/the-jubilee-and-the-machine": [
+      {
+        "path": "/articles/the-signature-and-the-designers/",
+        "title": "The Signature and the Designers",
+        "category": "Science & Technology",
+        "description": "Stephen Meyer says the mind behind life must be transcendent. Read the design debate through the Raëlian canon and the designer has a body — and a maker."
+      },
+      {
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
+        "category": "Comparative",
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
+      },
+      {
+        "path": "/articles/the-mill-that-grinds-the-ages/",
+        "title": "The Mill That Grinds the Ages",
+        "category": "Comparative",
+        "description": "How the turning of the world ages was written into myth — Hamlet's Mill, the zodiac's twelve hours, the Hebrew Mazzaroth, and the oldest sign of good luck."
+      },
+      {
+        "path": "/articles/the-shape-of-humanity/",
+        "title": "The Shape of Humanity",
+        "category": "Macro-History",
+        "description": "The canon calls humanity a single organism in gestation, each person a cell. This Explainer proposes the discipline to study it: civilizational morphology."
       }
     ],
     "articles/the-man-who-bet-the-bible-on-the-moon": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/sendy-and-the-raelian-messages/",
+        "title": "Sendy and the Raëlian Messages",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Jean Sendy’s books and the first Raëlian Message compared passage by passage: shared readings of Genesis, the commentary beyond it, and the case for borrowing."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-mill-that-grinds-the-ages/",
+        "title": "The Mill That Grinds the Ages",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "How the turning of the world ages was written into myth — Hamlet's Mill, the zodiac's twelve hours, the Hebrew Mazzaroth, and the oldest sign of good luck."
       }
     ],
     "articles/the-mill-that-grinds-the-ages": [
       {
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
+        "category": "Comparative",
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
+      },
+      {
         "path": "/articles/the-reporter-at-the-razors-edge/",
         "title": "The Reporter at the Razor's Edge",
         "category": "Comparative",
         "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
-      },
-      {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
-        "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
@@ -440,10 +440,10 @@
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/anunnaki-and-the-elohim/",
+        "title": "Are the Anunnaki the Elohim?",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "The Anunnaki and Elohim are two names for the same physical creator-civilization. Wheel of Heaven affirms that identity while rejecting Sitchin's Nibiru."
       }
     ],
     "articles/the-rain-over-helicon": [
@@ -460,172 +460,172 @@
         "description": "Christopher Nolan has returned Odysseus to the screen. Behind Homer's epic lies an older world of gods, monsters, and memory — this Explainer excavates it."
       },
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-filing-cabinet-of-the-gods/",
+        "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "The Flood Was a Reset, Not a Punishment",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Reading the Sumerian, Babylonian, Hebrew, and Enochic flood accounts closely: a decree taken in council, a survivor engineered to carry a seed-line, a method it"
       }
     ],
     "articles/the-religion-of-religions": [
       {
+        "path": "/articles/the-forty-chairs/",
+        "title": "The Forty Chairs",
+        "category": "Comparative",
+        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+      },
+      {
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
+        "category": "Comparative",
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
+      },
+      {
         "path": "/articles/the-reporter-at-the-razors-edge/",
         "title": "The Reporter at the Razor's Edge",
         "category": "Comparative",
         "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/sendy-and-the-raelian-messages/",
+        "title": "Sendy and the Raëlian Messages",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Jean Sendy’s books and the first Raëlian Message compared passage by passage: shared readings of Genesis, the commentary beyond it, and the case for borrowing."
       }
     ],
     "articles/the-reporter-at-the-razors-edge": [
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-flood-was-a-reset-not-a-punishment/",
+        "title": "The Flood Was a Reset, Not a Punishment",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Reading the Sumerian, Babylonian, Hebrew, and Enochic flood accounts closely: a decree taken in council, a survivor engineered to carry a seed-line, a method it"
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "The Scrolls That Woke in Year One",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "A shepherd's stone broke a jar above the Dead Sea as year one of the canon's calendar was ending. What the scrolls unveiled, and why the timing fits the age."
       },
       {
-        "path": "/articles/the-dragon-curve/",
-        "title": "The Dragon Curve",
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
         "category": "Comparative",
-        "description": "The first Raëlian Message sets the dinosaurs beside the birds and never quotes Genesis 1:21 — the one verse in Raël's own Bible that names the great dragons."
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
       }
     ],
     "articles/the-scrolls-that-woke-in-year-one": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/watchers-and-the-nephilim/",
+        "title": "Are the Watchers and the Nephilim the Same?",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "The Watchers and Nephilim are often conflated. Genesis and 1 Enoch keep them distinct: the Watchers are the fathers; the Nephilim are the offspring."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-first-mosques-faced-petra-not-mecca/",
+        "title": "The First Mosques Faced Petra, Not Mecca",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Reading the early qibla, Ptolemy's silence, al-Azraqī's irregular Ka'ba, and the Nabataean grammar of the Qur'an as one argument: that Islam began as the Hanafi"
       }
     ],
     "articles/the-shape-of-humanity": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
-        "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "path": "/articles/the-infinite-in-both-directions/",
+        "title": "The Infinite in Both Directions",
+        "category": "Cosmology",
+        "description": "Yahweh told Raël the cosmos is infinite up and down, and that time runs inversely to mass. This Explainer reads that ontology as a fractal cosmology."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/six-mornings-six-years/",
+        "title": "Six Mornings, Six Years",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "The three source books read as one staged dictation: the geography of the revelation, the mechanics of withheld disclosure, and the audit a forger should fail."
+      },
+      {
+        "path": "/articles/the-religion-of-religions/",
+        "title": "The Religion of Religions",
+        "category": "Comparative",
+        "description": "Yahweh named the category himself in 1975: 'the religion of religions… an atheistic religion.' Fifty years of scholarship has been testing that label."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
         "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
       }
     ],
     "articles/the-signature-and-the-designers": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
+      },
+      {
+        "path": "/articles/the-infinite-in-both-directions/",
+        "title": "The Infinite in Both Directions",
+        "category": "Cosmology",
+        "description": "Yahweh told Raël the cosmos is infinite up and down, and that time runs inversely to mass. This Explainer reads that ontology as a fractal cosmology."
+      },
+      {
+        "path": "/articles/anunnaki-and-the-elohim/",
+        "title": "Are the Anunnaki the Elohim?",
+        "category": "Comparative",
+        "description": "The Anunnaki and Elohim are two names for the same physical creator-civilization. Wheel of Heaven affirms that identity while rejecting Sitchin's Nibiru."
       },
       {
         "path": "/articles/the-jubilee-and-the-machine/",
         "title": "The Jubilee and the Machine",
         "category": "Comparative",
         "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
-      },
-      {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
-        "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
       }
     ],
     "articles/the-translators-wager": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-man-who-bet-the-bible-on-the-moon/",
+        "title": "The Man Who Bet the Bible on the Moon",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Jean Sendy read Genesis as the log of a cosmonaut colonization and staked the whole reading on a falsifiable lunar prediction — a decade before Raël."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "path": "/articles/monotheism-is-the-wrong-question/",
+        "title": "Monotheism Is the Wrong Question",
+        "category": "Hermeneutics",
+        "description": "Ancient wars on idols were often contests of allegiance, mediation, and memory, not arithmetic about divine beings. A rigorous Wheel of Heaven rereading."
       }
     ],
     "articles/the-world-behind-the-odyssey": [
@@ -642,68 +642,68 @@
         "description": "Homer's debt to Babylon is documented scholarship. What the borrowing proves, what it cannot, and how the canon reads Greece inside the Elohimian sphere."
       },
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-filing-cabinet-of-the-gods/",
+        "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
       }
     ],
     "articles/unsealed-in-year-one": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "The Scrolls That Woke in Year One",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "A shepherd's stone broke a jar above the Dead Sea as year one of the canon's calendar was ending. What the scrolls unveiled, and why the timing fits the age."
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/watchers-and-the-nephilim/",
+        "title": "Are the Watchers and the Nephilim the Same?",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "The Watchers and Nephilim are often conflated. Genesis and 1 Enoch keep them distinct: the Watchers are the fathers; the Nephilim are the offspring."
       },
       {
-        "path": "/articles/the-filing-cabinet-of-the-gods/",
-        "title": "The Filing Cabinet of the Gods",
+        "path": "/articles/the-translators-wager/",
+        "title": "The Translator's Wager",
         "category": "Comparative",
-        "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
+        "description": "Mauro Biglino translated nineteen books of the Hebrew Bible for a Vatican-approved publisher — then wagered his career on reading them literally."
       },
       {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
+        "path": "/articles/the-archdeacon-and-the-dragon/",
+        "title": "The Archdeacon and the Dragon",
         "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
+        "description": "Paul Wallis left thirty-three years of Anglican ministry to read Genesis literally. His six Eden books arrive, by philology alone, next door to the canon."
       }
     ],
     "articles/watchers-and-the-nephilim": [
       {
-        "path": "/articles/the-reporter-at-the-razors-edge/",
-        "title": "The Reporter at the Razor's Edge",
+        "path": "/articles/unsealed-in-year-one/",
+        "title": "Unsealed in Year One",
         "category": "Comparative",
-        "description": "Annie Jacobsen has spent twenty years declassifying the machinery built after 1945. Read through the canon, her books map the age called Apocalypse."
+        "description": "As year one of the new era ended, a Bedouin shepherd broke open a jar in a Dead Sea cave. The books inside had waited nineteen centuries for the time of the end"
       },
       {
-        "path": "/articles/the-jubilee-and-the-machine/",
-        "title": "The Jubilee and the Machine",
+        "path": "/articles/the-scrolls-that-woke-in-year-one/",
+        "title": "The Scrolls That Woke in Year One",
         "category": "Comparative",
-        "description": "Gesell's rotting money, George's single tax, Hertzka's Freiland, Fresco's cybernation, open source, techno-optimism — and the canon's forty-nine-year lease."
+        "description": "A shepherd's stone broke a jar above the Dead Sea as year one of the canon's calendar was ending. What the scrolls unveiled, and why the timing fits the age."
+      },
+      {
+        "path": "/articles/lucifer-and-satan/",
+        "title": "Are Lucifer and Satan the Same?",
+        "category": "Comparative",
+        "description": "Lucifer and Satan are read as one Devil. In the Hebrew Bible they are two distinct figures — and Wheel of Heaven reads them as politically opposite Elohim."
       },
       {
         "path": "/articles/the-filing-cabinet-of-the-gods/",
         "title": "The Filing Cabinet of the Gods",
         "category": "Comparative",
         "description": "Stith Thompson filed the world's stories under decimal codes. Read cold, his index keeps returning to the same eight scenes — and the canon has a name for them."
-      },
-      {
-        "path": "/articles/the-forty-chairs/",
-        "title": "The Forty Chairs",
-        "category": "Comparative",
-        "description": "Some forty guests sat at Yahweh's table in 1975, and the canon never names them all. Formalizing the corpus's own heuristic for comparing which traditions may h"
       }
     ],
     "news/library-first-audio-plays": [

@@ -95,7 +95,7 @@
       min-height: 2.75rem;
       padding-block: .65rem;
       line-height: 1.32;
-      &::before { content: counter(guide, decimal-leading-zero); color: var(--soft); font: .77rem/1.5 var(--meta); }
+      &::before { content: counter(guide, decimal-leading-zero); flex: none; color: var(--soft); font: .77rem/1.5 var(--meta); }
       &:hover { text-decoration: underline; }
     }
   }

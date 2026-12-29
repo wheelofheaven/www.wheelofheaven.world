@@ -1,26 +1,4 @@
-{# The sheet manifest carries the verified texts and transliterations.
-   Read the manuscript metadata from the corresponding local chapter,
-   retaining a witness only when its catalogue reference matches. #}
-{%- set chapter_no = item.anchor | split(pat="p") | first | trim_start(pat="c") -%}
-{%- set chapter_doc = load_data(path="data/library/" ~ item.book ~ "/chapter-" ~ chapter_no ~ ".json", required=false) -%}
-{%- set_global witness = "" -%}
-{%- set_global rasm = "" -%}
-{%- if chapter_doc -%}
-    {%- for unit in chapter_doc.paragraphs or [] -%}
-        {%- if unit.refId == item.ref -%}
-            {%- set_global witness = unit.witness_primary or "" -%}
-            {%- set_global rasm = unit.rasm or "" -%}
-        {%- endif -%}
-    {%- endfor -%}
-    {%- for segment in chapter_doc.segments or [] -%}
-        {%- for unit in segment.lines or [] -%}
-            {%- if unit.refId == item.ref -%}
-                {%- set_global witness = unit.witness_primary or "" -%}
-                {%- set_global rasm = unit.rasm or "" -%}
-            {%- endif -%}
-        {%- endfor -%}
-    {%- endfor -%}
-{%- endif -%}
+{# The sheet generator resolves manuscript and reading from the same Library unit. #}
 {%- set book_title = item.titles?[detected_lang] or item.titles.en or item.book -%}
 {%- set edition = detected_lang -%}
 {%- if not item.translations?[detected_lang] -%}{%- set edition = "en" -%}{%- endif -%}
@@ -31,8 +9,12 @@
     <a class="sheet__address" href="/ref/{{ item.ref | escape_xml | safe }}" dir="ltr">{{ item.ref }} {{ <meridian.arrow /> }}</a>
 </header>
 <div class="sheet__text">
-    {% if witness %}<div class="passage__label">Manuscript · <bdi>{{ witness }}</bdi></div>{% endif %}
-    {% if rasm %}<p class="passage__witness" lang="{{ _html_lang_tags?[item.originalLang] or item.originalLang }}" dir="rtl">{{ rasm }}</p>{% endif %}
+    {% if item.witness_primary %}<div class="passage__label">Manuscript · <bdi>{{ item.witness_primary }}</bdi></div>{% endif %}
+    {% if item.rasm %}<p class="passage__witness" lang="{{ _html_lang_tags?[item.originalLang] or item.originalLang }}" dir="rtl">{{ item.rasm }}</p>{% endif %}
+    {% if item.cuneiform %}
+    <div class="passage__label sheet__rendering">{% if item.cuneiform_confidence == "partial" %}Partial cuneiform back-rendering{% elif item.cuneiform_confidence == "low" %}Low-confidence cuneiform back-rendering{% else %}Cuneiform back-rendering{% endif %} · Reading aid derived from the transliteration</div>
+    <p class="sheet__signs" lang="{% if item.originalLang == 'uga' %}uga-Ugar{% else %}{{ item.originalLang }}-Xsux{% endif %}" dir="ltr">{{ item.cuneiform }}</p>
+    {% endif %}
     {% if item.original %}
     <p class="sheet__original" lang="{{ _html_lang_tags?[item.originalLang] or item.originalLang }}"{% if item.originalLang in rtl_langs %} dir="rtl"{% else %} dir="ltr"{% endif %}>{{ item.original }}</p>
     {% endif %}

@@ -27,6 +27,9 @@
     const showAll = find('#library-all');
     const empty = find('#library-no-results');
     const archive = find('#catalogue');
+    const suggestions = find('#library-suggestions');
+    const choose = find('.catalogue__choose');
+    const adjust = find('.catalogue__adjust');
     const page = 24;
     const params = new URLSearchParams(location.search);
     const books = [...list.querySelectorAll('[data-book]')].map((row) => ({
@@ -53,6 +56,40 @@
     curated.checked = params.get('woh') === '1';
     audio.checked = params.get('audio') === '1';
 
+    function filters(open) {
+        adjust.setAttribute('aria-expanded', String(open));
+    }
+    // A saved filter must be visible when a reader comes back to it.
+    filters(!!(tradition.value || edition.value || sort.value || curated.checked ||
+        audio.checked || params.get('view') === 'grid'));
+    adjust.addEventListener('click', () => filters(adjust.getAttribute('aria-expanded') !== 'true'));
+    adjust.hidden = false;
+
+    if (choose) {
+        const panels = [...choose.querySelectorAll('button')].map(button => ({
+            button, panel: document.getElementById(button.getAttribute('aria-controls')),
+        }));
+        function show(active) {
+            for (const {button, panel} of panels) {
+                button.setAttribute('aria-pressed', String(panel === active));
+                panel.hidden = panel !== active;
+            }
+        }
+        function revealTarget() {
+            const target = document.getElementById(location.hash.slice(1));
+            const match = target && panels.find(item => item.panel.contains(target));
+            if (!match) return;
+            if (suggestions.hidden) reset();
+            show(match.panel);
+            target.scrollIntoView({block: 'start'});
+        }
+        for (const {button, panel} of panels) button.addEventListener('click', () => show(panel));
+        choose.hidden = false;
+        show(panels[0].panel);
+        window.addEventListener('hashchange', revealTarget);
+        window.addEventListener('load', revealTarget, {once: true});
+    }
+
     function reflectURL() {
         const url = new URL(location.href);
         const state = {
@@ -66,6 +103,9 @@
         });
         if (ready && url.hash.startsWith('#tradition-') && url.hash !== '#tradition-coming-soon' &&
             url.hash !== '#tradition-' + tradition.value) url.hash = '';
+        if (ready && suggestions.hidden && url.hash && suggestions.contains(document.getElementById(url.hash.slice(1)))) {
+            url.hash = '';
+        }
         if (url.href !== location.href) {
             try { history.replaceState(history.state, '', url); } catch { /* local file or rate limit */ }
         }
@@ -160,6 +200,7 @@
         random.disabled = total === 0;
         if (audioLanguages) audioLanguages.hidden = !audio.checked;
         clear.hidden = !filtered() && !sort.value;
+        suggestions.hidden = !clear.hidden;
         empty.hidden = total > 0;
         expand.hidden = !byTradition || total === 0;
         more.hidden = showAll.hidden = byTradition || limit >= total;
@@ -208,6 +249,7 @@
             tradition.value = key;
             input.dispatchEvent(new Event('input'));
         }
+        filters(true);
         tradition.focus({preventScroll: true});
         archive.scrollIntoView({block: 'start'});
     }

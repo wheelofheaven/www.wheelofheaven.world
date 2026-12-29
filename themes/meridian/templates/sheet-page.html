@@ -5,7 +5,8 @@
 {% set rtl_langs = ["he", "hbo", "arc", "ar", "ara", "arb", "fa", "fas", "syr", "sam", "ave"] %}
 <article class="sheet sheet__article guide" aria-labelledby="sheet-title">
     {{ <guide.heading title={page.title} description={page.description or ""} block="sheet" id="sheet-title" lang={detected_lang} /> }}
-    <div class="guide__spread">
+    {% if sheet.passages | length >= 2 %}{% include "partials/sheet-compare.html" %}{% endif %}
+    <div class="guide__spread" id="full-sheet" tabindex="-1">
         <aside class="guide__rail" aria-label="{{ trans(key='onThisPage', lang=detected_lang) }}">
             <details class="guide__outline">
                 <summary id="toc-heading">{{ trans(key="onThisPage", lang=detected_lang) }} {{ <meridian.chevron /> }}</summary>
@@ -28,7 +29,7 @@
             <ol class="sheet__passages">
                 {% for item in sheet.passages %}
                 {% set spec = page.extra.passages | nth(n=loop.index0) %}
-                <li class="sheet__passage" id="p{{ loop.index }}">
+                <li class="sheet__passage" id="p{{ loop.index }}" data-ref="{{ item.ref }}" tabindex="-1">
                     {% include "partials/sheet-passage.html" %}
                 </li>
                 {% endfor %}
@@ -46,4 +47,5 @@
     </div>
 </article>
 <script defer src="{{ get_url(path='js/meridian-guide.js', cachebust=true) | safe }}"></script>
+{% if sheet.passages | length >= 2 %}<script defer src="{{ get_url(path='js/meridian-sheets.js', cachebust=true) | safe }}"></script>{% endif %}
 {% endblock content %}

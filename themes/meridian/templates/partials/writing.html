@@ -2,6 +2,8 @@
    date. The event itself may have taken place much earlier. #}
 {% set labels = load_data(path="data/meridian-reading.json") %}
 {% set strings = labels[detected_lang] or labels.en %}
+{% set discovery = load_data(path="themes/meridian/data/meridian-discovery.json") %}
+{% set explore = discovery[detected_lang] %}
 {% set prefix = "" %}
 {% if detected_lang != config.default_language %}{% set prefix = detected_lang ~ "/" %}{% endif %}
 {% set dispatches = get_section(path=prefix ~ "news/_index.md", lang=config.default_language) %}
@@ -44,6 +46,7 @@
 <div class="writing{% if newsroom %} writing--news{% endif %}" data-writing>
     <header class="writing__header">
         <h1 class="writing__title">{{ title }}</h1>
+        {% if not newsroom %}<a class="writing__jump" href="#writing-search">{{ explore.archive }} <span aria-hidden="true">↓</span></a>{% endif %}
         <p class="writing__intro" data-ai-summary="true">{{ description }}</p>
     </header>
 
@@ -60,10 +63,26 @@
         </template>
     </section>
 
-    {% if lead %}
-    <section class="writing__lead" aria-labelledby="writing-feature" data-lead>
+    {% if newsroom %}
+    <div class="writing__desk">
+        {% if lead %}
+        <div>
+            <span class="writing__label">{% if detected_lang == 'en' and lead.slug == 'wheel-of-heaven-in-2026' %}Year in review{% else %}{{ trans(key="dispatchLeadKicker", lang=detected_lang) }}{% endif %}</span>
+            <a href="{{ lead.permalink | escape_xml | safe }}">{{ lead.title }} {{ <meridian.arrow /> }}</a>
+        </div>
+        {% endif %}
+        <nav aria-label="{{ trans(key='navbarNews', lang=detected_lang) }}">
+            <a href="{{ <i18n_url.content path='press' lang={detected_lang} /> | safe }}">{{ trans(key="navbarPress", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+            <a href="{{ <i18n_url.content path='contact' lang={detected_lang} /> | safe }}">{{ trans(key="footerContact", lang=detected_lang) }} {{ <meridian.arrow /> }}</a>
+            <a href="{{ get_url(path='news/atom.xml', lang=detected_lang) }}" type="application/atom+xml">{{ explore.feed }} {{ <meridian.arrow /> }}</a>
+        </nav>
+    </div>
+    {% elif lead %}
+    {% set illustrated = lead.slug == "the-reporter-at-the-razors-edge" %}
+    <section class="writing__lead{% if illustrated %} writing__lead--illustrated{% endif %}" aria-labelledby="writing-feature" data-lead>
+        {% if illustrated %}<div>{% endif %}
         <div class="writing__legend">
-            <span class="writing__label">{% if newsroom %}{{ trans(key="dispatchLeadKicker", lang=detected_lang) }}{% else %}{{ strings.featured }}{% endif %}</span>
+            <span class="writing__label">{{ strings.featured }}</span>
             {% if lead.date %}
             <time datetime="{{ lead.date | date(format='%Y-%m-%d') }}">{{ <dates.day value={lead.date} lang={detected_lang} /> }}</time>
             {% endif %}
@@ -73,10 +92,34 @@
             {% set teaser = lead.extra.card_summary or lead.description or lead.extra.summary %}
             {% if teaser %}<p>{{ teaser | markdown(inline=true) | safe }}</p>{% endif %}
         </div>
+        {% if illustrated %}
+            {% set source = load_data(path="data/library/the-book-which-tells-the-truth/_meta.json") %}
+            <a class="writing__source" href="{{ <i18n_url.content path='library/the-book-which-tells-the-truth' lang={detected_lang} /> | safe }}#c1p47">
+                <span>{{ source.titles?[detected_lang] or source.titles.en }} · <bdi dir="ltr">1:47</bdi></span> {{ <meridian.arrow /> }}
+            </a>
+        </div>
+        <figure>
+            {% set picture = get_url(path="images/meridian/age-of-aquarius-nuclear-threshold") %}
+            <a href="{{ lead.permalink | escape_xml | safe }}" tabindex="-1" aria-label="{{ lead.title }}">
+                <img src="{{ picture | safe }}-1152.avif" srcset="{{ picture | safe }}-768.avif 768w, {{ picture | safe }}-1152.avif 1152w" sizes="(max-width: 48rem) 90vw, 50vw" width="1152" height="648" fetchpriority="high" alt="">
+            </a>
+            <figcaption>{{ strings.cover }}</figcaption>
+        </figure>
+        {% endif %}
     </section>
     {% endif %}
 
     <section class="writing__archive" aria-label="{{ title }}">
+        {% if newsroom %}
+        <div class="writing__series">
+            <h2>{{ trans(key="topicSectionNews", lang=detected_lang) }}</h2>
+            <div role="group" aria-label="{{ trans(key='newsroomAllDispatches', lang=detected_lang) }}" hidden>
+                <button type="button" data-series="" aria-pressed="true">{{ _ui.allLetters }}</button>
+                <button type="button" data-series="library" aria-pressed="false">{{ trans(key="navbarLibrary", lang=detected_lang) }}</button>
+                <button type="button" data-series="pursue" aria-pressed="false"><bdi lang="en">PURSUE</bdi></button>
+            </div>
+        </div>
+        {% endif %}
         <div class="writing__controls">
             <div class="writing__filters">
                 <label class="writing__search">
@@ -84,7 +127,7 @@
                         <circle cx="10.5" cy="10.5" r="7.5"></circle>
                         <path d="m16 16 5 5"></path>
                     </svg>
-                    <input type="search" autocomplete="off" data-writing-search placeholder="{{ strings.search }}" aria-label="{{ strings.search }}" aria-controls="writing-list">
+                    <input type="search" id="writing-search" autocomplete="off" data-writing-search placeholder="{% if newsroom %}{{ explore.archive }}{% else %}{{ strings.search }}{% endif %}" aria-label="{% if newsroom %}{{ explore.archive }}{% else %}{{ strings.search }}{% endif %}" aria-controls="writing-list">
                 </label>
                 {% if not newsroom %}
                 <select name="kind" aria-label="{{ strings.formats }}" aria-controls="writing-list">
