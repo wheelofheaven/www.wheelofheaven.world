@@ -179,6 +179,54 @@ class TranslationManifest(Fixture):
 
 
 class AssetManifest(Fixture):
+    def test_share_versions_match_the_published_tree_and_isolate_each_section(self):
+        nested = "images/og/en/library/genesis-woh/lenses/1.jpg"
+        other = {"images/og/en/default/index.jpg", "images/og/de/library/index.jpg"}
+        paths = {nested, "images/wiki/portrait.jpg", *other}
+        for path in paths:
+            self.write(path, "hello\n")
+        # Git blob ID of "hello\n" as supplied by a recursive tree response.
+        tree = self.write("tree.json", json.dumps({
+            "truncated": False,
+            "tree": [{"type": "blob", "path": path, "sha": "ce013625030ba8dba906f756967f9e9ca394464a"}
+                     for path in reversed(sorted(paths))],
+        }))
+        before = cards.card_versions(self.root, cards.asset_index(self.root))
+        self.assertEqual(set(before), {"en/library", "en/default", "de/library"})
+        self.assertEqual(before, cards.card_versions(tree, cards.asset_index(tree)))
+        self.write(nested, "new edition")
+        after = cards.card_versions(self.root, cards.asset_index(self.root))
+        self.assertEqual([key for key in before if before[key] != after[key]], ["en/library"])
+        self.assertRegex(after["en/library"], r"^[0-9a-f]{12}$")
+
+    def test_share_image_contract(self):
+        page = audit.Page("/de/wiki/abraham/")
+        meta = {"og:image": audit.CDN + "og/de/wiki/abraham.jpg?v=123456abcdef",
+                "og:image:width": "1200", "og:image:height": "630",
+                "og:image:type": "image/jpeg", "og:image:alt": "Abraham",
+                "twitter:card": "summary_large_image", "twitter:image:alt": "Abraham"}
+        meta["twitter:image"] = meta["og:image"]
+        audit.audit_share_image(page, meta, "de")
+        self.assertFalse(page.problems)
+        meta.update({"twitter:image": "other", "twitter:image:alt": "", "og:image:height": "1200"})
+        audit.audit_share_image(page, meta, "he")
+        self.assertEqual({key for key, _ in page.problems}, {
+            "social.image", "social.image-alt", "social.image-format", "social.image-language",
+        })
+
+    def test_chapter_and_tradition_cards_keep_the_nested_path(self):
+        routes = {"_root": ["en"], "library/genesis-woh/lenses": ["en"],
+                  "library/genesis-woh/lenses/1": ["en"], "sources/tradition/hebrew": ["en"]}
+        assets = {"images/og/en/" + key + ".jpg" for key in (
+            "default/index", "library/index", "sources/index", "library/genesis-woh/lenses/index",
+        )}
+        self.assertEqual(cards.exceptions(routes, assets), {
+            "library/genesis-woh/lenses/1": ["en"], "sources/tradition/hebrew": ["en"],
+        })
+        assets.update({"images/og/en/library/genesis-woh/lenses/1.jpg",
+                       "images/og/en/sources/tradition/hebrew.jpg"})
+        self.assertFalse(cards.exceptions(routes, assets))
+
     def test_print_cover_ships_with_the_site(self):
         routes = {"_root": ["en"], "publishing": ["en"], "publishing/sample": ["en"]}
         self.assertFalse(cards.exceptions(routes, {"images/og/en/default/index.jpg"}))
@@ -197,6 +245,7 @@ class AssetManifest(Fixture):
             "images/og/en/default/index.jpg",
             "images/og/he/default/index.jpg",
             "images/og/en/sources/book-.jpg",
+            "images/og/en/sources/tradition/index.jpg",
             "images/og/he/sources/index.jpg",
         }
         self.assertEqual(cards.exceptions(paths, assets), {"sources/book-": ["he"]})
