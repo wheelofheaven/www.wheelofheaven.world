@@ -58,6 +58,7 @@ REQUIRED_META = (
     "og:description",
     "og:image",
     "og:image:alt",
+    "twitter:card",
     "twitter:title",
     "twitter:description",
     "twitter:image",
@@ -454,6 +455,25 @@ def audit_twin(page, available, public, stats, errors):
             stats["api_verified"] += 1
 
 
+def audit_share_image(page, meta, lang):
+    image = meta.get("og:image", "")
+    if image != meta.get("twitter:image"):
+        page.issue("social.image")
+    if meta.get("og:image:alt") != meta.get("twitter:image:alt"):
+        page.issue("social.image-alt")
+    if meta.get("twitter:card") != "summary_large_image":
+        page.issue("social.card")
+    if image.startswith(CDN + "og/"):
+        if not image.startswith(f"{CDN}og/{lang}/"):
+            page.issue("social.image-language", image)
+    elif not urlsplit(image).path.startswith("/images/publishing/"):
+        # Editors may supply additional artwork with its own format and size.
+        return
+    size = tuple(meta.get("og:image:" + key) for key in ("width", "height", "type"))
+    if size != ("1200", "630", "image/jpeg"):
+        page.issue("social.image-format", size)
+
+
 def audit_head(page, tree, origin, lang, path):
     url = origin + page.route
     title = tree.head.css("title")
@@ -485,8 +505,7 @@ def audit_head(page, tree, origin, lang, path):
             page.issue("meta.markup", key)
     if meta.get("og:url") != url or meta.get("twitter:url") != url:
         page.issue("social.url")
-    if meta.get("og:image") != meta.get("twitter:image"):
-        page.issue("social.image")
+    audit_share_image(page, meta, lang)
     if meta.get("ai.language") != lang or tree.root.attrs.get("lang") != lang:
         page.issue("language")
     if tree.root.attrs.get("dir", "ltr") != ("rtl" if lang == "he" else "ltr"):

@@ -1,32 +1,31 @@
-{# Compose the OG image URL once and reuse it for og:image, twitter:image,
-   and structured data. Order of precedence:
-     1. page.extra.image / page.extra.header_image or the Publishing cover
-     2. generated OG on the CDN: {cdn_url}/images/og/{lang}/{section}/{slug}.jpg
-        (rendered by data-images/og/scripts/generate_og.py, deployed via
-         sync_og_to_cdn.py to assets.wheelofheaven.world)
-     3. section.extra.image (section-level override)
-     4. brand fallback
-
+{# Resolve an explicit social image or a generated landscape card for
+   Open Graph and Twitter. The WebPage schema keeps its original illustration.
    Zola's page.components includes the language prefix for non-default
    languages, so we strip it before reading section/slug. Top-level pages
    (no section dir) map to section="section" matching the manifest layout. #}
 {% set _og_lang = detected_lang or "en" %}
+{% set _og_fallback = false %}
 {% if _is_landing %}
     {# A localized root can arrive with or without a language component. #}
     {% set _og_section = "default" %}
     {% set _og_slug = "index" %}
+{% elif route in ["library/genesis-woh/lenses","sources/tradition"] or route is starting_with(pat="library/genesis-woh/lenses/") or route is starting_with(pat="sources/tradition/") %}
+    {# Nested reader chapters and source traditions keep their public paths. #}
+    {% set _og_section = group %}
+    {% set _og_slug = route | trim_start(pat=group ~ "/") %}
+    {% if section %}{% set _og_slug = _og_slug ~ "/index" %}{% endif %}
 {% elif page %}
     {% set _og_comps = page?.components %}
     {% if _og_comps | length > 0 and _og_comps | first == _og_lang %}
         {% set _og_comps = _og_comps[1:] %}
     {% endif %}
-    {#- The generator renders a page card only where the live URL is
-        /{section}/{slug}/. A page nested deeper (the Genesis lens chapters,
-        /sources/tradition/*) has none, so it takes its section's card. -#}
+    {# Other nested pages share their parent card. Flattened records use
+       the published route, even if the source file is nested deeper. #}
     {% set _og_url_comps = page?.path | trim_start(pat="/" ~ _og_lang ~ "/") | trim_start(pat="/") | trim_end(pat="/") | split(pat="/") %}
     {% if _og_comps | length > 1 and _og_url_comps | length > 2 %}
         {% set _og_section = _og_comps | first %}
         {% set _og_slug = "index" %}
+        {% set _og_fallback = true %}
     {% elif _og_comps | length > 1 %}
         {% set _og_section = _og_comps | first %}
         {# Source filenames may end with a dash. The image generator
@@ -55,21 +54,20 @@
     {% set _og_section = "default" %}
     {% set _og_slug = "index" %}
 {% endif %}
-{% set _og_fallback = false %}
-{% if page?.extra?.image %}
-    {% if page?.extra?.image is starting_with(pat="http") %}
-    {% set og_image_url = page?.extra?.image %}
-    {% else %}
-    {% set og_image_url = get_url(path=page?.extra?.image) %}
-    {% endif %}
-{% elif page?.extra?.header_image %}
-    {% if page?.extra?.header_image is starting_with(pat="http") %}
-    {% set og_image_url = page?.extra?.header_image %}
-    {% else %}
-    {% set og_image_url = get_url(path=page?.extra?.header_image) %}
-    {% endif %}
+{% set _lead_image = page?.extra?.image or page?.extra?.header_image or "" %}
+{% if _lead_image and not (_lead_image is starting_with(pat="http")) %}
+    {% set _lead_image = get_url(path=_lead_image) %}
+{% endif %}
+{# data-images/og pairs these portraits with their translated titles. #}
+{% set _framed = config.extra.cdn_url and group in ["wiki","author"] and page?.extra?.image and page.extra.image is matching(pat="^(https?://assets[.]wheelofheaven[.]world/|/?)images/wiki/[a-zA-Z0-9_.-]+[.](webp|avif|png|jpe?g)$") %}
+{% set _social_image = page?.extra?.social_image or section?.extra?.social_image %}
+{% set _generated = false %}
+{% if _social_image %}
+    {% set og_image_url = _social_image %}
+{% elif _lead_image and not _framed %}
+    {% set og_image_url = _lead_image %}
 {% elif group == "publishing" and section?.extra?.image %}
-    {% set og_image_url = get_url(path=section.extra.image) %}
+    {% set og_image_url = section.extra.image %}
 {% elif config.extra.cdn_url %}
     {# Keep new images enabled by default. Only use a section's card for
        confirmed misses in the inventory from scripts/build_meridian_og.py. #}
@@ -82,15 +80,15 @@
             {% set _og_fallback = true %}
         {% endif %}
     {% endif %}
+    {% set _generated = true %}
     {% set og_image_url = config.extra.cdn_url ~ "/images/og/" ~ _og_lang ~ "/" ~ _og_section ~ "/" ~ _og_slug ~ ".jpg" %}
 {% elif section?.extra?.image %}
-    {% if section?.extra?.image is starting_with(pat="http") %}
     {% set og_image_url = section?.extra?.image %}
-    {% else %}
-    {% set og_image_url = get_url(path=section?.extra?.image) %}
-    {% endif %}
 {% else %}
     {% set og_image_url = get_url(path="brand/wheel-of-heaven.jpg") %}
+{% endif %}
+{% if not (og_image_url is starting_with(pat="http")) %}
+    {% set og_image_url = get_url(path=og_image_url) %}
 {% endif %}
 
 {# One title and description for the document and its previews. Keep an
@@ -193,17 +191,47 @@
 <meta property="og:title" content="{{ _display_name }}">
 <meta property="og:description" content="{{ _social_snippet }}">
 <meta property="og:image" content="{{ og_image_url | safe }}">
-{% if group == "publishing" or (not page?.extra?.image and not page?.extra?.header_image) %}
+{% if _generated or (group == "publishing" and not _social_image) %}
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {% endif %}
-{% set _og_alt = page?.extra?.image_alt or _seo_name %}
-{% if group == "publishing" and section %}{% set _og_alt = section?.extra?.image_alt or _og_alt %}{% endif %}
-{% if _og_fallback %}
+{% set _og_alt = page?.extra?.image_alt or section?.extra?.image_alt or _seo_name %}
+{% if _social_image %}
+    {% set _og_alt = page?.extra?.social_image_alt or section?.extra?.social_image_alt or _seo_name %}
+{% elif _generated and _og_fallback %}
     {% set _og_alt = config.title %}
     {% if group == "sources" %}{% set _og_alt = trans(key="navbarSources", lang=detected_lang) ~ " · " ~ config.title %}
     {% elif group == "library" %}{% set _og_alt = trans(key="navbarLibrary",lang=detected_lang) ~ " · " ~ config.title %}
     {% elif group == "timeline" %}{% set _og_alt = trans(key="navbarTimeline", lang=detected_lang) ~ " · " ~ config.title %}{% endif %}
+{% elif _generated and _og_section == "default" %}
+    {% set _og_alt = config.title ~ " · " ~ _ui.question %}
+{% elif _generated and group == "timeline" and page?.extra?.start_year and page?.extra?.end_year %}
+    {% set _period = <years.span from={page.extra.start_year} to={page.extra.end_year} lang={detected_lang} /> %}
+    {% set _og_alt = _seo_name ~ " · " ~ _period %}
+{% elif _generated and route is starting_with(pat="library/genesis-woh/lenses/") and page?.extra?.chapter %}
+    {% set _chapter = load_data(path="data/library/genesis-woh/chapter-" ~ page.extra.chapter ~ ".json") %}
+    {% set _og_alt = _seo_name ~ ":1 · " ~ _chapter.paragraphs[0].text %}
+{% elif _generated and _type == "Book" and _lib_meta %}
+    {% set _original = _lib_meta?.originalLang or _lib_meta?.primaryLang or "" %}
+    {% set _card_edition = _credit?.name or _lib_meta?.versionTitles?[detected_lang] or _lib_meta?.versionTitles?.en or _lib_meta?.shortVersionTitles?[detected_lang] or _lib_meta?.shortVersionTitles?.en or _lib_meta?.titles?[_original] %}
+    {% if _card_edition and (_card_edition | lower) != (_seo_name | lower) %}
+        {% set _og_alt = _seo_name ~ " · " ~ _card_edition %}
+    {% endif %}
+{% elif _generated and _framed %}
+    {% set _names = load_data(path="data/meridian-og-names.json") %}
+    {% set _native = page?.extra?.original_title or _names?[route] or "" %}
+    {# Do not repeat a Hebrew title merely because of different pointing. #}
+    {% set _marks = "[֑-ׇ]" %}
+    {% if _native and (_native | regex_replace(pattern=_marks, rep="")) != (_seo_name | regex_replace(pattern=_marks, rep="")) %}
+        {% set _og_alt = _og_alt ~ " · " ~ _native %}
+    {% endif %}
+    {% if page?.extra?.image_alt and not (page.extra.image_alt is starting_with(pat=_seo_name)) %}
+        {% set _og_alt = _seo_name ~ " · " ~ _og_alt %}
+    {% endif %}
+{% elif _generated and group in ["news","articles"] and page?.date %}
+    {% set _image_date = (page?.extra?.event_date or page.date) | date(format="%Y-%m-%d") %}
+    {% set _og_alt = _seo_name ~ " · " ~ _image_date %}
 {% endif %}
 <meta property="og:image:alt" content="{{ _og_alt }}">
 <meta property="og:site_name" content="{{ config.title }}">
@@ -453,7 +481,7 @@
     {% if page?.extra?.image or page?.extra?.header_image %}
     "image": {
         "@type": "ImageObject",
-        "url": {{ og_image_url | json_encode | safe }},
+        "url": {{ _lead_image | json_encode | safe }},
         "name": {{ _seo_name | json_encode | safe }},
         "caption": {{ (page?.extra?.image_caption or page?.extra?.image_alt or _seo_name) | json_encode | safe }}
     },

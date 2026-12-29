@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "data/meridian-og.json"
 CARDS = "images/og/"
+NESTED = ("library/genesis-woh/lenses", "sources/tradition")
 
 
 def asset_paths(source: Path) -> set[str]:
@@ -54,7 +55,9 @@ def exceptions(routes: dict[str, list[str]], assets: set[str]) -> dict[str, list
                 if f"{CARDS}{lang}/section/{route}.jpg" not in assets:
                     result.setdefault(f"section/{route}", []).append(lang)
             continue
-        if route.count("/") != 1 or route == "sources/tradition":
+        if route in NESTED:
+            route += "/index"
+        elif route.count("/") != 1 and not any(route.startswith(root + "/") for root in NESTED):
             continue
         # Publishing ships the cover card with the site, alongside the samples.
         # The site audit checks the actual rendered og:image destination.
