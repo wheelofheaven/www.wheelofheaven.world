@@ -71,17 +71,21 @@
 {% elif config.extra.cdn_url %}
     {# Keep new images enabled by default. Only use a section's card for
        confirmed misses in the inventory from scripts/build_meridian_og.py. #}
+    {% set _cards = load_data(path="data/meridian-og.json") %}
     {% if _og_slug != "index" %}
-        {% set _missing_cards = load_data(path="data/meridian-og.json") %}
         {% set _card = _og_section ~ "/" ~ _og_slug %}
-        {% if detected_lang in (_missing_cards?[_card] or []) %}
+        {% if detected_lang in (_cards.missing?[_card] or []) %}
             {% if _og_section == "section" %}{% set _og_section = "default" %}{% endif %}
             {% set _og_slug = "index" %}
             {% set _og_fallback = true %}
         {% endif %}
     {% endif %}
     {% set _generated = true %}
-    {% set og_image_url = config.extra.cdn_url ~ "/images/og/" ~ _og_lang ~ "/" ~ _og_section ~ "/" ~ _og_slug ~ ".jpg" %}
+    {% set _folder = _og_lang ~ "/" ~ _og_section %}
+    {% set og_image_url = config.extra.cdn_url ~ "/images/og/" ~ _folder ~ "/" ~ _og_slug ~ ".jpg" %}
+    {% if _cards.versions?[_folder] %}
+        {% set og_image_url = og_image_url ~ "?v=" ~ _cards.versions[_folder] %}
+    {% endif %}
 {% elif section?.extra?.image %}
     {% set og_image_url = section?.extra?.image %}
 {% else %}

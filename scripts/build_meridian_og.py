@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh exceptions for missing social cards, without network access.
+"""Refresh social card versions and missing image fallbacks offline.
 
 After updating the translation manifest and publishing the asset repository,
 supply either its checkout or its complete Git tree. For example:
@@ -9,14 +9,16 @@ supply either its checkout or its complete Git tree. For example:
     python3 scripts/build_meridian_og.py /tmp/woh-assets.json
 
 For a local checkout, use `python3 scripts/build_meridian_og.py ../assets.wheelofheaven.world`.
-A normal site build just reads the checked-in exceptions. New pages continue
+A normal site build just reads the checked-in inventory. New pages continue
 using their own artwork unless a complete inventory confirms it is missing.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,11 +27,11 @@ CARDS = "images/og/"
 NESTED = ("library/genesis-woh/lenses", "sources/tradition")
 
 
-def asset_paths(source: Path) -> set[str]:
-    """Read only the path inventory, never files from the remote repository."""
+def asset_index(source: Path) -> dict[str, str | None]:
+    """Read local paths or paths and blob IDs from a published Git tree."""
     if source.is_dir():
         return {
-            p.relative_to(source).as_posix()
+            p.relative_to(source).as_posix(): None
             for folder in ("images", "audio", "videos")
             for p in (source / folder).rglob("*")
             if p.is_file()
@@ -37,7 +39,33 @@ def asset_paths(source: Path) -> set[str]:
     data = json.loads(source.read_bytes())
     if data.get("truncated") is not False:
         raise ValueError("A complete recursive Git tree is required")
-    return {row["path"] for row in data["tree"] if row["type"] == "blob"}
+    return {row["path"]: row.get("sha") for row in data["tree"] if row["type"] == "blob"}
+
+
+def asset_paths(source: Path) -> set[str]:
+    """Read only the path inventory, never files from the remote repository."""
+    return set(asset_index(source))
+
+
+def card_versions(source: Path, assets: dict[str, str | None]) -> dict[str, str]:
+    """One cache key per language and section, including nested chapters.
+
+    GitHub supplies blob IDs. Compute the same IDs for a checkout so a
+    candidate release can be tested before the files are staged or pushed.
+    """
+    groups = defaultdict(hashlib.sha256)
+    for path, oid in sorted(assets.items()):
+        if not path.startswith(CARDS) or not path.endswith(".jpg"):
+            continue
+        lang, section, name = path[len(CARDS):].split("/", 2)
+        if oid is None:
+            if not source.is_dir():
+                raise ValueError(f"Missing Git blob ID for {path}")
+            data = (source / path).read_bytes()
+            header = f"blob {len(data)}\0".encode()
+            oid = hashlib.sha1(header + data, usedforsecurity=False).hexdigest()
+        groups[f"{lang}/{section}"].update(f"{name}\0{oid}\n".encode())
+    return {key: digest.hexdigest()[:12] for key, digest in groups.items()}
 
 
 def exceptions(routes: dict[str, list[str]], assets: set[str]) -> dict[str, list[str]]:
@@ -82,10 +110,12 @@ def main() -> int:
     args = parser.parse_args()
     routes = json.loads((ROOT / "data/translations.json").read_bytes())["paths"]
     try:
-        items = exceptions(routes, asset_paths(args.assets))
+        assets = asset_index(args.assets)
+        items = exceptions(routes, set(assets))
+        inventory = {"versions": card_versions(args.assets, assets), "missing": items}
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
-    text = json.dumps(items, ensure_ascii=False, indent=2) + "\n"
+    text = json.dumps(inventory, ensure_ascii=False, indent=2) + "\n"
     print(f"{len(items)} routes need {sum(map(len, items.values()))} localized fallback cards")
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != text:
