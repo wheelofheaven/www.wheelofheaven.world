@@ -26,9 +26,9 @@
    }
   },
   {
-   "ref": "FLS-WOH-C:23",
+   "ref": "FLS-WOH-iv:8",
    "book": "flood-story-woh",
-   "anchor": "c1p23",
+   "anchor": "c14p8",
    "titles": {
     "en": "The Flood Story",
     "de": "Die Flutgeschichte",
@@ -39,15 +39,15 @@
     "ru": "Сказание о потопе",
     "zh": "洪水故事",
     "zh-Hant": "洪水故事",
-    "sux": "(no Sumerian title preserved; ETCSL incipit-based heading)",
+    "sux": "(no ancient title preserved)",
     "he": "סיפור המבול"
    },
-   "suffix": "C:23",
+   "suffix": "iv:8",
    "originalLang": "sux",
    "original": "",
-   "translit": "numun nam-lu2-ulu3 ḫa-lam-e-/de3\\ [nam-bi ba-tar]",
+   "translit": "numun nam-lu2-ulu3 ḫa-lam-e-d[e3 …]",
    "translations": {
-    "en": "'To destroy the seed of humankind — [such has been its destiny decreed].'"
+    "en": "“to destroy the seed of humankind […]."
    }
   },
   {
